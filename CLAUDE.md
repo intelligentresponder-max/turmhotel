@@ -1,0 +1,48 @@
+# CLAUDE.md — Turmhotel Frankfurt · Digitale Werkzeuge
+
+Projektwissen für Claude Code. Wird in jeder Sitzung automatisch gelesen.
+Ausführlich: `README.md` (Werkzeuge + Versionsverlauf), `UEBERGABE_HSK777.md` (Einstieg, Stand, offene Punkte).
+
+## Grundsätze
+- Reine statische Webseiten (HTML/CSS/JS), **kein Build-Schritt, kein Framework, kein npm**.
+  Gehostet über GitHub Pages aus `main`: `https://intelligentresponder-max.github.io/turmhotel/`
+- Sprache von UI, Doku und Commit-Messages: **Deutsch**. Commit-Stil: kurzer deutscher Satz,
+  bei Übergabe-Punkten mit Kennung davor (z. B. `A2: …`, `Fix F25: …`).
+- Bestehende Muster übernehmen, kleinste sinnvolle Änderung statt Umbau.
+- Wer pusht, aktualisiert „Stand“ und letzten Commit in `UEBERGABE_HSK777.md`, wenn das Housekeeping betroffen ist.
+
+## Aufbau
+| Pfad | Zweck | Öffentlich? |
+|---|---|---|
+| `index.html`, `spontanangebote.html` | Gästeportal | ja (Sitemap) |
+| `hausmeister/` | Webseite Hausmeister-Service / Facility Management Frankfurt (eigene `README.md`) | ja, noch `noindex` |
+| `housekeeping/housekeeping-v3.html` | Housekeeping Manager (Hauptwerkzeug, `bit.ly/turm7`) | nein |
+| `facility.html` | Facility-Board (Technik-Tickets, Beschwerden) | nein |
+| `nachtdienst.html`, `manager.html`, `handbuch.html`, `schwarzes-brett.html` u. a. | Personal-Tools | nein |
+| `content/*.json` + `content/*-editor.html` | Inhalte, die das Team ohne Git pflegt | — |
+| `kategorien.js` | **Gemeinsamer Technik-Katalog** für Housekeeping, Facility-Board und Hausmeister-Seite | — |
+| `scripts/` | alte Einmal-Patch-Skripte (nicht erneut ausführen) · `archiv/` alte Backups | — |
+
+Personal-Seiten tragen `noindex` und stehen in `robots.txt`; neue Personal-Seiten dort ebenfalls eintragen.
+
+## Daten & Sicherheit
+- Cloud-Sync: Firebase Realtime DB per `fetch()` (kein SDK), anonyme Anmeldung.
+  Pfade: `state.json`, `staff.json`, `/history/<Datum>.json`, `/facility/tasks/<id>`.
+- Ticket-Format Facility: `{ id, title, cat, prio: hoch|mittel|niedrig, location, desc, status: offen|progress|done|abgelehnt, created, verlauf[] }`.
+  Ablehnen nur mit Grund, nie stilles Löschen.
+- Beim Laden aus der Cloud nur lesen/ergänzen (PATCH), nie Bestände überschreiben (F23/F25).
+- Alle Cloud-Daten vor der Anzeige escapen (`escHtml`).
+- Die **öffentliche** Hausmeister-Seite schreibt bewusst **nicht** in die Hotel-Firebase.
+- Keine personenbezogenen Gästedaten ins Repo; Tür-PINs nie fotografieren/speichern.
+
+## Prüfen vor dem Commit
+- Kein Testframework. Seiten im Browser prüfen; Playwright + Chromium sind in Cloud-Sitzungen
+  vorinstalliert (`require('playwright')`), Seiten per `file://` öffnen.
+- Mindestens 375 px und 1366 px Breite: kein horizontales Scrollen, keine Konsolenfehler.
+- JSON in `content/` muss gültig bleiben (`python3 -m json.tool datei.json`).
+
+## Hausmeister-Seite (`hausmeister/`)
+- Kontaktdaten zentral in `assets/site.js` → `CONFIG`; Farben als Tokens in `assets/site.css`.
+- Offen vor dem echten Livegang (Checkliste in `hausmeister/README.md`): echte Telefonnummer/E-Mail,
+  Impressum + Datenschutz ausfüllen, Firmenname, Zusagen prüfen, Freigabe des Hotels als Referenz,
+  dann `noindex` entfernen und in `sitemap.xml` aufnehmen.
