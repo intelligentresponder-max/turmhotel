@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Flyer Preungesheim · Hausmeister-Service Frankfurt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Flyer DIN A5 (148 × 210 mm), Vorder- und Rückseite.
+   Drucken: im Browser „Drucken → Als PDF speichern“, Ränder „Keine“, Hintergrundgrafiken an.
+   Fertiges PDF: flyer-preungesheim.pdf. Für die Druckerei 3 mm Beschnitt: flyer-preungesheim-beschnitt.pdf */
+:root {
+  --ink: #13212c; --ink-soft: #46576a; --paper: #f6f3ec; --card: #fff; --line: #ddd6c8;
+  --signal: #d9600f; --signal-soft: #fbe6d6; --teal: #0e6b62;
+  --bleed: 0mm;
+}
+html.bleed { --bleed: 3mm; }
+@page { size: calc(148mm + 2 * var(--bleed)) calc(210mm + 2 * var(--bleed)); margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #8a8f94; }
+body { font-family: "Source Sans 3", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, .head { font-family: "Archivo", system-ui, sans-serif; letter-spacing: -.015em; }
+
+.page {
+  width: calc(148mm + 2 * var(--bleed)); height: calc(210mm + 2 * var(--bleed));
+  margin: 10mm auto; background: var(--paper); position: relative; overflow: hidden;
+  padding: var(--bleed); box-shadow: 0 6px 30px rgba(0,0,0,.25); page-break-after: always; break-after: page;
+}
+@media print { html, body { background: none; } .page { margin: 0; box-shadow: none; } }
+.safe { position: absolute; inset: calc(var(--bleed) + 9mm); display: flex; flex-direction: column; }
+.safe > * { flex-shrink: 0; }
+
+/* ── Vorderseite ── */
+.front-band { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--bleed) + 74mm); background: var(--ink); }
+.front-band::after { /* Dachlinie als Bildmarke */
+  content: ""; position: absolute; right: -14mm; bottom: -1px; width: 80mm; height: 34mm;
+  background: linear-gradient(to top right, transparent 49.6%, var(--paper) 50%);
+}
+.brand { display: flex; align-items: center; gap: 3mm; color: #f4f1ea; position: relative; }
+.brand svg { width: 10mm; height: 10mm; flex: none; }
+.brand b { font: 800 4.2mm/1.05 "Archivo", sans-serif; display: block; }
+.brand span { font-size: 3mm; opacity: .8; }
+.kiez { margin-top: 6mm; position: relative; display: inline-flex; align-self: flex-start; gap: 2mm; align-items: center;
+  background: var(--signal); color: #fff; font: 700 3.1mm "Archivo", sans-serif; letter-spacing: .06em; text-transform: uppercase;
+  padding: 1.6mm 3.2mm; border-radius: 10mm; }
+.front h1 { color: #f4f1ea; font-weight: 900; font-size: 9.6mm; line-height: 1.02; margin-top: 4mm; position: relative; max-width: 96mm; }
+.front .sub { margin-top: 15mm; font-size: 4mm; line-height: 1.35; color: var(--ink); max-width: 112mm; }
+.front .sub strong { color: var(--signal); }
+
+.cta { margin-top: 5mm; display: grid; grid-template-columns: 42mm 1fr; gap: 5mm; align-items: center;
+  background: var(--card); border: .4mm solid var(--line); border-radius: 5mm; padding: 4.5mm; }
+.qr { width: 42mm; height: 42mm; padding: 3mm; background: #fff; border-radius: 3mm; outline: .6mm solid var(--signal); }
+.qr img { width: 100%; height: 100%; display: block; }
+.cta h2 { font-size: 6.2mm; line-height: 1.05; font-weight: 800; }
+.cta ol { list-style: none; margin-top: 3mm; display: grid; gap: 1.8mm; counter-reset: s; }
+.cta li { display: flex; gap: 2mm; align-items: center; font-size: 3.5mm; line-height: 1.2; }
+.cta li::before { counter-increment: s; content: counter(s); flex: none; width: 5mm; height: 5mm; border-radius: 50%;
+  background: var(--signal); color: #fff; font: 800 2.9mm/5mm "Archivo", sans-serif; text-align: center; }
+.cta .alt { margin-top: 3mm; font-size: 2.8mm; color: var(--ink-soft); }
+
+.trio { margin-top: auto; padding-top: 4mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.trio div { border-top: .8mm solid var(--signal); padding-top: 2mm; }
+.trio b { display: block; font: 800 3.7mm/1.1 "Archivo", sans-serif; }
+.trio span { font-size: 3mm; color: var(--ink-soft); line-height: 1.25; display: block; margin-top: .8mm; }
+
+.phone-strip { margin-top: 4mm; display: flex; justify-content: space-between; align-items: center; gap: 3mm;
+  background: var(--ink); color: #f4f1ea; border-radius: 4mm; padding: 3mm 4.5mm; }
+.phone-strip small { display: block; font-size: 2.8mm; opacity: .8; }
+.phone-strip .tel { font: 800 6mm "Archivo", sans-serif; letter-spacing: .01em; }
+.phone-strip .notfall { font-size: 2.8mm; text-align: right; line-height: 1.25; opacity: .9; }
+
+/* Platzhalter, der vor dem Druck ersetzt werden muss: auffällig, damit er nicht versehentlich gedruckt wird */
+.ph { background: #f6c945; color: #13212c; padding: 0 1.2mm; border-radius: 1mm; }
+
+/* ── Rückseite ── */
+.back h2 { font-size: 7.4mm; font-weight: 900; line-height: 1.02; }
+.back h2 em { font-style: normal; color: var(--signal); }
+.back .lead { font-size: 3.7mm; line-height: 1.4; color: var(--ink-soft); margin-top: 2.5mm; }
+.services { margin-top: 4.5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm; }
+.svc { background: var(--card); border: .3mm solid var(--line); border-radius: 3mm; padding: 2.4mm 3mm; display: grid; grid-template-columns: 6.5mm 1fr; column-gap: 2mm; align-items: start; }
+.svc .ico { grid-row: span 2; }
+.svc .ico { font-size: 5mm; line-height: 1; }
+.svc h3 { font-size: 3.6mm; }
+.svc p { font-size: 2.85mm; line-height: 1.25; color: var(--ink-soft); margin-top: .4mm; }
+
+.promise { margin-top: 4mm; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--ink); color: #f4f1ea; border-radius: 4mm; overflow: hidden; }
+.promise div { padding: 3.2mm 3mm; text-align: center; }
+.promise div + div { border-left: .3mm solid #2b3d4b; }
+.promise b { display: block; font: 900 5.4mm "Archivo", sans-serif; color: #f2823a; }
+.promise span { font-size: 2.8mm; line-height: 1.2; display: block; margin-top: .6mm; }
+
+.area { margin-top: 4mm; }
+.area h3 { font-size: 3.6mm; text-transform: uppercase; letter-spacing: .1em; color: var(--signal); }
+.chips { display: flex; flex-wrap: wrap; gap: 1.6mm; margin-top: 2mm; }
+.chips span { font-size: 3mm; font-weight: 700; padding: 1mm 2.6mm; border-radius: 10mm; border: .3mm solid var(--line); background: var(--card); }
+.chips span.hl { background: var(--signal); border-color: var(--signal); color: #fff; }
+
+.offer { margin-top: auto; display: grid; grid-template-columns: 1fr 26mm; gap: 4mm; align-items: center;
+  border: .6mm dashed var(--signal); border-radius: 4mm; padding: 3.5mm 4mm; background: var(--signal-soft); }
+.offer b { font: 800 4.6mm/1.1 "Archivo", sans-serif; display: block; }
+.offer p { font-size: 3.1mm; line-height: 1.35; margin-top: 1mm; }
+.offer .qr-s { width: 26mm; height: 26mm; background: #fff; padding: 1.8mm; border-radius: 2mm; }
+.offer .qr-s img { width: 100%; height: 100%; display: block; }
+.contact { margin-top: 4mm; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2mm 5mm; font-size: 3.2mm; }
+.contact b { font-family: "Archivo", sans-serif; }
+.fine { margin-top: 2.5mm; font-size: 2.4mm; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ VORDERSEITE ═══════════ -->
+<section class="page front">
+  <div class="front-band"></div>
+  <div class="safe">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f4f1ea"/><path d="M14 30 L32 15 L50 30 V49 H14 Z" fill="none" stroke="#13212c" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="35" r="5" fill="#d9600f"/><path d="M32 40 V48" stroke="#d9600f" stroke-width="5" stroke-linecap="round"/></svg>
+      <div><b>Hausmeister-Service Frankfurt</b><span>Facility Management am Main</span></div>
+    </div>
+    <span class="kiez">📍 Jetzt in Preungesheim</span>
+    <h1>Tropft’s? Klemmt’s? Flackert’s?</h1>
+
+    <p class="sub">Ihr Hausmeister für <strong>Preungesheim, Eckenheim &amp; den Frankfurter Bogen</strong>. Melden Sie den Schaden in einer Minute – wir beheben ihn und sagen Ihnen Bescheid, wenn er erledigt ist.</p>
+
+    <div class="cta">
+      <div class="qr"><img src="qr-preungesheim.svg" alt="QR-Code: Schaden online melden"></div>
+      <div>
+        <h2>Scannen &amp; Schaden melden</h2>
+        <ol>
+          <li>Handykamera auf den Code halten</li>
+          <li>Kategorie antippen, z.&nbsp;B. 🚿&nbsp;Sanitär</li>
+          <li>Ticketnummer erhalten – fertig</li>
+        </ol>
+        <p class="alt">Ohne App, ohne Anmeldung.</p>
+      </div>
+    </div>
+
+    <div class="trio">
+      <div><b>Gleicher Tag</b><span>bei Wasser, Strom, Schloss</span></div>
+      <div><b>Ein Ticket</b><span>mit Verlauf statt Zettelwirtschaft</span></div>
+      <div><b>Um die Ecke</b><span>kurze Wege im Frankfurter Norden</span></div>
+    </div>
+
+    <div class="phone-strip">
+      <div><small>Lieber anrufen? Mo–Fr 7–18 Uhr</small><span class="tel"><span class="ph">069 000 0000</span></span></div>
+      <div class="notfall">Notfall: rund um die Uhr<br>Gas / Feuer: 112</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ RÜCKSEITE ═══════════ -->
+<section class="page back">
+  <div class="safe">
+    <h2>Ein Ansprechpartner <em>für Ihr ganzes Haus.</em></h2>
+    <p class="lead">Für Hausverwaltungen, Eigentümergemeinschaften, Praxen, Läden und Hotels. Was wir nicht selbst reparieren, koordinieren wir mit geprüften Fachbetrieben.</p>
+
+    <div class="services">
+      <div class="svc"><div class="ico">🔧</div><h3>Kleinreparaturen</h3><p>Sanitär, Licht, Steckdosen, Türen, Fenster, Schlösser</p></div>
+      <div class="svc"><div class="ico">🏢</div><h3>Objektbetreuung</h3><p>Rundgänge mit Protokoll, Mülltonnen, Zählerstände</p></div>
+      <div class="svc"><div class="ico">❄️</div><h3>Winterdienst</h3><p>Räumen &amp; Streuen, mit Einsatzprotokoll als Nachweis</p></div>
+      <div class="svc"><div class="ico">🌿</div><h3>Grün- &amp; Außenpflege</h3><p>Hecke, Rasen, Laub, Innenhöfe und Eingänge</p></div>
+      <div class="svc"><div class="ico">🛏</div><h3>Hotel &amp; Gewerbe</h3><p>Technik-Tickets direkt aus dem Housekeeping</p></div>
+      <div class="svc"><div class="ico">✅</div><h3>Prüfungen</h3><p>Rauchmelder-Sichtprüfung, Fluchtwege, Jahresbericht</p></div>
+    </div>
+
+    <div class="promise">
+      <div><b>3 Stufen</b><span>Dringlichkeit: heute · Woche · Gelegenheit</span></div>
+      <div><b>&lt; 2 Std.</b><span>Rückmeldung werktags</span></div>
+      <div><b>0 €</b><span>Besichtigung &amp; Angebot</span></div>
+    </div>
+
+    <div class="area">
+      <h3>Unterwegs im Frankfurter Norden</h3>
+      <div class="chips"><span class="hl">Preungesheim</span><span class="hl">Frankfurter Bogen</span><span>Eckenheim</span><span>Berkersheim</span><span>Bonames</span><span>Nordend</span><span>ganz Frankfurt</span></div>
+    </div>
+
+    <div class="offer">
+      <div>
+        <b>Kostenlose Objektbesichtigung</b>
+        <p>Wir schauen uns Ihr Haus an und machen Ihnen ein Festpreisangebot für die Betreuung – unverbindlich.</p>
+      </div>
+      <div class="qr-s"><img src="qr-preungesheim.svg" alt="QR-Code zur Webseite"></div>
+    </div>
+
+    <div class="contact">
+      <span>☎ <b><span class="ph">069 000 0000</span></b></span>
+      <span>✉ <b><span class="ph">info@example.de</span></b></span>
+      <span>🌐 <b>Webseite: QR-Code scannen</b></span>
+    </div>
+    <p class="fine"><span class="ph">[Firmenname, Anschrift – wie im Impressum]</span></p>
+  </div>
+</section>
+
+<script>
+// ?beschnitt=1 → Druckerei-Version mit 3 mm Beschnitt rundum
+if (new URLSearchParams(location.search).get('beschnitt')) document.documentElement.classList.add('bleed');
+</script>
+</body>
+</html>

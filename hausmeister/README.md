@@ -29,6 +29,22 @@ unter `…/turmhotel/hausmeister/`.
 - QR-Codes im Objekt können direkt eine Kategorie vorwählen:
   `…/hausmeister/?kategorie=Sanitär#melden`
 
+## Flyer Preungesheim (`flyer/`)
+
+DIN A5, Vorder- und Rückseite, QR-Code führt direkt auf „Schaden melden“:
+`…/hausmeister/?quelle=flyer-preungesheim#melden` (die `quelle` hilft später beim Zählen, woher Meldungen kommen).
+
+| Datei | Wofür |
+|---|---|
+| `flyer-preungesheim.pdf` | Bürodrucker / digital versenden (148 × 210 mm) |
+| `flyer-preungesheim-beschnitt.pdf` | Druckerei: 3 mm Beschnitt rundum (154 × 216 mm) |
+| `flyer-preungesheim.html` | Quelle; ändern, dann neu als PDF speichern (Ränder „Keine“, Hintergrundgrafiken an, mit `?beschnitt=1` für die Druckerei-Version) |
+| `qr-preungesheim.svg` | QR-Code als Vektor (Fehlerkorrektur Q, druckt auch bei kleinen Kratzern) |
+
+**Vor dem Druck:** die gelb hinterlegten Platzhalter (Telefon, E-Mail, Firmenname/Anschrift)
+in der HTML-Datei ersetzen und beide PDFs neu erzeugen. Gelb ist Absicht, damit kein Platzhalter versehentlich gedruckt wird.
+Empfehlung: 300 g/m² Bilderdruck matt, damit der QR-Code nicht spiegelt; Testdruck mit 2–3 Handys scannen.
+
 ## Vor dem Livegang (Pflicht)
 
 1. In `assets/site.js` → `CONFIG`: echte Telefonnummer und E-Mail eintragen
