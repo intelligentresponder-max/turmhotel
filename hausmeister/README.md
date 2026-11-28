@@ -45,16 +45,15 @@ DIN A5, Vorder- und Rückseite, QR-Code führt direkt auf „Schaden melden“:
 beide PDFs neu erzeugen. Gelb ist Absicht, damit kein Platzhalter versehentlich gedruckt wird.
 Empfehlung: 300 g/m² Bilderdruck matt, damit der QR-Code nicht spiegelt; Testdruck mit 2–3 Handys scannen.
 
-## Vor dem Livegang (Pflicht)
+## Livegang – Stand 28.11.2026
 
 1. ✅ Firma **ASGlobal**, Telefon **01525 6044541**, E-Mail **intelligent.responder@gmail.com** eingetragen
    (zentral in `assets/site.js` → `CONFIG`, als Rückfall ohne JavaScript auch in `index.html`, dazu Flyer und Rechtstexte).
-2. ✅ Anschrift Am Lausberg 8, 60435 Frankfurt am Main eingetragen. `impressum.html`: noch offen sind Rechtsform, Vertretungsberechtigte/r, ggf. USt-ID und Register – gelb markiert. Rechtlich prüfen lassen.
+2. ✅ Impressum + Datenschutz vollständig (Einzelunternehmen, Inhaber André Schwarz, Am Lausberg 8, 60435 Frankfurt; Kleinunternehmer ohne USt-ID/Register). Rechtliche Prüfung empfohlen.
 3. ✅ Flyer komplett (Anschrift in der Fußzeile), PDFs neu erzeugt.
-4. Zusagen prüfen: „< 2 Std. Rückmeldung“, Notdienst „rund um die Uhr“, Einsatzgebiet – nur stehen lassen, was wirklich geleistet wird.
-5. Praxisbeispiel Turmhotel: Freigabe des Hotels einholen, als Referenz genannt zu werden.
-6. Erst dann in allen drei Seiten `<meta name="robots" content="noindex, follow">` entfernen
-   und die Seite in `../sitemap.xml` aufnehmen.
+4. ✅ Notdienst rund um die Uhr bestätigt (28.11.2026). Bei Änderungen prüfen: „< 2 Std. Rückmeldung“ und Einsatzgebiet – nur stehen lassen, was wirklich geleistet wird.
+5. ✅ Praxisbeispiel Turmhotel: Nennung als Referenz freigegeben (28.11.2026).
+6. ✅ Startseite auf `index, follow` und in `../sitemap.xml`; Impressum, Datenschutz und `flyer/` bleiben `noindex`.
 7. Optional: Google Fonts lokal einbinden, dann entfällt der Abschnitt in der Datenschutzerklärung.
 
 ## UX-Grundsätze dieser Seite
