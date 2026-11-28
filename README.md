@@ -12,6 +12,7 @@ GitHub Pages. Entwicklung und Betrieb: André Schwarz, Rezeption.
 | Gäste-Info-Editor | FAQ, Öffnungszeiten, Kontakttexte (5 Sprachen) vom Handy bearbeiten, ohne GitHub-Kenntnisse | im Repo (`content/editor.html`) |
 | Spontanangebote | Kurzfristig freie Zimmer eintragen (Rezeption) bzw. anzeigen (Gäste) | im Repo (`content/spontan-editor.html` / `spontanangebote.html`) |
 | Schwarzes Brett | Geburtstage, Ankündigungen, Aktuelles fürs Team pflegen bzw. anzeigen | im Repo (`content/brett-editor.html` / `schwarzes-brett.html`) |
+| Hausmeister-Service (Webseite) | Öffentliche, responsive Firmenseite für Facility Management in Frankfurt; Schadensmeldung nutzt denselben Kategorienkatalog wie Housekeeping & Facility-Board | im Repo (`hausmeister/`, siehe `hausmeister/README.md`) |
 
 Der Foto-Scan der Alpha-Liste (früher eigene Seite `alpha-scan.html` / `bit.ly/turmhsk`)
 ist seit v3.9 ein Reiter im Housekeeping Manager selbst („Gästeliste" → „📷 Foto-Scan") —
