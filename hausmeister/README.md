@@ -52,7 +52,7 @@ Empfehlung: 300 g/m² Bilderdruck matt, damit der QR-Code nicht spiegelt; Testdr
 2. ✅ Impressum + Datenschutz vollständig (Einzelunternehmen, Inhaber André Schwarz, Am Lausberg 8, 60435 Frankfurt; Kleinunternehmer ohne USt-ID/Register). Rechtliche Prüfung empfohlen.
 3. ✅ Flyer komplett (Anschrift in der Fußzeile), PDFs neu erzeugt.
 4. ✅ Notdienst rund um die Uhr bestätigt (28.11.2026). Bei Änderungen prüfen: „< 2 Std. Rückmeldung“ und Einsatzgebiet – nur stehen lassen, was wirklich geleistet wird.
-5. Praxisbeispiel Turmhotel: Freigabe des Hotels einholen, als Referenz genannt zu werden.
+5. ✅ Praxisbeispiel Turmhotel: Nennung als Referenz freigegeben (28.11.2026).
 6. ✅ Startseite auf `index, follow` und in `../sitemap.xml`; Impressum, Datenschutz und `flyer/` bleiben `noindex`.
 7. Optional: Google Fonts lokal einbinden, dann entfällt der Abschnitt in der Datenschutzerklärung.
 

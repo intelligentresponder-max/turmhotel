@@ -45,4 +45,4 @@ Personal-Seiten tragen `noindex` und stehen in `robots.txt`; neue Personal-Seite
 - Kontaktdaten zentral in `assets/site.js` → `CONFIG`; Farben als Tokens in `assets/site.css`.
 - Betreiber: ASGlobal (Inhaber André Schwarz), Am Lausberg 8, 60435 Frankfurt · 01525 6044541 · intelligent.responder@gmail.com.
 - Flyer Preungesheim: `hausmeister/flyer/` (HTML-Quelle → PDFs neu erzeugen nach Textänderungen).
-- Offen: Freigabe des Turmhotels als genannte Referenz (Abschnitt „Hotel & Gewerbe“).
+- Turmhotel als Referenz im Abschnitt „Hotel & Gewerbe“ freigegeben (28.11.2026).
