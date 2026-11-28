@@ -12,10 +12,17 @@
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://intelligentresponder-max.github.io/turmhotel/hausmeister/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <!-- Bewusst NICHT gelistet, nur per QR-Code/direktem Link erreichbar: -->
   <!-- wegweiser.html, speakingchat.html (Gäste, noindex) -->
   <!-- facility.html, handbuch.html, housekeeping/housekeeping-v3.html, -->
   <!-- housekeeping/alpha-scan.html, onboarding-checkliste.html, nachtdienst.html (Personal, noindex) -->
   <!-- schwarzes-brett.html (Team, noindex) -->
+  <!-- hausmeister/impressum.html, hausmeister/datenschutz.html, hausmeister/flyer/ (Rechtstexte/Druckvorlage, noindex) -->
   <!-- content/editor.html, content/spontan-editor.html, content/brett-editor.html (Personal, noindex) -->
 </urlset>
