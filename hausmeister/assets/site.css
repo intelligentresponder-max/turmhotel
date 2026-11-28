@@ -105,6 +105,7 @@ p { margin: 0 0 1em; }
 .header-cta { display: flex; gap: 8px; align-items: center; }
 .tel-link { font-weight: 700; text-decoration: none; white-space: nowrap; }
 @media (max-width: 1320px) { .header-cta .tel-link { display: none; } }
+@media (max-width: 400px) { .brand-text { white-space: normal; } .brand-sub { font-size: .72rem; } .header-row { gap: 10px; } }
 .menu-toggle { display: none; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); cursor: pointer; align-items: center; justify-content: center; }
 .menu-toggle svg { width: 22px; height: 22px; }
 
@@ -325,8 +326,8 @@ legend { font: 750 1.3rem var(--font-head); margin-bottom: 6px; padding: 0; }
 
 /* ── Kontakt / Footer ──────────────────────────────── */
 .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
-.contact-grid .card a { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--signal); }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+.contact-grid .card a { overflow-wrap: anywhere; font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--signal); }
 .site-footer { background: #0d171f; color: #b4c1ca; padding: 48px 0 28px; font-size: .95rem; }
 .site-footer a { color: #eef1f3; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
@@ -344,6 +345,7 @@ legend { font: 750 1.3rem var(--font-head); margin-bottom: 6px; padding: 0; }
 .legal h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
 .legal h2 { font-size: 1.3rem; margin-top: 2em; }
 .legal p, .legal li { color: var(--ink-soft); }
+.legal { overflow-wrap: anywhere; }
 
 /* Reveal-Animation beim Scrollen (nur wenn JS läuft) */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
