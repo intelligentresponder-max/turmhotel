@@ -29,12 +29,28 @@ unter `…/turmhotel/hausmeister/`.
 - QR-Codes im Objekt können direkt eine Kategorie vorwählen:
   `…/hausmeister/?kategorie=Sanitär#melden`
 
+## Flyer Preungesheim (`flyer/`)
+
+DIN A5, Vorder- und Rückseite, QR-Code führt direkt auf „Schaden melden“:
+`…/hausmeister/?quelle=flyer-preungesheim#melden` (die `quelle` hilft später beim Zählen, woher Meldungen kommen).
+
+| Datei | Wofür |
+|---|---|
+| `flyer-preungesheim.pdf` | Bürodrucker / digital versenden (148 × 210 mm) |
+| `flyer-preungesheim-beschnitt.pdf` | Druckerei: 3 mm Beschnitt rundum (154 × 216 mm) |
+| `flyer-preungesheim.html` | Quelle; ändern, dann neu als PDF speichern (Ränder „Keine“, Hintergrundgrafiken an, mit `?beschnitt=1` für die Druckerei-Version) |
+| `qr-preungesheim.svg` | QR-Code als Vektor (Fehlerkorrektur Q, druckt auch bei kleinen Kratzern) |
+
+**Vor dem Druck:** keine Platzhalter mehr. Nach Textänderungen in der HTML-Datei
+beide PDFs neu erzeugen. Gelb ist Absicht, damit kein Platzhalter versehentlich gedruckt wird.
+Empfehlung: 300 g/m² Bilderdruck matt, damit der QR-Code nicht spiegelt; Testdruck mit 2–3 Handys scannen.
+
 ## Vor dem Livegang (Pflicht)
 
-1. In `assets/site.js` → `CONFIG`: echte Telefonnummer und E-Mail eintragen
-   (in `index.html` stehen die Nummern nur als Rückfall ohne JavaScript – dort ebenfalls ersetzen: `069 000 0000`, `info@example.de`).
-2. `impressum.html` und `datenschutz.html`: alle gelb markierten Platzhalter ersetzen, rechtlich prüfen lassen.
-3. Firmenname: „Hausmeister-Service Frankfurt“ ist ein beschreibender Arbeitstitel – durch den echten Namen ersetzen (Titel, Logo-Text, JSON-LD, Footer).
+1. ✅ Firma **ASGlobal**, Telefon **01525 6044541**, E-Mail **intelligent.responder@gmail.com** eingetragen
+   (zentral in `assets/site.js` → `CONFIG`, als Rückfall ohne JavaScript auch in `index.html`, dazu Flyer und Rechtstexte).
+2. ✅ Anschrift Am Lausberg 8, 60435 Frankfurt am Main eingetragen. `impressum.html`: noch offen sind Rechtsform, Vertretungsberechtigte/r, ggf. USt-ID und Register – gelb markiert. Rechtlich prüfen lassen.
+3. ✅ Flyer komplett (Anschrift in der Fußzeile), PDFs neu erzeugt.
 4. Zusagen prüfen: „< 2 Std. Rückmeldung“, Notdienst „rund um die Uhr“, Einsatzgebiet – nur stehen lassen, was wirklich geleistet wird.
 5. Praxisbeispiel Turmhotel: Freigabe des Hotels einholen, als Referenz genannt zu werden.
 6. Erst dann in allen drei Seiten `<meta name="robots" content="noindex, follow">` entfernen

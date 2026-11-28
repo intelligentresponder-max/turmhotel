@@ -1,4 +1,4 @@
-/* Hausmeister-Service Frankfurt — Seitenlogik
+/* ASGlobal · Hausmeister-Service Frankfurt — Seitenlogik
    Braucht ../kategorien.js (TECH_KATALOG, techKategorie) — derselbe Katalog wie
    im Housekeeping Manager und im Facility-Board. Kategorien nur dort ändern. */
 (function () {
@@ -6,10 +6,10 @@
 
   // ══ KONFIGURATION — vor dem Livegang ausfüllen (siehe README) ══
   var CONFIG = {
-    firma: 'Hausmeister-Service Frankfurt',
-    telefon: '+49 69 000 0000',        // Anzeige
-    telefonLink: '+496900000000',      // für tel:-Links, ohne Leerzeichen
-    email: 'info@example.de',          // Empfänger der Schadensmeldungen
+    firma: 'ASGlobal',
+    telefon: '+49 1525 6044541',       // Anzeige (wird als 01525 … dargestellt)
+    telefonLink: '+4915256044541',      // für tel:-Links, ohne Leerzeichen
+    email: 'intelligent.responder@gmail.com',          // Empfänger der Schadensmeldungen
   };
 
   var KATALOG = (typeof TECH_KATALOG !== 'undefined') ? TECH_KATALOG : [
