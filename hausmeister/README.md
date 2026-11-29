@@ -45,6 +45,37 @@ DIN A5, Vorder- und Rückseite, QR-Code führt direkt auf „Schaden melden“:
 beide PDFs neu erzeugen. Gelb ist Absicht, damit kein Platzhalter versehentlich gedruckt wird.
 Empfehlung: 300 g/m² Bilderdruck matt, damit der QR-Code nicht spiegelt; Testdruck mit 2–3 Handys scannen.
 
+## Rollen: Betreiber und Verwalter (seit 29.11.2026)
+
+- **Betreiber** = der Hausmeister, der die Aufträge annimmt, ausführt und **direkt auf sein Konto** bezahlt wird.
+  Er ist Vertragspartner der Kunden und steht deshalb in Impressum, Datenschutz und auf dem Flyer.
+- **Verwalter** = ASGlobal / André Schwarz: erstellt und betreut die Webseite, ist **nicht** Vertragspartner
+  (so auch im Impressum unter „Webseite“).
+
+### Betreiber-Daten (Stand 29.11.2026)
+- Lee Roy Sales, Einzelunternehmen, Kleinunternehmer (§ 19 UStG), c/o ASGlobal, Am Lausberg 8, 60435 Frankfurt am Main
+- E-Mail für Meldungen: intelligent.responder@gmail.com (Postfach von ASGlobal, leitet weiter)
+- ⚠ **Offen: Telefonnummer von Lee Roy Sales** – eintragen in `assets/site.js` (`CONFIG.telefon` + `telefonLink`),
+  `index.html` (Rückfall `[Telefon]`), `impressum.html`, `flyer/flyer-preungesheim.html` (2×), dann Flyer-PDFs neu erzeugen.
+
+## Kasse & Auftragsbuch (`team/`)
+
+Internes Werkzeug für den Betreiber am Handy, **nicht verlinkt**, `noindex`, in `robots.txt` gesperrt.
+Adresse: `…/hausmeister/team/` – am Handy „Zum Startbildschirm hinzufügen“.
+
+- **Einstellungen (einmalig):** Kontoinhaber, IBAN (wird per Prüfziffer kontrolliert), optional BIC,
+  Kleinunternehmer ja/nein, WhatsApp-Nummer von André (vorbelegt).
+- **Kasse:** Leistung, Kunde/Objekt, Ticket-Nr. aus der Meldungs-E-Mail, Betrag → großer **GiroCode**
+  (EPC-QR, Version 002, UTF-8). Der Kunde scannt ihn mit seiner Banking-App, Empfänger, IBAN, Betrag
+  und Verwendungszweck „Auftrag <Ticket> <Leistung>“ sind vorausgefüllt. Kostenlos, kein Zahlungsanbieter.
+- **Zähler für André:** je 10 bezahlte Aufträge = 1 Stunde Quality Time; „eingelöst“ wird mitgezählt.
+  Stand per WhatsApp an André mit einem Tipp.
+- **Auftragsbuch:** offen/bezahlt, Monatssumme, Beleg teilen (mit § 19-Hinweis bei Kleinunternehmer),
+  CSV für die Steuer, Sicherung herunterladen/einspielen.
+- **Datenschutz:** IBAN und Aufträge liegen nur im `localStorage` dieses Handys – nichts im Repo,
+  kein Server, keine Hotel-Firebase. Darum regelmäßig „Sicherung herunterladen“.
+- QR-Bibliothek: `team/vendor/qrcode.js` (qrcode-generator 1.4.4, Kazuhiko Arase, MIT), lokal im Repo.
+
 ## Livegang – Stand 28.11.2026
 
 1. ✅ Firma **ASGlobal**, Telefon **01525 6044541**, E-Mail **intelligent.responder@gmail.com** eingetragen

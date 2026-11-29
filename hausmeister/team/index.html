@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Kasse &amp; Auftragsbuch · Hausmeister-Service Frankfurt</title>
+<meta name="theme-color" content="#13212c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Internes Werkzeug für den Hausmeister vor Ort. Nicht verlinkt, noindex, robots.txt.
+   Alle Daten (Kontodaten, Aufträge) bleiben im Browser dieses Handys (localStorage). */
+body { padding-bottom: 0; }
+.app { max-width: 640px; margin: 0 auto; padding: 16px var(--gutter) 48px; }
+.app-head { display: flex; align-items: center; gap: 10px; padding: 12px 0 8px; }
+.app-head img { width: 34px; height: 34px; }
+.app-head h1 { font-size: 1.25rem; margin: 0; }
+.app-head small { display: block; color: var(--ink-soft); font-size: .85rem; font-family: var(--font-body); font-weight: 400; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin: 10px 0 18px; position: sticky; top: 8px; z-index: 5; }
+.tabs button { min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--ink-soft); font: 700 .95rem var(--font-head); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.panel { padding: 0; }
+.panel[hidden] { display: none; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+.box h2 { font-size: 1.15rem; margin-bottom: 12px; }
+.amount-input { font: 800 2rem var(--font-head); text-align: right; }
+.euro { position: relative; }
+.euro::after { content: "€"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font: 800 1.4rem var(--font-head); color: var(--ink-soft); }
+.euro .amount-input { padding-right: 40px; }
+.btn-block { width: 100%; }
+.stack { display: grid; gap: 10px; }
+.note { font-size: .9rem; color: var(--ink-soft); }
+.warn { background: var(--amber-soft); color: var(--ink); border-radius: 10px; padding: 12px 14px; font-size: .95rem; }
+.ok { background: var(--teal-soft); color: var(--ink); border-radius: 10px; padding: 12px 14px; font-size: .95rem; }
+
+/* Bezahl-Ansicht: groß, hell, für den Kunden gedacht */
+.pay { text-align: center; }
+.pay .qr { background: #fff; border-radius: 16px; padding: 14px; width: min(78vw, 320px); margin: 6px auto 12px; box-shadow: var(--shadow); }
+.pay .qr svg { width: 100%; height: auto; display: block; }
+.pay .sum { font: 900 2.6rem var(--font-head); letter-spacing: -.02em; }
+.pay dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; text-align: left; margin: 12px 0; font-size: .95rem; }
+.pay dt { color: var(--ink-soft); }
+.pay dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pay .how { font-size: .95rem; color: var(--ink-soft); }
+
+/* Zähler */
+.counter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.counter b { display: block; font: 900 1.9rem var(--font-head); }
+.counter span { font-size: .82rem; color: var(--ink-soft); line-height: 1.2; display: block; }
+.bar { height: 12px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); overflow: hidden; margin: 14px 0 6px; }
+.bar i { display: block; height: 100%; background: var(--signal); border-radius: 6px; transition: width .4s; }
+.dots { display: flex; gap: 5px; justify-content: center; margin-top: 8px; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--signal); }
+.dots i.on { background: var(--signal); }
+
+/* Auftragsbuch */
+.order { border-top: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; }
+.order:first-child { border-top: 0; }
+.order .t { font-weight: 700; overflow-wrap: anywhere; }
+.order .m { font-size: .85rem; color: var(--ink-soft); grid-column: 1; overflow-wrap: anywhere; }
+.order .a { font: 800 1.1rem var(--font-head); text-align: right; }
+.order .acts { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.mini { min-height: 38px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 600 .88rem var(--font-body); cursor: pointer; }
+.sumrow { display: flex; justify-content: space-between; font-weight: 700; padding-top: 8px; border-top: 2px solid var(--ink); margin-top: 6px; }
+.toast { position: fixed; left: 50%; top: 72px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow); z-index: 50; max-width: calc(100% - 32px); text-align: center; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="app-head">
+    <img src="../assets/favicon.svg" alt="">
+    <h1>Kasse &amp; Auftragsbuch<small>Nur für den Hausmeister · Daten bleiben auf diesem Handy</small></h1>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Bereiche">
+    <button role="tab" id="t-kasse" aria-controls="p-kasse" aria-selected="true">Kasse</button>
+    <button role="tab" id="t-buch" aria-controls="p-buch" aria-selected="false">Aufträge</button>
+    <button role="tab" id="t-setup" aria-controls="p-setup" aria-selected="false">Einstellungen</button>
+  </div>
+
+  <!-- ═══ KASSE ═══ -->
+  <section class="panel" id="p-kasse" role="tabpanel" aria-labelledby="t-kasse">
+    <div class="warn" id="need-setup" hidden>Zuerst einmalig unter <b>Einstellungen</b> Kontoinhaber und IBAN eintragen – sonst kann kein QR-Code erzeugt werden.</div>
+
+    <form class="box stack" id="f-order" novalidate>
+      <h2>Auftrag abrechnen</h2>
+      <div class="field">
+        <label for="o-leistung">Leistung</label>
+        <input class="input" id="o-leistung" maxlength="80" placeholder="z. B. Spülkasten repariert" required>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="o-kunde">Kunde / Objekt</label>
+          <input class="input" id="o-kunde" maxlength="80" placeholder="z. B. Gravensteiner-Platz 3">
+        </div>
+        <div class="field">
+          <label for="o-ticket">Ticket-Nr. <span class="opt">(aus der E-Mail)</span></label>
+          <input class="input" id="o-ticket" maxlength="20" placeholder="z. B. w1795…" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="o-betrag">Betrag</label>
+        <div class="euro"><input class="input amount-input" id="o-betrag" inputmode="decimal" placeholder="0,00" required></div>
+      </div>
+      <p class="error" id="o-err" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">QR-Code zum Bezahlen zeigen</button>
+    </form>
+
+    <div class="box pay" id="pay" hidden aria-live="polite">
+      <p class="how">Bitte mit Ihrer <b>Banking-App</b> scannen<br>(„Überweisung → QR-Code / GiroCode“)</p>
+      <div class="qr" id="pay-qr"></div>
+      <div class="sum" id="pay-sum"></div>
+      <dl id="pay-dl"></dl>
+      <div class="stack">
+        <button class="btn btn-primary btn-block" type="button" id="pay-done">✓ Kunde hat überwiesen</button>
+        <button class="btn btn-ghost btn-block" type="button" id="pay-later">Später zahlen (offen lassen)</button>
+        <button class="mini" type="button" id="pay-cancel">Abbrechen</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Zähler für André</h2>
+      <div class="counter">
+        <div><b id="c-done">0</b><span>Aufträge bezahlt</span></div>
+        <div><b id="c-hours">0</b><span>Stunden Quality Time verdient</span></div>
+        <div><b id="c-left">10</b><span>noch bis zur nächsten Stunde</span></div>
+      </div>
+      <div class="bar"><i id="c-bar" style="width:0%"></i></div>
+      <div class="dots" id="c-dots" aria-hidden="true"></div>
+      <p class="note" style="margin-top:12px">Je 10 bezahlte Aufträge = 1 Stunde. Eingelöst: <b id="c-used">0</b> · offen: <b id="c-open">0</b></p>
+      <div class="stack" style="margin-top:8px">
+        <a class="btn btn-ghost btn-block" id="c-report" href="#" target="_blank" rel="noopener">Stand per WhatsApp an André</a>
+        <button class="mini" type="button" id="c-redeem">Eine Stunde als eingelöst markieren</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ AUFTRAGSBUCH ═══ -->
+  <section class="panel" id="p-buch" role="tabpanel" aria-labelledby="t-buch" hidden>
+    <div class="box">
+      <h2>Auftragsbuch</h2>
+      <div class="radio-pills" role="radiogroup" aria-label="Filter" style="margin-bottom:10px">
+        <input type="radio" name="flt" id="flt-alle" value="alle" checked><label for="flt-alle">Alle</label>
+        <input type="radio" name="flt" id="flt-offen" value="offen"><label for="flt-offen">Offen</label>
+        <input type="radio" name="flt" id="flt-bezahlt" value="bezahlt"><label for="flt-bezahlt">Bezahlt</label>
+      </div>
+      <div id="list"></div>
+      <div class="sumrow"><span id="sum-label">Bezahlt diesen Monat</span><span id="sum-month">0,00 €</span></div>
+    </div>
+    <div class="box stack">
+      <h2>Sichern &amp; Steuer</h2>
+      <p class="note">Die Daten liegen nur auf diesem Handy. Einmal pro Woche sichern – zum Beispiel an dich selbst mailen.</p>
+      <button class="btn btn-ghost btn-block" type="button" id="exp-csv">Tabelle für die Steuer (CSV)</button>
+      <button class="btn btn-ghost btn-block" type="button" id="exp-json">Sicherung herunterladen</button>
+      <label class="btn btn-ghost btn-block" for="imp-json" style="cursor:pointer">Sicherung einspielen</label>
+      <input type="file" id="imp-json" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <!-- ═══ EINSTELLUNGEN ═══ -->
+  <section class="panel" id="p-setup" role="tabpanel" aria-labelledby="t-setup" hidden>
+    <form class="box stack" id="f-setup" novalidate>
+      <h2>Konto für die Überweisung</h2>
+      <p class="note">Wird nur auf diesem Handy gespeichert und nur im QR-Code an die Banking-App des Kunden übergeben.</p>
+      <div class="field">
+        <label for="s-name">Kontoinhaber (wie bei der Bank)</label>
+        <input class="input" id="s-name" maxlength="70" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="s-iban">IBAN</label>
+        <input class="input" id="s-iban" maxlength="42" autocomplete="off" spellcheck="false" placeholder="DE.. .... .... .... .... ..">
+        <p class="error" id="s-iban-err">Diese IBAN stimmt nicht (Prüfziffer falsch). Bitte noch einmal vergleichen.</p>
+      </div>
+      <div class="field">
+        <label for="s-bic">BIC <span class="opt">(optional, in Deutschland nicht nötig)</span></label>
+        <input class="input" id="s-bic" maxlength="11" autocomplete="off" spellcheck="false">
+      </div>
+      <h2 style="margin-top:8px">Beleg &amp; Meldung</h2>
+      <div class="field">
+        <label class="check" for="s-klein"><input type="checkbox" id="s-klein" checked><span>Kleinunternehmer (§ 19 UStG) – auf dem Beleg steht dann „keine Umsatzsteuer“.</span></label>
+      </div>
+      <div class="field">
+        <label for="s-wa">WhatsApp-Nummer von André <span class="opt">(für den Zählerstand)</span></label>
+        <input class="input" id="s-wa" inputmode="tel" maxlength="20">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Speichern</button>
+      <p class="ok" id="s-ok" hidden>✓ Gespeichert.</p>
+    </form>
+    <p class="note">Tipp: Diese Seite im Browser „Zum Startbildschirm hinzufügen“ – dann ist sie wie eine App mit einem Tipp offen.</p>
+  </section>
+</div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="team.js"></script>
+</body>
+</html>

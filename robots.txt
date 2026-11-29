@@ -15,5 +15,6 @@ Disallow: /links.html
 Disallow: /vorfuehrung.html
 Disallow: /archiv/
 Disallow: /hausmeister/flyer/
+Disallow: /hausmeister/team/
 
 Sitemap: https://intelligentresponder-max.github.io/turmhotel/sitemap.xml

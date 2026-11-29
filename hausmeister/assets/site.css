@@ -104,7 +104,7 @@ p { margin: 0 0 1em; }
 .nav-list a:hover, .nav-list a[aria-current="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .header-cta { display: flex; gap: 8px; align-items: center; }
 .tel-link { font-weight: 700; text-decoration: none; white-space: nowrap; }
-@media (max-width: 1320px) { .header-cta .tel-link { display: none; } }
+@media (max-width: 1440px) { .header-cta .tel-link { display: none; } }
 @media (max-width: 400px) { .brand-text { white-space: normal; } .brand-sub { font-size: .72rem; } .header-row { gap: 10px; } }
 .menu-toggle { display: none; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); cursor: pointer; align-items: center; justify-content: center; }
 .menu-toggle svg { width: 22px; height: 22px; }
