@@ -15,7 +15,7 @@ Ausführlich: `README.md` (Werkzeuge + Versionsverlauf), `UEBERGABE_HSK777.md` (
 | Pfad | Zweck | Öffentlich? |
 |---|---|---|
 | `index.html`, `spontanangebote.html` | Gästeportal | ja (Sitemap) |
-| `hausmeister/` | Webseite Hausmeister-Service / Facility Management Frankfurt (eigene `README.md`) | ja (Startseite in Sitemap; Impressum/Datenschutz/Flyer `noindex`) |
+| `hausmeister/` | Webseite Hausmeister-Service / Facility Management Frankfurt (eigene `README.md`) | ja (Startseite in Sitemap; Impressum/Datenschutz/Flyer/`team/` `noindex`) |
 | `housekeeping/housekeeping-v3.html` | Housekeeping Manager (Hauptwerkzeug, `bit.ly/turm7`) | nein |
 | `facility.html` | Facility-Board (Technik-Tickets, Beschwerden) | nein |
 | `nachtdienst.html`, `manager.html`, `handbuch.html`, `schwarzes-brett.html` u. a. | Personal-Tools | nein |
@@ -43,6 +43,8 @@ Personal-Seiten tragen `noindex` und stehen in `robots.txt`; neue Personal-Seite
 
 ## Hausmeister-Seite (`hausmeister/`)
 - Kontaktdaten zentral in `assets/site.js` → `CONFIG`; Farben als Tokens in `assets/site.css`.
-- Betreiber: ASGlobal (Inhaber André Schwarz), Am Lausberg 8, 60435 Frankfurt · 01525 6044541 · intelligent.responder@gmail.com.
+- **Betreiber** (Vertragspartner, Zahlung direkt auf sein Konto): Freund von André – Daten noch offen (gelbe Platzhalter, siehe `hausmeister/README.md`).
+- **Verwalter** der Webseite: ASGlobal (André Schwarz), Am Lausberg 8, 60435 Frankfurt · 01525 6044541 · intelligent.responder@gmail.com – nicht Vertragspartner.
+- `hausmeister/team/`: interne Kasse (GiroCode) + Auftragsbuch + Zähler (10 Aufträge = 1 Stunde für André); Daten nur im localStorage, nie ins Repo.
 - Flyer Preungesheim: `hausmeister/flyer/` (HTML-Quelle → PDFs neu erzeugen nach Textänderungen).
 - Turmhotel als Referenz im Abschnitt „Hotel & Gewerbe“ freigegeben (28.11.2026).

@@ -1,4 +1,4 @@
-/* ASGlobal · Hausmeister-Service Frankfurt — Seitenlogik
+/* Hausmeister-Service Frankfurt — Seitenlogik (Webseite betreut von ASGlobal)
    Braucht ../kategorien.js (TECH_KATALOG, techKategorie) — derselbe Katalog wie
    im Housekeeping Manager und im Facility-Board. Kategorien nur dort ändern. */
 (function () {
@@ -6,10 +6,15 @@
 
   // ══ KONFIGURATION — vor dem Livegang ausfüllen (siehe README) ══
   var CONFIG = {
-    firma: 'ASGlobal',
-    telefon: '+49 1525 6044541',       // Anzeige (wird als 01525 … dargestellt)
-    telefonLink: '+4915256044541',      // für tel:-Links, ohne Leerzeichen
-    email: 'intelligent.responder@gmail.com',          // Empfänger der Schadensmeldungen
+    // Betreiber = der Hausmeister, der die Aufträge annimmt und bezahlt wird.
+    // ⚠ TODO: Daten des Betreibers eintragen (auch in index.html, impressum.html,
+    // datenschutz.html und flyer/ – Suche nach „Betreiber“ bzw. gelben Platzhaltern).
+    firma: 'Hausmeister-Service Frankfurt',
+    telefon: '[Telefon Betreiber]',     // Anzeige, z. B. '+49 151 2345678' (wird als 0151 … dargestellt)
+    telefonLink: '',                    // für tel:-Links, z. B. '+491512345678'
+    email: '',                          // Empfänger der Schadensmeldungen, z. B. 'name@example.de'
+    // Webseite erstellt und betreut von:
+    verwalter: 'ASGlobal · André Schwarz',
   };
 
   var KATALOG = (typeof TECH_KATALOG !== 'undefined') ? TECH_KATALOG : [
@@ -42,7 +47,7 @@
     if (!/^Anrufen$/.test(a.textContent.trim())) a.textContent = CONFIG.telefon.replace(/^\+49 /, '0');
   });
   document.querySelectorAll('[data-cfg-mail]').forEach(function (a) {
-    a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email;
+    a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email || '[E-Mail Betreiber]';
   });
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
@@ -263,7 +268,7 @@
     $('send-mail').href = 'mailto:' + CONFIG.email +
       '?subject=' + encodeURIComponent('[' + ticket.prio.toUpperCase() + '] ' + ticket.cat + ': ' + ticket.title) +
       '&body=' + encodeURIComponent(ticketText(ticket));
-    $('copy-status').textContent = '';
+    $('copy-status').textContent = CONFIG.email ? '' : '⚠ Noch keine Empfänger-Adresse hinterlegt (CONFIG.email in assets/site.js).';
   }
 
   function show(n) {
