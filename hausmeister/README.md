@@ -52,13 +52,11 @@ Empfehlung: 300 g/m² Bilderdruck matt, damit der QR-Code nicht spiegelt; Testdr
 - **Verwalter** = ASGlobal / André Schwarz: erstellt und betreut die Webseite, ist **nicht** Vertragspartner
   (so auch im Impressum unter „Webseite“).
 
-### ⚠ Vor dem nächsten Merge: Betreiber-Daten eintragen
-Gelb markiert bzw. leer, bis die Daten da sind:
-- `assets/site.js` → `CONFIG.telefon`, `CONFIG.telefonLink`, `CONFIG.email`
-- `index.html`: Rückfall-Texte `[Telefon]` / `[E-Mail]` (nur ohne JavaScript sichtbar)
-- `impressum.html`: Name, Anschrift, Telefon, E-Mail, Kleinunternehmer ja/nein
-- `datenschutz.html`: Verantwortlicher
-- `flyer/flyer-preungesheim.html`: Telefon, E-Mail, Name, Anschrift → danach beide PDFs neu erzeugen
+### Betreiber-Daten (Stand 29.11.2026)
+- Lee Roy Sales, Einzelunternehmen, Kleinunternehmer (§ 19 UStG), c/o ASGlobal, Am Lausberg 8, 60435 Frankfurt am Main
+- E-Mail für Meldungen: intelligent.responder@gmail.com (Postfach von ASGlobal, leitet weiter)
+- ⚠ **Offen: Telefonnummer von Lee Roy Sales** – eintragen in `assets/site.js` (`CONFIG.telefon` + `telefonLink`),
+  `index.html` (Rückfall `[Telefon]`), `impressum.html`, `flyer/flyer-preungesheim.html` (2×), dann Flyer-PDFs neu erzeugen.
 
 ## Kasse & Auftragsbuch (`team/`)
 

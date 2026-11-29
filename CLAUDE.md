@@ -43,7 +43,7 @@ Personal-Seiten tragen `noindex` und stehen in `robots.txt`; neue Personal-Seite
 
 ## Hausmeister-Seite (`hausmeister/`)
 - Kontaktdaten zentral in `assets/site.js` → `CONFIG`; Farben als Tokens in `assets/site.css`.
-- **Betreiber** (Vertragspartner, Zahlung direkt auf sein Konto): Freund von André – Daten noch offen (gelbe Platzhalter, siehe `hausmeister/README.md`).
+- **Betreiber** (Vertragspartner, Zahlung direkt auf sein Konto): Lee Roy Sales, Einzelunternehmen, Kleinunternehmer, c/o ASGlobal, Am Lausberg 8, 60435 Frankfurt. E-Mails laufen über intelligent.responder@gmail.com. Offen: seine Telefonnummer.
 - **Verwalter** der Webseite: ASGlobal (André Schwarz), Am Lausberg 8, 60435 Frankfurt · 01525 6044541 · intelligent.responder@gmail.com – nicht Vertragspartner.
 - `hausmeister/team/`: interne Kasse (GiroCode) + Auftragsbuch + Zähler (10 Aufträge = 1 Stunde für André); Daten nur im localStorage, nie ins Repo.
 - Flyer Preungesheim: `hausmeister/flyer/` (HTML-Quelle → PDFs neu erzeugen nach Textänderungen).

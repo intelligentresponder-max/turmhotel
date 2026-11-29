@@ -12,7 +12,7 @@
     firma: 'Hausmeister-Service Frankfurt',
     telefon: '[Telefon Betreiber]',     // Anzeige, z. B. '+49 151 2345678' (wird als 0151 … dargestellt)
     telefonLink: '',                    // für tel:-Links, z. B. '+491512345678'
-    email: '',                          // Empfänger der Schadensmeldungen, z. B. 'name@example.de'
+    email: 'intelligent.responder@gmail.com',  // Empfänger der Schadensmeldungen (Postfach von ASGlobal, leitet an Lee Roy Sales weiter)
     // Webseite erstellt und betreut von:
     verwalter: 'ASGlobal · André Schwarz',
   };
