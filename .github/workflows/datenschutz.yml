@@ -1,0 +1,14 @@
+name: Datenschutz-Prüfung
+# Läuft bei jeder Änderung. Meldet fremde Schriften, fremde Server und Lücken in der Datenschutzerklärung.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/datenschutz-pruefung.py

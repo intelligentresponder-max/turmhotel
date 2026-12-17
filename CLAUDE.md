@@ -36,7 +36,13 @@ Personal-Seiten tragen `noindex` und stehen in `robots.txt`; neue Personal-Seite
 - Die **öffentliche** Hausmeister-Seite schreibt bewusst **nicht** in die Hotel-Firebase.
 - Keine personenbezogenen Gästedaten ins Repo; Tür-PINs nie fotografieren/speichern.
 
+## Agenten: immer einsetzen
+- **`datenschutz-waechter`**: vor jedem Push, der eine Seite (HTML, CSS, JS) oder einen Rechtstext ändert. MUSS-Punkte vorher beheben oder André nennen.
+- **`facility-helfer`**: bei Technik-Meldungen, Reparaturen, Übersetzungen für das Team und Wartung. Macht nur Vorschläge, schreibt nie in die Datenbank.
+- Schriften nur über `schriften/schriften.css` (Hausmeister-Seite: `assets/schriften.css`), nie von Google. Eine Prüfung läuft auch bei jedem Push auf GitHub (`.github/workflows/datenschutz.yml`).
+
 ## Prüfen vor dem Commit
+- `python3 scripts/datenschutz-pruefung.py` muss ohne Fehler enden.
 - Kein Testframework. Seiten im Browser prüfen; Playwright + Chromium sind in Cloud-Sitzungen
   vorinstalliert (`require('playwright')`), Seiten per `file://` öffnen.
 - Mindestens 375 px und 1366 px Breite: kein horizontales Scrollen, keine Konsolenfehler.

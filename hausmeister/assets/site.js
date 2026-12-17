@@ -222,7 +222,6 @@
   function buildTicket() {
     var cat = form.querySelector('input[name="cat"]:checked').value;
     var room = $('f-room').value.trim();
-    var kontakt = [$('f-name').value.trim(), $('f-phone').value.trim(), $('f-mail').value.trim()].filter(Boolean).join(' · ');
     var desc = $('f-desc').value.trim();
     return {
       id: 'w' + Date.now(),
@@ -230,11 +229,15 @@
       cat: cat,
       prio: form.querySelector('input[name="prio"]:checked').value,
       location: $('f-object').value.trim() + (room ? ', ' + room : ''),
-      desc: (desc ? desc + '\n' : '') + 'Kontakt: ' + kontakt,
+      desc: desc,
       status: 'offen',
       created: nowStr(),
       quelle: 'Webseite'
     };
+  }
+  // Kontaktdaten stehen nur in der E-Mail, nie im Ticket fürs Board (Datenschutz).
+  function kontaktZeile() {
+    return 'Kontakt: ' + [$('f-name').value.trim(), $('f-phone').value.trim(), $('f-mail').value.trim()].filter(Boolean).join(' · ');
   }
   var ticket = null;
   function ticketText(t) {
@@ -244,7 +247,7 @@
       'Dringlichkeit: ' + PRIO_TEXT[t.prio] + '\n' +
       'Was: ' + t.title + '\n' +
       'Wo: ' + t.location + '\n' +
-      t.desc + '\n' +
+      (t.desc ? t.desc + '\n' : '') + kontaktZeile() + '\n' +
       'Gemeldet: ' + t.created + '\n\n' +
       '— Für das Facility-Board —\n' + JSON.stringify(t);
   }
@@ -257,7 +260,7 @@
       ['Dringlichkeit', '<span class="chip chip-' + ticket.prio + '">' + esc(PRIO_TEXT[ticket.prio]) + '</span>'],
       ['Was', esc(ticket.title)],
       ['Wo', esc(ticket.location)],
-      ['Details', esc(ticket.desc).replace(/\n/g, '<br>')]
+      ['Details', esc((ticket.desc ? ticket.desc + '\n' : '') + kontaktZeile()).replace(/\n/g, '<br>')]
     ];
     $('summary').innerHTML = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
     $('send-mail').href = 'mailto:' + CONFIG.email +

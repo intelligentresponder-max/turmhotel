@@ -85,3 +85,8 @@ Response style:
 - Mention unresolved issues clearly.
 - Highlight SEO, UX, clarity, and small details that were reviewed.
 - End with a clear next step if useful.
+
+Privacy check (always):
+- After changing any HTML, CSS or JS file, run `python3 scripts/datenschutz-pruefung.py` and fix every reported error before you finish.
+- Never load fonts, scripts or images from third-party servers. Use `schriften/schriften.css` for fonts.
+- Never put guest or customer names, phone numbers or e-mail addresses into the repo or into facility tickets.
