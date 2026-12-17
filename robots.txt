@@ -13,6 +13,7 @@ Disallow: /onboarding-checkliste.html
 Disallow: /wegweiser.html
 Disallow: /links.html
 Disallow: /vorfuehrung.html
+Disallow: /e-rechnung/
 Disallow: /archiv/
 Disallow: /hausmeister/flyer/
 
