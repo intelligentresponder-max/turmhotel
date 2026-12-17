@@ -1,5 +1,5 @@
 // Offline-Kopie: zuerst aus dem Netz, ohne Netz aus dem Speicher.
-const C='e-rechnung-app-4';
+const C='e-rechnung-app-5';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','../','../merkzettel.pdf','manifest.webmanifest','icon-192.png','team.jpg','rezeption.jpg','kueche.jpg','einkauf.jpg','merkzettel.jpg','schrift/inter-latin-400-normal.woff2','schrift/inter-latin-700-normal.woff2','schrift/inter-latin-ext-400-normal.woff2','schrift/inter-latin-ext-700-normal.woff2','schrift/bebas-neue-latin-400-normal.woff2','schrift/bebas-neue-latin-ext-400-normal.woff2',...['aussenansicht','lounge','tagungsraum','zimmer-1','fruehstueck','zimmer-2'].map(n=>'../../img/hotel/'+n+'.jpg')].map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('e-rechnung-app-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
