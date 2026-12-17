@@ -19,7 +19,7 @@ Ausführlich: `README.md` (Werkzeuge + Versionsverlauf), `UEBERGABE_HSK777.md` (
 | `housekeeping/housekeeping-v3.html` | Housekeeping Manager (Hauptwerkzeug, `bit.ly/turm7`) | nein |
 | `facility.html` | Facility-Board (Technik-Tickets, Beschwerden) | nein |
 | `nachtdienst.html`, `manager.html`, `handbuch.html`, `schwarzes-brett.html` u. a. | Personal-Tools | nein |
-| `e-rechnung/` | Schulung E-Rechnung in 7 Sprachen (eine Datei), Merkzettel-PDF, QR-Code. Quelle: Repo `E-Rechnung`, `schulung/` | nein |
+| `e-rechnung/` | Schulung E-Rechnung in 7 Sprachen (eine Datei), Merkzettel-PDF, QR-Code; `app/` = installierbare App (DE/HR, Bilder, Quiz, offline). Quelle der Schulung: Repo `E-Rechnung`, `schulung/` | nein |
 | `content/*.json` + `content/*-editor.html` | Inhalte, die das Team ohne Git pflegt | — |
 | `kategorien.js` | **Gemeinsamer Technik-Katalog** für Housekeeping, Facility-Board und Hausmeister-Seite | — |
 | `scripts/` | alte Einmal-Patch-Skripte (nicht erneut ausführen) · `archiv/` alte Backups | — |
