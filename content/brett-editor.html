@@ -196,7 +196,7 @@ function renderPosts(){
     card.appendChild(typLabel); card.appendChild(typSelect);
 
     var titelLabel = el('label', { text: 'Titel' });
-    var titelInput = el('input', { type: 'text', placeholder: 'z.B. Nicole hat heute Geburtstag! 🎂' });
+    var titelInput = el('input', { type: 'text', placeholder: 'z.B. Kollegin A hat heute Geburtstag! 🎂' });
     titelInput.value = p.titel || '';
     titelInput.addEventListener('input', function(){ p.titel = titelInput.value; });
     card.appendChild(titelLabel); card.appendChild(titelInput);

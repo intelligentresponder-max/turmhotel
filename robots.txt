@@ -16,5 +16,7 @@ Disallow: /vorfuehrung.html
 Disallow: /e-rechnung/
 Disallow: /archiv/
 Disallow: /hausmeister/flyer/
+Disallow: /docs/
+Disallow: /Uebergabe_IT_2026-10-30.pdf
 
 Sitemap: https://intelligentresponder-max.github.io/turmhotel/sitemap.xml

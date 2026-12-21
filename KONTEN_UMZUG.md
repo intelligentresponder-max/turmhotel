@@ -345,7 +345,7 @@ wo weiterläuft.
 - `guestportal/` — nur ein `README.md` als Platzhalter; ein früherer Entwurf
   (erfundene Concierge-Person „Alexander") wurde am 24.08. bewusst verworfen,
   siehe Datei selbst. Reserviert für einen echten KI-Chatbot, falls später mit
-  Nicole/Rezeption abgestimmt.
+  Direktion/Rezeption abgestimmt.
 
 **Dokumentation (Betrieb, nicht öffentlich):**
 - `README.md`, `UEBERGABE_HSK777.md`, `CHECKLIST_HSK.md`,

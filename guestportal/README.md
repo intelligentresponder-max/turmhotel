@@ -19,7 +19,7 @@ Widget, keine Dopplung.
 
 Falls später ein **echter** KI-gestützter Chatbot für Gäste entstehen soll
 (mit echtem Backend/Modell statt Klick-Simulation, mit abgestimmter
-WhatsApp-Nummer, mit Nicole/Rezeption abgesprochen) — dann ist das ein
+WhatsApp-Nummer, mit Direktion/Rezeption abgesprochen) — dann ist das ein
 eigenständiges neues Projekt, kein Merge in `index.html`. Dieser Ordner ist
 der vorgesehene Startpunkt dafür, wenn es soweit ist.
 

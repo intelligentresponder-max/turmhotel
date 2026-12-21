@@ -2,7 +2,7 @@
 
 Für Rezeption/Hausdame — kein Git, kein Terminal nötig.
 
-## Weg A — Gäste-Info auf index.html: der Editor (empfohlen für Tanja)
+## Weg A — Gäste-Info auf index.html: der Editor (empfohlen für die Inhaberin)
 
 FAQ-Antworten, Öffnungszeiten, Frühstückspreise, Kontakttexte, Chat-Fenster-Texte
 (in allen 5 Sprachen) stehen **nicht mehr im Programmcode**, sondern in einer

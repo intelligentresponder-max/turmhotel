@@ -42,7 +42,7 @@ Reihenfolge = Priorität. Erledigtes mit Commit-Hash abhaken.
 - [ ] Vorschau „Last pro Person" vor dem Bestätigen.
 - [ ] Hausdame nur einplanen, wenn ausdrücklich gewählt (heute: nur wenn alle Hausdamen sind).
 
-## 4. Bedienung (Feedback Team / Dario)
+## 4. Bedienung (Feedback Team / Front Office Manager)
 
 - [ ] „Meine Zimmer": größere Schrift, hoher Kontrast.
 - [ ] „Rückgängig" bei versehentlichem Fertig.

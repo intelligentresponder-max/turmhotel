@@ -148,6 +148,14 @@ nav{
   font-family:'Spline Sans Mono',monospace;font-size:.72rem;letter-spacing:.02em;color:#e87070;
 }
 .sync-offline-banner.show{display:flex;}
+/* Paket 2: Hinweis, wenn im Team keine Hausdame steht */
+.hausdame-banner{
+  background:rgba(230,126,34,.16);border-bottom:2px solid var(--checkout-col);
+  padding:2px 24px;display:none;align-items:center;gap:10px;flex-wrap:wrap;
+  font-size:.9rem;font-weight:600;color:var(--checkout-col);
+}
+.hausdame-banner.show{display:flex;}
+.hausdame-banner button{background:none;border:none;padding:10px 4px;min-height:44px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;}
 
 /* ── SECTION LABELS ── */
 .building-label{
@@ -311,6 +319,9 @@ nav{
 .personal-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;}
 .personal-item .pname{flex:1;font-size:.92rem;}
 .personal-item .pabb{font-family:'Spline Sans Mono',monospace;font-size:.78rem;color:var(--muted);}
+/* Paket 2: lange Rollenbezeichnung -> Zeile darf umbrechen, damit sie bei 375 px nicht übersteht */
+.personal-item{flex-wrap:wrap;}
+.personal-item .pname{min-width:7em;}
 .del-btn{background:none;border:1px solid rgba(192,57,43,.35);color:#e87070;cursor:pointer;padding:3px 9px;border-radius:2px;font-size:.72rem;transition:.15s;}
 .del-btn:hover{background:var(--occupied-bg);}
 .add-staff-form{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:var(--radius);padding:22px;}
@@ -482,6 +493,7 @@ nav{
   </div>
 </nav>
 
+<div class="hausdame-banner" id="hausdame-banner" role="alert"><span>⚠️ Keine Freigabe (Hausdame / Vertretung) angelegt – bitte Team im Tab <button type="button" onclick="showTab('personal')">Personal</button> prüfen</span></div>
 <div class="sync-offline-banner" id="sync-offline-banner">⚠️ Offline – Änderungen werden nur lokal gespeichert, nicht mit anderen Geräten abgeglichen.</div>
 
 <div class="tool-header">
@@ -798,12 +810,17 @@ nav{
   <div class="personal-panel">
     <div class="personal-list" id="personal-list"></div>
     <div class="add-staff-form">
-      <button class="lang-btn" onclick="teamLaden()" style="margin-bottom:14px">Team aus Dienstplan laden</button>
       <h3>Mitarbeiter hinzufügen</h3>
       <div class="form-row">
         <input class="form-input" id="new-name" placeholder="Name" maxlength="30">
         <input class="form-input" id="new-abb" placeholder="Kürzel" maxlength="3" style="max-width:80px;text-transform:uppercase">
       </div>
+      <div class="field-label"><label for="new-rolle">Rolle</label></div>
+      <select class="staff-select" id="new-rolle">
+        <option value="Reinigung">Reinigung</option>
+        <option value="Hausdame">Freigabe (Hausdame / Vertretung)</option>
+        <option value="Aushilfe">Aushilfe</option>
+      </select>
       <div class="field-label">Farbe</div>
       <div class="color-options" id="color-options"></div>
       <button class="btn btn-add" onclick="addStaff()">+ Hinzufügen</button>
@@ -1081,17 +1098,9 @@ let staff = loadStaff();
 // damit die Nachtdienst-Uebergabe auch in der Zimmerverteilung sichtbar ist, nicht nur im
 // separaten "Gaesteliste"-Tab.
 let spaeteAnreisenRooms = new Set();
-if (!staff.length) {
-  staff = [
-    { name: 'Kanczler', abb: 'KAN', color: '#c9a227' },
-    { name: 'Eva', abb: 'EVA', color: '#4ecb82' },
-    { name: 'Mehari', abb: 'MEH', color: '#5b8dee' },
-    { name: 'Kulwinder', abb: 'KUL', color: '#e67e22' }
-  ];
-  // F25 (30.10.2026): nur lokal vorbelegen. saveStaffData() schrieb hier per PUT
-  // die Personalliste der Cloud mit diesen 4 Namen über, sobald ein frisches
-  // Handy/Inkognito-Fenster die Seite öffnete (gleiche Art Fehler wie F23).
-}
+// Paket 2 (21.12.2026): kein Personal-Seed mehr im Code. Personal kommt nur aus der
+// Cloud (/staff.json, siehe syncFromCloud) bzw. aus dem lokalen Spiegel hk_staff3.
+// F25: beim Laden wird nichts in die Cloud geschrieben.
 
 function getRoomState(id) {
   return state[id] || { clean: false, occupied: false, staff: '', note: '', guestType: '', roomType: '', kinderbett: false, ooo: false };
@@ -1110,7 +1119,7 @@ function mitVerlauf(rs, was, grund) {
 }
 function hausdameDarf(id, aktion) {
   if (meineRolle() !== 'Hausdame') {
-    alert(aktion + ' kann nur die Hausdame. Bitte unter „Meine Zimmer“ mit dem eigenen Namen (Rolle Hausdame) anmelden.');
+    alert(aktion + ' kann nur, wer die Rolle „' + rolleLabel('Hausdame') + '“ hat. Bitte unter „Meine Zimmer“ mit dem eigenen Namen anmelden.');
     return false;
   }
   return true;
@@ -1119,7 +1128,7 @@ function freigeben(id) {
   const rs = getRoomState(id);
   if (!rs.clean || rs.approved) return;
   if (!hausdameDarf(id, 'Freigeben')) return;
-  if (rs.staff && rs.staff === meinName()) { alert('Zimmer ' + id + ' hast du selbst gereinigt — bitte eine andere Hausdame freigeben lassen.'); return; }
+  if (rs.staff && rs.staff === meinName()) { alert('Zimmer ' + id + ' hast du selbst gereinigt — bitte eine andere Person mit der Rolle „' + rolleLabel('Hausdame') + '“ freigeben lassen.'); return; }
   state[id] = { ...rs, approved: { by: meinName(), at: new Date().toISOString() }, verlauf: mitVerlauf(rs, 'freigegeben') };
   saveState(state, id);
   renderRooms(); renderOverview(); renderMine();
@@ -1353,10 +1362,26 @@ function closeModal(e) { if (e.target === document.getElementById('overlay')) cl
 function meinName()      { return localStorage.getItem('hk_me') || ''; }
 function setMeinName(n)  { localStorage.setItem('hk_me', n); renderMine(); }
 
+// Paket 2 (21.12.2026): Einträge ohne Rolle gelten als „Reinigung“ (alte Cloud-Einträge haben keine).
+function rolleVon(s) { return (s && s.rolle) || 'Reinigung'; }
+// Anzeige-Name der Rolle. Gespeichert (Cloud) und geprüft wird weiter der Wert 'Hausdame',
+// damit vorhandene Einträge und die Rechte-Logik unverändert funktionieren.
+function rolleLabel(r) { return r === 'Hausdame' ? 'Freigabe (Hausdame / Vertretung)' : r; }
+// Hinweis oben, solange niemand die Rolle Hausdame hat. Erst nach dem ersten Laden zeigen,
+// damit er auf einem frischen Gerät nicht kurz aufblitzt, bevor die Cloud geantwortet hat.
+var personalGeladen = staff.length > 0;
+// Erst nach einem erfolgreichen Cloud-Abruf darf Personal hinzugefügt werden: saveStaffData()
+// schreibt die ganze Liste per PUT und würde sonst die Cloud-Liste ersetzen (F23/F25).
+var cloudPersonalOk = false;
+function updateHausdameHinweis() {
+  const b = document.getElementById('hausdame-banner');
+  if (b) b.classList.toggle('show', personalGeladen && !staff.some(function(s){ return rolleVon(s) === 'Hausdame'; }));
+}
+
 // Rolle der Person, die sich in „Meine Zimmer“ angemeldet hat ('' wenn unbekannt).
 function meineRolle() {
   const ich = staff.find(s => s.name === meinName());
-  return ich ? (ich.rolle || '') : '';
+  return ich ? rolleVon(ich) : '';
 }
 
 // A1 (30.10.2026): Fertigmelden geht nur noch über die Checkliste. Zurück auf
@@ -1366,7 +1391,7 @@ function toggleFertig(id) {
   const rs = getRoomState(id);
   if (!rs.clean) { openChecklist(id); return; }
   if (meineRolle() !== 'Hausdame') {
-    alert('Zimmer ' + id + ' ist schon fertig gemeldet. Zurücksetzen kann nur die Hausdame oder die Rezeption.');
+    alert('Zimmer ' + id + ' ist schon fertig gemeldet. Zurücksetzen kann nur, wer die Rolle „' + rolleLabel('Hausdame') + '“ hat, oder die Rezeption.');
     return;
   }
   if (!confirm('Zimmer ' + id + ' wieder auf „offen“ setzen?')) return;
@@ -1478,7 +1503,7 @@ function autoAssignStaff() {
   // Nur wer heute da ist und reinigt. Ist niemand markiert, gilt die alte Regel: alle.
   const markiert = staff.filter(function(s){ return s.da; });
   const team = markiert.length
-    ? markiert.filter(function(s){ return s.rolle !== 'Hausdame' || markiert.every(function(x){ return x.rolle === 'Hausdame'; }); })
+    ? markiert.filter(function(s){ return rolleVon(s) !== 'Hausdame' || markiert.every(function(x){ return rolleVon(x) === 'Hausdame'; }); })
     : staff;
   if (!team.length) { alert('Niemand als anwesend markiert.'); return; }
   const checkoutRooms = ALL_ROOMS.filter(id => getRoomState(id).guestType === 'checkout').sort((a,b) => parseInt(a) - parseInt(b));
@@ -1498,29 +1523,8 @@ function autoAssignStaff() {
   alert('Verteilt: ' + checkoutRooms.length + ' Abreise + ' + overnightRooms.length + ' Overnight auf ' + team.length + ' Personen (' + team.map(function(s){return s.name;}).join(', ') + ').');
 }
 
-// Housekeeping laut Dienstplan (Stand 03.-09.08.2026), Reihenfolge wie auf dem Plan.
-// Technik (El Houssaini) gehoert nicht in die Zimmerverteilung.
-const TEAM_DIENSTPLAN = [
-  { name: 'Kanczler',  abb: 'KAN', color: '#c9a227', rolle: 'Hausdame' },
-  { name: 'Loi',       abb: 'LOI', color: '#d4a574', rolle: 'Hausdame' },
-  { name: 'Boateng',   abb: 'BOA', color: '#2a7a4b', rolle: 'Reinigung' },
-  { name: 'Ouattara',  abb: 'OUA', color: '#1a6fa8', rolle: 'Reinigung' },
-  { name: 'Olah, Eva', abb: 'EVA', color: '#8e44ad', rolle: 'Reinigung' },
-  { name: 'Tuhluk',    abb: 'TUH', color: '#e67e22', rolle: 'Reinigung' },
-  { name: 'Mehari',    abb: 'MEH', color: '#c0392b', rolle: 'Reinigung' },
-  { name: 'Kulwinder', abb: 'KUL', color: '#16a085', rolle: 'Reinigung' },
-  { name: 'Haidari',   abb: 'HAI', color: '#5b8dee', rolle: 'Reinigung' },
-  { name: 'da Silva',  abb: 'DAS', color: '#a0522d', rolle: 'Reinigung' },
-  { name: 'Mia',       abb: 'MIA', color: '#7f8c8d', rolle: 'Aushilfe' },
-];
-
-function teamLaden() {
-  if (!confirm('Das komplette Housekeeping aus dem Dienstplan übernehmen? Die bisherige Personalliste wird ersetzt, die Zimmerzuteilung bleibt.')) return;
-  staff = TEAM_DIENSTPLAN.map(function(p){ return { name:p.name, abb:p.abb, color:p.color, rolle:p.rolle, da:false }; });
-  saveStaffData(staff);
-  renderPersonal(); renderOverview(); renderMine();
-  alert('11 Personen übernommen. Jetzt antippen, wer heute da ist.');
-}
+// Paket 2 (21.12.2026): eingebaute Team-Vorlage ("Team aus Dienstplan laden") entfernt,
+// damit keine Namen im Code stehen und niemand die Cloud-Liste damit ersetzt.
 
 function toggleDa(i) {
   staff[i].da = !staff[i].da;
@@ -1529,16 +1533,17 @@ function toggleDa(i) {
 }
 
 function renderPersonal() {
+  updateHausdameHinweis();
   const list = document.getElementById('personal-list');
   list.innerHTML = '';
   if (!staff.length) {
-    list.innerHTML = '<p style="color:var(--muted);font-size:.8rem;font-family:\'Spline Sans Mono\',monospace;padding:8px 0">Noch keine Mitarbeiter.</p>';
+    list.innerHTML = '<p style="color:var(--muted);font-size:.8rem;font-family:\'Spline Sans Mono\',monospace;padding:8px 0">Noch keine Mitarbeiter. Das Personal wird aus der Cloud geladen, sonst unten hinzufügen.</p>';
   }
   staff.forEach((s, i) => {
     const item = document.createElement('div');
     item.className = 'personal-item';
-    item.innerHTML = `<span class="staff-chip" style="background:${s.color}">${s.abb}</span><span class="pname">${s.name}</span>` +
-      `<span class="pabb">${s.rolle || ''}</span>` +
+    item.innerHTML = `<span class="staff-chip" style="background:${escHtml(s.color)}">${escHtml(s.abb)}</span><span class="pname">${escHtml(s.name)}</span>` +
+      `<span class="pabb">${escHtml(rolleLabel(rolleVon(s)))}</span>` +
       `<button class="pres-btn ${s.da ? 'da' : ''}" onclick="toggleDa(${i})">${s.da ? '✓ heute da' : 'heute nicht da'}</button>` +
       `<button class="del-btn" onclick="deleteStaff(${i})">×</button>`;
     list.appendChild(item);
@@ -1558,8 +1563,9 @@ function addStaff() {
   const name = document.getElementById('new-name').value.trim();
   const abb = document.getElementById('new-abb').value.trim().toUpperCase();
   if (!name || !abb) { alert('Name und Kürzel ausfüllen.'); return; }
+  if (!cloudPersonalOk) { alert('Das Personal wird noch aus der Cloud geladen. Bitte kurz warten und Verbindung prüfen, dann erneut hinzufügen.'); return; }
   if (staff.find(s => s.name === name)) { alert('Name bereits vergeben.'); return; }
-  staff.push({ name, abb, color: selectedColor });
+  staff.push({ name, abb, color: selectedColor, rolle: document.getElementById('new-rolle').value, da: false });
   saveStaffData(staff);
   document.getElementById('new-name').value = '';
   document.getElementById('new-abb').value = '';
@@ -3174,6 +3180,7 @@ async function syncFromCloud() {
     // gültiger Zustand und darf weder den lokalen Stand überschreiben, noch
     // stillschweigend als "synchron" durchgehen.
     if (cloudState && typeof cloudState === 'object' && cloudState.error) throw new Error(cloudState.error);
+    if (cloudStaff && typeof cloudStaff === 'object' && !Array.isArray(cloudStaff) && cloudStaff.error) throw new Error(cloudStaff.error);
     if (cloudState && typeof cloudState === 'object' && Object.keys(cloudState).length) {
       state = cloudState;
       localStorage.setItem('hk_state3', JSON.stringify(state));
@@ -3186,6 +3193,8 @@ async function syncFromCloud() {
     // „Meine Zimmer“ mitziehen, damit Zuteilung und Rückgaben der Hausdame ohne Reiterwechsel ankommen.
     if (document.getElementById('tab-meine').style.display !== 'none') renderMine();
     setSyncStatus(true);
+    cloudPersonalOk = true;
+    if (!personalGeladen) { personalGeladen = true; updateHausdameHinweis(); }
   } catch (e) {
     console.warn('Cloud-Sync fehlgeschlagen, nutze lokalen Stand', e);
     setSyncStatus(false);

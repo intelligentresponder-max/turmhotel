@@ -388,16 +388,16 @@ nav{position:sticky;top:0;z-index:200;background:rgba(12,10,8,.95);backdrop-filt
         <div class="contact-info">110</div>
       </div>
       <div class="contact-item">
-        <div><div class="contact-name">Tanja</div><div class="contact-role" data-key="c_tanja_r">Hotelleitung</div></div>
-        <div class="contact-info" data-key="c_tanja_i">Bei Hausdame erfragen</div>
+        <div><div class="contact-name" data-key="c_inhaberin_n">Inhaberin</div><div class="contact-role" data-key="c_inhaberin_r">Hotelleitung</div></div>
+        <div class="contact-info" data-key="c_inhaberin_i">Bei Hausdame erfragen</div>
       </div>
       <div class="contact-item">
-        <div><div class="contact-name">Nicole</div><div class="contact-role" data-key="c_nicole_r">Direktorin · Nacht-Notfall</div></div>
-        <div class="contact-info" data-key="c_nicole_i">Bei Hausdame erfragen</div>
+        <div><div class="contact-name" data-key="c_direktion_n">Direktion</div><div class="contact-role" data-key="c_direktion_r">Direktorin · Nacht-Notfall</div></div>
+        <div class="contact-info" data-key="c_direktion_i">Bei Hausdame erfragen</div>
       </div>
       <div class="contact-item">
-        <div><div class="contact-name">Ralf</div><div class="contact-role" data-key="c_ralf_r">Notfallkontakt</div></div>
-        <div class="contact-info" data-key="c_ralf_i">Bei Hausdame erfragen</div>
+        <div><div class="contact-name" data-key="c_notfall_n">Technische Geschäftsführung</div><div class="contact-role" data-key="c_notfall_r">Notfallkontakt</div></div>
+        <div class="contact-info" data-key="c_notfall_i">Bei Hausdame erfragen</div>
       </div>
       <div class="contact-item">
         <div><div class="contact-name" data-key="c_hotel_n">Hotel-Adresse</div><div class="contact-role">Turmhotel Frankfurt</div></div>
@@ -481,9 +481,10 @@ const T = {
     s7_h2:'Notfallkontakte',
     s7_p:'Bei Problemen immer zuerst die Hausdame fragen. Bei Notfällen:',
     c_notruf_r:'Feuerwehr · Rettung',c_polizei_r:'Nicht-lebensbedrohlich',
-    c_tanja_r:'Hotelleitung',c_tanja_i:'Bei Hausdame erfragen',
-    c_nicole_r:'Direktorin · Nacht-Notfall',c_nicole_i:'Bei Hausdame erfragen',
-    c_ralf_r:'Notfallkontakt',c_ralf_i:'Bei Hausdame erfragen',
+    c_inhaberin_n:'Inhaberin',c_direktion_n:'Direktion',c_notfall_n:'Technische Geschäftsführung',
+    c_inhaberin_r:'Hotelleitung',c_inhaberin_i:'Bei Hausdame erfragen',
+    c_direktion_r:'Direktorin · Nacht-Notfall',c_direktion_i:'Bei Hausdame erfragen',
+    c_notfall_r:'Notfallkontakt',c_notfall_i:'Bei Hausdame erfragen',
     c_hotel_n:'Hotel-Adresse',
     fire_t:'🔥 Brandfall:',fire_d:'Ruhig bleiben · Gäste informieren · Haus verlassen · 112 rufen · Aufzug NICHT benutzen.',
   },
@@ -545,9 +546,10 @@ const T = {
     s7_h2:'Vészhelyzeti kapcsolatok',
     s7_p:'Problémák esetén először mindig kérdezd a szobafelügyelőt. Vészhelyzetben:',
     c_notruf_r:'Tűzoltók · Mentők',c_polizei_r:'Nem életveszélyes',
-    c_tanja_r:'Szállodavezetés',c_tanja_i:'Kérd a szobafelügyelőtől',
-    c_nicole_r:'Igazgatónő · Éjszakai vészhelyzet',c_nicole_i:'Kérd a szobafelügyelőtől',
-    c_ralf_r:'Vészhelyzeti kapcsolat',c_ralf_i:'Kérd a szobafelügyelőtől',
+    c_inhaberin_n:'Tulajdonos',c_direktion_n:'Igazgatóság',c_notfall_n:'Műszaki ügyvezetés',
+    c_inhaberin_r:'Szállodavezetés',c_inhaberin_i:'Kérd a szobafelügyelőtől',
+    c_direktion_r:'Igazgatónő · Éjszakai vészhelyzet',c_direktion_i:'Kérd a szobafelügyelőtől',
+    c_notfall_r:'Vészhelyzeti kapcsolat',c_notfall_i:'Kérd a szobafelügyelőtől',
     c_hotel_n:'Szálloda-cím',
     fire_t:'🔥 Tűz esetén:',fire_d:'Maradj nyugodt · Értesítsd a vendégeket · Hagyd el az épületet · Hívj 112-t · NE használd a liftet.',
   },
@@ -609,9 +611,10 @@ const T = {
     s7_h2:'Emergency contacts',
     s7_p:'For problems, always ask the housekeeper first. In emergencies:',
     c_notruf_r:'Fire brigade · Ambulance',c_polizei_r:'Non-life-threatening',
-    c_tanja_r:'Hotel management',c_tanja_i:'Ask the housekeeper',
-    c_nicole_r:'Director · Night emergency',c_nicole_i:'Ask the housekeeper',
-    c_ralf_r:'Emergency contact',c_ralf_i:'Ask the housekeeper',
+    c_inhaberin_n:'Owner',c_direktion_n:'Management',c_notfall_n:'Technical management',
+    c_inhaberin_r:'Hotel management',c_inhaberin_i:'Ask the housekeeper',
+    c_direktion_r:'Director · Night emergency',c_direktion_i:'Ask the housekeeper',
+    c_notfall_r:'Emergency contact',c_notfall_i:'Ask the housekeeper',
     c_hotel_n:'Hotel address',
     fire_t:'🔥 Fire:',fire_d:'Stay calm · Inform guests · Leave the building · Call 112 · Do NOT use the lift.',
   },
