@@ -35,6 +35,22 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Vorschau Weihnachtsedition + QR-Weiche `q/gm/` — 21.12.2026
+- **Neu**: `vorschau/` zeigt die Weihnachtsedition auf einer Seite (Portal nach
+  Zielgruppen, Sofort-Antwort Frühstück aus `content/gaeste-info.json`,
+  QR-Weiche, E-Rechnung-Kachel, Teilen/Kopieren). `noindex`, nicht in der Sitemap.
+  Persönlicher Gruß nur über den Link-Anker `#fuer=…`, nichts davon im Repo.
+- **Neu**: Kurzadresse `q/gm/fruehstueck/` leitet auf `vorschau/#fruehstueck`
+  (übernimmt `?lang=`), QR-Code als lokales SVG `vorschau/qr-fruehstueck.svg`.
+  Später auf das echte Kapitel der Gästemappe umstellen; der QR-Code bleibt gültig.
+- **Neu**: `vorschau/sicherheit.html` „Sicherheits-Stern“ für die Leitung:
+  Stand der Schutzmaßnahmen in einfachen Worten (aktiv / geplant),
+  `noindex`, verlinkt aus der Karte „Leitung“.
+- **Neu**: Block „Für das Front Office“ mit Links auf die Editoren
+  (Gäste-Info in 5 Sprachen, Spontanangebote, Schwarzes Brett) und die
+  Vorführung, dazu eine Upselling-Demo (Beispiel-Code, nicht aktiv).
+  NEU-Karte zeigt die Freigabe als Vertretung aus Paket 2.
+
 ### Paket 2: Mitarbeiternamen anonymisiert — 21.12.2026
 - Keine echten Namen mehr im Repo: Personal kommt nur aus Firebase (`/staff.json`), kein Personal-Seed im Code.
 - Knopf „Team aus Dienstplan laden“ entfernt; Rolle (Freigabe/Reinigung/Aushilfe) jetzt beim Hinzufügen wählbar, Einträge ohne Rolle gelten als „Reinigung“.
