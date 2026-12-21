@@ -84,6 +84,26 @@ for pfad in sorted(WURZEL.rglob('*')):
     if pfad.name == 'impressum.html' and re.search(r'§\s*5\s*TMG|ec\.europa\.eu/consumers/odr', text):
         fehler.append(f'{datei}: veraltete Angabe (TMG oder EU-Streitplattform)')
 
+# Paket 2: Personal-Seeds dürfen nur Rollen-Platzhalter enthalten (DATENREGELN.md Abschnitt 4).
+# Ein Objekt { ... } mit den Schlüsseln name und abb (beliebige Reihenfolge, auch JSON mit "name":)
+OBJEKT = re.compile(r'\{[^{}]*\}')
+NAME = re.compile(r"""['"]?\bname['"]?\s*:\s*['"]([^'"]*)['"]""")
+ABB = re.compile(r"""['"]?\babb['"]?\s*:""")
+PLATZHALTER = re.compile(r'^(Hausdame|Reinigung|Zimmerservice|Aushilfe|Technik|Rezeption|Kollegin|Kollege'
+                         r'|Testperson|Gast)( [0-9A-Z]{1,2})?$')
+for pfad in sorted(WURZEL.rglob('*')):
+    datei = pfad.relative_to(WURZEL).as_posix()
+    if pfad.suffix not in ('.html', '.js', '.py', '.json') or datei.startswith(AUSNAHMEN) or '/.git/' in f'/{datei}':
+        continue
+    text = pfad.read_text(encoding='utf-8', errors='replace')
+    for o in OBJEKT.finditer(text):
+        m = NAME.search(o[0])
+        if not (m and ABB.search(o[0])):
+            continue
+        if not PLATZHALTER.match(m[1].strip()):
+            hinweise.append(f'{datei}:{text.count(chr(10), 0, o.start()) + 1} Personal-Eintrag ohne Rollen-Platzhalter '
+                            '(z. B. „Hausdame 1“). Echte Namen nur aus Firebase.')
+
 for h in hinweise:
     print('HINWEIS ', h)
 for f in fehler:

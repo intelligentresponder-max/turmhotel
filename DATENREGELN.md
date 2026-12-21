@@ -37,6 +37,9 @@ Gilt fuer Repo, Commits, Tests, Beispiele, Screenshots und den KI-Kontext.
 - **Keine Mitarbeiternamen** im Code, in Seeds, Tests oder Doku. Stattdessen
   Rollen-Platzhalter wie `Hausdame 1`, `Zimmerservice 1`, `Technik 1`.
   Echte Namen kommen nur zur Laufzeit aus Firebase (`staff.json`).
+  Auch Geburtstage im Schwarzen Brett (`content/schwarzes-brett.json`) nur mit
+  Platzhalter wie `Kollegin A`: die Datei liegt im oeffentlichen Repo.
+  `scripts/datenschutz-pruefung.py` warnt bei Personal-Eintraegen ohne Platzhalter.
 - Keine Dienstplaene, Krankmeldungen, Urlaubs- oder Gehaltsangaben.
 - Keine Alpha-Listen, Suite8-Exporte, Buchungs- oder Rechnungsnummern und
   keine Fotos davon. Fuer Tests nur erfundene Listen mit Fantasienamen.

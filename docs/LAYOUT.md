@@ -115,6 +115,19 @@ Eigenes Erscheinungsbild der Schulung, Quelle ist das Repo `E-Rechnung`.
 Bis 01.01.2027 nicht umbauen. Prüfgrundlage sind die Tokens in den Dateien
 selbst (`--font-body: Inter …`), nicht diese Datei.
 
+## 🖨️ 5c. Druckseiten (`docs/`)
+
+Interne Druckvorlagen, aus denen PDFs erzeugt werden (z. B. `docs/uebergabe-it-2026-10-30.html`).
+Systemschrift Helvetica/Arial (Drucker-sicher, wie der Druckbericht im Housekeeping), kein Webfont.
+
+| Token | Wert | Verwendung |
+|---|---|---|
+| Text | `#1c1a16` | Fließtext |
+| Nebentext | `#6b6358` | Meta-Zeilen, Fußnoten |
+| Linie | `#e4dccb` | Tabellenlinien |
+| Fläche | `#f4efe4` | Tabellenkopf, Code-Blöcke |
+| Akzent | `#c9a227` (= `--gold`) | Linien unter Überschriften |
+
 ## ♿ 6. Regeln für alle Seiten
 
 - Text-Kontrast mindestens 4,5 : 1 (WCAG AA), Touch-Ziele mindestens 44 px.

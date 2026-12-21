@@ -16,19 +16,19 @@ R=[
 # --- Team + Funktionen ---
 ("function renderPersonal() {",
  """// Housekeeping laut Dienstplan (Stand 03.-09.08.2026), Reihenfolge wie auf dem Plan.
-// Technik (El Houssaini) gehoert nicht in die Zimmerverteilung.
+// Technik (Technik 1) gehoert nicht in die Zimmerverteilung.
 const TEAM_DIENSTPLAN = [
-  { name: 'Kanczler',  abb: 'KAN', color: '#c9a227', rolle: 'Hausdame' },
-  { name: 'Loi',       abb: 'LOI', color: '#d4a574', rolle: 'Hausdame' },
-  { name: 'Boateng',   abb: 'BOA', color: '#2a7a4b', rolle: 'Reinigung' },
-  { name: 'Ouattara',  abb: 'OUA', color: '#1a6fa8', rolle: 'Reinigung' },
-  { name: 'Olah, Eva', abb: 'EVA', color: '#8e44ad', rolle: 'Reinigung' },
-  { name: 'Tuhluk',    abb: 'TUH', color: '#e67e22', rolle: 'Reinigung' },
-  { name: 'Mehari',    abb: 'MEH', color: '#c0392b', rolle: 'Reinigung' },
-  { name: 'Kulwinder', abb: 'KUL', color: '#16a085', rolle: 'Reinigung' },
-  { name: 'Haidari',   abb: 'HAI', color: '#5b8dee', rolle: 'Reinigung' },
-  { name: 'da Silva',  abb: 'DAS', color: '#a0522d', rolle: 'Reinigung' },
-  { name: 'Mia',       abb: 'MIA', color: '#7f8c8d', rolle: 'Aushilfe' },
+  { name: 'Hausdame 1', abb: 'X01', color: '#c9a227', rolle: 'Hausdame' },
+  { name: 'Hausdame 2', abb: 'X02', color: '#d4a574', rolle: 'Hausdame' },
+  { name: 'Reinigung 1', abb: 'X03', color: '#2a7a4b', rolle: 'Reinigung' },
+  { name: 'Reinigung 2', abb: 'X04', color: '#1a6fa8', rolle: 'Reinigung' },
+  { name: 'Reinigung 3', abb: 'X05', color: '#8e44ad', rolle: 'Reinigung' },
+  { name: 'Reinigung 4', abb: 'X06', color: '#e67e22', rolle: 'Reinigung' },
+  { name: 'Reinigung 5', abb: 'X07', color: '#c0392b', rolle: 'Reinigung' },
+  { name: 'Reinigung 6', abb: 'X08', color: '#16a085', rolle: 'Reinigung' },
+  { name: 'Reinigung 7', abb: 'X09', color: '#5b8dee', rolle: 'Reinigung' },
+  { name: 'Reinigung 8', abb: 'X10', color: '#a0522d', rolle: 'Reinigung' },
+  { name: 'Aushilfe 1', abb: 'X11', color: '#7f8c8d', rolle: 'Aushilfe' },
 ];
 
 function teamLaden() {

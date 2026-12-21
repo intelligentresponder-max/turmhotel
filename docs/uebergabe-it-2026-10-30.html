@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Technische Übergabe Housekeeping v3 und Facility · 30.10.2026</title>
+    <!--
+      Quelle für Uebergabe_IT_2026-10-30.pdf (Repo-Wurzel).
+      Nachbau vom 21.12.2026 (Paket 2): Inhalt wie im PDF vom 30.10.2026,
+      nur ohne Personennamen. PDF neu erzeugen mit Chromium/Playwright:
+      page.pdf({ format: 'A4', printBackground: true })
+    -->
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 16mm 20mm;
+      }
+      body {
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.45;
+        color: #1c1a16;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      h1 {
+        font-size: 18pt;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 12.5pt;
+        margin: 18px 0 6px;
+        border-bottom: 2px solid #c9a227;
+        padding-bottom: 2px;
+      }
+      h3 {
+        font-size: 10.5pt;
+        margin: 12px 0 4px;
+      }
+      .meta {
+        color: #6b6358;
+        font-size: 9pt;
+        margin-bottom: 10px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 6px 0;
+      }
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 4px 6px;
+        border-bottom: 1px solid #e4dccb;
+      }
+      th {
+        background: #f4efe4;
+      }
+      code,
+      pre {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 8.8pt;
+      }
+      pre {
+        background: #f4efe4;
+        padding: 8px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      td code {
+        overflow-wrap: anywhere;
+      }
+      .note {
+        border-left: 3px solid #c9a227;
+        padding-left: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Technische Übergabe Housekeeping v3 und Facility</h1>
+    <p class="meta">
+      Turmhotel Frankfurt · für die IT · Stand 30.10.2026 · Repo
+      intelligentresponder-max/turmhotel<br />
+      Änderungsvorschlag (Pull Request) #31, Zweig
+      <code>ccr-c406e172-uzf4qx</code> → <code>main</code>, Basis <code>0275a8a</code>, Kopf
+      <code>eb1ea31</code> · noch nicht übernommen (Entwurf)
+    </p>
+
+    <h2>1. Was in dieser Runde gemacht wurde</h2>
+    <table>
+      <tr>
+        <th>Commit</th>
+        <th>Aufgabe</th>
+        <th>Inhalt</th>
+      </tr>
+      <tr>
+        <td><code>11b74d3</code></td>
+        <td>A1 Checkliste</td>
+        <td>
+          „Meine Zimmer“ öffnet für offene Zimmer die Checkliste statt clean direkt zu setzen.
+          Zurücksetzen dort nur mit Rolle
+          <code>Hausdame</code>; Rezeption weiter über das Zimmerfenster.
+        </td>
+      </tr>
+      <tr>
+        <td><code>ce46496</code></td>
+        <td>Fix F25</td>
+        <td>
+          Bei leerem localStorage schrieb die Seite beim Laden 4 Standardnamen per PUT nach
+          <code>/staff</code> und ersetzte die Personalliste aller Geräte. Vorbelegung ist jetzt nur
+          noch lokal.
+        </td>
+      </tr>
+      <tr>
+        <td><code>814536e</code></td>
+        <td>A2 Kategorien</td>
+        <td>
+          Neue Datei <code>kategorien.js</code> (Repo-Root), geladen von HSK und Facility. Ticket
+          übernimmt Kategorie und Standard-Priorität (Sanitär/Steckdose/Schloss = hoch, TV/Möbel =
+          niedrig, Rest = mittel).
+        </td>
+      </tr>
+      <tr>
+        <td><code>f3f4394</code></td>
+        <td>A3 Kopfzeile</td>
+        <td>
+          „Daten lokal im Browser gespeichert“ ersetzt (de/en/hu) durch „über die Cloud mit allen
+          Geräten abgeglichen“.
+        </td>
+      </tr>
+      <tr>
+        <td><code>52a9b77</code></td>
+        <td>B1 Freigabe</td>
+        <td>
+          Zustände offen → gereinigt → freigegeben; Rückgabe mit Pflicht-Grund; Verlauf je Zimmer;
+          Zähler „freigegeben“ oben und im Übergabebericht; „Meine Zimmer“ aktualisiert sich beim
+          Sync.
+        </td>
+      </tr>
+      <tr>
+        <td><code>73b3081</code></td>
+        <td>B2 Facility-Cloud</td>
+        <td>
+          <code>facility.html</code> an Firebase angebunden
+          (<code>/facility/tasks/&lt;id&gt;</code>), Ablehnen mit Grund statt Löschen, Ausgabe
+          escaped. HSK-Ticket geht ebenfalls in die Cloud.
+        </td>
+      </tr>
+      <tr>
+        <td><code>eb1ea31</code></td>
+        <td>Doku</td>
+        <td>
+          <code>UEBERGABE_HSK777.md</code> (Stand, F24/F25, offene Punkte),
+          <code>UEBERGABE_OPTIMIERUNG.md</code> (Häkchen, Plan C1), <code>KONTEN_UMZUG.md</code>.
+        </td>
+      </tr>
+    </table>
+    <p>
+      C1 (Fotofunktion) ist bewusst nicht umgesetzt. Sie wartet auf die Freischaltung von Firebase
+      Storage. Der Plan steht in
+      <code>UEBERGABE_OPTIMIERUNG.md</code>.
+    </p>
+
+    <h2>2. Architektur</h2>
+    <p>
+      Statische Seiten auf GitHub Pages, ohne Build-Schritt und ohne Framework, kein
+      Firebase-SDK.<br />
+      Datenbank: Firebase Realtime Database, Zugriff per REST (<code>fetch</code>), Projekt
+      <code>turmhotel-hsk</code> (europe-west1).<br />
+      Anmeldung: anonym über Identity Toolkit REST.
+      <code>fbEnsureAuth()</code> hält und erneuert den Token, <code>dbUrl(pfad)</code> hängt
+      <code>?auth=&lt;Token&gt;</code> an.<br />
+      Regeln laut Doku: <code>.read/.write: "auth != null"</code> auf Root-Ebene (live nicht
+      eingesehen).<br />
+      Web-API-Key: öffentlich (steht im Seitencode), auf github.io beschränkt. Er ist nicht geheim,
+      wird hier aber trotzdem nicht abgedruckt.<br />
+      Abgleich: Polling alle 8 s (<code>syncFromCloud</code>). localStorage dient als Spiegel und
+      Offline-Puffer.
+    </p>
+    <h3>Datenmodell</h3>
+    <table>
+      <tr>
+        <th>Pfad</th>
+        <th>Inhalt</th>
+      </tr>
+      <tr>
+        <td><code>/state/&lt;Zimmer&gt;</code></td>
+        <td>
+          <code>clean, occupied, staff, note, guestType, roomType, kinderbett, ooo</code><br />
+          neu: <code>approved {by, at}</code>, <code>rueckgabe</code>,
+          <code>verlauf [{was, by, at, grund?}]</code> (max. 20)
+        </td>
+      </tr>
+      <tr>
+        <td><code>/staff</code></td>
+        <td>
+          Array <code>{name, abb, color, rolle, da}</code>. <code>rolle</code> = Hausdame /
+          Reinigung / Aushilfe
+        </td>
+      </tr>
+      <tr>
+        <td><code>/facility/tasks/&lt;id&gt;</code></td>
+        <td>
+          neu:
+          <code>{id, title, cat, prio, location, desc, status, grund?, verlauf, von?, created}</code
+          ><br />
+          <code>status</code> = offen | progress | done | abgelehnt; <code>id</code> muss
+          <code>[A-Za-z0-9_-]+</code> sein
+        </td>
+      </tr>
+      <tr>
+        <td><code>/spaeteAnreisen</code></td>
+        <td>
+          Übergabe aus <code>nachtdienst.html</code>, nur
+          <code>{stand, zimmer:[{zimmer, anreise}]}</code>, ohne Namen und PINs
+        </td>
+      </tr>
+      <tr>
+        <td><code>/history/&lt;Datum&gt;</code></td>
+        <td>Tagesarchiv beim Zurücksetzen</td>
+      </tr>
+    </table>
+    <h3>Schreibregeln (wichtig)</h3>
+    <ul>
+      <li>
+        Einzelzimmer-Aktionen: PATCH auf <code>/state</code> nur mit diesem Zimmer. Massenaktionen
+        (Import, Verteilen, Reset): PUT auf den ganzen Stand.
+      </li>
+      <li>
+        Facility: jede Aufgabe einzeln per PUT
+        <code>/facility/tasks/&lt;id&gt;</code>.
+      </li>
+      <li>
+        Konflikte: wer zuletzt schreibt, gewinnt. Es gibt keine Versionierung und keine
+        Transaktionen.
+      </li>
+    </ul>
+    <p class="note">
+      <strong>Grundregel (F23/F25):</strong> Beim Laden einer Seite darf nichts den Cloud-Stand
+      ersetzen. Einzige gewollte Ausnahme: Facility ergänzt per PATCH Aufgaben, die nur auf dem
+      Gerät liegen (z. B. offline angelegt). Vorhandene Einträge werden dabei nicht ersetzt.
+    </p>
+
+    <h2>3. Rechte und Sicherheit</h2>
+    <ul>
+      <li>
+        Rollen gibt es nur in der Bedienoberfläche. Die Identität ist
+        <code>localStorage['hk_me']</code> (Name aus <code>/staff</code>). Freigabe, Rückgabe und
+        Zurücksetzen werden nur auf der Seite geprüft.
+      </li>
+      <li>
+        Wer die Seite öffnet, erhält einen anonymen Token und kann technisch alles lesen und
+        schreiben.
+      </li>
+      <li>
+        Echte Rechte bräuchten Firebase-Konten pro Person (oder Custom Claims) und Regeln je Pfad.
+        Das sollte entschieden werden, bevor weitere Rollen dazukommen.
+      </li>
+      <li>
+        Neue Ausgaben (Rückgabe-Grund, Verlauf, Facility-Board) werden HTML-escaped; ein Test mit
+        eingeschleustem
+        <code>&lt;img onerror&gt;</code> lief ohne Ausführung.
+      </li>
+    </ul>
+
+    <h2>4. Bekannte Schwachstellen und offene Punkte</h2>
+    <ol>
+      <li>
+        <code>nachtdienst.html</code> hat einen leeren <code>FIREBASE_API_KEY</code> (Zeile ~248).
+        Unter <code>auth != null</code> wird die Übergabe „Späte Anreisen“ wahrscheinlich mit 401
+        abgelehnt. Prüfen; wenn ja, Key wie in HSK eintragen.
+      </li>
+      <li>
+        Cloud-Konfiguration dreifach: <code>FIREBASE_URL</code> und Key stehen in HSK, Nachtdienst
+        und Facility. Vorschlag: gemeinsame Datei <code>cloud.js</code> wie
+        <code>kategorien.js</code>.
+      </li>
+      <li>
+        <code>rs.note</code> wird in der Zimmerkarte ungeschützt als HTML angezeigt (Altbestand).
+      </li>
+      <li>
+        Facility: Statuswechsel, die offline gemacht werden, gehen beim nächsten Abgleich verloren,
+        weil der Cloud-Stand gewinnt. Erledigte und abgelehnte Aufgaben werden nie gelöscht, die
+        Liste wächst.
+      </li>
+      <li>
+        Datenschutz: Der optionale Gastname bei Beschwerden liegt jetzt in der Cloud und ist für
+        jeden mit Seitenzugang lesbar.
+      </li>
+      <li>Aus F23 offen: Rückfrage bei „Alles zurücksetzen“ mit Hinweis „gilt für alle Handys“.</li>
+      <li>
+        Keine automatischen Tests im Repo. Die Playwright-Tests mit nachgebauter Firebase liefen nur
+        in der Sitzung und sollten als CI-Job ins Repo.
+      </li>
+      <li>
+        Nicht getestet: echte Handys, echte Firebase, mehrere Personen gleichzeitig,
+        Token-Erneuerung nach Stunden.
+      </li>
+    </ol>
+
+    <h2>5. Pflichtprüfung vor jedem Push</h2>
+    <pre>
+f=housekeeping/housekeeping-v3.html   # ebenso facility.html, nachtdienst.html
+sed -n '/&lt;script&gt;/,/&lt;\/script&gt;/p' $f | grep -v '&lt;script&gt;\|&lt;/script&gt;' &gt; ~/hk.js &amp;&amp; node --check ~/hk.js
+node --check kategorien.js
+grep -n -i "passw\|wlan" *.html housekeeping/*.html   # Treffer „WLAN“ als Kategorie im Handbuch ist harmlos (F6)
+grep -n '\\`' $f                      # muss leer sein (F2)
+git status                            # nur gewollte Dateien (F9)</pre>
+    <p>
+      Neu (F25): Die Seite in einem frischen Browser öffnen und prüfen, dass beim Laden kein
+      PUT/PATCH an die Datenbank geht. Vor jedem Patch:
+      <code>git pull</code>, Anker per <code>grep -c</code> auf genau einen Treffer prüfen (F15).
+    </p>
+
+    <h2>6. Fotofunktion (C1): Plan</h2>
+    <ol>
+      <li>
+        Konsole: Storage aktivieren (vermutlich Blaze-Tarif), Budgetwarnung setzen, Regeln: nur
+        angemeldet, nur <code>image/*</code>, &lt; 1 MB, nur unter <code>fotos/</code>, Löschung
+        nach 30 Tagen über eine Lifecycle-Regel.
+      </li>
+      <li>
+        Gemeinsame Datei <code>foto.js</code>: Aufnahme, im Browser verkleinern (≤ 1280 px, JPEG
+        0,7, &lt; 200 KB, nie hochskalieren), Upload per Storage-REST mit Token aus
+        <code>fbEnsureAuth()</code>, <code>res.ok</code> prüfen. In der DB steht nur der Pfad.
+      </li>
+      <li>
+        Offline: Blob in IndexedDB puffern und nachsenden. Die Fertigmeldung darf nie am Upload
+        scheitern.
+      </li>
+      <li>Vier Stellen: Checkliste, Freigabe/Rückgabe, Ticket anlegen, Ticket erledigt.</li>
+    </ol>
+
+    <h2>7. Dateien und Einstiegspunkte</h2>
+    <table>
+      <tr>
+        <th>Datei</th>
+        <th>Zweck</th>
+      </tr>
+      <tr>
+        <td><code>housekeeping/housekeeping-v3.html</code></td>
+        <td>Hauptwerkzeug (Foto-Scan, Verteilen, Meine Zimmer, Freigabe)</td>
+      </tr>
+      <tr>
+        <td><code>facility.html</code></td>
+        <td>Technik-Board (Cloud seit B2)</td>
+      </tr>
+      <tr>
+        <td><code>nachtdienst.html</code></td>
+        <td>Nachtdienst-Übergabe späte Anreisen</td>
+      </tr>
+      <tr>
+        <td><code>kategorien.js</code></td>
+        <td>Gemeinsamer Kategorienkatalog</td>
+      </tr>
+      <tr>
+        <td><code>UEBERGABE_HSK777.md</code></td>
+        <td>Einstieg, Ablauf, Fehlerprotokoll F1–F25</td>
+      </tr>
+      <tr>
+        <td><code>UEBERGABE_OPTIMIERUNG.md</code></td>
+        <td>Aufgabenliste A1–C1, Abnahme-Checkliste</td>
+      </tr>
+      <tr>
+        <td><code>KONTEN_UMZUG.md</code></td>
+        <td>Firebase-Konto, Regeln, Umzug</td>
+      </tr>
+    </table>
+    <p class="meta">
+      Nachbau vom 21.12.2026 ohne Personennamen; Inhalt sonst unverändert zum Stand 30.10.2026.
+    </p>
+  </body>
+</html>

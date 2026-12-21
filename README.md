@@ -35,6 +35,13 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Paket 2: Mitarbeiternamen anonymisiert — 21.12.2026
+- Keine echten Namen mehr im Repo: Personal kommt nur aus Firebase (`/staff.json`), kein Personal-Seed im Code.
+- Knopf „Team aus Dienstplan laden“ entfernt; Rolle (Freigabe/Reinigung/Aushilfe) jetzt beim Hinzufügen wählbar, Einträge ohne Rolle gelten als „Reinigung“.
+- Rolle „Hausdame“ heißt in der Anzeige jetzt „Freigabe (Hausdame / Vertretung)“ (gespeichert bleibt `Hausdame`).
+- Hinweisbalken „Keine Freigabe (Hausdame / Vertretung) angelegt“; Hinzufügen erst nach erfolgreichem Cloud-Abruf.
+- Leitung in Handbuch, Vorführung, Manager, Links nur noch als Rolle; Übergabe-PDF für die IT ohne Namen neu erzeugt (`docs/uebergabe-it-2026-10-30.html`).
+
 ### Nachtdienst-Übergabe in der Zimmerverteilung sichtbar + Stand-Reset — 03.10.2026
 Die Übergabe „Nachtdienst-Liste → Housekeeping Manager" (`/spaeteAnreisen.json`,
 seit `4228664`) war bisher eine Sackgasse: anonymisiert übergebene Zimmer
@@ -113,7 +120,7 @@ offiziellen, präzisen Zahlen aktualisiert; `robots.txt`, `og:image`,
 ### Gäste-Info als eigene Datei + mobiler Editor — 29.09.2026
 `index.html` enthielt bislang alle FAQ-Antworten, Öffnungszeiten und
 Kontakttexte (5 Sprachen) fest im Programmcode (`GUEST_FAQ`, `SITE_I18N`,
-`UI_TEXT`) — genau der Teil, den Tanja am ehesten ändern will, lag damit
+`UI_TEXT`) — genau der Teil, den die Inhaberin am ehesten ändern will, lag damit
 laut `ANLEITUNG_UPDATES.md` im gesperrten `<script>`-Bereich.
 - Diese drei Blöcke sind jetzt in **`content/gaeste-info.json`** ausgelagert.
   `index.html` lädt sie beim Öffnen per `fetch()` nach — inhaltlich exakt

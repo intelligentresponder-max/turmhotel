@@ -1,7 +1,11 @@
 # TURMHOTEL HOUSEKEEPING — ÜBERGABE (Trigger: HSK777)
 
-Stand: **21.12.2026** · Basis: `e8dd254` (Merge PR #39) · Branch `paket2a-gastnamen`
-(Phase 1, Paket 2a: echte Gastnamen in F19/F20 und im Kommentar von `nachtdienst.html`
+Stand: **21.12.2026** · Basis: `f6d0f4e` (Merge PR #40) · Branch `paket2-mitarbeiternamen`
+(Phase 1, Paket 2: Mitarbeiter- und Leitungsnamen durch Rollen ersetzt; HSK startet ohne
+Personal-Seed und lädt das Personal nur aus der Cloud, „Team aus Dienstplan laden“ entfernt,
+Rolle jetzt beim Hinzufügen wählbar, Anleitung „Team einmalig anlegen“ in
+`housekeeping/housekeeping-anleitung.html`; Übergabe-PDF für die IT ohne Namen neu erzeugt
+(Quelle `docs/uebergabe-it-2026-10-30.html`). Davor Paket 2a: echte Gastnamen in F19/F20 und im Kommentar von `nachtdienst.html`
 durch „Gast A–D“ ersetzt; Code unverändert. Davor Paket 1: Best-Practices-Paket,
 Agenten-Trio `/trio`, `/deploy`, `DATENREGELN.md`, `docs/LAYOUT.md`).
 Aufgabenliste dieser Runde: `UEBERGABE_OPTIMIERUNG.md` (C1 Fotofunktion wartet auf Storage-Freigabe).
@@ -30,13 +34,13 @@ Bei „HSK777": diese Datei lesen, dann bei Abschnitt 3 weitermachen.
 ## Hotel-Stammdaten
 - Turmhotel Frankfurt, Eschersheimer Landstraße 20, 60322 Frankfurt
 - Check-in 15:00 / Check-out 11:00 · Kontakt: rooms@turmhotel-frankfurt.de
-- PMS: Oracle Suite8 (End-of-Life, Ablösung durch Mews war Thema für Tanja)
+- PMS: Oracle Suite8 (End-of-Life, Ablösung durch Mews war Thema für die Inhaberin)
 - 73 vermietbare Zimmer: Vorderhaus 11–55 (zweistellig), Hinterhaus 102–510
   (101 = Massageraum, dazu zwei Tagungsräume)
 
 ## Status Einführung
 Tool inkl. Scan ist mit dem Team getestet und einsatzbereit. Die **offizielle
-Einführung steht aus**, bis Tanja wieder ansprechbar ist.
+Einführung steht aus**, bis die Inhaberin wieder ansprechbar ist.
 
 ---
 
@@ -62,7 +66,7 @@ Einführung steht aus**, bis Tanja wieder ansprechbar ist.
 71 Zimmer · 80 Erwachsene · 0 Kinder · 38 Abreisen · 33 Overnight.
 Summenzeile der Liste = Zeilenzahl → Scan-Grundlage stimmt.
 
-**Gegenprobe mit Suite8 „Verfügbarkeit" (Screenshot von Amir, 24.09. abends):**
+**Gegenprobe mit Suite8 „Verfügbarkeit" (Screenshot der Rezeption, 24.09. abends):**
 Alpha-Liste und PMS stimmen exakt überein — `Reservierungen`/`Def. Reservierungen`
 für Do 24.09. = **71** (= Anz.-Summe der Liste), `Erwachsene im Haus` = **80**
 (= Erw.-Summe), `Kinder im Haus` = **0** (= Kin.-Summe), `Abreisen Zimmer` für
@@ -128,6 +132,11 @@ Neue Importwege müssen beide Felder setzen.
 ---
 
 ## 3. Offene Punkte (Reihenfolge = Priorität)
+
+### Offen nach Paket 2 (21.12.2026)
+0. **Nach dem Merge, vor dem nächsten Verteilen:** Die Live-Liste `/staff` hat 4 alte Einträge ohne Rolle (gelten als „Reinigung“, keine Hausdame → Hinweisbalken, niemand darf freigeben). Hausdame legt das Team einmal mit Rollen an (Anleitung ★ in `housekeeping/housekeeping-anleitung.html`): Alt-Einträge mit × entfernen, neu anlegen. Entfernen löscht die Zimmerzuteilung der Person.
+   HSK: „heute da“ und „×“ schreiben die Personalliste weiter per PUT auch vor dem ersten Cloud-Abruf (Altbestand; Sperre gibt es bisher nur beim Hinzufügen).
+   Offen außerhalb von Paket 2: Impressum in `index.html` nennt noch einen Paragrafen (veraltet), Brett-Editor ohne Hinweis „öffentlich“, `links.html` bei 375 px zu breit.
 
 ### Offen nach der Runde vom 30.10.2026
 1. **C1 Fotofunktion** — wartet auf Freigabe Firebase Storage durch André; Plan steht in `UEBERGABE_OPTIMIERUNG.md`.
@@ -232,7 +241,7 @@ dieser Runde — folgendes bleibt aus der alten Roadmap liegen:
 | 25.09. | `5467ab9` | Aufräumen (Skripte → `scripts/`, Backup → `archiv/`, `main` gelöscht) + Bettenzahl/Kinder im Foto-Scan + OOO-Rückläufer-Chips + Doppelcheck-Fix für Sharing + Verfügbarkeit im Übergabebericht + Vorder-/Hinterhaus-Gruppierung + Handbuch v3.9 |
 | 25.09. | `6c6118b` | Neue Seite `vorfuehrung.html` (Klick-Anleitung + PDF-Verlinkung + Testergebnis), in `manager.html` verlinkt, `housekeeping-anleitung.html` mit Hinweis-Banner, README aktualisiert |
 | 25.09. | `0388e22` | `alpha-scan.html` abgeschaltet (Redirect-Stub statt eigenständiger OCR-Logik), Kachel aus `manager.html` entfernt |
-| 25.09. | `6f3c12f` | Echte Suite8-Verfügbarkeit (Amir) als Gegenprobe + Wochenübersicht in Referenzwerte dokumentiert |
+| 25.09. | `6f3c12f` | Echte Suite8-Verfügbarkeit (Rezeption) als Gegenprobe + Wochenübersicht in Referenzwerte dokumentiert |
 | 25.09. | `c27db12` | Suite8-Wochenübersicht zusätzlich sichtbar auf `vorfuehrung.html` ergänzt |
 | 25.09. | `a271cef` | Erw./Kin.-Regex robuster gegen OCR-Fehlerkennungen (F10), mit echten Fotos von der Vorführung getestet |
 | 25.09. | `53b6735` | Foto-Scan-Speicherverbrauch bei großen Fotos begrenzt — behebt Tab-Reload/Datenverlust nach dem Scan (F11) |
