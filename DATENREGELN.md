@@ -1,0 +1,54 @@
+# Datenregeln
+
+> Grundlage fuer den Datenschutz-Agenten (`.claude/agents/datenschutz-waechter.md`).
+> Fuer das Turmhotel angepasst (Abschnitt 4). Nicht loeschen.
+
+## 1. Was niemals ins Repo darf
+
+- `.env`, `.env.*`, `secrets.*`, `credentials.*`
+- `*.pem`, `*.key`, `*.p12`, `*.pfx`
+- `*.sqlite`, `*.sqlite3`, `*.db` (Live-Datenbanken)
+- Exporte aus Kassen-, Hotel- oder Buchhaltungssystemen mit echten Daten
+
+## 2. Was niemals in Tests, Beispiele oder Commits darf
+
+- Echte Namen, Adressen, Telefonnummern, E-Mail-Adressen
+- Kontodaten, IBAN, Kartennummern
+- Buchungsnummern, Rechnungsnummern, echte Betraege
+- Mitarbeiterdaten (Dienstplaene, Gehaelter, Krankmeldungen)
+- Gesundheitsdaten (z. B. aus Sitzungen oder Klientenakten)
+
+Stattdessen: erfundene Platzhalter, z. B. `Max Mustermann`,
+`gast@example.com`, `RE-0000-TEST`.
+
+## 3. Was nicht in den KI-Kontext gehoert
+
+- Originaldokumente mit Personendaten ohne vorheriges Schwaerzen
+- Screenshots mit sichtbaren Namen, Mails oder Nummern
+- Zugangsdaten jeder Art, auch nicht "nur kurz zum Testen"
+
+## 4. Projektspezifische Ergaenzungen (Turmhotel)
+
+Gilt fuer Repo, Commits, Tests, Beispiele, Screenshots und den KI-Kontext.
+
+- **Keine Zimmernummer zusammen mit einem Gastnamen.** Zimmernummern allein
+  (Zimmerplan, Housekeeping) sind erlaubt, Gaestenamen nie.
+- **Keine Tuer-PINs** und keine Schluessel-/Kartencodes, auch nicht als Foto.
+- **Keine Mitarbeiternamen** im Code, in Seeds, Tests oder Doku. Stattdessen
+  Rollen-Platzhalter wie `Hausdame 1`, `Zimmerservice 1`, `Technik 1`.
+  Echte Namen kommen nur zur Laufzeit aus Firebase (`staff.json`).
+- Keine Dienstplaene, Krankmeldungen, Urlaubs- oder Gehaltsangaben.
+- Keine Alpha-Listen, Suite8-Exporte, Buchungs- oder Rechnungsnummern und
+  keine Fotos davon. Fuer Tests nur erfundene Listen mit Fantasienamen.
+- Firebase: beim Laden nur lesen/ergaenzen (PATCH), nie Bestaende
+  ueberschreiben. Cloud-Daten vor der Anzeige escapen (`escHtml`).
+  Keine Abfrage der Live-Datenbank durch Agenten.
+- Die oeffentliche Hausmeister-Seite (`hausmeister/`) schreibt nie in die
+  Hotel-Firebase und verlinkt nicht auf interne Tools.
+- Passwoerter (z. B. fuer `e-rechnung/leitung/`, spaeter das Team-Konto)
+  nie ins Repo, in Commits oder in den Chat.
+- Schriften nur lokal (`schriften/`), keine Einbindung von Google-Diensten.
+
+## 5. Im Zweifel
+
+Nicht committen. Erst fragen.

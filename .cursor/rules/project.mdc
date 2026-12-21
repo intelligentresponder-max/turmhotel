@@ -1,0 +1,25 @@
+---
+description: Projektregeln - Verweis auf CLAUDE.md
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Projektregeln
+
+Die Quelle der Wahrheit fuer dieses Projekt ist `CLAUDE.md` im Projekt-Root.
+Bitte diese Datei zuerst lesen.
+
+Zusaetzlich zu beachten:
+
+- `STANDARDS.md` — welche Standards in diesem Projekt gelten
+- `DATENREGELN.md` — was darf in den Kontext und ins Repo
+- `.claude/agents/` — Datenschutz-, Branding- und Review-Agent als
+  Pruefinstanz vor jeder Aenderung
+
+## Harte Regeln
+
+- Keine neuen Abhaengigkeiten ohne Rueckfrage.
+- Keine echten Personendaten oder Secrets in Code, Tests oder Beispielen.
+- `.env`, `*.pem`, `*.key`, `*.sqlite` niemals committen.
+- Jede groessere Aenderung nach dem 2-Schritte-voraus-Prinzip pruefen.

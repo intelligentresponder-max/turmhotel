@@ -1,6 +1,8 @@
 # TURMHOTEL HOUSEKEEPING — ÜBERGABE (Trigger: HSK777)
 
-Stand: **30.10.2026** · Basis: `73b3081` (Optimierung A1–B2 + Fix F25) plus Doku-Commit.
+Stand: **21.12.2026** · Basis: `931f050` (Datenschutz-Agenten) · Branch `paket1-best-practices`
+(Phase 1, Paket 1: Best-Practices-Paket, Agenten-Trio `/trio`, `/deploy`, `DATENREGELN.md`,
+`docs/LAYOUT.md`; Housekeeping-Code unverändert).
 Aufgabenliste dieser Runde: `UEBERGABE_OPTIMIERUNG.md` (C1 Fotofunktion wartet auf Storage-Freigabe).
 Diese Datei ist der Einstiegspunkt — egal ob am PC (Git Bash) oder am Handy (Termux).
 Bei „HSK777": diese Datei lesen, dann bei Abschnitt 3 weitermachen.
