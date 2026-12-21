@@ -3,8 +3,22 @@
 Projektwissen für Claude Code. Wird in jeder Sitzung automatisch gelesen.
 Ausführlich: `README.md` (Werkzeuge + Versionsverlauf), `UEBERGABE_HSK777.md` (Einstieg, Stand, offene Punkte).
 
+## Pflichtreferenzen (vor jeder Änderung lesen)
+- `DATENREGELN.md` — was darf ins Repo und in den Kontext (Abschnitt 4: Hotel)
+- `docs/LAYOUT.md` — Farben, Schriften, Logo (Prüfgrundlage für den Branding-Agenten)
+- `STANDARDS.md`, `BEFEHLE.md` — Standards und Befehle aus dem Best-Practices-Paket
+- `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/` verweisen nur auf diese Datei.
+
+## Arbeitsweise
+- Neue Aufgabe: erst Plan zeigen, auf Andrés „ok“ warten, dann umsetzen.
+- Zwei Schritte voraus: +1 was direkt betroffen ist, +2 was danach angepasst werden muss.
+- Selbst prüfen vor der Abgabe (siehe „Prüfen vor dem Commit“) und Schwächen nennen.
+- Abschluss mit `/deploy`: Branch + Draft-PR, **nie direkt auf `main`**, mergen erst nach Andrés „merge“.
+- Kein Force-Push, nie Historie umschreiben, keine Dateien löschen, Ersetztes nach `archiv/`.
+
 ## Grundsätze
 - Reine statische Webseiten (HTML/CSS/JS), **kein Build-Schritt, kein Framework, kein npm**.
+  Einzige Ausnahme: `check.sh` holt Prettier/HTMLHint per `npx` als Prüfhilfe; auf den Seiten landet davon nichts.
   Gehostet über GitHub Pages aus `main`: `https://intelligentresponder-max.github.io/turmhotel/`
 - Sprache von UI, Doku und Commit-Messages: **Deutsch**. Commit-Stil: kurzer deutscher Satz,
   bei Übergabe-Punkten mit Kennung davor (z. B. `A2: …`, `Fix F25: …`).
@@ -36,13 +50,31 @@ Personal-Seiten tragen `noindex` und stehen in `robots.txt`; neue Personal-Seite
 - Die **öffentliche** Hausmeister-Seite schreibt bewusst **nicht** in die Hotel-Firebase.
 - Keine personenbezogenen Gästedaten ins Repo; Tür-PINs nie fotografieren/speichern.
 
+## Agenten-Trio (`/trio`, vor jedem Commit mit inhaltlicher Änderung)
+1. `datenschutz-waechter` (gegen `DATENREGELN.md` und Rechtstexte)
+2. `branding-agent` (gegen `docs/LAYOUT.md`; bei reiner Doku/Technik „nicht anwendbar“)
+3. `review-agent` (Inhalt, Links, Alt-Texte, zwei Schritte voraus)
+
+Freigabenotiz am Ende der Commit-Message:
+```
+Agenten-Trio bestätigt:
+- Datenschutz: OK
+- Branding: OK
+- Review: OK
+Datum: JJJJ-MM-TT
+Änderung: kurz beschreiben
+```
+
 ## Agenten: immer einsetzen
 - **`datenschutz-waechter`**: vor jedem Push, der eine Seite (HTML, CSS, JS) oder einen Rechtstext ändert. MUSS-Punkte vorher beheben oder André nennen.
 - **`facility-helfer`**: bei Technik-Meldungen, Reparaturen, Übersetzungen für das Team und Wartung. Macht nur Vorschläge, schreibt nie in die Datenbank.
 - Schriften nur über `schriften/schriften.css` (Hausmeister-Seite: `assets/schriften.css`), nie von Google. Eine Prüfung läuft auch bei jedem Push auf GitHub (`.github/workflows/datenschutz.yml`).
 
 ## Prüfen vor dem Commit
-- `python3 scripts/datenschutz-pruefung.py` muss ohne Fehler enden.
+- `python3 scripts/datenschutz-pruefung.py` muss ohne Fehler enden (am Windows-PC: `python`).
+- `bash check.sh` (Prettier + HTMLHint) prüft nur neue und geänderte Dateien; formatiert werden
+  nur **neue** Dateien (auch der Format-Hook). Bestehende Seiten nie komplett umformatieren
+  (riesige Diffs, `e-rechnung/` bis 01.01.2027 gesperrt). Alte Hook-Fassungen: `archiv/best-practices-paket/`.
 - Kein Testframework. Seiten im Browser prüfen; Playwright + Chromium sind in Cloud-Sitzungen
   vorinstalliert (`require('playwright')`), Seiten per `file://` öffnen.
 - Mindestens 375 px und 1366 px Breite: kein horizontales Scrollen, keine Konsolenfehler.
@@ -53,3 +85,10 @@ Personal-Seiten tragen `noindex` und stehen in `robots.txt`; neue Personal-Seite
 - Betreiber: ASGlobal (Inhaber André Schwarz), Am Lausberg 8, 60435 Frankfurt · 01525 6044541 · intelligent.responder@gmail.com.
 - Flyer Preungesheim: `hausmeister/flyer/` (HTML-Quelle → PDFs neu erzeugen nach Textänderungen).
 - Turmhotel als Referenz im Abschnitt „Hotel & Gewerbe“ freigegeben (28.11.2026).
+
+## Lernschleife
+Korrigiert André einen Fehler: beheben, eine Regel mit Datum unten eintragen,
+André die Zeile zeigen, bevor sie bleibt. Alle paar Wochen aufräumen.
+
+### Gelernte Regeln
+- [2026-12-21] Prettier nie automatisch über große Einzeldatei-Seiten laufen lassen (riesige Diffs, `e-rechnung/` bis 01.01.2027 gesperrt).

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.min.js
+*.min.css
+.claude/
+.github/
+# Turmhotel: grosse Einzeldatei-Seiten nicht automatisch umformatieren
+e-rechnung/
+archiv/
+scripts/
+housekeeping/
+guestportal/
+schriften/
+hausmeister/assets/schriften.css

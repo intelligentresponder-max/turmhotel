@@ -1,0 +1,14 @@
+# Python-Zwischendateien der Claude-Hooks
+__pycache__/
+*.pyc
+# Nie ins Repo (siehe DATENREGELN.md)
+.claude/settings.local.json
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
