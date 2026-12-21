@@ -1,6 +1,6 @@
 # TURMHOTEL HOUSEKEEPING — ÜBERGABE (Trigger: HSK777)
 
-Stand: **21.12.2026** · Basis: `931f050` (Datenschutz-Agenten) · Branch `paket1-best-practices`
+Stand: **21.12.2026** · Basis: `2b69a35` (Merge PR #38)
 (Phase 1, Paket 1: Best-Practices-Paket, Agenten-Trio `/trio`, `/deploy`, `DATENREGELN.md`,
 `docs/LAYOUT.md`; Housekeeping-Code unverändert).
 Aufgabenliste dieser Runde: `UEBERGABE_OPTIMIERUNG.md` (C1 Fotofunktion wartet auf Storage-Freigabe).
