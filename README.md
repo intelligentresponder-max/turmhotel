@@ -48,6 +48,11 @@ Damit der Betrieb nicht an einer Person hängt:
 - `content/gaeste-info.json`: Automat nur 6:45–22:00 Uhr nutzbar (5 Sprachen).
 - Offen: Übersetzungen von Muttersprachlern gegenlesen lassen, Lage Raum Barcelona bestätigen.
 
+### Drei Türen vor dem Hotel — 23.12.2026
+- Gästeportal: neuer Abschnitt „Drei Türen, ein Hotel“ in fünf Sprachen, mit Zeichnung und Foto vom Haupteingang.
+- Tür 1 rechts = Haupteingang (6:45–22:00 Uhr), Tür 2 Mitte = Nachteingang mit Kartenleser, Tür 3 links = Frühstücksraum.
+- Texte pflegbar im Editor (Gruppe „Drei Türen“). Fotos von Tür 2 und 3 folgen.
+
 ### Rezeption bis 22:00 Uhr — 23.12.2026
 - Rezeptionszeit auf Andrés Angabe von 22:30 auf 22:00 Uhr geändert: Gästeportal (`content/gaeste-info.json`,
   5 Sprachen, `index.html`), `llms.txt` und Bildschirmfoto. Anreise nach 22:00 Uhr läuft über die Nachteingangstür.

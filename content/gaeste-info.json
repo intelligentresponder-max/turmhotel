@@ -580,6 +580,76 @@
       "es": "Los niños hasta 8 años pagan mitad de precio. Preparamos platos de huevo con gusto a petición.",
       "zh": "8岁以下儿童半价。我们也乐意按您的要求现做鸡蛋料理。"
     },
+    "tueren.eyebrow": {
+      "de": "Ankunft",
+      "en": "Arrival",
+      "fr": "Arrivée",
+      "es": "Llegada",
+      "zh": "抵达"
+    },
+    "tueren.h2": {
+      "de": "🚪 Drei Türen, ein Hotel",
+      "en": "🚪 Three doors, one hotel",
+      "fr": "🚪 Trois portes, un hôtel",
+      "es": "🚪 Tres puertas, un hotel",
+      "zh": "🚪 三扇门，一家酒店"
+    },
+    "tueren.lead": {
+      "de": "Sie stehen vor dem Hotel in der Eschersheimer Landstraße 20. Vor Ihnen liegen drei Türen.",
+      "en": "You are standing in front of the hotel at Eschersheimer Landstraße 20. There are three doors in front of you.",
+      "fr": "Vous êtes devant l’hôtel, au 20, Eschersheimer Landstraße. Trois portes se trouvent devant vous.",
+      "es": "Está delante del hotel, en Eschersheimer Landstraße 20. Frente a usted hay tres puertas.",
+      "zh": "您现在站在酒店门前，地址是 Eschersheimer Landstraße 20。您面前有三扇门。"
+    },
+    "tueren.t1.h3": {
+      "de": "Rechts: Haupteingang",
+      "en": "Right: main entrance",
+      "fr": "À droite : entrée principale",
+      "es": "Derecha: entrada principal",
+      "zh": "右侧：正门"
+    },
+    "tueren.t1.p": {
+      "de": "Die Glastür unter dem grünen Schild. Täglich von 6:45 bis 22:00 Uhr geöffnet.",
+      "en": "The glass door below the green sign. Open daily from 6:45 am to 10:00 pm.",
+      "fr": "La porte vitrée sous l’enseigne verte. Ouverte tous les jours de 6h45 à 22h00.",
+      "es": "La puerta de cristal bajo el letrero verde. Abierta todos los días de 6:45 a 22:00 h.",
+      "zh": "绿色招牌下方的玻璃门。每日6:45至22:00开放。"
+    },
+    "tueren.t2.h3": {
+      "de": "Mitte: Nachteingang",
+      "en": "Middle: night entrance",
+      "fr": "Au milieu : entrée de nuit",
+      "es": "Centro: entrada nocturna",
+      "zh": "中间：夜间入口"
+    },
+    "tueren.t2.p": {
+      "de": "Die Tür mit dem Kartenleser. Hier kommen Sie nach 22:00 Uhr ins Haus, mit Ihrer Schlüsselkarte oder Ihrem persönlichen PIN.",
+      "en": "The door with the card reader. Use it to enter after 10:00 pm with your key card or your personal PIN.",
+      "fr": "La porte avec le lecteur de cartes. Elle vous permet d’entrer après 22h00 avec votre carte-clé ou votre code PIN personnel.",
+      "es": "La puerta con el lector de tarjetas. Por aquí se entra después de las 22:00 h con la tarjeta llave o su PIN personal.",
+      "zh": "装有读卡器的门。22:00后请凭房卡或您的个人PIN码由此进入。"
+    },
+    "tueren.t3.h3": {
+      "de": "Links: Frühstücksraum",
+      "en": "Left: breakfast room",
+      "fr": "À gauche : salle du petit-déjeuner",
+      "es": "Izquierda: sala de desayunos",
+      "zh": "左侧：早餐厅"
+    },
+    "tueren.t3.p": {
+      "de": "Nur zu den Frühstückszeiten geöffnet.",
+      "en": "Open only during breakfast hours.",
+      "fr": "Ouverte uniquement aux heures du petit-déjeuner.",
+      "es": "Abierta solo en el horario del desayuno.",
+      "zh": "仅在早餐时段开放。"
+    },
+    "tueren.foto": {
+      "de": "Tür 1, der Haupteingang",
+      "en": "Door 1, the main entrance",
+      "fr": "Porte 1, l’entrée principale",
+      "es": "Puerta 1, la entrada principal",
+      "zh": "1号门：正门"
+    },
     "nacht.eyebrow": {
       "de": "Späte Anreise",
       "en": "Late arrival",
