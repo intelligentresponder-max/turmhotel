@@ -35,6 +35,11 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Wegweiser zum Zimmer durchgehend bebildert — 23.12.2026
+- `wegweiser.html`: Zeichnung am Empfang, ein Bild zu jedem der 10 Schritte, Haus mit Etagen
+  statt der Zimmer-Knöpfe, Bilder zur Sprachwahl und zum Abschluss. Alles als SVG im Code,
+  keine neuen Dateien, gilt für alle 16 Sprachen. Texte, Farben und Turm-Logo unverändert.
+
 ### Datenschutztext im Gästeportal vollständig + grüne Redaktionshinweise — 23.12.2026
 - `index.html`: Datenschutzerklärung in 5 Sprachen nach dem Aufbau der Hauptseite
   (turmhotel-frankfurt.de, Stand April 2026), angepasst an die Technik des Gästeportals:
