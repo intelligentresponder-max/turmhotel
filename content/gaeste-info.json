@@ -637,11 +637,11 @@
       "zh": "左侧：早餐厅"
     },
     "tueren.t3.p": {
-      "de": "Nur zu den Frühstückszeiten geöffnet.",
-      "en": "Open only during breakfast hours.",
-      "fr": "Ouverte uniquement aux heures du petit-déjeuner.",
-      "es": "Abierta solo en el horario del desayuno.",
-      "zh": "仅在早餐时段开放。"
+      "de": "Sieht aus wie Tür 1, nur spiegelverkehrt. Nur zu den Frühstückszeiten geöffnet.",
+      "en": "Looks just like door 1, but mirrored. Open only during breakfast hours.",
+      "fr": "Identique à la porte 1, mais inversée comme dans un miroir. Ouverte uniquement aux heures du petit-déjeuner.",
+      "es": "Igual que la puerta 1, pero en imagen de espejo. Abierta solo en el horario del desayuno.",
+      "zh": "外观与1号门相同，左右相反。仅在早餐时段开放。"
     },
     "tueren.foto": {
       "de": "Tür 1, der Haupteingang",
