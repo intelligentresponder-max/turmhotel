@@ -42,6 +42,7 @@ Damit der Betrieb nicht an einer Person hängt:
   durch den etwa 20 m langen Gang, am Spiegel 5 Stufen hinunter. Frühstücksraum: an der Lounge vorbei, bei der roten Kordel.
 - Lageplan vom Schlüsselsafe bis zum Aufzug im Hinterhaus, Schritte nummeriert. Zum Frühstücksraum geht es durch die Bar, kein direkter
   Zugang vom Schlüsselsafe.
+- Toiletten: neuer Punkt in 36 Sprachen und im Lageplan (Untergeschoss Vorderhaus, Treppe neben dem Schlüsselsafe oder Aufzugtaste −1).
 
 ### Tür 3 und Tagungsraum Barcelona genauer — 23.12.2026
 - Tür 3 (Frühstücksraum) nur von 6:40 bis 11:00 Uhr offen: Gästeportal (5 Sprachen) und Wegweiser (36 Sprachen).
