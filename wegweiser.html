@@ -29,6 +29,7 @@
   --muted:#6f665b;
   --white:#fffdf8;
   --gold:#c8a24a;
+  --kino-rot:#c0392b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -55,7 +56,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.94);backdro
 
 /* Hero */
 .hero{max-width:920px;margin:0 auto;padding:3rem 1.5rem 1rem;text-align:center}
-.hero .crown-big{width:44px;height:66px;margin:0 auto}
+.hero .crown-big{display:block;width:44px;height:66px;margin:0 auto .6rem}
 .hero h1{font-size:clamp(2.1rem,5.5vw,3.2rem);margin:.4rem 0 .2rem}
 .hero p.lead{color:var(--muted);max-width:32rem;margin:.4rem auto 0}
 .creative{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--green);font-size:1.1rem;margin-top:.3rem}
@@ -81,15 +82,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.94);backdro
 }
 .building h2{font-size:1.5rem;color:var(--green-deep);display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
 .building h2 .dot{width:9px;height:9px;background:var(--green);border-radius:50%;display:inline-block}
-.steps{list-style:none;display:grid;gap:.7rem}
-.steps li{display:flex;gap:.9rem;align-items:flex-start;font-size:1rem}
-.steps li .arr{color:var(--green);font-weight:500;flex-shrink:0;margin-top:.15rem}
-.rooms{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem}
-.room-chip{
-  background:var(--green-soft);color:var(--green-deep);
-  border-radius:30px;padding:.4rem 1rem;font-size:.92rem;
-}
-.room-chip b{font-weight:500}
+.steps{list-style:none;display:grid;gap:.9rem}
+.steps li{display:flex;gap:1.1rem;align-items:center;font-size:1rem}
 .closing{
   text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;
   color:var(--green-deep);margin:1.8rem 0 .6rem;
@@ -103,11 +97,46 @@ footer{border-top:1px solid var(--line);background:var(--cream-2);margin-top:1re
 .foot-inner .tower-icon{width:14px;height:21px;vertical-align:-4px}
 .foot-links a{color:var(--muted);margin-left:1rem}
 @media(max-width:600px){.foot-inner{flex-direction:column}.foot-links a{margin:0 1rem 0 0}.building{padding:1.4rem}}
-[dir="rtl"] .steps li{flex-direction:row-reverse;text-align:right}
-[dir="rtl"] .building h2{flex-direction:row-reverse}
+/* Illustrationen (SVG im Code): nur Farben dieser Seite, dazu Kino-Rot fuer die Sessel (docs/LAYOUT.md 1b) */
+.li{stroke:var(--green-deep);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+path.li:not(.ws):not(.go):not(.cr):not(.gl):not(.ro){fill:none}
+.gr{fill:var(--green)}.ti{fill:var(--green-deep)}.ws{fill:var(--white)}.ss{fill:var(--green-soft)}.cr{fill:var(--cream-2)}.go{fill:var(--gold)}.gl{fill:var(--cream)}.ro{fill:var(--kino-rot)}
+.ha,.gz,.wl,.arm,.kr,.pf,.pf-u{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ha{stroke:var(--green);stroke-width:2.6}.gz{stroke:var(--line);stroke-width:2.4}.wl{stroke:var(--white);stroke-width:2.4}
+.arm{stroke:var(--green);stroke-width:10}.kr{stroke:var(--green-deep);stroke-width:4}
+.pf-u{stroke:var(--white);stroke-width:11}.pf{stroke:var(--green-deep);stroke-width:5.5}
+.nr{direction:ltr;unicode-bidi:isolate;font-family:'Jost',sans-serif;font-weight:600;font-size:17px;fill:var(--green-deep);text-anchor:middle}
+.wm{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;fill:var(--ink);text-anchor:middle}
+.szene{display:block;width:100%;height:auto;margin:1.6rem 0 0;border:1px solid var(--line);border-radius:3px}
+.bild{flex:0 0 152px;width:152px;height:105px;background:var(--green-soft);border-radius:3px;padding:4px}
+.bild-klein{display:block;width:110px;height:76px;margin:0 auto .4rem}
+.haus{margin-top:1.6rem;max-width:560px}
+.haus-dach{display:block;width:100%;height:auto}
+.haus ul{list-style:none;border:2px solid var(--green);border-top:0;background:var(--green-soft)}
+.haus li{display:flex;flex-wrap:wrap;gap:.15rem 1rem;align-items:center;padding:.5rem 1rem;border-top:1px solid var(--line);color:var(--green-deep);font-size:.95rem}
+.haus li:first-child{border-top:0}
+.haus li b{font-weight:500;min-width:7.5rem}
+.haus li span{font-weight:400}
+.haus li svg{width:96px;height:20px;margin-inline-start:auto}
+.fe{stroke:var(--green);stroke-width:1.8}
+@media(max-width:600px){.bild{flex-basis:104px;width:104px;height:72px;padding:2px}.haus li{padding:.45rem .8rem;gap:.1rem .6rem}.haus li b{min-width:5.2rem}.haus li svg{display:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="b-m1" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="ws li" x="8" y="62" width="50" height="36" rx="2"/><rect class="gr" x="4" y="56" width="58" height="8" rx="2"/><path class="go li" d="M42 55 a7 7 0 0 1 14 0 z"/><g transform="translate(12,10) scale(.28)"><path d="M15 38 L27 12 L39 32 L50 8 L61 32 L73 12 L85 38" stroke="#2e6b4f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M24 45 Q50 40 76 45" stroke="#c9a227" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M36 55 L26 136" stroke="#2e6b4f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 55 L77 136" stroke="#2e6b4f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M18 140 L82 140" stroke="#c9a227" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g><rect class="gr" x="72" y="14" width="50" height="84" rx="2"/><rect class="gl li" x="78" y="20" width="38" height="78"/><path class="gz" d="M84 44 L100 24 M84 58 L110 26"/><path class="pf-u" d="M97 106 V72 Q97 62 107 62 H146"/><path class="pf" d="M97 106 V72 Q97 62 107 62 H146"/><path class="pf-u" d="M138 51 L149 62 L138 73"/><path class="pf" d="M138 51 L149 62 L138 73"/></symbol>
+<symbol id="b-m2" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="gr" x="10" y="22" width="54" height="76" rx="3"/><rect class="ws li" x="16" y="30" width="21.0" height="68"/><rect class="ws li" x="37.0" y="30" width="21.0" height="68"/><path class="gr" d="M20 16 l8 -11 l8 11 z M40 5 h16 l-8 11 z"/><path class="li" d="M80 16 V94" stroke-dasharray="3 5"/><path class="cr li" d="M94 98 V86 H108 V74 H122 V62 H136 V50 H152 V98 Z"/><path class="ha" d="M94 62 L140 22 M94 62 V86 M140 22 V50"/></symbol>
+<symbol id="b-m3" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="gr" x="24" y="8" width="112" height="90" rx="3"/><rect class="cr li" x="32" y="16" width="96" height="82"/><path class="gz" d="M40 24 V90 M120 24 V90"/><g transform="translate(65,57) scale(1.05)"><path class="li" d="M8 0 V-12 H20 V0"/><rect class="go li" x="0" y="0" width="28" height="36" rx="4"/><path class="li" d="M9 6 V30 M19 6 V30"/><circle class="ti" cx="6" cy="39" r="2.6"/><circle class="ti" cx="22" cy="39" r="2.6"/></g><path class="ha" d="M38 74 H59 M43 69 L38 74 L43 79 M54 69 L59 74 L54 79 M101 74 H122 M106 69 L101 74 L106 79 M117 69 L122 74 L117 79"/></symbol>
+<symbol id="b-m4" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><path class="gr" d="M34 22 L80 4 L126 22 Z"/><rect class="ws li" x="38" y="22" width="84" height="76"/><rect class="gl li" x="46" y="28" width="12" height="9"/><rect class="gl li" x="64" y="28" width="12" height="9"/><rect class="gl li" x="84" y="28" width="12" height="9"/><rect class="gl li" x="102" y="28" width="12" height="9"/><rect class="gl li" x="46" y="42" width="12" height="9"/><rect class="gl li" x="64" y="42" width="12" height="9"/><rect class="gl li" x="84" y="42" width="12" height="9"/><rect class="gl li" x="102" y="42" width="12" height="9"/><rect class="gr" x="72" y="80" width="16" height="18"/><text class="nr" x="80" y="73">11–55</text></symbol>
+<symbol id="b-m5" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="ws li" x="10" y="18" width="44" height="80"/><text class="nr" x="32" y="56" style="font-size:25px">13</text><circle class="ti" cx="47" cy="76" r="2.6"/><path class="pf-u" style="stroke-width:6" d="M15 62 L49 32"/><path class="kr" style="stroke-width:3" d="M15 62 L49 32"/><rect class="ws li" x="82" y="12" width="56" height="30"/><path class="ha" d="M90 34 L102 26 L112 31 L130 18"/><ellipse class="go li" cx="110" cy="72" rx="42" ry="9"/><path class="li" d="M110 81 V98 M96 98 H124"/><circle class="gr" cx="80" cy="56" r="6"/><circle class="gr" cx="110" cy="53" r="6"/><circle class="gr" cx="140" cy="56" r="6"/></symbol>
+<symbol id="b-m6" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="gr" x="16" y="10" width="62" height="88" rx="3"/><rect class="cr li" x="23" y="17" width="48" height="81"/><path class="ws li" d="M71 17 L98 24 V104 L71 98 Z"/><path class="ha" d="M91 58 V72"/><path class="pf-u" d="M146 62 H112"/><path class="pf" d="M146 62 H112"/><path class="pf-u" d="M119 51 L108 62 L119 73"/><path class="pf" d="M119 51 L108 62 L119 73"/><path class="li" d="M130 84 l8 8 l14 -18" style="stroke-width:5"/></symbol>
+<symbol id="b-a1" viewBox="0 0 160 110"><rect class="go" x="10" y="8" width="30" height="48" rx="15"/><rect class="gl" x="14" y="12" width="22" height="40" rx="11"/><path class="gz" d="M19 34 L31 20"/><path class="cr li" d="M4 66 H48 V76 H62 V86 H76 V98 H156 V106 H4 Z"/><path class="ha" d="M48 38 L78 66 M48 38 V66 M78 66 V96"/><g transform="translate(86,59) scale(1)"><rect class="ro" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><g transform="translate(108,59) scale(1)"><rect class="ro" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><g transform="translate(130,59) scale(1)"><rect class="ro" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><path class="pf-u" d="M58 22 L88 44"/><path class="pf" d="M58 22 L88 44"/><path class="pf-u" d="M75 44 H88 V31"/><path class="pf" d="M75 44 H88 V31"/></symbol>
+<symbol id="b-a2" viewBox="0 0 160 110"><path class="cr li" d="M4 106 L52 70 H112 L156 106 Z"/><path class="ws li" d="M4 6 L52 26 V70 L4 106 Z"/><g transform="translate(8,58) scale(0.95)"><rect class="ro" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><g transform="translate(30,50) scale(0.7)"><rect class="ro" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><rect class="ws li" x="52" y="26" width="60" height="44"/><rect class="gr" x="116" y="16" width="36" height="82" rx="2"/><rect class="ss li" x="121" y="21" width="26" height="77"/><path class="gl li" d="M121 21 L106 28 V104 L121 98 Z"/><path class="pf-u" d="M74 104 V84 Q74 74 84 74 H136"/><path class="pf" d="M74 104 V84 Q74 74 84 74 H136"/><path class="pf-u" d="M129 63 L140 74 L129 85"/><path class="pf" d="M129 63 L140 74 L129 85"/></symbol>
+<symbol id="b-a3" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="gr" x="14" y="28" width="48" height="70" rx="3"/><rect class="ws li" x="20" y="36" width="18.0" height="62"/><rect class="ws li" x="38.0" y="36" width="18.0" height="62"/><rect class="gr" x="92" y="28" width="46" height="70" rx="2"/><rect class="ws li" x="98" y="35" width="34" height="63"/><path class="ha" d="M102 66 H126"/><rect class="gr" x="92" y="6" width="46" height="18" rx="2"/><path class="wl" d="M120 9 V21 H129 V9 Z M107 12 L103 16 L98 16 M107 12 L110 17 L107 21 M107 12 L112 13"/><circle class="ws" cx="109" cy="8.6" r="2"/><path class="pf-u" d="M86 64 H72"/><path class="pf" d="M86 64 H72"/><path class="pf-u" d="M79 53 L68 64 L79 75"/><path class="pf" d="M79 53 L68 64 L79 75"/></symbol>
+<symbol id="b-a4" viewBox="0 0 160 110"><rect class="ws" x="24" y="10" width="112" height="100"/><path class="cr li" d="M24 78 H136 V110 H24 Z"/><rect class="ss li" x="70" y="30" width="26" height="48"/><circle class="ti" cx="90" cy="56" r="2"/><path class="gr" d="M0 0 H160 V110 H136 V12 H24 V110 H0 Z"/><path class="li" d="M24 110 V12 H136 V110"/><circle class="go" cx="148" cy="50" r="4"/><circle class="go" cx="148" cy="62" r="4"/><path class="pf-u" d="M112 108 V76 Q112 66 102 66 H42"/><path class="pf" d="M112 108 V76 Q112 66 102 66 H42"/><path class="pf-u" d="M53 55 L42 66 L53 77"/><path class="pf" d="M53 55 L42 66 L53 77"/></symbol>
+<symbol id="b-welt" viewBox="0 0 160 110"><circle class="ws li" cx="50" cy="42" r="30"/><path class="ha" d="M20 42 H80 M50 12 Q28 42 50 72 M50 12 Q72 42 50 72 M26 26 Q50 36 74 26 M26 58 Q50 48 74 58"/><path class="gr" d="M92 20 h44 a7 7 0 0 1 7 7 v24 a7 7 0 0 1 -7 7 h-26 l-11 12 v-12 h-7 a7 7 0 0 1 -7 -7 v-24 a7 7 0 0 1 7 -7z"/><path class="wl" d="M96 34 H132 M96 45 H120"/></symbol>
+<symbol id="b-bett" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><path class="go" d="M128 10 a15 15 0 1 0 14 22 a12 12 0 0 1 -14 -22"/><circle class="go" cx="96" cy="18" r="2"/><circle class="go" cx="108" cy="34" r="2"/><rect class="gr" x="14" y="42" width="8" height="56" rx="3"/><rect class="gr" x="138" y="62" width="8" height="36" rx="3"/><rect class="ws li" x="22" y="70" width="116" height="18"/><rect class="ws li" x="26" y="56" width="34" height="16" rx="7"/><path class="gr" d="M64 70 Q70 58 86 60 H138 V78 H64 Z"/></symbol>
+</defs></svg>
 
 <header>
   <div class="nav">
@@ -133,9 +162,21 @@ footer{border-top:1px solid var(--line);background:var(--cream-2);margin-top:1re
   <p style="font-weight:600;margin-bottom:.2rem" id="page-question">Wie finde ich mein Zimmer?</p>
   <p class="lead" id="page-lead">Wählen Sie Ihre Sprache und folgen Sie der Wegbeschreibung.</p>
   <div class="creative">… Creative Moments</div>
+  <svg class="szene" viewBox="0 0 880 250" role="img" aria-labelledby="location-note" focusable="false">
+  <rect class="ss" x="0" y="0" width="880" height="250" rx="3"/><path class="cr" d="M0 206 H880 V247 a3 3 0 0 1 -3 3 H3 a3 3 0 0 1 -3 -3 Z"/><path class="li" d="M0 206 H880"/>
+  <g><rect class="gr" x="52" y="58" width="104" height="148" rx="3"/><rect class="gl li" x="60" y="66" width="42" height="140"/><rect class="gl li" x="106" y="66" width="42" height="140"/><path class="gz" d="M66 110 L94 76 M112 110 L140 76"/><path class="ha" d="M97 130 V150 M111 130 V150"/></g>
+  <g transform="translate(232,0)"><circle class="ti" cx="22" cy="92" r="15"/><path class="gr" d="M0 162 V130 Q0 112 22 112 Q44 112 44 130 V162 Z"/><path class="ti" d="M4 162 H19 V210 H4 Z M25 162 H40 V210 H25 Z"/><path class="arm" d="M40 126 L62 142 L76 134"/><rect class="go li" x="70" y="122" width="22" height="14" rx="2" transform="rotate(-18 81 129)"/></g>
+  <g transform="translate(190,158) scale(1.25)"><path class="li" d="M8 0 V-12 H20 V0"/><rect class="go li" x="0" y="0" width="28" height="36" rx="4"/><path class="li" d="M9 6 V30 M19 6 V30"/><circle class="ti" cx="6" cy="39" r="2.6"/><circle class="ti" cx="22" cy="39" r="2.6"/></g>
+  <g transform="translate(410,18) scale(.62)"><path d="M15 38 L27 12 L39 32 L50 8 L61 32 L73 12 L85 38" stroke="#2e6b4f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M24 45 Q50 40 76 45" stroke="#c9a227" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M36 55 L26 136" stroke="#2e6b4f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M64 55 L77 136" stroke="#2e6b4f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><path d="M18 140 L82 140" stroke="#c9a227" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g><text class="wm" x="441" y="126">Turm Hotel</text>
+  <circle class="ti" cx="520" cy="96" r="14"/><path class="gr" d="M498 152 V130 Q498 114 520 114 Q542 114 542 130 V152 Z"/><path class="go" d="M516 116 L520 122 L524 116 L524 130 H516 Z"/>
+  <rect class="ws li" x="350" y="150" width="222" height="58" rx="2"/><rect class="gr" x="340" y="140" width="242" height="13" rx="3"/><path class="ha" d="M372 164 H550 V196 H372 Z"/><path class="go li" d="M352 139 a11 11 0 0 1 22 0 z"/><circle class="ti" cx="363" cy="126" r="2.5"/>
+  <rect class="gr" x="640" y="50" width="86" height="156" rx="3"/><rect class="gl li" x="649" y="59" width="68" height="147"/><path class="gz" d="M660 108 L692 68 M660 130 L706 72"/>
+  <path class="pf-u" d="M683 236 V150 Q683 134 699 134 H774"/><path class="pf" d="M683 236 V150 Q683 134 699 134 H774"/><path class="pf-u" d="M762 118 L780 134 L762 150"/><path class="pf" d="M762 118 L780 134 L762 150"/>
+  <g transform="translate(836,206)"><path class="go li" d="M-12 0 L-16 -26 H16 L12 0 Z"/><path class="gr" d="M0 -26 q-26 -20 -14 -46 q18 14 14 46 q-2 -36 18 -48 q8 28 -18 48"/></g></svg>
 </div>
 
 <div class="lang-wrap">
+  <svg class="bild-klein" aria-hidden="true" focusable="false"><use href="#b-welt"/></svg>
   <div class="lang-label" id="lang-label">Sprache wählen · Choose your language</div>
   <div class="lang-grid" id="langGrid" role="group" aria-label="Sprache wählen · Choose your language"></div>
 </div>
@@ -145,16 +186,17 @@ footer{border-top:1px solid var(--line);background:var(--cream-2);margin-top:1re
 
   <div class="building">
     <h2><span class="dot"></span><span id="main-h"></span></h2>
-    <ul class="steps" id="main-steps"></ul>
-    <div class="rooms" id="main-rooms"></div>
+    <ul class="steps" id="main-steps" role="list"></ul>
+    <div class="haus" id="main-rooms"></div>
   </div>
 
   <div class="building">
     <h2><span class="dot"></span><span id="annex-h"></span></h2>
-    <ul class="steps" id="annex-steps"></ul>
-    <div class="rooms" id="annex-rooms"></div>
+    <ul class="steps" id="annex-steps" role="list"></ul>
+    <div class="haus" id="annex-rooms"></div>
   </div>
 
+  <svg class="bild-klein" aria-hidden="true" focusable="false"><use href="#b-bett"/></svg>
   <div class="closing" id="closing"></div>
   <div class="help-note">Fragen? / Questions? <a href="tel:+4969154050">☎ +49 (0)69 15 40 50</a></div>
 </div>
@@ -362,16 +404,24 @@ const L = {
 
 const order = ["de","en","es","it","fr","ru","uk","ja","zh","ro","pl","cs","sr","hr","pt","ar"];
 
+// Bild vor jedem Schritt (Symbole oben im <body>), Reihenfolge wie main[] und annex[]
+function schritt(text, bild){
+  return `<li><svg class="bild" aria-hidden="true" focusable="false"><use href="#b-${bild}"/></svg><span>${text}</span></li>`;
+}
+
+// Haus mit Etagen: oberste Etage oben, wie im Gebaeude
+const FENSTER = `<svg viewBox="0 0 96 20" aria-hidden="true" focusable="false"><path class="ws fe" d="M4 2h16v16H4z M28 2h16v16H28z M52 2h16v16H52z M76 2h16v16H76z"/></svg>`;
+const DACH = `<svg class="haus-dach" viewBox="0 0 560 46" aria-hidden="true" focusable="false"><path class="gr" d="M0 46 L36 14 H524 L560 46 Z"/><rect class="gr" x="440" y="2" width="22" height="20"/><g><path class="ws" d="M150 40 V28 L163 18 L176 28 V40 Z M267 40 V28 L280 18 L293 28 V40 Z M384 40 V28 L397 18 L410 28 V40 Z"/></g></svg>`;
 function renderFloors(d, roomsForBuilding){
   let html = "";
-  for (let n = 1; n <= 5; n++){
+  for (let n = 5; n >= 1; n--){
     const label = d["f" + n];
     const nums = roomsForBuilding["f" + n];
     if (label && nums){
-      html += `<span class="room-chip"><b>${label}:</b> ${nums}</span>`;
+      html += `<li><b>${label}:</b> <span dir="ltr">${nums}</span>${FENSTER}</li>`;
     }
   }
-  return html;
+  return DACH + `<ul role="list">${html}</ul>`;
 }
 
 function render(code){
@@ -393,11 +443,11 @@ function render(code){
   else { questionEl.style.display = "none"; }
 
   document.getElementById("main-h").textContent = d.mainH;
-  document.getElementById("main-steps").innerHTML = d.main.map(s=>`<li><span class="arr">→</span><span>${s}</span></li>`).join("");
+  document.getElementById("main-steps").innerHTML = d.main.map((s,i)=>schritt(s,"m"+(i+1))).join("");
   document.getElementById("main-rooms").innerHTML = renderFloors(d, ROOMS.main);
 
   document.getElementById("annex-h").textContent = d.annexH;
-  document.getElementById("annex-steps").innerHTML = d.annex.map(s=>`<li><span class="arr">→</span><span>${s}</span></li>`).join("");
+  document.getElementById("annex-steps").innerHTML = d.annex.map((s,i)=>schritt(s,"a"+(i+1))).join("");
   document.getElementById("annex-rooms").innerHTML = renderFloors(d, ROOMS.annex);
 
   document.getElementById("closing").textContent = d.closing;

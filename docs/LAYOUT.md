@@ -36,6 +36,7 @@ Helle Seiten zum Lesen und Drucken. Jede Seite hat (Stand heute) eigene Tokens:
 | `--line` | `#d6d0c2` | Linien |
 | `--muted` | `#6f665b` | Nebentext |
 | `--gold` | `#c8a24a` | Akzent |
+| `--kino-rot` | `#c0392b` | nur die roten Kinosessel in den Zeichnungen, nie für Text |
 
 **`onboarding-checkliste.html`**
 
@@ -46,6 +47,9 @@ Helle Seiten zum Lesen und Drucken. Jede Seite hat (Stand heute) eigene Tokens:
 | `--tinte` | `#22261f` | Text |
 | `--linie` | `#c9cec6` | Linien |
 | `--markierung` | `#fdf6dc` | Markierung wie in der Excel-Vorlage |
+
+Zeichnungen auf `wegweiser.html`: flaches Inline-SVG aus genau diesen Tokens, Pfeile in
+`--green-deep` mit weißem Rand, Turm-Logo unverändert nach Abschnitt 4.
 
 Neue helle Infoseiten übernehmen die Wegweiser-Tokens. Die Onboarding-Werte
 bleiben als Bestand gültig.
