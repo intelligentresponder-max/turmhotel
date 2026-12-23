@@ -44,6 +44,9 @@ Damit der Betrieb nicht an einer Person hängt:
   links; Kinosessel auf der rechten Seite des Gangs.
 - Überall „Vorderhaus“ und „Hinterhaus“ statt Haupt-/Nebengebäude, Nachteingang mit Hinweis „von innen immer offen (Notausgang)“,
   Aufzug-Hinweis neu, Gästeportal (Late Check-in, 5 Sprachen) an den Weg angeglichen.
+- Willkommensgruß und „Die ganze Welt unter einem Dach“ in 36 Sprachen, Sternenhimmel mit Weltkugel und Grüßen in der Empfangsszene,
+  goldene Sterne in den Schrittbildern (ruhig bei „weniger Bewegung“). Auch Übersicht, Sprachwahl, Telefonzeile und Fußlinks wechseln mit.
+- Neu: `scripts/wegweiser-pruefung.py` prüft alle Sprachen auf fehlende Texte, abweichende Zahlen und stehen gebliebenes Deutsch.
 
 ### Wegweiser ab Hoteleingang, 36 Sprachen, alle Ziele im Haus — 23.12.2026
 - `wegweiser.html`: beginnt jetzt vor dem Hotel (Haupt- und Nachteingang), Weg ins Hinterhaus nach Andrés
