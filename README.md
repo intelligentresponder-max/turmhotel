@@ -41,6 +41,7 @@ Damit der Betrieb nicht an einer Person hängt:
 - `audio/wege/aufnahme.html`: Aufnahmeseite mit Ablesetext, Pegel und Speichern. `scripts/sprachdateien-bauen.py ORDNER` schneidet Stille ab, gleicht die Lautstärke an und trägt alles ein.
   Nach Textänderungen im Wegweiser die betroffene Aufnahme erneuern.
 - Alle fünf PDFs mit Struktur für Vorleseprogramme (Tags, Sprache, Titel). Quellen: `docs/pdf-quellen/`, `docs/uebergabe-it-2026-10-30.html`, `hausmeister/flyer/`; neu erzeugen mit `node scripts/pdfs-bauen.js`.
+- Effekte: Schnee (`vorschau/`) und Fließlinien (E-Rechnung-App) lassen sich anhalten; in Quiz und Test bleibt die Tastatur bei den Antworten.
 - Onboarding-Checkliste: Rollen statt Kürzel bei der Kenntnisnahme.
 
 ### Barrierefreiheit (WCAG 2.2 AA) — 23.12.2026
