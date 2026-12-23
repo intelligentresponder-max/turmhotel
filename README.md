@@ -38,7 +38,8 @@ Damit der Betrieb nicht an einer Person hängt:
 ### Vier neue Fotos in der Lounge-Galerie — 23.12.2026
 - Lounge (Sitzecke), Hotelbar, Tische an der Bar, Blumen und Kunst: Bildunterschriften in fünf Sprachen, Alt-Texte, Dateien unter `img/hotel/`.
 - Das bisherige Foto „Lounge“ (`lounge.jpg`) zeigt den Gang zum Hinterhaus und heißt jetzt so; es steht auch im Wegweiser.
-- Wegweiser, 36 Sprachen: Die Treppe zum Hinterhaus ist rechts, links geht es zu den Tischen der Bar.
+- Wegweiser, 36 Sprachen: Weg ins Hinterhaus in zwei Schritten mit neuem Bild. An der Sitzecke links zu Bar und Frühstücksraum, geradeaus
+  durch den etwa 20 m langen Gang, am Spiegel 5 Stufen hinunter. Frühstücksraum: an der Lounge vorbei, bei der roten Kordel.
 
 ### Tür 3 und Tagungsraum Barcelona genauer — 23.12.2026
 - Tür 3 (Frühstücksraum) nur von 6:40 bis 11:00 Uhr offen: Gästeportal (5 Sprachen) und Wegweiser (36 Sprachen).
