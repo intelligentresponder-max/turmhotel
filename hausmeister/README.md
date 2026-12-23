@@ -7,7 +7,7 @@ unter `…/turmhotel/hausmeister/`.
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Startseite: Leistungen, Ablauf, Board-Demo, Praxisbeispiel Hotel, Schaden melden, Einsatzgebiet, FAQ, Kontakt |
-| `helfer.html` + `assets/helfer.js` | Offenes Onboarding für Hausmeister-Helfer: 6 Schritte, Kurztest, Interesse per E-Mail. Ohne Login, speichert und sendet nichts von selbst |
+| `helfer.html` + `assets/helfer.js` | Offenes Onboarding für Hausmeister-Helfer: 6 Schritte, Kurztest, Interesse per E-Mail (fragt Bezahlung, Zeiten und Vertrag ab), Glossar. Ohne Login, speichert und sendet nichts von selbst |
 | `impressum.html`, `datenschutz.html` | Rechtstexte (Vorlagen mit Platzhaltern) |
 | `assets/site.css` | Gestaltung, alle Farben als Tokens oben in `:root` (Hell- und Dunkelmodus) |
 | `assets/site.js` | Menü, Board-Demo, Meldeassistent; **`CONFIG` oben = Telefon und E-Mail** |

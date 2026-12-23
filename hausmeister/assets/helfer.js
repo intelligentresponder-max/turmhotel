@@ -135,8 +135,14 @@
       t +
       "\nMache ich gern: " +
       gewaehlt("hf-gern") +
-      "\nZeit: " +
+      "\nZeiten: " +
       gewaehlt("hf-zeit") +
+      "\nStunden pro Woche: " +
+      ($("hf-stunden").value.trim() || "keine Angabe") +
+      "\nBezahlung (Wunsch): " +
+      ($("hf-lohn").value.trim() || "keine Angabe") +
+      "\nVertrag (Wunsch): " +
+      gewaehlt("hf-vertrag") +
       (m ? "\n\n" + m : "")
     );
   }

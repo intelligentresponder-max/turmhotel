@@ -152,6 +152,30 @@
         height: 20px;
         accent-color: var(--signal);
       }
+      .hf-glossar {
+        margin: 0;
+        display: grid;
+        gap: 16px;
+      }
+      .hf-glossar > div {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px 24px;
+      }
+      .hf-glossar dt {
+        font: 700 1.2rem var(--font-head);
+      }
+      .hf-glossar dd {
+        margin: 6px 0 0;
+        color: var(--ink-soft);
+        max-width: 70ch;
+      }
+      @media (min-width: 900px) {
+        .hf-glossar {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
     </style>
     <script>
       document.documentElement.classList.add("js");
@@ -179,6 +203,7 @@
             <li><a href="#sicherheit">Sicherheit</a></li>
             <li><a href="#test">Kurztest</a></li>
             <li><a href="#melde-dich">Mitmachen</a></li>
+            <li><a href="#glossar">Glossar</a></li>
             <li><a href="./">Zur Startseite</a></li>
           </ul>
         </nav>
@@ -346,8 +371,8 @@
             <p class="eyebrow">Mitmachen</p>
             <h2 id="h-melde">👋 Melde dich bei uns</h2>
             <p class="lead">
-              Zeugnisse brauchst du für die erste Nachricht nicht. Bezahlung, Zeiten und Vertrag
-              besprechen wir persönlich, bevor du anfängst.
+              Zeugnisse brauchst du für die erste Nachricht nicht. Schreib uns im Formular, was du
+              dir vorstellst.
             </p>
             <p>
               Lieber direkt? <a data-cfg-tel href="tel:+4915256044541">01525&nbsp;6044541</a
@@ -378,7 +403,9 @@
               </div>
             </fieldset>
             <fieldset class="field" style="border: 0; padding: 0; min-width: 0">
-              <legend class="label">Wann hast du Zeit? <span class="opt">(optional)</span></legend>
+              <legend class="label">
+                Zeiten: Wann kannst du arbeiten? <span class="opt">(optional)</span>
+              </legend>
               <div class="hf-wahl" id="hf-zeit">
                 <label><input type="checkbox" value="vormittags" />vormittags</label
                 ><label><input type="checkbox" value="nachmittags" />nachmittags</label
@@ -386,6 +413,37 @@
                 ><label><input type="checkbox" value="Wochenende" />Wochenende</label>
               </div>
             </fieldset>
+            <div class="row-2">
+              <div class="field">
+                <label for="hf-stunden">Stunden pro Woche <span class="opt">(optional)</span></label
+                ><input class="input" id="hf-stunden" maxlength="40" placeholder="z. B. 10" />
+              </div>
+              <div class="field">
+                <label for="hf-lohn"
+                  >Bezahlung: dein Wunsch <span class="opt">(optional)</span></label
+                ><input
+                  class="input"
+                  id="hf-lohn"
+                  maxlength="80"
+                  placeholder="z. B. Euro pro Stunde"
+                />
+              </div>
+            </div>
+            <fieldset class="field" style="border: 0; padding: 0; min-width: 0">
+              <legend class="label">
+                Vertrag: Was passt zu dir? <span class="opt">(optional)</span>
+              </legend>
+              <div class="hf-wahl" id="hf-vertrag">
+                <label><input type="checkbox" value="Minijob" />Minijob</label
+                ><label><input type="checkbox" value="Teilzeit" />Teilzeit</label
+                ><label><input type="checkbox" value="Vollzeit" />Vollzeit</label
+                ><label><input type="checkbox" value="selbstständig" />selbstständig</label
+                ><label
+                  ><input type="checkbox" value="weiß ich noch nicht" />weiß ich noch nicht</label
+                >
+              </div>
+            </fieldset>
+            <p class="hint">Ein Begriff ist unklar? <a href="#glossar">Zum Glossar</a></p>
             <div class="field">
               <label for="hf-text2"
                 >Willst du uns noch etwas sagen? <span class="opt">(optional)</span></label
@@ -406,6 +464,39 @@
             </div>
             <p class="hint" id="hf-status" aria-live="polite" style="margin-top: 10px"></p>
           </form>
+        </div>
+      </section>
+      <section id="glossar" aria-labelledby="h-glossar">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Glossar</p>
+            <h2 id="h-glossar">📖 Begriffe einfach erklärt</h2>
+          </div>
+          <dl class="hf-glossar">
+            <div>
+              <dt id="g-bezahlung">💶 Bezahlung</dt>
+              <dd>
+                Das Geld, das du für deine Arbeit bekommst, zum Beispiel pro Stunde oder pro Monat.
+                Brutto ist der Betrag vor Abzügen, netto ist, was bei dir ankommt. Als
+                Selbstständiger kümmerst du dich selbst um Steuern und Versicherungen.
+              </dd>
+            </div>
+            <div>
+              <dt id="g-vertrag">📝 Vertrag</dt>
+              <dd>
+                Die Vereinbarung zwischen dir und uns. Darin stehen zum Beispiel deine Aufgaben, die
+                Bezahlung, die Zeiten und wie man kündigt. Bist du angestellt, steht auch dein
+                Urlaub drin.
+              </dd>
+            </div>
+            <div>
+              <dt id="g-zeiten">🕒 Zeiten</dt>
+              <dd>
+                Die Tage und Stunden, an denen du arbeitest. Dazu gehört auch, ob du am Wochenende
+                arbeitest oder bei Schnee früher anfängst.
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
     </main>
