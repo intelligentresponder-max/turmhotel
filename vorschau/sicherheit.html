@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sicherheits-Stern · Turmhotel digital · Für die Leitung</title>
+<link rel="stylesheet" href="../schriften/schriften.css">
+<style>
+:root{--bg:#0a0d0a;--flaeche:#111b15;--karte:#142720;--text:#f2ece1;--neben:#c3cfc5;--messing:#d4af37;--gruen-hell:#5aae86;--linie:#2a3a31}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Jost',system-ui,sans-serif;font-size:18px;line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem)} h2{font-size:1.6rem;margin:2rem 0 .8rem}
+header{background:var(--flaeche);border-bottom:1px solid var(--linie);padding:48px 0 36px}
+.ober{font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:var(--messing)}
+.stern{width:84px;height:84px;float:right;margin:0 0 12px 16px}
+@keyframes funkeln{0%,100%{opacity:1}50%{opacity:.55}}
+.stern polygon{animation:funkeln 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.stern polygon{animation:none}}
+.lead{color:var(--neben);margin:.8rem 0 0}
+.box{border-left:4px solid var(--gruen-hell);background:var(--karte);padding:16px 20px;margin:20px 0;border-radius:0}
+.etikett{display:block;font-family:'Spline Sans Mono',monospace;font-size:.8rem;letter-spacing:.12em;color:var(--gruen-hell);margin-bottom:6px}
+ul.schloss{list-style:none;margin:0;padding:0}
+ul.schloss li{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:14px 18px;margin:10px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.status{font-family:'Spline Sans Mono',monospace;font-size:.8rem;letter-spacing:.08em;padding:2px 10px;border-radius:999px;align-self:start;white-space:nowrap}
+.ok{background:#1c3a2b;color:#9fe0bd}.geplant{background:#2a2f2c;color:#c9d1cb}
+.titel{font-weight:600}
+.erkl{grid-column:2;color:var(--neben);font-size:1rem}
+footer{padding:32px 0 48px;color:var(--neben);font-size:.9rem}
+a{color:var(--messing)}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.brand{display:flex;align-items:center;gap:.7rem;line-height:1;margin-bottom:18px}
+.brand .tower-icon{width:22px;height:33px;flex-shrink:0}
+.brand b{font-family:'Anton',sans-serif;font-weight:400;font-size:1.2rem;letter-spacing:.03em;text-transform:uppercase;color:var(--text)}
+.brand small{display:block;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--messing);margin-top:.15rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="tower-icon" viewBox="0 0 100 150" fill="none" aria-hidden="true">
+        <path d="M15 38 L27 12 L39 32 L50 8 L61 32 L73 12 L85 38" stroke="#f4f0e8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M24 45 Q50 40 76 45" stroke="#c9a227" stroke-width="9" stroke-linecap="round"/>
+        <path d="M36 55 L26 136" stroke="#f4f0e8" stroke-width="7" stroke-linecap="round"/>
+        <path d="M64 55 L77 136" stroke="#f4f0e8" stroke-width="7" stroke-linecap="round"/>
+        <path d="M18 140 L82 140" stroke="#c9a227" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+      <div><b>Turm Hotel</b><small>Frankfurt am Main</small></div>
+    </div>
+    <svg class="stern" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38" fill="#d4af37"/></svg>
+    <div class="ober">Für die Leitung · Stand 21.12.2026</div>
+    <h1>Sicherheits-Stern</h1>
+    <p class="lead">Welche Schlösser die digitalen Werkzeuge des Hauses schützen, in einfachen Worten.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="box">
+    <span class="etikett">AUF EINEN BLICK</span>
+    Gäste- und Mitarbeiterdaten gehören nicht in den Programmcode. Jede inhaltliche Änderung wird vor der Veröffentlichung dreifach geprüft. Weitere Schutzmaßnahmen sind geplant.
+  </div>
+
+  <h2>Schon geschlossen</h2>
+  <ul class="schloss">
+    <li><span class="status ok">AKTIV</span><span class="titel">Keine Gastnamen im Code</span><span class="erkl">Beispiele nutzen nur Platzhalter wie „Gast A“.</span></li>
+    <li><span class="status ok">AKTIV</span><span class="titel">Keine Mitarbeiternamen im Code</span><span class="erkl">Im Code stehen nur Rollen, keine Namen.</span></li>
+    <li><span class="status ok">AKTIV</span><span class="titel">Geheimnis-Wächter bei GitHub</span><span class="erkl">Bekannte Arten von Schlüsseln und Zugangsdaten werden beim Hochladen automatisch erkannt und abgewiesen.</span></li>
+    <li><span class="status ok">AKTIV</span><span class="titel">Geschützte Hauptfassung</span><span class="erkl">Die veröffentlichte Fassung ist gegen Überschreiben und Löschen geschützt. Jede Änderung läuft über einen prüfbaren Vorschlag.</span></li>
+    <li><span class="status ok">AKTIV</span><span class="titel">Dreifache Prüfung vor jeder inhaltlichen Änderung</span><span class="erkl">Datenschutz, Erscheinungsbild und inhaltliche Kontrolle, schriftlich bestätigt.</span></li>
+    <li><span class="status ok">AKTIV</span><span class="titel">Sperren für den KI-Assistenten</span><span class="erkl">Der Assistent kann geschützte Zugangsdateien nicht lesen, nichts mit Gewalt überschreiben und nicht direkt in die Hauptfassung schreiben. Veröffentlicht wird erst nach Freigabe durch André. Die Live-Datenbank fragt er nach seinen Arbeitsregeln nicht ab.</span></li>
+    <li><span class="status ok">AKTIV</span><span class="titel">Schriften aus dem eigenen Haus, keine Werbedienste</span><span class="erkl">Keine Verbindung zu fremden Schrift- oder Werbediensten beim Aufruf der Seiten.</span></li>
+  </ul>
+
+  <h2>Geplant</h2>
+  <ul class="schloss">
+    <li><span class="status geplant">GEPLANT</span><span class="titel">Weitere Schutzmaßnahmen</span><span class="erkl">Die nächsten Schritte stimmt André mit der Leitung ab.</span></li>
+  </ul>
+</main>
+
+<footer class="wrap">
+  Sicherheits-Stern · Turmhotel digital · Digitale Werkzeuge: ASG André Schwarz Global<br>
+  <a href="./">Zurück zu Turmhotel digital</a>
+</footer>
+</body>
+</html>

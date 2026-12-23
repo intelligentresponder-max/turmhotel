@@ -35,6 +35,35 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Turmhotel digital startklar für den 1.1.2027 — 23.12.2026
+- `vorschau/`: „Vorschau“ aus Titel, Kopf und Fuß entfernt, ebenso „Team-Login folgt“.
+  Der Beispiel-Vorteilscode ist ausgeblendet (`hidden`), bis es einen echten gibt.
+- Adresse und QR-Code bleiben gleich, die Seite bleibt `noindex` (Team-Links).
+
+### Vorschau wechselt die Saison von selbst + Anbieterkennzeichnung — 23.12.2026
+- `vorschau/index.html`: Begrüßung, Titel und Lounge-Tafel richten sich nach dem
+  Datum: bis 26.12. Weihnachten, 27.–31.12. guter Rutsch, 1.–6.1. frohes neues Jahr,
+  sonst neutral („Willkommen“). Baum und Schnee nur bis 6.1., Nikolausmütze nur
+  zu Weihnachten. Prüfen mit `?datum=2027-01-01`. Der Gruß `#fuer=…` geht weiter vor.
+- `index.html`: veralteter Gesetzesverweis im Impressum durch „Anbieterkennzeichnung“
+  ersetzt (DE, EN, FR, ES, ZH), ohne Paragrafen und damit unabhängig von Gesetzesänderungen.
+
+### Vorschau Weihnachtsedition + QR-Weiche `q/gm/` — 21.12.2026
+- **Neu**: `vorschau/` zeigt die Weihnachtsedition auf einer Seite (Portal nach
+  Zielgruppen, Sofort-Antwort Frühstück aus `content/gaeste-info.json`,
+  QR-Weiche, E-Rechnung-Kachel, Teilen/Kopieren). `noindex`, nicht in der Sitemap.
+  Persönlicher Gruß nur über den Link-Anker `#fuer=…`, nichts davon im Repo.
+- **Neu**: Kurzadresse `q/gm/fruehstueck/` leitet auf `vorschau/#fruehstueck`
+  (übernimmt `?lang=`), QR-Code als lokales SVG `vorschau/qr-fruehstueck.svg`.
+  Später auf das echte Kapitel der Gästemappe umstellen; der QR-Code bleibt gültig.
+- **Neu**: `vorschau/sicherheit.html` „Sicherheits-Stern“ für die Leitung:
+  Stand der Schutzmaßnahmen in einfachen Worten (aktiv / geplant),
+  `noindex`, verlinkt aus der Karte „Leitung“.
+- **Neu**: Block „Für das Front Office“ mit Links auf die Editoren
+  (Gäste-Info in 5 Sprachen, Spontanangebote, Schwarzes Brett) und die
+  Vorführung, dazu eine Upselling-Demo (Beispiel-Code, nicht aktiv).
+  NEU-Karte zeigt die Freigabe als Vertretung aus Paket 2.
+
 ### Paket 2b: Hinweis „Neu: Dein Freigabe-Recht“ — 21.12.2026
 - Kasten im Housekeeping Manager: bei bekannter Person („Meine Zimmer“) nur mit Rolle Freigabe oben, sonst im Tab Personal für alle.
 - Link „Kurzanleitung“ auf `housekeeping-anleitung.html#team-anlegen`; „Verstanden“ blendet ihn auf dem Gerät dauerhaft aus (`hk_freigabe_info_ok`).
