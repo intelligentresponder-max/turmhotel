@@ -35,6 +35,15 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Wegweiser ab Hoteleingang, 36 Sprachen, alle Ziele im Haus — 23.12.2026
+- `wegweiser.html`: beginnt jetzt vor dem Hotel (Haupt- und Nachteingang), Weg ins Hinterhaus nach Andrés
+  Angaben neu (Spiegel, 5 Stufen, Gang, 7 Stufen, rechts), dazu Frühstück, Lounge, Bar, Automat, PCs,
+  Tagungsräume, Parkplatz. 20 neue Sprachen, damit alle 34 des Gästehandbuchs plus Portugiesisch und Ukrainisch.
+- „Aufzugtaste 1–5“ statt „1.–5. Etage“ (Etagen zählen je nach Land anders). Link mit `?lang=xx` öffnet direkt
+  eine Sprache, unbekannte Browsersprachen bekommen Englisch.
+- `content/gaeste-info.json`: Automat nur 6:45–22:00 Uhr nutzbar (5 Sprachen).
+- Offen: Übersetzungen von Muttersprachlern gegenlesen lassen, Lage Raum Barcelona bestätigen.
+
 ### Rezeption bis 22:00 Uhr — 23.12.2026
 - Rezeptionszeit auf Andrés Angabe von 22:30 auf 22:00 Uhr geändert: Gästeportal (`content/gaeste-info.json`,
   5 Sprachen, `index.html`), `llms.txt` und Bildschirmfoto. Anreise nach 22:00 Uhr läuft über die Nachteingangstür.

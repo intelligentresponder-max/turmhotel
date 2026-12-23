@@ -57,11 +57,11 @@
         "zh": "是否有零食或饮料自动售货机？"
       },
       "a": {
-        "de": "Ja, ein Getränke- und Snackautomat steht Ihnen im Haus rund um die Uhr zur Verfügung.",
-        "en": "Yes, a drinks and snack vending machine is available in the hotel around the clock.",
-        "fr": "Oui, un distributeur de boissons et de snacks est à votre disposition dans l'hôtel 24 heures sur 24.",
-        "es": "Sí, dispone de una máquina expendedora de bebidas y snacks en el hotel las 24 horas.",
-        "zh": "有的，酒店内设有饮料及零食自动售货机，全天候可用。"
+        "de": "Ja, ein Getränke- und Snackautomat steht in der Lobby nahe der Rezeption. Sie können ihn täglich von 6:45 bis 22:00 Uhr nutzen.",
+        "en": "Yes, there is a drinks and snack vending machine in the lobby near reception. You can use it daily from 6:45 am to 10:00 pm.",
+        "fr": "Oui, un distributeur de boissons et de snacks se trouve dans le hall, près de la réception. Il est accessible tous les jours de 6h45 à 22h00.",
+        "es": "Sí, hay una máquina de bebidas y aperitivos en el vestíbulo, cerca de la recepción. Puede utilizarla todos los días de 6:45 a 22:00 h.",
+        "zh": "有的，大堂靠近前台处设有饮料及零食自动售货机，每日6:45至22:00可用。"
       }
     },
     {
@@ -89,11 +89,11 @@
         "zh": "如何找到我的房间？"
       },
       "a": {
-        "de": "Unser Wegweiser führt Sie in 15 Sprachen zum Zimmer. <a href=\"wegweiser.html\">Wegweiser öffnen →</a>",
-        "en": "Our room guide leads you to your room in 15 languages. <a href=\"wegweiser.html\">Open the room guide →</a>",
-        "fr": "Notre guide vous conduit à votre chambre en 15 langues. <a href=\"wegweiser.html\">Ouvrir le guide →</a>",
-        "es": "Nuestra guía le lleva a su habitación en 15 idiomas. <a href=\"wegweiser.html\">Abrir la guía →</a>",
-        "zh": "我们的客房指南提供15种语言，带您前往房间。<a href=\"wegweiser.html\">打开指南 →</a>"
+        "de": "Unser Wegweiser führt Sie in 36 Sprachen zum Zimmer. <a href=\"wegweiser.html\">Wegweiser öffnen →</a>",
+        "en": "Our room guide leads you to your room in 36 languages. <a href=\"wegweiser.html\">Open the room guide →</a>",
+        "fr": "Notre guide vous conduit à votre chambre en 36 langues. <a href=\"wegweiser.html\">Ouvrir le guide →</a>",
+        "es": "Nuestra guía le lleva a su habitación en 36 idiomas. <a href=\"wegweiser.html\">Abrir la guía →</a>",
+        "zh": "我们的客房指南提供36种语言，带您前往房间。<a href=\"wegweiser.html\">打开指南 →</a>"
       }
     },
     {
@@ -651,11 +651,11 @@
       "zh": "如果房卡未被识别，请直接致电我们——我们全天候为您服务：+49 (0)69 15 40 50。"
     },
     "nacht.wegweiserLink": {
-      "de": "→ Wegweiser zum Zimmer (in 15 Sprachen)",
-      "en": "→ Room guide (in 15 languages)",
-      "fr": "→ Guide vers votre chambre (en 15 langues)",
-      "es": "→ Guía a su habitación (en 15 idiomas)",
-      "zh": "→ 客房指南（15种语言）"
+      "de": "→ Wegweiser zum Zimmer (in 36 Sprachen)",
+      "en": "→ Room guide (in 36 languages)",
+      "fr": "→ Guide vers votre chambre (en 36 langues)",
+      "es": "→ Guía a su habitación (en 36 idiomas)",
+      "zh": "→ 客房指南（36种语言）"
     },
     "fs.eyebrow": {
       "de": "Für morgen früh",
