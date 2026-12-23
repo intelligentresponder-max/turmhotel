@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Kurzanleitung Housekeeping App in 5 Sprachen · Turm Hotel Frankfurt</title>
+    <!-- Quelle für Gebrauchsanweisung-Housekeeping-App.pdf. Nach Änderungen: node scripts/pdfs-bauen.js -->
+    <link href="../../schriften/schriften.css" rel="stylesheet" />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Manrope", sans-serif;
+        color: #14251c;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .blatt {
+        width: 210mm;
+        height: 297mm;
+        display: flex;
+        flex-direction: column;
+        break-after: page;
+        overflow: hidden;
+      }
+      .blatt:last-child {
+        break-after: auto;
+      }
+      header {
+        background: #124a31;
+        color: #fff;
+        border-bottom: 1.2mm solid #c3941d;
+        padding: 9mm 16mm 7mm;
+      }
+      header .marke {
+        color: #d4b468;
+        font-weight: 700;
+        font-size: 11pt;
+      }
+      h1 {
+        font:
+          400 38pt/1.15 "Bebas Neue",
+          "Manrope",
+          sans-serif;
+        letter-spacing: 0.02em;
+      }
+      header .fuer {
+        font-size: 12pt;
+        line-height: 1.45;
+        margin-top: 1.5mm;
+      }
+      ol {
+        list-style: none;
+        counter-reset: n;
+        padding: 9mm 16mm;
+        display: grid;
+        gap: 6mm;
+      }
+      li {
+        counter-increment: n;
+        display: grid;
+        grid-template-columns: 11mm 1fr;
+        gap: 5mm;
+        align-items: start;
+        font-size: 13pt;
+        line-height: 1.5;
+      }
+      li::before {
+        content: counter(n);
+        width: 11mm;
+        height: 11mm;
+        border-radius: 50%;
+        background: #c3941d;
+        color: #000;
+        font-weight: 800;
+        font-size: 14pt;
+        display: grid;
+        place-items: center;
+      }
+      li > span {
+        padding-top: 1.6mm;
+      }
+      footer {
+        margin: auto 16mm 9mm;
+        border-top: 0.4mm solid #c3941d;
+        padding-top: 3mm;
+        display: flex;
+        justify-content: space-between;
+        font-size: 10.5pt;
+        color: #3c4d44;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="blatt" lang="de">
+        <header>
+          <p class="marke">Turm Hotel Frankfurt · Housekeeping App</p>
+          <h1>Kurzanleitung</h1>
+          <p class="fuer">Für das Zimmermädchen-Team — Zimmer sehen, reinigen, fertig melden.</p>
+        </header>
+        <ol>
+          <li>
+            <span
+              >App öffnen — Link antippen (<b><a href="https://bit.ly/turm7">bit.ly/turm7</a></b
+              >) oder Symbol auf dem Startbildschirm.</span
+            >
+          </li>
+          <li>
+            <span>Reiter <b>„Meine Zimmer“</b> antippen.</span>
+          </li>
+          <li>
+            <span
+              >Beim ersten Mal: eigenen Namen antippen — das Gerät merkt sich das für alle weiteren
+              Male.</span
+            >
+          </li>
+          <li>
+            <span
+              >Die eigenen Zimmer erscheinen, getrennt nach <b>„Abreisen“</b> (Vollreinigung, neuer
+              Gast kommt) und <b>„Bleiber“</b> (nur auffrischen).</span
+            >
+          </li>
+          <li>
+            <span
+              >Nach dem Reinigen: Zimmer antippen, alle Punkte der Checkliste abhaken (Bett, Bad,
+              Handtücher, Staub, Tür), dann <b>„Fertig melden“</b>.</span
+            >
+          </li>
+          <li>
+            <span
+              >Kaputte Technik (Lampe, Fernbedienung, Klima …)? Beim Fertigmelden
+              <b>„Problem melden“</b> statt „Alles OK“ wählen und kurz beschreiben.</span
+            >
+          </li>
+          <li>
+            <span>Oben zeigt der Zähler „x von y fertig“ den Fortschritt des ganzen Teams.</span>
+          </li>
+          <li>
+            <span>Falscher Name ausgewählt? Auf <b>„wechseln“</b> tippen.</span>
+          </li>
+        </ol>
+        <footer>
+          <span>Turm Hotel Frankfurt · Eschersheimer Landstraße 20</span
+          ><b><a href="https://bit.ly/turm7">bit.ly/turm7</a></b>
+        </footer>
+      </section>
+      <section class="blatt" lang="en">
+        <header>
+          <p class="marke">Turm Hotel Frankfurt · Housekeeping App</p>
+          <h1>Quick Guide</h1>
+          <p class="fuer">
+            For the housekeeping team — see your rooms, clean, mark them done. The app itself is in
+            German; German button and tab names are kept below so you can match them on screen.
+          </p>
+        </header>
+        <ol>
+          <li>
+            <span
+              >Open the app — tap the link (<b><a href="https://bit.ly/turm7">bit.ly/turm7</a></b
+              >) or the icon on your home screen.</span
+            >
+          </li>
+          <li>
+            <span>Tap the <b>„Meine Zimmer“</b> tab (“My Rooms”).</span>
+          </li>
+          <li><span>First time: tap your name — the device remembers it for next time.</span></li>
+          <li>
+            <span
+              >Your rooms appear, split into <b>„Abreisen“</b> (departures — full clean, new guest
+              arriving) and <b>„Bleiber“</b> (stayovers — just refresh).</span
+            >
+          </li>
+          <li>
+            <span
+              >After cleaning: tap the room, check off every item (bed, bathroom, towels, dusting,
+              door), then tap <b>„Fertig melden“</b> (mark as done).</span
+            >
+          </li>
+          <li>
+            <span
+              >Broken equipment (light, remote, AC …)? When marking done, choose
+              <b>„Problem melden“</b> (report problem) instead of „Alles OK“, and add a short
+              description.</span
+            >
+          </li>
+          <li>
+            <span
+              >The counter at the top shows „x von y fertig“ (x of y done) — the whole team’s
+              progress.</span
+            >
+          </li>
+          <li>
+            <span>Wrong name selected? Tap <b>„wechseln“</b> (switch).</span>
+          </li>
+        </ol>
+        <footer>
+          <span>Turm Hotel Frankfurt · Eschersheimer Landstraße 20</span
+          ><b><a href="https://bit.ly/turm7">bit.ly/turm7</a></b>
+        </footer>
+      </section>
+      <section class="blatt" lang="hr">
+        <header>
+          <p class="marke">Turm Hotel Frankfurt · Housekeeping aplikacija</p>
+          <h1>Kratke upute</h1>
+          <p class="fuer">
+            Za sobarice — pregled soba, čišćenje, prijava gotovog. Aplikacija je na njemačkom;
+            njemački nazivi tipki ostaju navedeni radi lakšeg snalaženja.
+          </p>
+        </header>
+        <ol>
+          <li>
+            <span
+              >Otvorite aplikaciju — dodirnite poveznicu (<b
+                ><a href="https://bit.ly/turm7">bit.ly/turm7</a></b
+              >) ili ikonu na početnom zaslonu.</span
+            >
+          </li>
+          <li>
+            <span>Dodirnite karticu <b>„Meine Zimmer“</b> („Moje sobe“).</span>
+          </li>
+          <li><span>Prvi put: dodirnite svoje ime — uređaj ga pamti za sljedeći put.</span></li>
+          <li>
+            <span
+              >Pojavljuju se vaše sobe, podijeljene na <b>„Abreisen“</b> (Odlasci — temeljito
+              čišćenje, dolazi novi gost) i <b>„Bleiber“</b> (Ostaju — samo osvježavanje).</span
+            >
+          </li>
+          <li>
+            <span
+              >Nakon čišćenja: dodirnite sobu, označite sve stavke (krevet, kupaonica, ručnici,
+              prašina, vrata), zatim dodirnite <b>„Fertig melden“</b> (Označi gotovo).</span
+            >
+          </li>
+          <li>
+            <span
+              >Pokvarena tehnika (svjetlo, daljinski, klima …)? Kod prijave gotovog odaberite
+              <b>„Problem melden“</b> (Prijavi problem) umjesto „Alles OK“, i kratko opišite.</span
+            >
+          </li>
+          <li>
+            <span
+              >Brojač na vrhu prikazuje „x von y fertig“ (x od y gotovo) — napredak cijelog
+              tima.</span
+            >
+          </li>
+          <li>
+            <span>Pogrešno ime? Dodirnite <b>„wechseln“</b> (promijeni).</span>
+          </li>
+        </ol>
+        <footer>
+          <span>Turm Hotel Frankfurt · Eschersheimer Landstraße 20</span
+          ><b><a href="https://bit.ly/turm7">bit.ly/turm7</a></b>
+        </footer>
+      </section>
+      <section class="blatt" lang="hu">
+        <header>
+          <p class="marke">Turm Hotel Frankfurt · Housekeeping alkalmazás</p>
+          <h1>Rövid útmutató</h1>
+          <p class="fuer">
+            A szobalány csapatnak — szobák megtekintése, takarítás, kész jelentése. Az alkalmazás
+            németül van; a német gombneveket megtartottuk, hogy könnyű legyen megtalálni.
+          </p>
+        </header>
+        <ol>
+          <li>
+            <span
+              >Nyissa meg az alkalmazást — érintse meg a linket (<b
+                ><a href="https://bit.ly/turm7">bit.ly/turm7</a></b
+              >) vagy a kezdőképernyő ikonját.</span
+            >
+          </li>
+          <li>
+            <span>Érintse meg a <b>„Meine Zimmer“</b> fület („Saját szobáim”).</span>
+          </li>
+          <li>
+            <span>Első alkalommal: érintse meg a nevét — a készülék legközelebb is megjegyzi.</span>
+          </li>
+          <li>
+            <span
+              >Megjelennek a szobái, két csoportban: <b>„Abreisen“</b> (Távozók — teljes takarítás,
+              új vendég érkezik) és <b>„Bleiber“</b> (Maradók — csak felfrissítés).</span
+            >
+          </li>
+          <li>
+            <span
+              >Takarítás után: érintse meg a szobát, pipálja ki az összes pontot (ágy, fürdőszoba,
+              törölköző, porszívózás, ajtó), majd érintse meg a <b>„Fertig melden“</b> gombot (Kész
+              jelentése).</span
+            >
+          </li>
+          <li>
+            <span
+              >Hibás eszköz (lámpa, távirányító, klíma …)? Készre jelentésnél válassza a
+              <b>„Problem melden“</b> lehetőséget (Probléma jelentése) az „Alles OK“ helyett, és
+              írjon rövid leírást.</span
+            >
+          </li>
+          <li>
+            <span
+              >A fenti számláló mutatja: „x von y fertig“ (x a y-ból kész) — az egész csapat
+              haladása.</span
+            >
+          </li>
+          <li>
+            <span>Rossz nevet választott? Érintse meg a <b>„wechseln“</b> gombot (váltás).</span>
+          </li>
+        </ol>
+        <footer>
+          <span>Turm Hotel Frankfurt · Eschersheimer Landstraße 20</span
+          ><b><a href="https://bit.ly/turm7">bit.ly/turm7</a></b>
+        </footer>
+      </section>
+      <section class="blatt" lang="af">
+        <header>
+          <p class="marke">Turm Hotel Frankfurt · Huishouding-app</p>
+          <h1>Vinnige gids</h1>
+          <p class="fuer">
+            Vir die huishoudingspan — kyk na jou kamers, maak skoon, meld klaar. Die app self is in
+            Duits; die Duitse knoppie-name bly hieronder sodat jy dit op die skerm kan uitken.
+          </p>
+        </header>
+        <ol>
+          <li>
+            <span
+              >Maak die app oop — tik op die skakel (<b
+                ><a href="https://bit.ly/turm7">bit.ly/turm7</a></b
+              >) of die ikoon op jou tuisskerm.</span
+            >
+          </li>
+          <li>
+            <span>Tik op die <b>„Meine Zimmer“</b>-oortjie („My Kamers“).</span>
+          </li>
+          <li>
+            <span>Eerste keer: tik op jou naam — die toestel onthou dit vir volgende keer.</span>
+          </li>
+          <li>
+            <span
+              >Jou kamers verskyn, verdeel in <b>„Abreisen“</b> (Vertrekke — volledige skoonmaak,
+              nuwe gas kom aan) en <b>„Bleiber“</b> (Bly-oor — net verfris).</span
+            >
+          </li>
+          <li>
+            <span
+              >Na skoonmaak: tik op die kamer, merk elke item af (bed, badkamer, handdoeke, stof,
+              deur), tik dan op <b>„Fertig melden“</b> (Merk as klaar).</span
+            >
+          </li>
+          <li>
+            <span
+              >Stukkende toerusting (lig, afstandbeheer, lugversorging …)? Kies by klaarmelding
+              <b>„Problem melden“</b> (Rapporteer probleem) in plaas van „Alles OK“, en gee ’n kort
+              beskrywing.</span
+            >
+          </li>
+          <li>
+            <span
+              >Die teller bo-aan wys „x von y fertig“ (x van y klaar) — die hele span se
+              vordering.</span
+            >
+          </li>
+          <li>
+            <span>Verkeerde naam gekies? Tik op <b>„wechseln“</b> (verwissel).</span>
+          </li>
+        </ol>
+        <footer>
+          <span>Turm Hotel Frankfurt · Eschersheimer Landstraße 20</span
+          ><b><a href="https://bit.ly/turm7">bit.ly/turm7</a></b>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
