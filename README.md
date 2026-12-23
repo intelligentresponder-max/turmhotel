@@ -35,6 +35,9 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Vier neue Fotos in der Lounge-Galerie — 23.12.2026
+- Sitzecke, Hotelbar, Tische, Blumen und Kunst: Bildunterschriften in fünf Sprachen, Alt-Texte, Dateien unter `img/hotel/`.
+
 ### Tür 3 und Tagungsraum Barcelona genauer — 23.12.2026
 - Tür 3 (Frühstücksraum) nur von 6:40 bis 11:00 Uhr offen: Gästeportal (5 Sprachen) und Wegweiser (36 Sprachen).
 - Tagungsraum Barcelona: Hinterhaus, Erdgeschoss; vom Parkplatz über 3 Stufen oder vorne durch den Gang mit den Kinosesseln.

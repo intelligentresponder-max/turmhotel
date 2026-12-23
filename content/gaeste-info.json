@@ -937,6 +937,34 @@
       "es": "Salón",
       "zh": "休闲区"
     },
+    "gallery.sitzecke": {
+      "de": "Lounge: Sitzecke",
+      "en": "Lounge: seating area",
+      "fr": "Lounge : coin salon",
+      "es": "Lounge: zona de estar",
+      "zh": "休息厅：休息区"
+    },
+    "gallery.bar": {
+      "de": "Hotelbar",
+      "en": "Hotel bar",
+      "fr": "Bar de l'hôtel",
+      "es": "Bar del hotel",
+      "zh": "酒店酒吧"
+    },
+    "gallery.tische": {
+      "de": "Lounge: Tische",
+      "en": "Lounge: tables",
+      "fr": "Lounge : tables",
+      "es": "Lounge: mesas",
+      "zh": "休息厅：餐桌"
+    },
+    "gallery.blumen": {
+      "de": "Lounge: Blumen und Kunst",
+      "en": "Lounge: flowers and art",
+      "fr": "Lounge : fleurs et art",
+      "es": "Lounge: flores y arte",
+      "zh": "休息厅：鲜花与艺术"
+    },
     "gallery.zimmer": {
       "de": "Zimmer",
       "en": "Room",
