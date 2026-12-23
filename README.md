@@ -38,6 +38,7 @@ Damit der Betrieb nicht an einer Person hängt:
 ### Tür 3 und Tagungsraum Barcelona genauer — 23.12.2026
 - Tür 3 (Frühstücksraum) nur von 6:40 bis 11:00 Uhr offen: Gästeportal (5 Sprachen) und Wegweiser (36 Sprachen).
 - Tagungsraum Barcelona: Hinterhaus, Erdgeschoss; vom Parkplatz über 3 Stufen oder vorne durch den Gang mit den Kinosesseln.
+- Frühstück Sa–So 7:00–11:00 Uhr gilt auch an hessischen Feiertagen (Gästeportal in 5 Sprachen, `llms.txt`).
 
 ### Wegweiser: Vorderhaus und Wege hinter Tür 1 — 23.12.2026
 - Neuer Hinweis in 36 Sprachen: Haupt- und Nachteingang führen ins Vorderhaus, Treppe oder kleiner Aufzug zum Tagungsraum Mailand.

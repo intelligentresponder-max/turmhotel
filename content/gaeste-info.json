@@ -41,11 +41,11 @@
         "zh": "早餐时间？"
       },
       "a": {
-        "de": "Mo–Fr 6:30–10:00 Uhr, Sa–So 7:00–11:00 Uhr. 18,– € pro Person, Kinder bis 8 Jahre zum halben Preis. Eierspeisen bereiten wir gerne nach Wunsch zu. Neben dem Buffet bieten wir auch vegetarische und laktosefreie Optionen an, auf Anfrage gerne auch glutenfrei. <a href=\"#fruehstueck-buchen\">Frühstück für morgen anmelden →</a>",
-        "en": "Mon–Fri 6:30–10:00 am, Sat–Sun 7:00–11:00 am. €18 per person, children up to 8 years pay half price. We're happy to prepare egg dishes to order. Alongside the buffet we also offer vegetarian and lactose-free options, and gluten-free on request. <a href=\"#fruehstueck-buchen\">Register breakfast for tomorrow →</a>",
-        "fr": "Lun–Ven 6h30–10h00, Sam–Dim 7h00–11h00. 18,00 € par personne, les enfants jusqu'à 8 ans paient demi-tarif. Nous préparons volontiers des plats à base d'œufs sur demande. En plus du buffet, nous proposons également des options végétariennes et sans lactose, et sans gluten sur demande. <a href=\"#fruehstueck-buchen\">Réserver le petit-déjeuner pour demain →</a>",
-        "es": "Lun–Vie 6:30–10:00 h, Sáb–Dom 7:00–11:00 h. 18,00 € por persona, los niños hasta 8 años pagan mitad de precio. Preparamos con gusto platos de huevo a petición. Además del bufé, ofrecemos también opciones vegetarianas y sin lactosa, y sin gluten bajo petición. <a href=\"#fruehstueck-buchen\">Reservar el desayuno para mañana →</a>",
-        "zh": "周一至周五6:30–10:00，周六至周日7:00–11:00。每人18欧元，8岁以下儿童半价。我们也乐意按您的要求现做鸡蛋料理。除自助餐外，我们还提供素食和无乳糖选项，无麸质选项需提前申请。<a href=\"#fruehstueck-buchen\">预订明天的早餐 →</a>"
+        "de": "Mo–Fr 6:30–10:00 Uhr, Sa–So und an hessischen Feiertagen 7:00–11:00 Uhr. 18,– € pro Person, Kinder bis 8 Jahre zum halben Preis. Eierspeisen bereiten wir gerne nach Wunsch zu. Neben dem Buffet bieten wir auch vegetarische und laktosefreie Optionen an, auf Anfrage gerne auch glutenfrei. <a href=\"#fruehstueck-buchen\">Frühstück für morgen anmelden →</a>",
+        "en": "Mon–Fri 6:30–10:00 am, Sat–Sun and public holidays in Hesse 7:00–11:00 am. €18 per person, children up to 8 years pay half price. We're happy to prepare egg dishes to order. Alongside the buffet we also offer vegetarian and lactose-free options, and gluten-free on request. <a href=\"#fruehstueck-buchen\">Register breakfast for tomorrow →</a>",
+        "fr": "Lun–Ven 6h30–10h00, Sam–Dim et jours fériés en Hesse 7h00–11h00. 18,00 € par personne, les enfants jusqu'à 8 ans paient demi-tarif. Nous préparons volontiers des plats à base d'œufs sur demande. En plus du buffet, nous proposons également des options végétariennes et sans lactose, et sans gluten sur demande. <a href=\"#fruehstueck-buchen\">Réserver le petit-déjeuner pour demain →</a>",
+        "es": "Lun–Vie 6:30–10:00 h, Sáb–Dom y festivos de Hesse 7:00–11:00 h. 18,00 € por persona, los niños hasta 8 años pagan mitad de precio. Preparamos con gusto platos de huevo a petición. Además del bufé, ofrecemos también opciones vegetarianas y sin lactosa, y sin gluten bajo petición. <a href=\"#fruehstueck-buchen\">Reservar el desayuno para mañana →</a>",
+        "zh": "周一至周五6:30–10:00，周六至周日及黑森州公众假期7:00–11:00。每人18欧元，8岁以下儿童半价。我们也乐意按您的要求现做鸡蛋料理。除自助餐外，我们还提供素食和无乳糖选项，无麸质选项需提前申请。<a href=\"#fruehstueck-buchen\">预订明天的早餐 →</a>"
       }
     },
     {
@@ -553,11 +553,11 @@
       "zh": "6:30 – 10:00"
     },
     "card.breakfast.weekend": {
-      "de": "Sa – So",
-      "en": "Sat – Sun",
-      "fr": "Sam – Dim",
-      "es": "Sáb – Dom",
-      "zh": "周六至周日"
+      "de": "Sa – So, hess. Feiertage",
+      "en": "Sat – Sun, public holidays in Hesse",
+      "fr": "Sam – Dim, jours fériés en Hesse",
+      "es": "Sáb – Dom, festivos de Hesse",
+      "zh": "周六至周日及黑森州公众假期"
     },
     "card.breakfast.weekendHours": {
       "de": "7.00 – 11.00 Uhr",
