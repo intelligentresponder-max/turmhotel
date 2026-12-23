@@ -35,6 +35,32 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Wegweiser: Vorderhaus und Wege hinter Tür 1 — 23.12.2026
+- Neuer Hinweis in 36 Sprachen: Haupt- und Nachteingang führen ins Vorderhaus, Treppe oder kleiner Aufzug zum Tagungsraum Mailand.
+- Tür 1 ergänzt: von dort geht es zum Frühstücksraum, in die Lobby und zu den Zimmern 102–510.
+- Beide Wege beginnen am Schlüsselsafe im Vorderhaus: Treppe und Aufzug direkt daneben (11–55), ins Hinterhaus durch die Glastür
+  und **links** (vorher falsch „rechts“), Gang ca. 50 m. Zimmertafel hinten um 201, 301, 401 und 501 ergänzt.
+- Zeichnungen nach Hausangaben: Treppenhaus (oben Zimmer, unten WCs), Schlüsselsafe, Aufzug, Glastür, Nachteingang; Gang nach der Treppe
+  links; Kinosessel auf der rechten Seite des Gangs.
+- Überall „Vorderhaus“ und „Hinterhaus“ statt Haupt-/Nebengebäude, Nachteingang mit Hinweis „von innen immer offen (Notausgang)“,
+  Aufzug-Hinweis neu, Gästeportal (Late Check-in, 5 Sprachen) an den Weg angeglichen.
+- Willkommensgruß und „Die ganze Welt unter einem Dach“ in 36 Sprachen, Sternenhimmel mit Weltkugel und Grüßen in der Empfangsszene,
+  goldene Sterne in den Schrittbildern (ruhig bei „weniger Bewegung“). Auch Übersicht, Sprachwahl, Telefonzeile und Fußlinks wechseln mit.
+- Frühstücksraum von der Rezeption aus links (vorher „rechts“). Tagungsraum Barcelona: unterhalb der Lobby, zwischen Vorder- und Hinterhaus,
+  nicht barrierefrei. Tagungsraum Mailand: Vorderhaus, 1. Etage.
+- Parkplatz: Zugang ins Hinterhaus mit Zimmerkarte über die Tür neben Barcelona (3 Stufen), nicht über die Bartür.
+- Lounge: an der Rezeption vorbei, links hinter der Skulptur „Hammering Man“ (vorher „rechts von der Rezeption“).
+- Neu: `scripts/wegweiser-pruefung.py` prüft alle Sprachen auf fehlende Texte, abweichende Zahlen und stehen gebliebenes Deutsch.
+
+### Wegweiser ab Hoteleingang, 36 Sprachen, alle Ziele im Haus — 23.12.2026
+- `wegweiser.html`: beginnt jetzt vor dem Hotel (Haupt- und Nachteingang), Weg ins Hinterhaus nach Andrés
+  Angaben neu (Spiegel, 5 Stufen, Gang, 7 Stufen, rechts), dazu Frühstück, Lounge, Bar, Automat, PCs,
+  Tagungsräume, Parkplatz. 20 neue Sprachen, damit alle 34 des Gästehandbuchs plus Portugiesisch und Ukrainisch.
+- „Aufzugtaste 1–5“ statt „1.–5. Etage“ (Etagen zählen je nach Land anders). Link mit `?lang=xx` öffnet direkt
+  eine Sprache, unbekannte Browsersprachen bekommen Englisch.
+- `content/gaeste-info.json`: Automat nur 6:45–22:00 Uhr nutzbar (5 Sprachen).
+- Offen: Übersetzungen von Muttersprachlern gegenlesen lassen.
+
 ### Drei Türen vor dem Hotel — 23.12.2026
 - Gästeportal: neuer Abschnitt „Drei Türen, ein Hotel“ in fünf Sprachen, mit Zeichnung und Foto vom Haupteingang.
 - Tür 1 rechts = Haupteingang (6:45–22:00 Uhr), Tür 2 Mitte = Nachteingang mit Kartenleser, Tür 3 links = Frühstücksraum.

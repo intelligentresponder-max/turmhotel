@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wegweiser zum Zimmer · Turm Hotel Frankfurt</title>
-<meta name="description" content="So finden Sie nach dem Check-in Ihr Zimmer im Turm Hotel Frankfurt – Wegbeschreibung für Haupt- und Nebengebäude in 15 Sprachen.">
+<meta name="description" content="So finden Sie vom Hoteleingang Ihr Zimmer und alles Weitere im Turm Hotel Frankfurt – Wegbeschreibung in 36 Sprachen.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://intelligentresponder-max.github.io/turmhotel/wegweiser.html">
 
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Turm Hotel Frankfurt">
 <meta property="og:title" content="Wegweiser zum Zimmer · Turm Hotel Frankfurt">
-<meta property="og:description" content="Wegbeschreibung zu Ihrem Zimmer in 15 Sprachen.">
+<meta property="og:description" content="Wege zu allen Zimmern, Frühstück, Lounge und mehr in 36 Sprachen.">
 <meta property="og:url" content="https://intelligentresponder-max.github.io/turmhotel/wegweiser.html">
 
 <link href="schriften/schriften.css" rel="stylesheet">
@@ -121,6 +121,11 @@ path.li:not(.ws):not(.go):not(.cr):not(.gl):not(.ro){fill:none}
 .fe{stroke:var(--green);stroke-width:1.8}
 @media(max-width:600px){.bild{flex-basis:104px;width:104px;height:72px;padding:2px}.haus li{padding:.45rem .8rem;gap:.1rem .6rem}.haus li b{min-width:5.2rem}.haus li svg{display:none}}
 
+.ziele{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.ziele li{display:flex;gap:.9rem;align-items:flex-start}
+.ziele li>span:first-child{flex:0 0 52px;height:52px;display:grid;place-items:center;font-size:1.6rem;background:var(--green-soft);border-radius:3px}
+.ziele b{display:block;font-weight:600;color:var(--green-deep)}
+
 /* Marke nach turmhotel-frankfurt.de */
 header{background:#000;border-bottom:1px solid var(--gold)}
 .logo-neu{display:block;width:auto;height:46px}
@@ -140,21 +145,36 @@ footer{background:#000;border-top:1px solid var(--gold);margin-top:2.5rem}
 .foot-inner,.foot-links a{color:#d6d6d6}
 .foot-inner .tower-icon{width:auto;height:30px;vertical-align:-6px}
 @media(max-width:600px){.logo-neu{height:36px}.hero{padding:1.2rem .8rem}}
+.hallo{display:flex;justify-content:center;align-items:center;gap:.7rem;font-size:clamp(1.25rem,4.5vw,1.9rem);font-weight:600;line-height:1.3;margin:.7rem 0 .1rem}
+.hero p.hallo,.hero p.welt{color:#d4b468!important}
+.hero p.welt{font-weight:500;margin-top:.7rem}
+.help-note a,.foot-links a,.back{display:inline-block;padding:.35rem 0}
+.stern{width:22px;height:22px;flex:none}
+.gruss{fill:var(--white);font-family:'Manrope',sans-serif;font-weight:600;text-anchor:middle}
+@media(max-width:600px){.gruss{font-size:38px}.gruss:nth-of-type(6){font-size:30px}.gruss:nth-of-type(5),.gruss:nth-of-type(10){display:none}}
+@media(prefers-reduced-motion:no-preference){
+  .hero .fk{animation:funkeln 2.4s ease-in-out 1}.hero .fk:nth-of-type(2n){animation-delay:.8s}.hero .fk:nth-of-type(3n){animation-delay:1.6s}
+  @keyframes funkeln{50%{opacity:.35}}
+}
+.hinweis{background:var(--green-soft);border-inline-start:4px solid var(--gold);border-radius:3px;padding:.8rem 1.1rem;margin-bottom:1.1rem}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="b-m1" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="ws li" x="8" y="62" width="50" height="36" rx="2"/><rect class="gr" x="4" y="56" width="58" height="8" rx="2"/><path class="go li" d="M42 55 a7 7 0 0 1 14 0 z"/><g transform="translate(12.4,10.0) scale(0.368)"><path fill="var(--gold)" d="M4.1,110.7s-1.6.7-.9,1.2c.3.2,30.1-.1,35.1-.3,2.1,0,31.2-.2,32.3-.2s4-1-20.1-1.6c-1.1,0-12.8-.3-14.3-.3s-10.5,0-16.2.5c-2.4.2-15.9.7-15.9.7"/><path fill="var(--green)" d="M18.3,22.4s4.1-12.5,5.5-13.7c.5-.4,2.5,3.5,5.3,7.7.1.2,4-8.6,9-15.3,0,0,7.2,14.3,7.8,14.8.3.2,6.5-8.4,6.5-8.4,2,5.4,4.3,12.4,4.3,13.2s-3.3-4.5-4.7-10.1c0-.1-2.3,4.7-6.1,8-.1.1-4.9-6.2-8.1-14.5-.1-.3-1.5,4.6-8.5,15-.1.2-4.6-5.9-5.2-6.5,0,0-2.2,4.5-3.8,7.4-.8,1.5-1.9,2.5-1.9,2.5"/><path fill="var(--gold)" d="M17.8,25.5c-.3-.2,6.9-4,11.5-4.9,4.9-1,16.6-1.4,22.7,2,.9.5,4.8,2.9,4.8,3,0,.1-9.6-3.3-13.6-3.7,0,0-6.6-.5-11.8.2-.1,0-6.4.9-11.3,2.8-.8.3-2.5.7-2.5.7"/><path fill="var(--gold)" d="M17.9,33.4c2.8-3.6,11.4-4.9,11.4-4.9,13.3-1.8,19.6,0,26.9,3.2.2,0-2.1.3-2.6.2-11.2-3.3-25.4-1.4-25.4-1.4-4.8.5-7.8,2.2-9,3.2,0,0-1.3-.4-1.3-.4"/><path fill="var(--green)" d="M20.5,35.3h1c0,0-1.3,17-1.3,18.1,0,1.1-1.8,21.4-2.1,24.4-.4,3.7-2.8,23.1-3.3,25.7,0,0-.7-.3-.7-.3,0,0,1.5-19.7,1.9-23.1.4-3.4,2.5-24.1,2.7-27,.2-2.9,1.8-17.9,1.8-17.9"/><path fill="var(--green)" d="M54.2,34.4s3.2,32.7,3.1,34.1c-.2,1.4,3,33.7,2.5,35.2,0,0-.4,0-.4,0,0,0-2.7-17.1-2.9-18.4-.2-1.3-2.6-26.5-2.7-27.3,0-.7-.5-19.2-.3-20.5.2-1.3,0-3.2,0-3.2h.6Z"/></g><rect class="gr" x="72" y="14" width="50" height="84" rx="2"/><rect class="gl li" x="78" y="20" width="38" height="78"/><path class="gz" d="M84 44 L100 24 M84 58 L110 26"/><path class="pf-u" d="M97 106 V72 Q97 62 107 62 H146"/><path class="pf" d="M97 106 V72 Q97 62 107 62 H146"/><path class="pf-u" d="M138 51 L149 62 L138 73"/><path class="pf" d="M138 51 L149 62 L138 73"/></symbol>
-<symbol id="b-m2" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="gr" x="10" y="22" width="54" height="76" rx="3"/><rect class="ws li" x="16" y="30" width="21.0" height="68"/><rect class="ws li" x="37.0" y="30" width="21.0" height="68"/><path class="gr" d="M20 16 l8 -11 l8 11 z M40 5 h16 l-8 11 z"/><path class="li" d="M80 16 V94" stroke-dasharray="3 5"/><path class="cr li" d="M94 98 V86 H108 V74 H122 V62 H136 V50 H152 V98 Z"/><path class="ha" d="M94 62 L140 22 M94 62 V86 M140 22 V50"/></symbol>
+<symbol id="b-stern" viewBox="0 0 24 24"><path class="go fk" d="M12 1 Q12 12 23 12 Q12 12 12 23 Q12 12 1 12 Q12 12 12 1 Z"/></symbol>
+<symbol id="b-m1" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="ws li" x="8" y="62" width="50" height="36" rx="2"/><rect class="gr" x="4" y="56" width="58" height="8" rx="2"/><path class="go li" d="M42 55 a7 7 0 0 1 14 0 z"/><g transform="translate(12.4,10.0) scale(0.368)"><path fill="var(--gold)" d="M4.1,110.7s-1.6.7-.9,1.2c.3.2,30.1-.1,35.1-.3,2.1,0,31.2-.2,32.3-.2s4-1-20.1-1.6c-1.1,0-12.8-.3-14.3-.3s-10.5,0-16.2.5c-2.4.2-15.9.7-15.9.7"/><path fill="var(--green)" d="M18.3,22.4s4.1-12.5,5.5-13.7c.5-.4,2.5,3.5,5.3,7.7.1.2,4-8.6,9-15.3,0,0,7.2,14.3,7.8,14.8.3.2,6.5-8.4,6.5-8.4,2,5.4,4.3,12.4,4.3,13.2s-3.3-4.5-4.7-10.1c0-.1-2.3,4.7-6.1,8-.1.1-4.9-6.2-8.1-14.5-.1-.3-1.5,4.6-8.5,15-.1.2-4.6-5.9-5.2-6.5,0,0-2.2,4.5-3.8,7.4-.8,1.5-1.9,2.5-1.9,2.5"/><path fill="var(--gold)" d="M17.8,25.5c-.3-.2,6.9-4,11.5-4.9,4.9-1,16.6-1.4,22.7,2,.9.5,4.8,2.9,4.8,3,0,.1-9.6-3.3-13.6-3.7,0,0-6.6-.5-11.8.2-.1,0-6.4.9-11.3,2.8-.8.3-2.5.7-2.5.7"/><path fill="var(--gold)" d="M17.9,33.4c2.8-3.6,11.4-4.9,11.4-4.9,13.3-1.8,19.6,0,26.9,3.2.2,0-2.1.3-2.6.2-11.2-3.3-25.4-1.4-25.4-1.4-4.8.5-7.8,2.2-9,3.2,0,0-1.3-.4-1.3-.4"/><path fill="var(--green)" d="M20.5,35.3h1c0,0-1.3,17-1.3,18.1,0,1.1-1.8,21.4-2.1,24.4-.4,3.7-2.8,23.1-3.3,25.7,0,0-.7-.3-.7-.3,0,0,1.5-19.7,1.9-23.1.4-3.4,2.5-24.1,2.7-27,.2-2.9,1.8-17.9,1.8-17.9"/><path fill="var(--green)" d="M54.2,34.4s3.2,32.7,3.1,34.1c-.2,1.4,3,33.7,2.5,35.2,0,0-.4,0-.4,0,0,0-2.7-17.1-2.9-18.4-.2-1.3-2.6-26.5-2.7-27.3,0-.7-.5-19.2-.3-20.5.2-1.3,0-3.2,0-3.2h.6Z"/></g><g transform="translate(28 0)"><rect class="gr" x="72" y="14" width="50" height="84" rx="2"/><rect class="gl li" x="78" y="20" width="38" height="78"/><path class="gz" d="M84 44 L100 24 M84 58 L110 26"/></g><path class="pf-u" d="M125 106 V48 Q125 38 115 38 H72"/><path class="pf" d="M125 106 V48 Q125 38 115 38 H72"/><path class="pf-u" d="M80 27 L69 38 L80 49"/><path class="pf" d="M80 27 L69 38 L80 49"/></symbol>
+<symbol id="b-m2" viewBox="0 0 160 110"><path class="li" d="M2 72 H158"/><path class="cr li" d="M46 72 V63 H37 V54 H28 V45 H19 V36 H4 V72 Z"/><path class="ss li" d="M46 72 H37 V81 H28 V90 H19 V99 H4 V72 Z"/><rect class="gr" x="22" y="86" width="32" height="18" rx="2"/><text x="38" y="100" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="14" fill="var(--white)">WC</text><path class="pf-u" d="M42 44 L22 22"/><path class="pf-u" d="M22 35 V21 H36"/><path class="pf" d="M42 44 L22 22"/><path class="pf" d="M22 35 V21 H36"/><rect class="go li" x="51" y="34" width="16" height="22" rx="2"/><circle class="ws li" cx="59" cy="41" r="3.2"/><path class="li" d="M59 44 V52 M59 49 H62"/><rect class="gr" x="72" y="20" width="28" height="52" rx="2"/><rect class="ws li" x="75" y="25" width="11" height="47"/><rect class="ws li" x="86" y="25" width="11" height="47"/><path class="gr" d="M76 15 l5 -8 l5 8 z M87 7 h10 l-5 8 z"/><rect class="gl li" x="106" y="22" width="22" height="50"/><path class="gz" d="M110 40 L122 28 M110 52 L124 38"/><rect class="gr" x="134" y="20" width="24" height="52" rx="2"/><path class="go" d="M148 28 a7 7 0 1 0 5 11 a6 6 0 0 1 -5 -11 z"/><circle class="go" cx="139" cy="50" r="2.2"/><path class="gr" d="M60 90 h14 l-7 10 z"/></symbol>
 <symbol id="b-m3" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="gr" x="24" y="8" width="112" height="90" rx="3"/><rect class="cr li" x="32" y="16" width="96" height="82"/><path class="gz" d="M40 24 V90 M120 24 V90"/><g transform="translate(65,57) scale(1.05)"><path class="li" d="M8 0 V-12 H20 V0"/><rect class="go li" x="0" y="0" width="28" height="36" rx="4"/><path class="li" d="M9 6 V30 M19 6 V30"/><circle class="ti" cx="6" cy="39" r="2.6"/><circle class="ti" cx="22" cy="39" r="2.6"/></g><path class="ha" d="M38 74 H59 M43 69 L38 74 L43 79 M54 69 L59 74 L54 79 M101 74 H122 M106 69 L101 74 L106 79 M117 69 L122 74 L117 79"/></symbol>
-<symbol id="b-m4" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><path class="gr" d="M34 22 L80 4 L126 22 Z"/><rect class="ws li" x="38" y="22" width="84" height="76"/><rect class="gl li" x="46" y="28" width="12" height="9"/><rect class="gl li" x="64" y="28" width="12" height="9"/><rect class="gl li" x="84" y="28" width="12" height="9"/><rect class="gl li" x="102" y="28" width="12" height="9"/><rect class="gl li" x="46" y="42" width="12" height="9"/><rect class="gl li" x="64" y="42" width="12" height="9"/><rect class="gl li" x="84" y="42" width="12" height="9"/><rect class="gl li" x="102" y="42" width="12" height="9"/><rect class="gr" x="72" y="80" width="16" height="18"/><text class="nr" x="80" y="73">11–55</text></symbol>
+<symbol id="b-m4" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><path class="gr" d="M34 22 L80 4 L126 22 Z"/><rect class="ws li" x="38" y="22" width="84" height="76"/><rect class="gl li" x="46" y="28" width="12" height="9"/><rect class="gl li" x="64" y="28" width="12" height="9"/><rect class="gl li" x="84" y="28" width="12" height="9"/><rect class="gl li" x="102" y="28" width="12" height="9"/><rect class="gl li" x="46" y="42" width="12" height="9"/><rect class="gl li" x="64" y="42" width="12" height="9"/><rect class="gl li" x="84" y="42" width="12" height="9"/><rect class="gl li" x="102" y="42" width="12" height="9"/><rect class="gr" x="72" y="80" width="16" height="18"/><text class="nr" x="80" y="73">11–55</text><path class="go fk" d="M18 19 Q18 28 27 28 Q18 28 18 37 Q18 28 9 28 Q18 28 18 19 Z"/><path class="go fk" d="M143 13 Q143 20 150 20 Q143 20 143 27 Q143 20 136 20 Q143 20 143 13 Z"/><path class="go fk" d="M147 47 Q147 52 152 52 Q147 52 147 57 Q147 52 142 52 Q147 52 147 47 Z"/></symbol>
 <symbol id="b-m5" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="ws li" x="10" y="18" width="44" height="80"/><text class="nr" x="32" y="56" style="font-size:25px">13</text><circle class="ti" cx="47" cy="76" r="2.6"/><path class="pf-u" style="stroke-width:6" d="M15 62 L49 32"/><path class="kr" style="stroke-width:3" d="M15 62 L49 32"/><rect class="ws li" x="82" y="12" width="56" height="30"/><path class="ha" d="M90 34 L102 26 L112 31 L130 18"/><ellipse class="go li" cx="110" cy="72" rx="42" ry="9"/><path class="li" d="M110 81 V98 M96 98 H124"/><circle class="gr" cx="80" cy="56" r="6"/><circle class="gr" cx="110" cy="53" r="6"/><circle class="gr" cx="140" cy="56" r="6"/></symbol>
 <symbol id="b-m6" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="gr" x="16" y="10" width="62" height="88" rx="3"/><rect class="cr li" x="23" y="17" width="48" height="81"/><path class="ws li" d="M71 17 L98 24 V104 L71 98 Z"/><path class="ha" d="M91 58 V72"/><path class="pf-u" d="M146 62 H112"/><path class="pf" d="M146 62 H112"/><path class="pf-u" d="M119 51 L108 62 L119 73"/><path class="pf" d="M119 51 L108 62 L119 73"/><path class="li" d="M130 84 l8 8 l14 -18" style="stroke-width:5"/></symbol>
-<symbol id="b-a1" viewBox="0 0 160 110"><rect class="go" x="10" y="8" width="30" height="48" rx="15"/><rect class="gl" x="14" y="12" width="22" height="40" rx="11"/><path class="gz" d="M19 34 L31 20"/><path class="cr li" d="M4 66 H48 V76 H62 V86 H76 V98 H156 V106 H4 Z"/><path class="ha" d="M48 38 L78 66 M48 38 V66 M78 66 V96"/><g transform="translate(86,59) scale(1)"><rect class="ro" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><g transform="translate(108,59) scale(1)"><rect class="ro" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><g transform="translate(130,59) scale(1)"><rect class="ro" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><path class="pf-u" d="M58 22 L88 44"/><path class="pf" d="M58 22 L88 44"/><path class="pf-u" d="M75 44 H88 V31"/><path class="pf" d="M75 44 H88 V31"/></symbol>
-<symbol id="b-a2" viewBox="0 0 160 110"><path class="cr li" d="M4 106 L52 70 H112 L156 106 Z"/><path class="ws li" d="M4 6 L52 26 V70 L4 106 Z"/><g transform="translate(8,58) scale(0.95)"><rect class="ro" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><g transform="translate(30,50) scale(0.7)"><rect class="ro" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><rect class="ws li" x="52" y="26" width="60" height="44"/><rect class="gr" x="116" y="16" width="36" height="82" rx="2"/><rect class="ss li" x="121" y="21" width="26" height="77"/><path class="gl li" d="M121 21 L106 28 V104 L121 98 Z"/><path class="pf-u" d="M74 104 V84 Q74 74 84 74 H136"/><path class="pf" d="M74 104 V84 Q74 74 84 74 H136"/><path class="pf-u" d="M129 63 L140 74 L129 85"/><path class="pf" d="M129 63 L140 74 L129 85"/></symbol>
-<symbol id="b-a3" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="gr" x="14" y="28" width="48" height="70" rx="3"/><rect class="ws li" x="20" y="36" width="18.0" height="62"/><rect class="ws li" x="38.0" y="36" width="18.0" height="62"/><rect class="gr" x="92" y="28" width="46" height="70" rx="2"/><rect class="ws li" x="98" y="35" width="34" height="63"/><path class="ha" d="M102 66 H126"/><rect class="gr" x="92" y="6" width="46" height="18" rx="2"/><path class="wl" d="M120 9 V21 H129 V9 Z M107 12 L103 16 L98 16 M107 12 L110 17 L107 21 M107 12 L112 13"/><circle class="ws" cx="109" cy="8.6" r="2"/><path class="pf-u" d="M86 64 H72"/><path class="pf" d="M86 64 H72"/><path class="pf-u" d="M79 53 L68 64 L79 75"/><path class="pf" d="M79 53 L68 64 L79 75"/></symbol>
-<symbol id="b-a4" viewBox="0 0 160 110"><rect class="ws" x="24" y="10" width="112" height="100"/><path class="cr li" d="M24 78 H136 V110 H24 Z"/><rect class="ss li" x="70" y="30" width="26" height="48"/><circle class="ti" cx="90" cy="56" r="2"/><path class="gr" d="M0 0 H160 V110 H136 V12 H24 V110 H0 Z"/><path class="li" d="M24 110 V12 H136 V110"/><circle class="go" cx="148" cy="50" r="4"/><circle class="go" cx="148" cy="62" r="4"/><path class="pf-u" d="M112 108 V76 Q112 66 102 66 H42"/><path class="pf" d="M112 108 V76 Q112 66 102 66 H42"/><path class="pf-u" d="M53 55 L42 66 L53 77"/><path class="pf" d="M53 55 L42 66 L53 77"/></symbol>
-<symbol id="b-welt" viewBox="0 0 160 110"><circle class="ws li" cx="50" cy="42" r="30"/><path class="ha" d="M20 42 H80 M50 12 Q28 42 50 72 M50 12 Q72 42 50 72 M26 26 Q50 36 74 26 M26 58 Q50 48 74 58"/><path class="gr" d="M92 20 h44 a7 7 0 0 1 7 7 v24 a7 7 0 0 1 -7 7 h-26 l-11 12 v-12 h-7 a7 7 0 0 1 -7 -7 v-24 a7 7 0 0 1 7 -7z"/><path class="wl" d="M96 34 H132 M96 45 H120"/></symbol>
+<symbol id="b-a1" viewBox="0 0 160 110"><rect class="go" x="122" y="4" width="28" height="46" rx="14"/><rect class="gl" x="126" y="8" width="20" height="38" rx="10"/><path class="gz" d="M130 30 L142 16"/><rect class="ws li" x="4" y="22" width="62" height="76"/><path class="ss li" d="M4 22 L26 38 V84 L4 98 Z"/><path class="cr li" d="M4 98 L26 84 H66 V98 Z"/><path class="cr li" d="M156 60 H122 V67.6 H111 V75.2 H100 V82.8 H89 V90.4 H78 V98 H4 V106 H156 Z"/><path class="pf-u" d="M112 42 L82 66 Q74 72 64 72 H36"/><path class="pf-u" d="M46 61 L35 72 L46 83"/><path class="pf" d="M112 42 L82 66 Q74 72 64 72 H36"/><path class="pf" d="M46 61 L35 72 L46 83"/></symbol>
+<symbol id="b-a2" viewBox="0 0 160 110"><path class="cr li" d="M4 106 L44 62 H84 L156 106 Z"/><path class="ws li" d="M4 4 L44 20 V62 L4 106 Z"/><path class="ws li" d="M156 4 L84 20 V62 L156 106 Z"/><rect class="ss li" x="44" y="20" width="40" height="42"/><path class="li" d="M42 65 H88 M39 68 H93"/><path class="gr" d="M87 27 L99 24 V71 L87 64 Z"/><g transform="translate(97,50) scale(0.52)"><rect class="ro li" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><g transform="translate(102.5,50.5) scale(0.6)"><rect class="ro li" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><g transform="translate(108.5,51.5) scale(0.68)"><rect class="ro li" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><g transform="translate(115,52.5) scale(0.77)"><rect class="ro li" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><g transform="translate(121.5,54) scale(0.87)"><rect class="ro li" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><g transform="translate(128,56) scale(0.98)"><rect class="ro li" x="2" y="0" width="22" height="26" rx="5"/><rect class="ro li" x="0" y="20" width="26" height="12" rx="4"/><path class="li" d="M4 32 V38 M22 32 V38"/></g><path class="pf-u" d="M58 104 V44 Q58 33 69 33 H116"/><path class="pf-u" d="M106 22 L117 33 L106 44"/><path class="pf" d="M58 104 V44 Q58 33 69 33 H116"/><path class="pf" d="M106 22 L117 33 L106 44"/></symbol>
+<symbol id="b-s1" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="ws li" x="12" y="34" width="36" height="64" rx="2"/><circle class="ti" cx="41" cy="68" r="2.6"/><rect class="ws li" x="62" y="34" width="36" height="64" rx="2"/><circle class="ti" cx="91" cy="68" r="2.6"/><rect class="gr li" x="112" y="34" width="36" height="64" rx="2"/><circle class="go" cx="141" cy="68" r="2.6"/><path class="pf-u" d="M130 4 V24"/><path class="pf" d="M130 4 V24"/><path class="pf" d="M121 16 L130 26 L139 16"/><path class="go fk" d="M22 8 Q22 17 31 17 Q22 17 22 26 Q22 17 13 17 Q22 17 22 8 Z"/><path class="go fk" d="M66 8 Q66 14 72 14 Q66 14 66 20 Q66 14 60 14 Q66 14 66 8 Z"/></symbol>
+<symbol id="b-s2" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="ws li" x="12" y="34" width="36" height="64" rx="2"/><circle class="ti" cx="41" cy="68" r="2.6"/><rect class="gr li" x="62" y="34" width="36" height="64" rx="2"/><circle class="go" cx="91" cy="68" r="2.6"/><rect class="ws li" x="112" y="34" width="36" height="64" rx="2"/><circle class="ti" cx="141" cy="68" r="2.6"/><path class="pf-u" d="M80 4 V24"/><path class="pf" d="M80 4 V24"/><path class="pf" d="M71 16 L80 26 L89 16"/><path class="go fk" d="M22 9 Q22 16 29 16 Q22 16 22 23 Q22 16 15 16 Q22 16 22 9 Z"/><path class="go fk" d="M138 8 Q138 17 147 17 Q138 17 138 26 Q138 17 129 17 Q138 17 138 8 Z"/></symbol>
+<symbol id="b-lift" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><rect class="gr" x="50" y="22" width="60" height="76" rx="3"/><rect class="ws li" x="57" y="30" width="23" height="68"/><rect class="ws li" x="80" y="30" width="23" height="68"/><path class="gr" d="M64 16 l8 -11 l8 11 z M84 5 h16 l-8 11 z"/><path class="go fk" d="M26 25 Q26 34 35 34 Q26 34 26 43 Q26 34 17 34 Q26 34 26 25 Z"/><path class="go fk" d="M134 23 Q134 30 141 30 Q134 30 134 37 Q134 30 127 30 Q134 30 134 23 Z"/><path class="go fk" d="M142 57 Q142 62 147 62 Q142 62 142 67 Q142 62 137 62 Q142 62 142 57 Z"/></symbol>
+<symbol id="b-taste" viewBox="0 0 160 110"><rect class="gr" x="42" y="4" width="76" height="102" rx="6"/><circle class="ws" cx="80" cy="22" r="13"/><text class="nr" x="80" y="28">5</text><circle class="ws" cx="62" cy="54" r="13"/><text class="nr" x="62" y="60">3</text><circle class="ws" cx="98" cy="54" r="13"/><text class="nr" x="98" y="60">4</text><circle class="ws" cx="62" cy="87" r="13"/><text class="nr" x="62" y="93">1</text><circle class="ws" cx="98" cy="87" r="13"/><text class="nr" x="98" y="93">2</text></symbol>
+<symbol id="b-welt" viewBox="0 0 160 110"><circle class="ws li" cx="50" cy="42" r="30"/><path class="ha" d="M20 42 H80 M50 12 Q28 42 50 72 M50 12 Q72 42 50 72 M26 26 Q50 36 74 26 M26 58 Q50 48 74 58"/><path class="gr" d="M92 20 h44 a7 7 0 0 1 7 7 v24 a7 7 0 0 1 -7 7 h-26 l-11 12 v-12 h-7 a7 7 0 0 1 -7 -7 v-24 a7 7 0 0 1 7 -7z"/><path class="wl" d="M96 34 H132 M96 45 H120"/><path class="go fk" d="M148 5 Q148 12 155 12 Q148 12 148 19 Q148 12 141 12 Q148 12 148 5 Z"/><path class="go fk" d="M12 75 Q12 82 19 82 Q12 82 12 89 Q12 82 5 82 Q12 82 12 75 Z"/><path class="go fk" d="M88 81 Q88 86 93 86 Q88 86 88 91 Q88 86 83 86 Q88 86 88 81 Z"/></symbol>
 <symbol id="b-bett" viewBox="0 0 160 110"><path class="li" d="M0 98 H160"/><path class="go" d="M128 10 a15 15 0 1 0 14 22 a12 12 0 0 1 -14 -22"/><circle class="go" cx="96" cy="18" r="2"/><circle class="go" cx="108" cy="34" r="2"/><rect class="gr" x="14" y="42" width="8" height="56" rx="3"/><rect class="gr" x="138" y="62" width="8" height="36" rx="3"/><rect class="ws li" x="22" y="70" width="116" height="18"/><rect class="ws li" x="26" y="56" width="34" height="16" rx="7"/><path class="gr" d="M64 70 Q70 58 86 60 H138 V78 H64 Z"/></symbol>
 </defs></svg>
 
@@ -163,20 +183,22 @@ footer{background:#000;border-top:1px solid var(--gold);margin-top:2.5rem}
     <div class="brand">
       <img class="logo-neu" src="img/logo/turmhotel-schriftzug.svg" alt="Turm Hotel Frankfurt am Main" width="307" height="59">
     </div>
-    <a class="back" href="index.html">← Übersicht</a>
+    <a class="back" href="index.html"><span aria-hidden="true" id="back-pfeil">←</span> <span id="back-text">Übersicht</span></a>
   </div>
 </header>
 
 <div class="hero"><div class="hero-feld">
   <img class="crown-big" src="img/logo/turm.svg" alt="" width="74" height="114">
-  <span class="eyebrow" id="eyebrow">Nach dem Check-in, nach Erhalt der Zimmerkarte</span>
-  <p style="font-size:.85rem;color:var(--muted);margin-bottom:.3rem" id="location-note">Sie befinden sich im Erdgeschoss an der Rezeption.</p>
+  <span class="eyebrow">Turm Hotel Frankfurt</span>
+  <p style="font-size:.85rem;color:var(--muted);margin-bottom:.3rem" id="location-note">Startpunkt: vor dem Hotel, Eschersheimer Landstraße 20</p>
+  <p class="hallo"><svg class="stern" aria-hidden="true" focusable="false"><use href="#b-stern"/></svg> <span id="hallo">Herzlich willkommen!</span> <svg class="stern" aria-hidden="true" focusable="false"><use href="#b-stern"/></svg></p>
   <h1 id="page-title">Wegweiser zum Zimmer</h1>
-  <p style="font-weight:600;margin-bottom:.2rem" id="page-question">Wie finde ich mein Zimmer?</p>
   <p class="lead" id="page-lead">Wählen Sie Ihre Sprache und folgen Sie der Wegbeschreibung.</p>
-  <div class="creative">… Creative Moments</div>
-  <svg class="szene" viewBox="0 0 880 250" role="img" aria-labelledby="location-note" focusable="false">
-  <rect class="ss" x="0" y="0" width="880" height="250" rx="3"/><path class="cr" d="M0 206 H880 V247 a3 3 0 0 1 -3 3 H3 a3 3 0 0 1 -3 -3 Z"/><path class="li" d="M0 206 H880"/>
+  <p class="welt" id="welt">Die ganze Welt unter einem Dach</p>
+  <div class="creative" lang="en">… Creative Moments</div>
+  <svg class="szene" viewBox="0 -190 880 440" aria-hidden="true" focusable="false">
+  <rect class="ti" x="0" y="-190" width="880" height="190"/><g class="kugel"><circle cx="440" cy="-86" r="74" fill="var(--green)" stroke="var(--gold)" stroke-width="3"/><g fill="none" stroke="var(--gold)" stroke-width="2"><path d="M366 -86 H514 M440 -160 V-12 M440 -160 Q386 -86 440 -12 M440 -160 Q494 -86 440 -12 M378 -126 Q440 -106 502 -126 M378 -46 Q440 -66 502 -46"/></g></g><path d="M330 -30 Q440 -196 534 -128" fill="none" stroke="var(--white)" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/><text class="gruss" x="118" y="-128" font-size="34">Hello</text><text class="gruss" x="118" y="-68" font-size="30">Bonjour</text><text class="gruss" x="262" y="-98" font-size="36">你好</text><text class="gruss" x="250" y="-38" font-size="32">Hola</text><text class="gruss" x="118" y="-14" font-size="26">Cześć</text><text class="gruss" x="652" y="-122" font-size="30">こんにちは</text><text class="gruss" x="792" y="-92" font-size="34">Ciao</text><text class="gruss" x="622" y="-62" font-size="36">مرحبا</text><text class="gruss" x="768" y="-34" font-size="32">नमस्ते</text><text class="gruss" x="622" y="-14" font-size="28">Привіт</text><path class="go fk" d="M28 -171 Q28 -160 39 -160 Q28 -160 28 -149 Q28 -160 17 -160 Q28 -160 28 -171 Z"/><path class="go fk" d="M196 -167 Q196 -160 203 -160 Q196 -160 196 -153 Q196 -160 189 -160 Q196 -160 196 -167 Z"/><path class="go fk" d="M330 -167 Q330 -158 339 -158 Q330 -158 330 -149 Q330 -158 321 -158 Q330 -158 330 -167 Z"/><path class="go fk" d="M342 -40 Q342 -30 352 -30 Q342 -30 342 -20 Q342 -30 332 -30 Q342 -30 342 -40 Z"/><path class="go fk" d="M40 -47 Q40 -40 47 -40 Q40 -40 40 -33 Q40 -40 33 -40 Q40 -40 40 -47 Z"/><path class="go fk" d="M188 -52 Q188 -46 194 -46 Q188 -46 188 -40 Q188 -46 182 -46 Q188 -46 188 -52 Z"/><path class="go fk" d="M540 -175 Q540 -168 547 -168 Q540 -168 540 -161 Q540 -168 533 -168 Q540 -168 540 -175 Z"/><path class="go fk" d="M536 -139 Q536 -126 549 -126 Q536 -126 536 -113 Q536 -126 523 -126 Q536 -126 536 -139 Z"/><path class="go fk" d="M706 -168 Q706 -160 714 -160 Q706 -160 706 -152 Q706 -160 698 -160 Q706 -160 706 -168 Z"/><path class="go fk" d="M852 -171 Q852 -160 863 -160 Q852 -160 852 -149 Q852 -160 841 -160 Q852 -160 852 -171 Z"/><path class="go fk" d="M694 -66 Q694 -60 700 -60 Q694 -60 694 -54 Q694 -60 688 -60 Q694 -60 694 -66 Z"/><path class="go fk" d="M850 -67 Q850 -60 857 -60 Q850 -60 850 -53 Q850 -60 843 -60 Q850 -60 850 -67 Z"/><path class="go fk" d="M548 -31 Q548 -24 555 -24 Q548 -24 548 -17 Q548 -24 541 -24 Q548 -24 548 -31 Z"/>
+  <rect class="ss" x="0" y="0" width="880" height="250"/><path class="cr" d="M0 206 H880 V247 a3 3 0 0 1 -3 3 H3 a3 3 0 0 1 -3 -3 Z"/><path class="li" d="M0 206 H880"/>
   <g><rect class="gr" x="52" y="58" width="104" height="148" rx="3"/><rect class="gl li" x="60" y="66" width="42" height="140"/><rect class="gl li" x="106" y="66" width="42" height="140"/><path class="gz" d="M66 110 L94 76 M112 110 L140 76"/><path class="ha" d="M97 130 V150 M111 130 V150"/></g>
   <g transform="translate(232,0)"><circle class="ti" cx="22" cy="92" r="15"/><path class="gr" d="M0 162 V130 Q0 112 22 112 Q44 112 44 130 V162 Z"/><path class="ti" d="M4 162 H19 V210 H4 Z M25 162 H40 V210 H25 Z"/><path class="arm" d="M40 126 L62 142 L76 134"/><rect class="go li" x="70" y="122" width="22" height="14" rx="2" transform="rotate(-18 81 129)"/></g>
   <g transform="translate(190,158) scale(1.25)"><path class="li" d="M8 0 V-12 H20 V0"/><rect class="go li" x="0" y="0" width="28" height="36" rx="4"/><path class="li" d="M9 6 V30 M19 6 V30"/><circle class="ti" cx="6" cy="39" r="2.6"/><circle class="ti" cx="22" cy="39" r="2.6"/></g>
@@ -195,23 +217,34 @@ footer{background:#000;border-top:1px solid var(--gold);margin-top:2.5rem}
 </div>
 
 <div class="guide">
-  <div class="title-line" id="guide-title"></div>
+  <div class="building">
+    <h2><span class="dot"></span><span id="start-h"></span></h2>
+    <p class="hinweis" id="start-note"></p>
+    <ul class="steps" id="start-steps" role="list"></ul>
+  </div>
 
   <div class="building">
     <h2><span class="dot"></span><span id="main-h"></span></h2>
+    <p class="hinweis" id="main-note"></p>
     <ul class="steps" id="main-steps" role="list"></ul>
     <div class="haus" id="main-rooms"></div>
   </div>
 
   <div class="building">
     <h2><span class="dot"></span><span id="annex-h"></span></h2>
+    <p class="hinweis" id="annex-note"></p>
     <ul class="steps" id="annex-steps" role="list"></ul>
     <div class="haus" id="annex-rooms"></div>
   </div>
 
+  <div class="building">
+    <h2><span class="dot"></span><span id="amen-h"></span></h2>
+    <ul class="ziele" id="amen-list" role="list"></ul>
+  </div>
+
   <svg class="bild-klein" aria-hidden="true" focusable="false"><use href="#b-bett"/></svg>
   <div class="closing" id="closing"></div>
-  <div class="help-note">Fragen? / Questions? <a href="tel:+4969154050">☎ +49 (0)69 15 40 50</a></div>
+  <div class="help-note"><span id="fragen">Fragen? Rufen Sie uns an:</span> <a href="tel:+4969154050"><span aria-hidden="true">☎</span> <span dir="ltr">+49 (0)69 15 40 50</span></a></div>
 </div>
 
 <footer>
@@ -222,202 +255,495 @@ footer{background:#000;border-top:1px solid var(--gold);margin-top:2.5rem}
       © 2026 Turm Hotel GmbH · Raum für Möglichkeiten
     </div>
     <div class="foot-links">
-      <a href="index.html">Gäste-Info</a>
-      <a href="index.html#kontakt">Impressum und Datenschutz</a>
-      <a href="https://www.turmhotel-frankfurt.de/">Hauptseite</a>
+      <a href="index.html" id="fuss-info">Gäste-Info</a>
+      <a href="index.html#kontakt" id="fuss-recht">Impressum und Datenschutz</a>
+      <a href="https://www.turmhotel-frankfurt.de/" id="fuss-haupt">Hauptseite</a>
     </div>
   </div>
 </footer>
 
 <script>
-// ===== Wegweiser-Daten · 15 Sprachen =====
+// ===== Wegweiser-Daten · 36 Sprachen =====
 // Zimmer sind identisch in allen Sprachen, daher zentral:
 const ROOMS = {
   main:  {f1:"11 · 12 · 14 · 15", f2:"21 · 22 · 23 · 24 · 25", f3:"31 · 32 · 33 · 34 · 35", f4:"41 · 42 · 43 · 44 · 45", f5:"51 · 52 · 53 · 54 · 55"},
-  annex: {f1:"102 – 110", f2:"202 – 210", f3:"302 – 310", f4:"402 – 410", f5:"502 – 510"}
+  annex: {f1:"102 – 110", f2:"201 – 210", f3:"301 – 310", f4:"401 – 410", f5:"501 – 510"}
 };
 
 const L = {
-  de:{name:"Deutsch", title:"Wegweiser zum Zimmer", lead:"Wählen Sie Ihre Sprache und folgen Sie der Wegbeschreibung.", eyebrow:"Nach dem Check-in, nach Erhalt der Zimmerkarte",
-    locationNote:"Sie befinden sich im Erdgeschoss an der Rezeption.",
-    question:"Wie finde ich mein Zimmer?",
-    guide:"So gelangen Sie zu Ihrem Zimmer",
-    mainH:"Im Hauptgebäude",
-    main:["Gehen Sie durch die Glastür direkt neben der Rezeption und biegen Sie rechts ab.","Dort finden Sie den Aufzug oder das Treppenhaus.","Achten Sie auf die Größe des Aufzugs — Ihr Koffer sollte die Metallkabine nicht berühren.","Zimmer 11–55 befinden sich im Vorderhaus.","Zimmer 13 gibt es nicht — dort befindet sich der Konferenzraum Mailand.","Bitte drücken Sie die Aufzugtür wieder fest zu, wenn Sie oben aussteigen."],
-    annexH:"Im Nebengebäude",
-    annex:["Gehen Sie neben dem Spiegel die Treppe hinunter, durch den Gang mit den roten Kinosesseln.","Am Ende des Ganges biegen Sie rechts ab und gehen durch die offene Glastür.","Neben dem Notausgang befindet sich auf der linken Seite der Aufzug.","Bitte biegen Sie oben noch einmal links ab, wenn Sie aussteigen."],
-    f1:"1. Etage", f2:"2. Etage", f3:"3. Etage", f4:"4. Etage", f5:"5. Etage",
+  de:{name:"Deutsch", hallo:"Herzlich willkommen!", welt:"Die ganze Welt unter einem Dach", zurueck:"Übersicht", sprache:"Sprache wählen", fragen:"Fragen? Rufen Sie uns an:", fussInfo:"Gäste-Info", fussRecht:"Impressum und Datenschutz", fussHaupt:"Hauptseite",
+    title:"Wegweiser zum Zimmer", lead:"Wählen Sie Ihre Sprache und folgen Sie der Wegbeschreibung.",
+    from:"Startpunkt: vor dem Hotel, Eschersheimer Landstraße 20",
+    startH:"Ins Hotel", startNote:"Nach dem Haupt- oder Nachteingang stehen Sie im Vorderhaus. Über die Treppe oder mit dem kleinen Aufzug kommen Sie eine Etage höher zum Tagungsraum Mailand (Aufzugtaste 1).", start:["Haupteingang: die rechte Tür, geöffnet 6:45–22:00 Uhr. Sie führt zur Rezeption. Von dort geht es zum Frühstücksraum, in die Lobby und zu den Zimmern 102–510.", "Nachteingang: die mittlere Tür. Öffnen Sie sie mit Ihrer Zimmerkarte oder Ihrem persönlichen Code. Von innen lässt sie sich immer öffnen (Notausgang). Rechts neben dem Aufzug geht es in die Lobby."],
+    mainH:"Im Vorderhaus (11–55)",
+    loc:"Ihr Standort: Schlüsselsafe im Vorderhaus.", mainNote:"Ihr Standort: Schlüsselsafe im Vorderhaus. Von der Rezeption kommen Sie durch die Glastür hierher.", annexNote:"Ihr Standort: Schlüsselsafe im Vorderhaus. Sie stehen an der Rezeption? Dann beginnen Sie mit dem zweiten Schritt.",
+    main:["Von links nach rechts: Treppenhaus (nach oben zu den Zimmern, nach unten zu den WCs), Schlüsselsafe, Aufzug, Glastür zur Rezeption, Nachteingang.", "Der Aufzug im Vorderhaus ist speziell: Bitte berühren Sie die Metallkabine nicht mit dem Koffer.", "Zimmer 11–55 befinden sich im Vorderhaus.", "Zimmer 13 gibt es nicht — dort befindet sich der Konferenzraum Mailand.", "Bitte drücken Sie die Aufzugtür wieder fest zu, wenn Sie oben aussteigen."],
+    annexH:"Im Hinterhaus (102–510)",
+    annex:["Gehen Sie durch die Glastür direkt neben der Rezeption und biegen Sie links ab.", "Gehen Sie an der Rezeption vorbei durch die Lobby bis zum Spiegel und dort 5 Stufen hinunter.", "Gehen Sie durch den langen Gang mit den roten Kinosesseln (ca. 50 m). Nach 7 weiteren Stufen biegen Sie rechts ab.", "Dort ist der Aufzug zu den Zimmern 102–510."],
+    hint:"Die erste Ziffer Ihrer Zimmernummer ist die Aufzugtaste. Beispiel: Zimmer 34 oder 304 = Taste 3.", lift:"Aufzugtaste",
+    amenH:"Alles Weitere im Haus",
+    amen:[["Frühstücksraum", "Von der Rezeption aus links, durch die Lounge. Von außen: die linke Tür, nur zu den Frühstückszeiten."], ["Lounge", "An der Rezeption vorbei auf dem Weg zum Hinterhaus, auf der linken Seite, direkt nach der Skulptur „Hammering Man“."], ["Hotelbar", "An der Rezeption vorbei, dann links, direkt neben dem Frühstücksraum."], ["Getränke- und Snackautomat", "In der Lobby, nahe der Rezeption. Nutzbar 6:45–22:00 Uhr."], ["PCs und Drucker", "Im langen Gang mit den roten Kinosesseln."], ["Tagungsraum Mailand", "Im Vorderhaus in der 1. Etage, Aufzugtaste 1."], ["Tagungsraum Barcelona", "Unterhalb der Lobby, zwischen Vorderhaus und Hinterhaus. Nicht barrierefrei."], ["Parkplatz", "Hinter dem Hotel. Ins Haus kommen Sie vorne durch die rechte oder mittlere Tür, Eschersheimer Landstraße 20. Mit Zimmerkarte kommen Sie auch vom Parkplatz direkt ins Hinterhaus. Dort sind zwei Türen mit runden Kartenlesern: Ihre Karte öffnet nur die Tür neben dem Tagungsraum Barcelona am Ende der Treppe (3 Stufen), nicht die Tür zur Bar rechts."]],
     closing:"Wir wünschen Ihnen einen angenehmen Aufenthalt!"},
-
-  en:{name:"English", title:"Finding your room", lead:"Choose your language and follow the directions.", eyebrow:"After check-in, once you have received your room key",
-    locationNote:"You are on the ground floor, at reception.",
-    question:"How do I find my room?",
-    guide:"How to get to your room",
-    mainH:"In the main building",
-    main:["Go through the glass door next to the reception and turn right.","There you will find the elevator or the staircase.","Please mind the size of the elevator — your suitcase should not touch the metal cabin.","Rooms 11–55 are located in the main building.","There is no room 13 — that space is the Milan conference room.","Please close the elevator doors firmly when you exit on the top floor."],
-    annexH:"In the annex",
-    annex:["Go down the stairs next to the mirror, through the hallway with the red cinema seats.","At the end of the hallway, turn right and go through the open glass door.","Next to the emergency exit, you will find the elevator on the left side.","Please turn left again when you exit on the top floor."],
-    f1:"1st floor", f2:"2nd floor", f3:"3rd floor", f4:"4th floor", f5:"5th floor",
+  en:{name:"English", hallo:"A warm welcome!", welt:"The whole world under one roof", zurueck:"Overview", sprache:"Choose your language", fragen:"Questions? Call us:", fussInfo:"Guest information", fussRecht:"Legal notice and privacy", fussHaupt:"Main website",
+    title:"Finding your room", lead:"Choose your language and follow the directions.",
+    from:"Starting point: in front of the hotel, Eschersheimer Landstraße 20",
+    startH:"Entering the hotel", startNote:"After the main or night entrance you are in the front building. Take the stairs or the small elevator one floor up to the Milan meeting room (elevator button 1).", start:["Main entrance: the right-hand door, open 6:45–22:00. It leads to reception. From there you can reach the breakfast room, the lobby and rooms 102–510.", "Night entrance: the middle door. Open it with your room card or your personal code. From the inside it always opens (emergency exit). The door to the lobby is to the right of the elevator."],
+    mainH:"In the front building (11–55)",
+    loc:"You are here: key safe in the front building.", mainNote:"You are here: key safe in the front building. From reception, come through the glass door.", annexNote:"You are here: key safe in the front building. Are you at reception? Then start with the second step.",
+    main:["From left to right: staircase (up to the rooms, down to the restrooms), key safe, elevator, glass door to reception, night entrance.", "The elevator in the front building is special: please do not let your suitcase touch the metal cabin.", "Rooms 11–55 are located in the front building.", "There is no room 13 — that space is the Milan conference room.", "Please push the elevator door firmly closed again when you get out on your floor."],
+    annexH:"In the rear building (102–510)",
+    annex:["Go through the glass door next to the reception and turn left.", "Walk past reception through the lobby to the mirror, then go down 5 steps.", "Walk through the long hallway with the red cinema seats (~50 m). After 7 more steps, turn right.", "There you will find the elevator to rooms 102–510."],
+    hint:"The first digit of your room number is the elevator button. Example: room 34 or 304 = button 3.", lift:"Elevator button",
+    amenH:"Everything else in the hotel",
+    amen:[["Breakfast room", "From reception, go left through the lounge. From outside: the left-hand door, during breakfast hours only."], ["Lounge", "Go past reception towards the rear building; it is on the left, just past the “Hammering Man” sculpture."], ["Hotel bar", "Go past reception, then left. It is right next to the breakfast room."], ["Drinks and snack machine", "In the lobby, near reception. Available 6:45–22:00."], ["PCs and printer", "In the long hallway with the red cinema seats."], ["Milan meeting room", "In the front building, elevator button 1."], ["Barcelona meeting room", "Below the lobby, between the front and the rear building. No step-free access."], ["Parking", "Behind the hotel. Enter at the front through the right-hand or middle door, Eschersheimer Landstraße 20. With your room card you can also enter the rear building directly from the parking lot. There are two doors with round card readers: your card only opens the door next to the Barcelona meeting room at the end of the stairs (3 steps), not the door to the bar on the right."]],
     closing:"We wish you a pleasant stay!"},
-
-  es:{name:"Español", title:"Cómo llegar a su habitación", lead:"Elija su idioma y siga las indicaciones.", eyebrow:"Después del check-in, tras recibir la tarjeta de la habitación",
-    locationNote:"Se encuentra en la planta baja, en la recepción.",
-    question:"¿Cómo encuentro mi habitación?",
-    guide:"Cómo llegar a su habitación",
-    mainH:"En el edificio principal",
-    main:["Pase por la puerta de vidrio al lado de la recepción y gire a la derecha.","Allí encontrará el ascensor o la escalera.","Tenga cuidado con el tamaño del ascensor: su maleta no debe tocar la cabina metálica.","Las habitaciones 11–55 se encuentran en el edificio principal.","No existe la habitación 13 — allí se encuentra la sala de conferencias Milán.","Por favor, cierre bien las puertas del ascensor cuando salga en la planta superior."],
-    annexH:"En el edificio anexo",
-    annex:["Baje las escaleras junto al espejo, por el pasillo con los asientos de cine rojos.","Al final del pasillo, gire a la derecha y pase por la puerta de vidrio abierta.","Junto a la salida de emergencia, encontrará el ascensor a la izquierda.","Por favor, gire de nuevo a la izquierda al salir en la planta superior."],
-    f1:"1er piso", f2:"2º piso", f3:"3er piso", f4:"4º piso", f5:"5º piso",
+  es:{name:"Español", hallo:"¡Bienvenidos!", welt:"El mundo entero bajo un mismo techo", zurueck:"Inicio", sprache:"Elija su idioma", fragen:"¿Preguntas? Llámenos:", fussInfo:"Información para huéspedes", fussRecht:"Aviso legal y privacidad", fussHaupt:"Sitio web principal",
+    title:"Cómo llegar a su habitación", lead:"Elija su idioma y siga las indicaciones.",
+    from:"Punto de partida: delante del hotel, Eschersheimer Landstraße 20",
+    startH:"Entrar en el hotel", startNote:"Tras la entrada principal o la nocturna se encuentra en el edificio delantero. Por la escalera o con el ascensor pequeño, suba un piso hasta la sala de reuniones Milán (botón 1 del ascensor).", start:["Entrada principal: la puerta derecha, abierta de 6:45 a 22:00. Lleva a la recepción. Desde allí se llega a la sala de desayunos, al vestíbulo y a las habitaciones 102–510.", "Entrada nocturna: la puerta del medio. Ábrala con la tarjeta de su habitación o con su código personal. Desde dentro siempre se puede abrir (salida de emergencia). A la derecha del ascensor está la puerta al vestíbulo."],
+    mainH:"En el edificio delantero (11–55)",
+    loc:"Usted está aquí: caja de llaves en el edificio delantero.", mainNote:"Usted está aquí: caja de llaves en el edificio delantero. Desde la recepción se llega por la puerta de vidrio.", annexNote:"Usted está aquí: caja de llaves en el edificio delantero. ¿Está en la recepción? Entonces empiece por el segundo paso.",
+    main:["De izquierda a derecha: escalera (arriba, las habitaciones; abajo, los aseos), caja de llaves, ascensor, puerta de vidrio a la recepción, entrada nocturna.", "El ascensor del edificio delantero es especial: por favor, no toque la cabina metálica con la maleta.", "Las habitaciones 11–55 se encuentran en el edificio delantero.", "No existe la habitación 13 — allí se encuentra la sala de conferencias Milán.", "Por favor, cierre bien las puertas del ascensor cuando salga en la planta superior."],
+    annexH:"En el edificio trasero (102–510)",
+    annex:["Pase por la puerta de vidrio al lado de la recepción y gire a la izquierda.", "Pase por delante de la recepción y cruce el vestíbulo hasta el espejo; allí baje 5 escalones.", "Recorra el pasillo largo con las butacas de cine rojas (~50 m). Después de otros 7 escalones, gire a la derecha.", "Allí está el ascensor a las habitaciones 102–510."],
+    hint:"La primera cifra de su número de habitación es el botón del ascensor. Ejemplo: habitación 34 o 304 = botón 3.", lift:"Botón del ascensor",
+    amenH:"Todo lo demás en el hotel",
+    amen:[["Sala de desayunos", "Desde la recepción, a la izquierda, a través del salón. Desde fuera: la puerta izquierda, solo en horario de desayuno."], ["Salón (lounge)", "Pase la recepción en dirección al edificio trasero; está a la izquierda, justo después de la escultura «Hammering Man»."], ["Bar del hotel", "Pase la recepción y luego a la izquierda, justo al lado de la sala de desayunos."], ["Máquina de bebidas y aperitivos", "En el vestíbulo, cerca de la recepción. Disponible de 6:45 a 22:00."], ["Ordenadores e impresora", "En el pasillo largo con las butacas de cine rojas."], ["Sala de reuniones Milán", "En el edificio delantero, botón 1 del ascensor."], ["Sala de reuniones Barcelona", "Debajo del vestíbulo, entre el edificio delantero y el trasero. No accesible para sillas de ruedas."], ["Aparcamiento", "Detrás del hotel. Entre por delante, por la puerta derecha o la del medio, Eschersheimer Landstraße 20. Con la tarjeta de su habitación también puede entrar al edificio trasero directamente desde el aparcamiento. Hay dos puertas con lectores de tarjetas redondos: su tarjeta solo abre la puerta junto a la sala de reuniones Barcelona, al final de la escalera (3 escalones), no la puerta del bar a la derecha."]],
     closing:"¡Le deseamos una agradable estancia!"},
-
-  it:{name:"Italiano", title:"Come raggiungere la tua stanza", lead:"Scegli la tua lingua e segui le indicazioni.", eyebrow:"Dopo il check-in, una volta ricevuta la chiave della camera",
-    locationNote:"Si trova al piano terra, alla reception.",
-    question:"Come trovo la mia camera?",
-    guide:"Come raggiungere la tua stanza",
-    mainH:"Nel corpo principale",
-    main:["Attraversa la porta di vetro accanto alla reception e gira a destra.","Lì troverà l'ascensore o le scale.","Attenzione alle dimensioni dell'ascensore — la valigia non dovrebbe toccare la cabina in metallo.","Le camere 11–55 si trovano nell'edificio principale.","La camera 13 non esiste — al suo posto si trova la sala conferenze Milano.","Ti preghiamo di chiudere bene le porte dell'ascensore quando esci al piano superiore."],
-    annexH:"Nell'edificio annesso",
-    annex:["Scendi le scale accanto allo specchio, attraverso il corridoio con le poltrone da cinema rosse.","Alla fine del corridoio, gira a destra e passa attraverso la porta di vetro aperta.","Accanto all'uscita di emergenza, troverai l'ascensore sulla sinistra.","Ti preghiamo di girare di nuovo a sinistra quando esci al piano superiore."],
-    f1:"1° piano", f2:"2° piano", f3:"3° piano", f4:"4° piano", f5:"5° piano",
-    closing:"Ti auguriamo un soggiorno piacevole!"},
-
-  fr:{name:"Français", title:"Comment accéder à votre chambre", lead:"Choisissez votre langue et suivez les indications.", eyebrow:"Après l'enregistrement, une fois la carte de chambre reçue",
-    locationNote:"Vous êtes au rez-de-chaussée, à la réception.",
-    question:"Comment trouver ma chambre ?",
-    guide:"Comment accéder à votre chambre",
-    mainH:"Dans le bâtiment principal",
-    main:["Passez par la porte en verre à côté de la réception et tournez à droite.","Vous y trouverez l'ascenseur ou l'escalier.","Attention à la taille de l'ascenseur — votre valise ne doit pas toucher la cabine métallique.","Les chambres 11–55 se trouvent dans le bâtiment principal.","La chambre 13 n'existe pas — c'est la salle de conférence Milan qui s'y trouve.","Veuillez bien fermer les portes de l'ascenseur lorsque vous sortez à l'étage supérieur."],
-    annexH:"Dans le bâtiment annexe",
-    annex:["Descendez les escaliers à côté du miroir, par le couloir avec les fauteuils de cinéma rouges.","Au bout du couloir, tournez à droite et passez par la porte en verre ouverte.","À côté de la sortie de secours, vous trouverez l'ascenseur sur la gauche.","Veuillez tourner à gauche à nouveau lorsque vous sortez à l'étage supérieur."],
-    f1:"1er étage", f2:"2ème étage", f3:"3ème étage", f4:"4ème étage", f5:"5ème étage",
+  it:{name:"Italiano", hallo:"Benvenuti!", welt:"Il mondo intero sotto un unico tetto", zurueck:"Panoramica", sprache:"Scelga la lingua", fragen:"Domande? Ci chiami:", fussInfo:"Informazioni per gli ospiti", fussRecht:"Note legali e privacy", fussHaupt:"Sito principale",
+    title:"Come raggiungere la tua stanza", lead:"Scegli la tua lingua e segui le indicazioni.",
+    from:"Punto di partenza: davanti all'hotel, Eschersheimer Landstraße 20",
+    startH:"Entrare in hotel", startNote:"Dopo l'ingresso principale o notturno si trova nell'edificio anteriore. Con le scale o con l'ascensore piccolo salga di un piano fino alla sala riunioni Milano (tasto 1 dell'ascensore).", start:["Ingresso principale: la porta a destra, aperta dalle 6:45 alle 22:00. Conduce alla reception. Da lì si raggiungono la sala colazione, la hall e le camere 102–510.", "Ingresso notturno: la porta centrale. La apra con la tessera della camera o con il Suo codice personale. Dall'interno si apre sempre (uscita di emergenza). A destra dell'ascensore c'è la porta per la hall."],
+    mainH:"Nell'edificio anteriore (11–55)",
+    loc:"Lei si trova qui: cassetta delle chiavi nell'edificio anteriore.", mainNote:"Lei si trova qui: cassetta delle chiavi nell'edificio anteriore. Dalla reception si arriva qui attraverso la porta di vetro.", annexNote:"Lei si trova qui: cassetta delle chiavi nell'edificio anteriore. Si trova alla reception? Allora inizi dal secondo passo.",
+    main:["Da sinistra a destra: scale (su alle camere, giù ai bagni), cassetta delle chiavi, ascensore, porta di vetro verso la reception, ingresso notturno.", "L'ascensore dell'edificio anteriore è particolare: non tocchi la cabina metallica con la valigia.", "Le camere 11–55 si trovano nell'edificio anteriore.", "La camera 13 non esiste — al suo posto si trova la sala conferenze Milano.", "La preghiamo di chiudere bene la porta dell'ascensore quando esce al Suo piano."],
+    annexH:"Nell'edificio posteriore (102–510)",
+    annex:["Attraversi la porta di vetro accanto alla reception e giri a sinistra.", "Superi la reception, attraversi la hall fino allo specchio e scenda 5 gradini.", "Percorra il lungo corridoio con le poltrone da cinema rosse (~50 m). Dopo altri 7 gradini giri a destra.", "Lì si trova l'ascensore per le camere 102–510."],
+    hint:"La prima cifra del numero di camera è il pulsante dell'ascensore. Esempio: camera 34 o 304 = pulsante 3.", lift:"Pulsante dell'ascensore",
+    amenH:"Tutto il resto in hotel",
+    amen:[["Sala colazione", "Dalla reception a sinistra, attraverso la lounge. Dall'esterno: la porta a sinistra, solo negli orari della colazione."], ["Lounge", "Superi la reception verso l'edificio posteriore; è a sinistra, subito dopo la scultura «Hammering Man»."], ["Bar dell'hotel", "Superi la reception, poi a sinistra, proprio accanto alla sala colazione."], ["Distributore di bevande e snack", "Nella hall, vicino alla reception. Disponibile dalle 6:45 alle 22:00."], ["PC e stampante", "Nel lungo corridoio con le poltrone da cinema rosse."], ["Sala riunioni Milano", "Nell'edificio anteriore, pulsante 1 dell'ascensore."], ["Sala riunioni Barcellona", "Sotto la hall, tra l'edificio anteriore e quello posteriore. Non accessibile in sedia a rotelle."], ["Parcheggio", "Dietro l'hotel. Entri dal davanti, dalla porta destra o centrale, Eschersheimer Landstraße 20. Con la tessera della camera può entrare nell'edificio posteriore anche direttamente dal parcheggio. Ci sono due porte con lettori di tessere rotondi: la Sua tessera apre solo la porta accanto alla sala riunioni Barcellona, alla fine della scala (3 gradini), non la porta del bar a destra."]],
+    closing:"Le auguriamo un soggiorno piacevole!"},
+  fr:{name:"Français", hallo:"Bienvenue !", welt:"Le monde entier sous un même toit", zurueck:"Aperçu", sprache:"Choisissez votre langue", fragen:"Des questions ? Appelez-nous :", fussInfo:"Infos clients", fussRecht:"Mentions légales et confidentialité", fussHaupt:"Site principal",
+    title:"Comment accéder à votre chambre", lead:"Choisissez votre langue et suivez les indications.",
+    from:"Point de départ : devant l'hôtel, Eschersheimer Landstraße 20",
+    startH:"Entrer dans l'hôtel", startNote:"Après l'entrée principale ou l'entrée de nuit, vous êtes dans le bâtiment avant. Par l'escalier ou le petit ascenseur, montez d'un étage jusqu'à la salle de réunion Milan (bouton 1 de l'ascenseur).", start:["Entrée principale : la porte de droite, ouverte de 6h45 à 22h00. Elle mène à la réception. De là, vous accédez à la salle du petit-déjeuner, au hall et aux chambres 102–510.", "Entrée de nuit : la porte du milieu. Ouvrez-la avec votre carte de chambre ou votre code personnel. De l'intérieur, elle s'ouvre toujours (sortie de secours). La porte du hall se trouve à droite de l'ascenseur."],
+    mainH:"Dans le bâtiment avant (11–55)",
+    loc:"Vous êtes ici : coffre à clés dans le bâtiment avant.", mainNote:"Vous êtes ici : coffre à clés dans le bâtiment avant. Depuis la réception, passez par la porte en verre.", annexNote:"Vous êtes ici : coffre à clés dans le bâtiment avant. Vous êtes à la réception ? Commencez alors par la deuxième étape.",
+    main:["De gauche à droite : escalier (en haut les chambres, en bas les toilettes), coffre à clés, ascenseur, porte en verre vers la réception, entrée de nuit.", "L'ascenseur du bâtiment avant est particulier : ne touchez pas la cabine métallique avec votre valise.", "Les chambres 11–55 se trouvent dans le bâtiment avant.", "La chambre 13 n'existe pas — c'est la salle de conférence Milan qui s'y trouve.", "Veuillez bien fermer les portes de l'ascenseur lorsque vous sortez à l'étage supérieur."],
+    annexH:"Dans le bâtiment arrière (102–510)",
+    annex:["Passez par la porte en verre à côté de la réception et tournez à gauche.", "Passez devant la réception et traversez le hall jusqu'au miroir, puis descendez 5 marches.", "Suivez le long couloir aux fauteuils de cinéma rouges (~50 m). Après 7 autres marches, tournez à droite.", "Vous y trouverez l'ascenseur pour les chambres 102–510."],
+    hint:"Le premier chiffre de votre numéro de chambre est le bouton de l'ascenseur. Exemple : chambre 34 ou 304 = bouton 3.", lift:"Bouton de l'ascenseur",
+    amenH:"Tout le reste dans l'hôtel",
+    amen:[["Salle du petit-déjeuner", "Depuis la réception, à gauche, en traversant le lounge. De l'extérieur : la porte de gauche, uniquement aux heures du petit-déjeuner."], ["Lounge", "Passez devant la réception en direction du bâtiment arrière ; il est à gauche, juste après la sculpture « Hammering Man »."], ["Bar de l'hôtel", "Passez devant la réception, puis à gauche, juste à côté de la salle du petit-déjeuner."], ["Distributeur de boissons et snacks", "Dans le hall, près de la réception. Accessible de 6h45 à 22h00."], ["PC et imprimante", "Dans le long couloir aux fauteuils de cinéma rouges."], ["Salle de réunion Milan", "Dans le bâtiment avant, bouton 1 de l'ascenseur."], ["Salle de réunion Barcelone", "Sous le hall, entre le bâtiment avant et le bâtiment arrière. Non accessible en fauteuil roulant."], ["Parking", "Derrière l'hôtel. Entrez par l'avant, par la porte de droite ou du milieu, Eschersheimer Landstraße 20. Avec votre carte de chambre, vous pouvez aussi entrer dans le bâtiment arrière directement depuis le parking. Il y a deux portes avec des lecteurs de cartes ronds : votre carte ouvre uniquement la porte à côté de la salle de réunion Barcelone, au bout de l'escalier (3 marches), pas la porte du bar à droite."]],
     closing:"Nous vous souhaitons un agréable séjour !"},
-
-  ru:{name:"Русский", title:"Как добраться до вашего номера", lead:"Выберите язык и следуйте указаниям.", eyebrow:"После заселения, после получения карты номера",
-    locationNote:"Вы находитесь на первом этаже, на ресепшене.",
-    question:"Как найти мой номер?",
-    guide:"Как добраться до вашего номера",
-    mainH:"В главном здании",
-    main:["Пройдите через стеклянную дверь рядом с рецепцией и поверните направо.","Там вы найдете лифт или лестницу.","Обратите внимание на размер лифта — чемодан не должен касаться металлической кабины.","Номера 11–55 находятся в главном здании.","Номера 13 не существует — там находится конференц-зал «Милан».","Пожалуйста, плотно закрывайте двери лифта при выходе на верхнем этаже."],
-    annexH:"В пристройке",
-    annex:["Спуститесь по лестнице рядом с зеркалом, через коридор с красными кинокреслами.","В конце коридора поверните направо и пройдите через открытую стеклянную дверь.","Слева от аварийного выхода вы найдете лифт.","Пожалуйста, ещё раз поверните налево при выходе на верхнем этаже."],
-    f1:"1-й этаж", f2:"2-й этаж", f3:"3-й этаж", f4:"4-й этаж", f5:"5-й этаж",
-    closing:"Желаем вам приятного проживания!"},
-
-  uk:{name:"Українська", title:"Як дістатися до вашого номера", lead:"Виберіть мову та дотримуйтесь вказівок.", eyebrow:"Після реєстрації заїзду, після отримання картки номера",
-    locationNote:"Ви перебуваєте на першому поверсі, на рецепції.",
-    question:"Як знайти мій номер?",
-    guide:"Як дістатися до вашого номера",
-    mainH:"В основній будівлі",
-    main:["Пройдіть через скляні двері поруч з рецепцією та поверніть праворуч.","Там ви знайдете ліфт або сходи.","Зверніть увагу на розмір ліфта — валіза не повинна торкатися металевої кабіни.","Номери 11–55 розташовані в головному будинку.","Номера 13 не існує — там знаходиться конференц-зал «Мілан».","Будь ласка, щільно зачиняйте двері ліфта при виході на верхньому поверсі."],
-    annexH:"У прибудові",
-    annex:["Спустіться сходами поруч із дзеркалом, через коридор із червоними кінокріслами.","В кінці коридору поверніть праворуч і пройдіть через відкриті скляні двері.","Зліва від аварійного виходу ви знайдете ліфт.","Будь ласка, ще раз поверніть ліворуч при виході на верхньому поверсі."],
-    f1:"1-й поверх", f2:"2-й поверх", f3:"3-й поверх", f4:"4-й поверх", f5:"5-й поверх",
-    closing:"Бажаємо вам приємного перебування!"},
-
-  ja:{name:"日本語", title:"お部屋までの行き方", lead:"言語を選んで案内に従ってください。", eyebrow:"チェックイン後、ルームカードを受け取ってから",
-    locationNote:"現在、1階のフロントにいます。",
-    question:"部屋はどうやって見つけますか？",
-    guide:"お部屋までの行き方",
-    mainH:"メインビルの場合",
-    main:["受付の横にあるガラスのドアを通り、右に曲がってください。","そこにエレベーターまたは階段があります。","エレベーターのサイズにご注意ください—スーツケースが金属製の壁に触れないようにしてください。","11～55号室は本館にあります。","13号室はありません—その場所はミラノ会議室です。","上の階で降りるときは、エレベーターのドアをしっかり閉めてください。"],
-    annexH:"別棟の場合",
-    annex:["鏡の横の階段を下り、赤いシネマシートのある廊下を通り抜けてください。","廊下の終わりで右に曲がり、開いているガラスのドアを通ります。","非常口の横、左側にエレベーターがあります。","上の階で降りるときは、もう一度左に曲がってください。"],
-    f1:"1階", f2:"2階", f3:"3階", f4:"4階", f5:"5階",
-    closing:"快適なご滞在をお祈りいたします！"},
-
-  zh:{name:"中文", title:"如何前往您的房间", lead:"请选择语言并按照指示前往。", eyebrow:"办理入住并领取房卡后",
-    locationNote:"您现在位于一楼前台。",
-    question:"如何找到我的房间？",
-    guide:"如何前往您的房间",
-    mainH:"在主楼",
-    main:["请通过接待处旁的玻璃门，向右转。","那里有电梯或楼梯。","请注意电梯的大小 — 您的行李箱不应碰到金属轿厅。","11–55号房间位于主楼。","没有13号房间 — 那里是米兰会议室。","上楼时请确保电梯门关紧。"],
-    annexH:"在附楼",
-    annex:["请从镜子旁的楼梯下去，穿过有红色影院座椅的走廊。","在走廊尽头向右转，经过打开的玻璃门。","在紧急出口旁，您会在左侧找到电梯。","上楼时请再向左转。"],
-    f1:"1楼", f2:"2楼", f3:"3楼", f4:"4楼", f5:"5楼",
-    closing:"祝您住宿愉快！"},
-
-  ro:{name:"Română", title:"Cum să ajungeți la camera dumneavoastră", lead:"Alegeți limba și urmați indicațiile.", eyebrow:"După check-in, după primirea cardului de cameră",
-    locationNote:"Vă aflați la parter, la recepție.",
-    question:"Cum îmi găsesc camera?",
-    guide:"Cum să ajungeți la camera dumneavoastră",
-    mainH:"În clădirea principală",
-    main:["Mergeți prin ușa de sticlă de lângă recepție și virați la dreapta.","Acolo veți găsi liftul sau scările.","Aveți grijă la dimensiunea liftului — valiza dumneavoastră nu ar trebui să atingă cabina metalică.","Camerele 11–55 se află în clădirea principală.","Camera 13 nu există — acolo se află sala de conferințe Milano.","Vă rugăm să închideți bine ușile liftului când ieșiți la etajul superior."],
-    annexH:"În anexă",
-    annex:["Coborâți scările de lângă oglindă, pe coridorul cu fotolii de cinema roșii.","La capătul coridorului, virați la dreapta și treceți prin ușa de sticlă deschisă.","Lângă ieșirea de urgență, găsiți liftul pe partea stângă.","Vă rugăm să virați din nou la stânga când ieșiți la etajul superior."],
-    f1:"Etajul 1", f2:"Etajul 2", f3:"Etajul 3", f4:"Etajul 4", f5:"Etajul 5",
-    closing:"Vă dorim o ședere plăcută!"},
-
-  pl:{name:"Polski", title:"Jak dotrzeć do swojego pokoju", lead:"Wybierz język i postępuj zgodnie ze wskazówkami.", eyebrow:"Po zameldowaniu, po otrzymaniu karty do pokoju",
-    locationNote:"Znajdują się Państwo na parterze, przy recepcji.",
-    question:"Jak znaleźć mój pokój?",
-    guide:"Jak dotrzeć do swojego pokoju",
-    mainH:"W głównym budynku",
-    main:["Przejdź przez szklane drzwi obok recepcji i skręć w prawo.","Tam znajdą Państwo windę lub schody.","Proszę zwrócić uwagę na rozmiar windy — walizka nie powinna dotykać metalowej kabiny.","Pokoje 11–55 znajdują się w budynku głównym.","Pokój 13 nie istnieje — w tym miejscu znajduje się sala konferencyjna Mediolan.","Proszę dokładnie zamykać drzwi windy przy wyjściu na górnym piętrze."],
-    annexH:"W budynku aneksu",
-    annex:["Zejdź po schodach obok lustra, przez korytarz z czerwonymi fotelami kinowymi.","Na końcu korytarza skręć w prawo i przejdź przez otwarte szklane drzwi.","Obok wyjścia awaryjnego znajdziesz windę po lewej stronie.","Proszę skręcić jeszcze raz w lewo przy wyjściu na górnym piętrze."],
-    f1:"1. piętro", f2:"2. piętro", f3:"3. piętro", f4:"4. piętro", f5:"5. piętro",
+  pt:{name:"Português", hallo:"Bem-vindos!", welt:"O mundo inteiro sob o mesmo teto", zurueck:"Início", sprache:"Escolha o seu idioma", fragen:"Perguntas? Ligue-nos:", fussInfo:"Informações para hóspedes", fussRecht:"Aviso legal e privacidade", fussHaupt:"Site principal",
+    title:"Como chegar ao seu quarto", lead:"Escolha o seu idioma e siga as indicações.",
+    from:"Ponto de partida: em frente ao hotel, Eschersheimer Landstraße 20",
+    startH:"Entrar no hotel", startNote:"Depois da entrada principal ou noturna, está no edifício da frente. Pela escada ou no elevador pequeno, suba um andar até à sala de reuniões Milão (botão 1 do elevador).", start:["Entrada principal: a porta da direita, aberta das 6:45 às 22:00. Dá acesso à receção. Daí chega à sala do pequeno-almoço, ao átrio e aos quartos 102–510.", "Entrada noturna: a porta do meio. Abra-a com o cartão do quarto ou com o seu código pessoal. Por dentro abre sempre (saída de emergência). À direita do elevador fica a porta para o átrio."],
+    mainH:"No edifício da frente (11–55)",
+    loc:"Está aqui: cofre das chaves no edifício da frente.", mainNote:"Está aqui: cofre das chaves no edifício da frente. Da receção chega aqui pela porta de vidro.", annexNote:"Está aqui: cofre das chaves no edifício da frente. Está na receção? Então comece pelo segundo passo.",
+    main:["Da esquerda para a direita: escada (para cima, os quartos; para baixo, as casas de banho), cofre das chaves, elevador, porta de vidro para a receção, entrada noturna.", "O elevador do edifício da frente é especial: por favor, não toque na cabina metálica com a mala.", "Os quartos 11–55 encontram-se no edifício da frente.", "O quarto 13 não existe — nesse local encontra-se a sala de conferências Milão.", "Por favor, feche bem as portas do elevador ao sair no andar superior."],
+    annexH:"No edifício de trás (102–510)",
+    annex:["Passe pela porta de vidro ao lado da receção e vire à esquerda.", "Passe pela receção e atravesse o átrio até ao espelho; aí desça 5 degraus.", "Siga pelo corredor comprido com as poltronas de cinema vermelhas (~50 m). Depois de mais 7 degraus, vire à direita.", "Aí encontra o elevador para os quartos 102–510."],
+    hint:"O primeiro algarismo do número do quarto é o botão do elevador. Exemplo: quarto 34 ou 304 = botão 3.", lift:"Botão do elevador",
+    amenH:"Tudo o resto no hotel",
+    amen:[["Sala do pequeno-almoço", "Da receção, à esquerda, através do lounge. Do exterior: a porta da esquerda, apenas no horário do pequeno-almoço."], ["Lounge", "Passe pela receção em direção ao edifício de trás; fica à esquerda, logo a seguir à escultura «Hammering Man»."], ["Bar do hotel", "Passe pela receção e depois à esquerda, mesmo ao lado da sala do pequeno-almoço."], ["Máquina de bebidas e snacks", "No átrio, perto da receção. Disponível das 6:45 às 22:00."], ["Computadores e impressora", "No corredor comprido com as poltronas de cinema vermelhas."], ["Sala de reuniões Milão", "No edifício da frente, botão 1 do elevador."], ["Sala de reuniões Barcelona", "Por baixo do átrio, entre o edifício da frente e o de trás. Sem acesso para cadeiras de rodas."], ["Estacionamento", "Atrás do hotel. Entre pela frente, pela porta da direita ou do meio, Eschersheimer Landstraße 20. Com o cartão do quarto também pode entrar no edifício de trás diretamente do parque de estacionamento. Há duas portas com leitores de cartões redondos: o seu cartão abre apenas a porta ao lado da sala de reuniões Barcelona, ao fim da escada (3 degraus), não a porta do bar à direita."]],
+    closing:"Desejamos-lhe uma estadia agradável!"},
+  nl:{name:"Nederlands", hallo:"Hartelijk welkom!", welt:"De hele wereld onder één dak", zurueck:"Overzicht", sprache:"Kies uw taal", fragen:"Vragen? Bel ons:", fussInfo:"Gasteninformatie", fussRecht:"Colofon en privacy", fussHaupt:"Hoofdwebsite",
+    title:"De weg naar uw kamer", lead:"Kies uw taal en volg de routebeschrijving.",
+    from:"Startpunt: voor het hotel, Eschersheimer Landstraße 20",
+    startH:"Het hotel binnengaan", startNote:"Na de hoofd- of nachtingang bent u in het voorgebouw. Met de trap of de kleine lift gaat u één verdieping omhoog naar vergaderzaal Milaan (liftknop 1).", start:["Hoofdingang: de rechterdeur, open van 6:45 tot 22:00. Deze leidt naar de receptie. Van daaruit bereikt u de ontbijtzaal, de lobby en de kamers 102–510.", "Nachtingang: de middelste deur. Open deze met uw kamerkaart of uw persoonlijke code. Van binnenuit gaat deze altijd open (nooduitgang). Rechts naast de lift is de deur naar de lobby."],
+    mainH:"In het voorgebouw (11–55)",
+    loc:"U bent hier: sleutelkluis in het voorgebouw.", mainNote:"U bent hier: sleutelkluis in het voorgebouw. Vanaf de receptie komt u hier door de glazen deur.", annexNote:"U bent hier: sleutelkluis in het voorgebouw. Staat u bij de receptie? Begin dan met de tweede stap.",
+    main:["Van links naar rechts: trappenhuis (omhoog naar de kamers, omlaag naar de toiletten), sleutelkluis, lift, glazen deur naar de receptie, nachtingang.", "De lift in het voorgebouw is bijzonder: raak de metalen cabine niet aan met uw koffer.", "Kamers 11–55 bevinden zich in het voorgebouw.", "Kamer 13 bestaat niet: daar is vergaderzaal Milaan.", "Duw de liftdeur weer goed dicht wanneer u boven uitstapt."],
+    annexH:"In het achtergebouw (102–510)",
+    annex:["Ga door de glazen deur naast de receptie en sla linksaf.", "Loop langs de receptie door de lobby naar de spiegel en ga daar 5 treden naar beneden.", "Loop door de lange gang met de rode bioscoopstoelen (~50 m). Sla na nog 7 treden rechtsaf.", "Daar is de lift naar kamer 102–510."],
+    hint:"Het eerste cijfer van uw kamernummer is de liftknop. Voorbeeld: kamer 34 of 304 = knop 3.", lift:"Liftknop",
+    amenH:"Al het andere in het hotel",
+    amen:[["Ontbijtzaal", "Vanaf de receptie naar links, door de lounge. Van buiten: de linkerdeur, alleen tijdens de ontbijttijden."], ["Lounge", "Loop langs de receptie richting het achtergebouw; de lounge is links, net voorbij het beeld ‘Hammering Man’."], ["Hotelbar", "Langs de receptie, dan links, direct naast de ontbijtzaal."], ["Drank- en snackautomaat", "In de lobby, dicht bij de receptie. Te gebruiken van 6:45 tot 22:00."], ["Pc's en printer", "In de lange gang met de rode bioscoopstoelen."], ["Vergaderzaal Milaan", "In het voorgebouw, liftknop 1."], ["Vergaderzaal Barcelona", "Onder de lobby, tussen het voorgebouw en het achtergebouw. Niet rolstoeltoegankelijk."], ["Parkeren", "Achter het hotel. Ga aan de voorkant naar binnen door de rechter- of middelste deur, Eschersheimer Landstraße 20. Met uw kamerkaart komt u ook rechtstreeks vanaf de parkeerplaats in het achtergebouw. Daar zijn twee deuren met ronde kaartlezers: uw kaart opent alleen de deur naast vergaderzaal Barcelona aan het einde van de trap (3 treden), niet de deur naar de bar rechts."]],
+    closing:"Wij wensen u een aangenaam verblijf!"},
+  "nl-BE":{name:"Vlaams", hallo:"Hartelijk welkom!", welt:"De hele wereld onder één dak", zurueck:"Overzicht", sprache:"Kies uw taal", fragen:"Vragen? Bel ons:", fussInfo:"Gasteninformatie", fussRecht:"Colofon en privacy", fussHaupt:"Hoofdwebsite",
+    title:"De weg naar uw kamer", lead:"Kies uw taal en volg de wegbeschrijving.",
+    from:"Startpunt: voor het hotel, Eschersheimer Landstraße 20",
+    startH:"Het hotel binnengaan", startNote:"Na de hoofd- of nachtingang bent u in het voorgebouw. Met de trap of de kleine lift gaat u één verdieping hoger naar vergaderzaal Milaan (liftknop 1).", start:["Hoofdingang: de rechterdeur, open van 6.45 tot 22.00 uur. Ze leidt naar de receptie. Van daar bereikt u de ontbijtzaal, de lobby en de kamers 102–510.", "Nachtingang: de middelste deur. Open ze met uw kamerkaart of uw persoonlijke code. Van binnenuit gaat ze altijd open (nooduitgang). Rechts naast de lift is de deur naar de lobby."],
+    mainH:"In het voorgebouw (11–55)",
+    loc:"U bent hier: sleutelkluis in het voorgebouw.", mainNote:"U bent hier: sleutelkluis in het voorgebouw. Vanaf de receptie komt u hier door de glazen deur.", annexNote:"U bent hier: sleutelkluis in het voorgebouw. Staat u aan de receptie? Begin dan met de tweede stap.",
+    main:["Van links naar rechts: trappenhuis (naar boven de kamers, naar beneden de toiletten), sleutelkluis, lift, glazen deur naar de receptie, nachtingang.", "De lift in het voorgebouw is speciaal: raak de metalen cabine niet aan met uw koffer.", "Kamers 11–55 bevinden zich in het voorgebouw.", "Kamer 13 bestaat niet: daar is vergaderzaal Milaan.", "Duw de liftdeur weer goed dicht wanneer u boven uitstapt."],
+    annexH:"In het achtergebouw (102–510)",
+    annex:["Ga door de glazen deur naast de receptie en sla links af.", "Wandel voorbij de receptie door de lobby tot aan de spiegel en ga daar 5 treden naar beneden.", "Wandel door de lange gang met de rode cinemazetels (~50 m). Sla na nog 7 treden rechts af.", "Daar is de lift naar kamer 102–510."],
+    hint:"Het eerste cijfer van uw kamernummer is de liftknop. Voorbeeld: kamer 34 of 304 = knop 3.", lift:"Liftknop",
+    amenH:"Al de rest in het hotel",
+    amen:[["Ontbijtzaal", "Vanaf de receptie naar links, door de lounge. Van buiten: de linkerdeur, enkel tijdens de ontbijturen."], ["Lounge", "Wandel voorbij de receptie richting het achtergebouw; de lounge is links, net voorbij het beeld ‘Hammering Man’."], ["Hotelbar", "Voorbij de receptie, dan links, vlak naast de ontbijtzaal."], ["Drank- en snackautomaat", "In de lobby, dicht bij de receptie. Te gebruiken van 6.45 tot 22.00 uur."], ["Pc's en printer", "In de lange gang met de rode cinemazetels."], ["Vergaderzaal Milaan", "In het voorgebouw, liftknop 1."], ["Vergaderzaal Barcelona", "Onder de lobby, tussen het voorgebouw en het achtergebouw. Niet rolstoeltoegankelijk."], ["Parking", "Achter het hotel. Ga vooraan binnen langs de rechter- of middelste deur, Eschersheimer Landstraße 20. Met uw kamerkaart komt u ook rechtstreeks vanaf de parking in het achtergebouw. Daar zijn twee deuren met ronde kaartlezers: uw kaart opent enkel de deur naast vergaderzaal Barcelona aan het einde van de trap (3 treden), niet de deur naar de bar rechts."]],
+    closing:"Wij wensen u een aangenaam verblijf!"},
+  pl:{name:"Polski", hallo:"Serdecznie witamy!", welt:"Cały świat pod jednym dachem", zurueck:"Przegląd", sprache:"Wybierz język", fragen:"Pytania? Proszę zadzwonić:", fussInfo:"Informacje dla gości", fussRecht:"Nota prawna i prywatność", fussHaupt:"Strona główna hotelu",
+    title:"Jak dotrzeć do swojego pokoju", lead:"Wybierz język i postępuj zgodnie ze wskazówkami.",
+    from:"Punkt startowy: przed hotelem, Eschersheimer Landstraße 20",
+    startH:"Wejście do hotelu", startNote:"Za wejściem głównym lub nocnym znajdują się Państwo w budynku frontowym. Schodami lub małą windą dotrą Państwo piętro wyżej do sali konferencyjnej Mediolan (przycisk 1 w windzie).", start:["Wejście główne: prawe drzwi, otwarte 6:45–22:00. Prowadzą do recepcji. Stamtąd dojdą Państwo do sali śniadaniowej, lobby i pokoi 102–510.", "Wejście nocne: środkowe drzwi. Proszę otworzyć je kartą do pokoju lub osobistym kodem. Od wewnątrz zawsze można je otworzyć (wyjście awaryjne). Na prawo od windy są drzwi do lobby."],
+    mainH:"W budynku frontowym (11–55)",
+    loc:"Tu Państwo są: sejf na klucze w budynku frontowym.", mainNote:"Tu Państwo są: sejf na klucze w budynku frontowym. Z recepcji dojdą tu Państwo przez szklane drzwi.", annexNote:"Tu Państwo są: sejf na klucze w budynku frontowym. Są Państwo przy recepcji? Proszę zacząć od drugiego kroku.",
+    main:["Od lewej do prawej: klatka schodowa (w górę do pokoi, w dół do toalet), sejf na klucze, winda, szklane drzwi do recepcji, wejście nocne.", "Winda w budynku frontowym jest nietypowa: proszę nie dotykać metalowej kabiny walizką.", "Pokoje 11–55 znajdują się w budynku frontowym.", "Pokój 13 nie istnieje — w tym miejscu znajduje się sala konferencyjna Mediolan.", "Proszę dokładnie zamykać drzwi windy przy wyjściu na górnym piętrze."],
+    annexH:"W tylnym budynku (102–510)",
+    annex:["Proszę przejść przez szklane drzwi obok recepcji i skręcić w lewo.", "Proszę przejść obok recepcji przez lobby do lustra i zejść 5 stopni w dół.", "Proszę iść długim korytarzem z czerwonymi fotelami kinowymi (~50 m). Po kolejnych 7 stopniach skręcić w prawo.", "Tam znajduje się winda do pokoi 102–510."],
+    hint:"Pierwsza cyfra numeru pokoju to przycisk windy. Przykład: pokój 34 lub 304 = przycisk 3.", lift:"Przycisk windy",
+    amenH:"Pozostałe miejsca w hotelu",
+    amen:[["Sala śniadaniowa", "Od recepcji w lewo, przez lounge. Z zewnątrz: lewe drzwi, tylko w porze śniadania."], ["Lounge", "Proszę minąć recepcję w kierunku tylnego budynku; lounge jest po lewej, tuż za rzeźbą „Hammering Man”."], ["Bar hotelowy", "Proszę minąć recepcję, potem w lewo, tuż obok sali śniadaniowej."], ["Automat z napojami i przekąskami", "W lobby, blisko recepcji. Dostępny 6:45–22:00."], ["Komputery i drukarka", "W długim korytarzu z czerwonymi fotelami kinowymi."], ["Sala konferencyjna Mediolan", "W budynku frontowym, przycisk windy 1."], ["Sala konferencyjna Barcelona", "Poniżej lobby, między budynkiem frontowym a tylnym. Bez dostępu dla wózków inwalidzkich."], ["Parking", "Za hotelem. Wejście od frontu, prawymi lub środkowymi drzwiami, Eschersheimer Landstraße 20. Z kartą do pokoju wejdą Państwo do tylnego budynku także bezpośrednio z parkingu. Jest tam dwoje drzwi z okrągłymi czytnikami kart: karta otwiera tylko drzwi obok sali konferencyjnej Barcelona na końcu schodów (3 stopnie), a nie drzwi do baru po prawej."]],
     closing:"Życzymy przyjemnego pobytu!"},
-
-  cs:{name:"Čeština", title:"Jak se dostat do vašeho pokoje", lead:"Vyberte jazyk a postupujte podle pokynů.", eyebrow:"Po registraci, po obdržení karty k pokoji",
-    locationNote:"Nacházíte se v přízemí, na recepci.",
-    question:"Jak najdu svůj pokoj?",
-    guide:"Jak se dostat do vašeho pokoje",
-    mainH:"V hlavní budově",
-    main:["Projděte skleněnými dveřmi vedle recepce a zahněte doprava.","Tam najdete výtah nebo schodiště.","Dbejte na velikost výtahu — kufr by se neměl dotýkat kovové kabiny.","Pokoje 11–55 se nacházejí v hlavní budově.","Pokoj číslo 13 neexistuje — na jeho místě je konferenční místnost Milán.","Prosím, zavírejte dveře výtahu pevně při odchodu z horního patra."],
-    annexH:"V přístavbě",
-    annex:["Sestupte po schodech vedle zrcadla, chodbou s červenými kinosedadly.","Na konci chodby zahněte doprava a projděte otevřenými skleněnými dveřmi.","Vedle nouzového východu najdete výtah po levé straně.","Prosím, zahněte znovu vlevo při odchodu z horního patra."],
-    f1:"1. patro", f2:"2. patro", f3:"3. patro", f4:"4. patro", f5:"5. patro",
+  cs:{name:"Čeština", hallo:"Srdečně vítáme!", welt:"Celý svět pod jednou střechou", zurueck:"Přehled", sprache:"Zvolte jazyk", fragen:"Máte dotazy? Zavolejte nám:", fussInfo:"Informace pro hosty", fussRecht:"Právní informace a ochrana údajů", fussHaupt:"Hlavní web",
+    title:"Jak se dostat do vašeho pokoje", lead:"Vyberte jazyk a postupujte podle pokynů.",
+    from:"Výchozí bod: před hotelem, Eschersheimer Landstraße 20",
+    startH:"Vstup do hotelu", startNote:"Za hlavním nebo nočním vchodem jste v přední budově. Po schodech nebo malým výtahem se o patro výš dostanete do konferenční místnosti Milán (tlačítko 1 ve výtahu).", start:["Hlavní vchod: pravé dveře, otevřeno 6:45–22:00. Vedou k recepci. Odtud se dostanete do snídaňové místnosti, lobby a k pokojům 102–510.", "Noční vchod: prostřední dveře. Otevřete je kartou od pokoje nebo svým osobním kódem. Zevnitř je lze vždy otevřít (nouzový východ). Vpravo od výtahu jsou dveře do lobby."],
+    mainH:"V přední budově (11–55)",
+    loc:"Zde se nacházíte: schránka na klíče v přední budově.", mainNote:"Zde se nacházíte: schránka na klíče v přední budově. Od recepce sem dojdete skleněnými dveřmi.", annexNote:"Zde se nacházíte: schránka na klíče v přední budově. Stojíte u recepce? Pak začněte druhým krokem.",
+    main:["Zleva doprava: schodiště (nahoru k pokojům, dolů k WC), schránka na klíče, výtah, skleněné dveře k recepci, noční vchod.", "Výtah v přední budově je zvláštní: nedotýkejte se prosím kufrem kovové kabiny.", "Pokoje 11–55 se nacházejí v přední budově.", "Pokoj číslo 13 neexistuje — na jeho místě je konferenční místnost Milán.", "Při vystoupení ve svém patře prosím dveře výtahu opět pevně zavřete."],
+    annexH:"V zadní budově (102–510)",
+    annex:["Projděte skleněnými dveřmi vedle recepce a zahněte doleva.", "Projděte kolem recepce přes lobby k zrcadlu a sejděte 5 schodů dolů.", "Projděte dlouhou chodbou s červenými kinosedadly (~50 m). Po dalších 7 schodech zahněte doprava.", "Tam je výtah k pokojům 102–510."],
+    hint:"První číslice čísla pokoje je tlačítko výtahu. Příklad: pokoj 34 nebo 304 = tlačítko 3.", lift:"Tlačítko výtahu",
+    amenH:"Vše ostatní v hotelu",
+    amen:[["Snídaňová místnost", "Od recepce doleva, přes lounge. Zvenku: levé dveře, pouze v době snídaně."], ["Lounge", "Projděte kolem recepce směrem k zadní budově; lounge je vlevo, hned za sochou „Hammering Man“."], ["Hotelový bar", "Projděte kolem recepce, pak doleva, hned vedle snídaňové místnosti."], ["Automat na nápoje a občerstvení", "V lobby, blízko recepce. K dispozici 6:45–22:00."], ["Počítače a tiskárna", "V dlouhé chodbě s červenými kinosedadly."], ["Konferenční místnost Milán", "V přední budově, tlačítko výtahu 1."], ["Konferenční místnost Barcelona", "Pod lobby, mezi přední a zadní budovou. Bez bezbariérového přístupu."], ["Parkoviště", "Za hotelem. Vstupte zepředu pravými nebo prostředními dveřmi, Eschersheimer Landstraße 20. S kartou od pokoje se do zadní budovy dostanete i přímo z parkoviště. Jsou tam dvoje dveře s kulatými čtečkami karet: vaše karta otevře jen dveře vedle konferenční místnosti Barcelona na konci schodů (3 schody), ne dveře do baru vpravo."]],
     closing:"Přejeme vám příjemný pobyt!"},
-
-  sr:{name:"Srpski", title:"Kako doći do vaše sobe", lead:"Izaberite jezik i pratite uputstva.", eyebrow:"Nakon prijave, nakon prijema kartice za sobu",
-    locationNote:"Nalazite se u prizemlju, na recepciji.",
-    question:"Kako da pronađem svoju sobu?",
-    guide:"Kako doći do vaše sobe",
-    mainH:"U glavnoj zgradi",
-    main:["Prođite kroz staklena vrata pored recepcije i skrenite desno.","Tamo ćete pronaći lift ili stepenište.","Obratite pažnju na veličinu lifta — kofer ne bi trebalo da dodiruje metalnu kabinu.","Sobe 11–55 nalaze se u glavnoj zgradi.","Soba 13 ne postoji — tu se nalazi konferencijska sala Milano.","Molimo vas da dobro zatvorite vrata lifta kada izađete na gornjem spratu."],
-    annexH:"U aneksu",
-    annex:["Siđite niz stepenice pored ogledala, kroz hodnik sa crvenim bioskopskim stolicama.","Na kraju hodnika skrenite desno i prođite kroz otvorena staklena vrata.","Pored izlaza za hitne slučajeve, lift se nalazi s leve strane.","Molimo vas da ponovo skrenete levo kada izađete na gornjem spratu."],
-    f1:"Prvi sprat", f2:"Drugi sprat", f3:"Treći sprat", f4:"Četvrti sprat", f5:"Peti sprat",
-    closing:"Želimo vam prijatan boravak!"},
-
-  hr:{name:"Hrvatski", title:"Kako doći do vaše sobe", lead:"Odaberite jezik i slijedite upute.", eyebrow:"Nakon prijave, nakon što primite karticu sobe",
-    locationNote:"Nalazite se u prizemlju, na recepciji.",
-    question:"Kako pronaći svoju sobu?",
-    guide:"Kako doći do vaše sobe",
-    mainH:"U glavnoj zgradi",
-    main:["Prođite kroz staklena vrata pored recepcije i skrenite desno.","Tamo ćete pronaći dizalo ili stubište.","Pazite na veličinu dizala — kofer ne bi smio dodirivati metalnu kabinu.","Sobe 11–55 nalaze se u glavnoj zgradi.","Soba 13 ne postoji — na tom mjestu nalazi se konferencijska dvorana Milano.","Molimo vas da dobro zatvorite vrata lifta kada izlazite na gornjem katu."],
-    annexH:"U aneksu",
-    annex:["Siđite niz stepenice pored ogledala, kroz hodnik s crvenim kino sjedalima.","Na kraju hodnika skrenite desno i prođite kroz otvorena staklena vrata.","Pored izlaza za hitne slučajeve, lift se nalazi s lijeve strane.","Molimo vas da ponovno skrenete lijevo kada izlazite na gornjem katu."],
-    f1:"Prvi kat", f2:"Drugi kat", f3:"Treći kat", f4:"Četvrti kat", f5:"Peti kat",
+  sl:{name:"Slovenščina", hallo:"Prisrčno dobrodošli!", welt:"Ves svet pod eno streho", zurueck:"Pregled", sprache:"Izberite jezik", fragen:"Vprašanja? Pokličite nas:", fussInfo:"Informacije za goste", fussRecht:"Pravno obvestilo in zasebnost", fussHaupt:"Glavna spletna stran",
+    title:"Pot do vaše sobe", lead:"Izberite jezik in sledite navodilom.",
+    from:"Izhodišče: pred hotelom, Eschersheimer Landstraße 20",
+    startH:"Vstop v hotel", startNote:"Za glavnim ali nočnim vhodom ste v sprednji stavbi. Po stopnicah ali z malim dvigalom pridete eno nadstropje višje do sejne sobe Milano (tipka 1 v dvigalu).", start:["Glavni vhod: desna vrata, odprta 6:45–22:00. Vodijo do recepcije. Od tam pridete do prostora za zajtrk, avle in sob 102–510.", "Nočni vhod: srednja vrata. Odprite jih s kartico sobe ali svojo osebno kodo. Od znotraj se vedno odprejo (izhod v sili). Desno od dvigala so vrata v avlo."],
+    mainH:"V sprednji stavbi (11–55)",
+    loc:"Tukaj ste: sef za ključe v sprednji stavbi.", mainNote:"Tukaj ste: sef za ključe v sprednji stavbi. Od recepcije pridete sem skozi steklena vrata.", annexNote:"Tukaj ste: sef za ključe v sprednji stavbi. Ste pri recepciji? Potem začnite z drugim korakom.",
+    main:["Od leve proti desni: stopnišče (gor do sob, dol do WC-jev), sef za ključe, dvigalo, steklena vrata do recepcije, nočni vhod.", "Dvigalo v sprednji stavbi je posebno: s kovčkom se ne dotikajte kovinske kabine.", "Sobe 11–55 so v sprednji stavbi.", "Sobe 13 ni: tam je sejna soba Milano.", "Ko izstopite v svojem nadstropju, vrata dvigala spet trdno zaprite."],
+    annexH:"V zadnji stavbi (102–510)",
+    annex:["Pojdite skozi steklena vrata ob recepciji in zavijte levo.", "Pojdite mimo recepcije skozi avlo do ogledala in se tam spustite po 5 stopnicah.", "Pojdite po dolgem hodniku z rdečimi kinosedeži (~50 m). Po nadaljnjih 7 stopnicah zavijte desno.", "Tam je dvigalo do sob 102–510."],
+    hint:"Prva številka v številki sobe je gumb v dvigalu. Primer: soba 34 ali 304 = gumb 3.", lift:"Gumb v dvigalu",
+    amenH:"Vse drugo v hotelu",
+    amen:[["Prostor za zajtrk", "Od recepcije levo, skozi lounge. Od zunaj: leva vrata, samo v času zajtrka."], ["Lounge", "Pojdite mimo recepcije proti zadnji stavbi; lounge je na levi, takoj za skulpturo »Hammering Man«."], ["Hotelski bar", "Mimo recepcije, nato levo, tik ob prostoru za zajtrk."], ["Avtomat za pijačo in prigrizke", "V avli, blizu recepcije. Na voljo 6:45–22:00."], ["Računalniki in tiskalnik", "V dolgem hodniku z rdečimi kinosedeži."], ["Sejna soba Milano", "V sprednji stavbi, gumb 1 v dvigalu."], ["Sejna soba Barcelona", "Pod avlo, med sprednjo in zadnjo stavbo. Ni dostopno za invalidske vozičke."], ["Parkirišče", "Za hotelom. Vstopite spredaj skozi desna ali srednja vrata, Eschersheimer Landstraße 20. S kartico sobe lahko v zadnjo stavbo vstopite tudi neposredno s parkirišča. Tam je dvoje vrat z okroglima čitalnikoma kartic: vaša kartica odpre samo vrata ob sejni sobi Barcelona na koncu stopnic (3 stopnice), ne pa vrat v bar na desni."]],
+    closing:"Želimo vam prijetno bivanje!"},
+  hr:{name:"Hrvatski", hallo:"Srdačno dobro došli!", welt:"Cijeli svijet pod jednim krovom", zurueck:"Pregled", sprache:"Odaberite jezik", fragen:"Pitanja? Nazovite nas:", fussInfo:"Informacije za goste", fussRecht:"Impresum i zaštita podataka", fussHaupt:"Glavna stranica",
+    title:"Kako doći do vaše sobe", lead:"Odaberite jezik i slijedite upute.",
+    from:"Polazna točka: ispred hotela, Eschersheimer Landstraße 20",
+    startH:"Ulazak u hotel", startNote:"Nakon glavnog ili noćnog ulaza nalazite se u prednjoj zgradi. Stubama ili malim dizalom dolazite kat više do konferencijske dvorane Milano (tipka 1 u dizalu).", start:["Glavni ulaz: desna vrata, otvorena 6:45–22:00. Vode do recepcije. Odande se dolazi do sale za doručak, predvorja i soba 102–510.", "Noćni ulaz: srednja vrata. Otvorite ih karticom sobe ili svojim osobnim kodom. Iznutra se uvijek mogu otvoriti (izlaz u nuždi). Desno od dizala su vrata za predvorje."],
+    mainH:"U prednjoj zgradi (11–55)",
+    loc:"Vi ste ovdje: sef za ključeve u prednjoj zgradi.", mainNote:"Vi ste ovdje: sef za ključeve u prednjoj zgradi. S recepcije ovamo dolazite kroz staklena vrata.", annexNote:"Vi ste ovdje: sef za ključeve u prednjoj zgradi. Nalazite se kod recepcije? Tada počnite s drugim korakom.",
+    main:["Slijeva nadesno: stubište (gore do soba, dolje do WC-a), sef za ključeve, dizalo, staklena vrata prema recepciji, noćni ulaz.", "Dizalo u prednjoj zgradi je posebno: molimo ne dodirujte metalnu kabinu kovčegom.", "Sobe 11–55 nalaze se u prednjoj zgradi.", "Soba 13 ne postoji — na tom mjestu nalazi se konferencijska dvorana Milano.", "Molimo vas da dobro zatvorite vrata dizala kada izlazite na gornjem katu."],
+    annexH:"U stražnjoj zgradi (102–510)",
+    annex:["Prođite kroz staklena vrata pored recepcije i skrenite lijevo.", "Prođite pokraj recepcije kroz predvorje do ogledala i siđite 5 stuba.", "Prođite kroz dugačak hodnik s crvenim kino sjedalima (~50 m). Nakon još 7 stuba skrenite desno.", "Tamo je dizalo za sobe 102–510."],
+    hint:"Prva znamenka broja sobe je tipka u dizalu. Primjer: soba 34 ili 304 = tipka 3.", lift:"Tipka u dizalu",
+    amenH:"Sve ostalo u hotelu",
+    amen:[["Sala za doručak", "Od recepcije lijevo, kroz lounge. Izvana: lijeva vrata, samo u vrijeme doručka."], ["Lounge", "Prođite pokraj recepcije prema stražnjoj zgradi; lounge je lijevo, odmah iza skulpture „Hammering Man”."], ["Hotelski bar", "Prođite recepciju, zatim lijevo, odmah pokraj sale za doručak."], ["Automat za piće i grickalice", "U predvorju, blizu recepcije. Dostupan 6:45–22:00."], ["Računala i pisač", "U dugačkom hodniku s crvenim kino sjedalima."], ["Konferencijska dvorana Milano", "U prednjoj zgradi, tipka 1 u dizalu."], ["Konferencijska dvorana Barcelona", "Ispod predvorja, između prednje i stražnje zgrade. Nije pristupačno za invalidska kolica."], ["Parkiralište", "Iza hotela. Ulaz je sprijeda, kroz desna ili srednja vrata, Eschersheimer Landstraße 20. S karticom sobe možete ući u stražnju zgradu i izravno s parkirališta. Ondje su dvoja vrata s okruglim čitačima kartica: vaša kartica otvara samo vrata pokraj konferencijske dvorane Barcelona na kraju stuba (3 stube), a ne vrata bara desno."]],
     closing:"Želimo vam ugodan boravak!"},
-
-  pt:{name:"Português", title:"Como chegar ao seu quarto", lead:"Escolha o seu idioma e siga as indicações.", eyebrow:"Após o check-in, depois de receber o cartão do quarto",
-    locationNote:"Encontra-se no rés-do-chão, na receção.",
-    question:"Como encontro o meu quarto?",
-    guide:"Como chegar ao seu quarto",
-    mainH:"No prédio principal",
-    main:["Passe pela porta de vidro ao lado da receção e vire à direita.","Aí encontrará o elevador ou a escada.","Tenha atenção ao tamanho do elevador — a sua mala não deve tocar na cabine metálica.","Os quartos 11–55 encontram-se no edifício principal.","O quarto 13 não existe — nesse local encontra-se a sala de conferências Milão.","Por favor, feche bem as portas do elevador ao sair no andar superior."],
-    annexH:"No anexo",
-    annex:["Desça as escadas ao lado do espelho, pelo corredor com os assentos de cinema vermelhos.","No final do corredor, vire à direita e passe pela porta de vidro aberta.","Ao lado da saída de emergência, você encontrará o elevador à esquerda.","Por favor, vire à esquerda novamente ao sair no andar superior."],
-    f1:"1º andar", f2:"2º andar", f3:"3º andar", f4:"4º andar", f5:"5º andar",
-    closing:"Desejamos a você uma estadia agradável!"},
-
-  ar:{name:"العربية", rtl:true, title:"كيفية الوصول إلى غرفتك", lead:"اختر لغتك واتبع الإرشادات.", eyebrow:"بعد تسجيل الوصول، بعد استلام بطاقة الغرفة",
-    locationNote:"أنت الآن في الطابق الأرضي، عند الاستقبال.",
-    question:"كيف أجد غرفتي؟",
-    guide:"كيفية الوصول إلى غرفتك",
-    mainH:"في المبنى الرئيسي",
-    main:["اذهب عبر الباب الزجاجي بجوار الاستقبال وانعطف إلى اليمين.","ستجد هناك المصعد أو الدرج.","يرجى الانتباه لحجم المصعد — يجب ألا تلامس حقيبتك جدار المصعد المعدني.","تقع الغرف من 11 إلى 55 في المبنى الرئيسي.","لا توجد غرفة رقم 13 — يوجد في مكانها قاعة اجتماعات ميلانو.","يرجى إغلاق أبواب المصعد بإحكام عند الخروج في الطابق العلوي."],
-    annexH:"في المبنى الملحق",
-    annex:["انزل الدرج بجانب المرآة، عبر الممر الذي يحتوي على كراسي السينما الحمراء.","في نهاية الممر، انعطف إلى اليمين وادخل عبر الباب الزجاجي المفتوح.","بجانب مخرج الطوارئ، ستجد المصعد على اليسار.","يرجى الانعطاف إلى اليسار مرة أخرى عند الخروج في الطابق العلوي."],
-    f1:"الطابق الأول", f2:"الطابق الثاني", f3:"الطابق الثالث", f4:"الطابق الرابع", f5:"الطابق الخامس",
-    closing:"نتمنى لك إقامة ممتعة!"}
+  sr:{name:"Srpski", hallo:"Srdačno dobro došli!", welt:"Ceo svet pod jednim krovom", zurueck:"Pregled", sprache:"Izaberite jezik", fragen:"Pitanja? Pozovite nas:", fussInfo:"Informacije za goste", fussRecht:"Impresum i zaštita podataka", fussHaupt:"Glavna stranica",
+    title:"Kako doći do vaše sobe", lead:"Izaberite jezik i pratite uputstva.",
+    from:"Polazna tačka: ispred hotela, Eschersheimer Landstraße 20",
+    startH:"Ulazak u hotel", startNote:"Posle glavnog ili noćnog ulaza nalazite se u prednjoj zgradi. Stepenicama ili malim liftom dolazite sprat više do konferencijske sale Milano (dugme 1 u liftu).", start:["Glavni ulaz: desna vrata, otvorena 6:45–22:00. Vode do recepcije. Odatle se dolazi do sale za doručak, lobija i soba 102–510.", "Noćni ulaz: srednja vrata. Otvorite ih karticom sobe ili svojim ličnim kodom. Iznutra se uvek mogu otvoriti (izlaz u slučaju nužde). Desno od lifta su vrata za lobi."],
+    mainH:"U prednjoj zgradi (11–55)",
+    loc:"Vi ste ovde: sef za ključeve u prednjoj zgradi.", mainNote:"Vi ste ovde: sef za ključeve u prednjoj zgradi. Sa recepcije ovamo dolazite kroz staklena vrata.", annexNote:"Vi ste ovde: sef za ključeve u prednjoj zgradi. Nalazite se kod recepcije? Onda počnite od drugog koraka.",
+    main:["Sleva nadesno: stepenište (gore do soba, dole do toaleta), sef za ključeve, lift, staklena vrata ka recepciji, noćni ulaz.", "Lift u prednjoj zgradi je poseban: molimo ne dodirujte metalnu kabinu koferom.", "Sobe 11–55 nalaze se u prednjoj zgradi.", "Soba 13 ne postoji — tu se nalazi konferencijska sala Milano.", "Molimo vas da dobro zatvorite vrata lifta kada izađete na gornjem spratu."],
+    annexH:"U zadnjoj zgradi (102–510)",
+    annex:["Prođite kroz staklena vrata pored recepcije i skrenite levo.", "Prođite pored recepcije kroz lobi do ogledala i siđite 5 stepenika.", "Prođite kroz dugačak hodnik sa crvenim bioskopskim sedištima (~50 m). Posle još 7 stepenika skrenite desno.", "Tamo je lift za sobe 102–510."],
+    hint:"Prva cifra broja sobe je dugme u liftu. Primer: soba 34 ili 304 = dugme 3.", lift:"Dugme u liftu",
+    amenH:"Sve ostalo u hotelu",
+    amen:[["Sala za doručak", "Od recepcije levo, kroz lounge. Spolja: leva vrata, samo u vreme doručka."], ["Lounge", "Prođite pored recepcije ka zadnjoj zgradi; lounge je levo, odmah iza skulpture „Hammering Man“."], ["Hotelski bar", "Prođite recepciju, zatim levo, odmah pored sale za doručak."], ["Automat za piće i grickalice", "U lobiju, blizu recepcije. Dostupan 6:45–22:00."], ["Računari i štampač", "U dugačkom hodniku sa crvenim bioskopskim sedištima."], ["Konferencijska sala Milano", "U prednjoj zgradi, dugme 1 u liftu."], ["Konferencijska sala Barselona", "Ispod lobija, između prednje i zadnje zgrade. Nije pristupačno za invalidska kolica."], ["Parking", "Iza hotela. Ulaz je spreda, kroz desna ili srednja vrata, Eschersheimer Landstraße 20. Sa karticom sobe možete ući u zadnju zgradu i direktno sa parkinga. Tamo su dvoja vrata sa okruglim čitačima kartica: vaša kartica otvara samo vrata pored konferencijske sale Barselona na kraju stepenica (3 stepenika), a ne vrata bara desno."]],
+    closing:"Želimo vam prijatan boravak!"},
+  mk:{name:"Македонски", hallo:"Срдечно добре дојдовте!", welt:"Целиот свет под еден покрив", zurueck:"Преглед", sprache:"Изберете јазик", fragen:"Прашања? Јавете ни се:", fussInfo:"Информации за гости", fussRecht:"Правна напомена и приватност", fussHaupt:"Главна страница",
+    title:"Пат до вашата соба", lead:"Изберете јазик и следете ги упатствата.",
+    from:"Почетна точка: пред хотелот, Eschersheimer Landstraße 20",
+    startH:"Влез во хотелот", startNote:"По главниот или ноќниот влез сте во предната зграда. По скалите или со малиот лифт стигнувате еден кат погоре до салата за состаноци Милано (копче 1 во лифтот).", start:["Главен влез: десната врата, отворена 6:45–22:00. Води до рецепцијата. Оттаму се стигнува до салата за појадок, лобито и собите 102–510.", "Ноќен влез: средната врата. Отворете ја со картичката за собата или со вашиот личен код. Одвнатре секогаш се отвора (излез во случај на опасност). Десно од лифтот е вратата кон лобито."],
+    mainH:"Во предната зграда (11–55)",
+    loc:"Вие сте тука: сеф за клучеви во предната зграда.", mainNote:"Вие сте тука: сеф за клучеви во предната зграда. Од рецепцијата доаѓате тука низ стаклената врата.", annexNote:"Вие сте тука: сеф за клучеви во предната зграда. Стоите кај рецепцијата? Тогаш почнете од вториот чекор.",
+    main:["Од лево кон десно: скалила (горе до собите, долу до тоалетите), сеф за клучеви, лифт, стаклена врата кон рецепцијата, ноќен влез.", "Лифтот во предната зграда е посебен: ве молиме не ја допирајте металната кабина со куферот.", "Собите 11–55 се наоѓаат во предната зграда.", "Соба 13 не постои: таму е салата за состаноци Милано.", "Ве молиме цврсто затворете ја вратата на лифтот кога ќе излезете на вашиот кат."],
+    annexH:"Во задната зграда (102–510)",
+    annex:["Поминете низ стаклената врата до рецепцијата и свртете лево.", "Поминете покрај рецепцијата низ лобито до огледалото и слезете 5 скалила.", "Поминете низ долгиот ходник со црвените кино-седишта (~50 m). По уште 7 скалила свртете десно.", "Таму е лифтот за собите 102–510."],
+    hint:"Првата цифра од бројот на собата е копчето во лифтот. Пример: соба 34 или 304 = копче 3.", lift:"Копче во лифтот",
+    amenH:"Сѐ друго во хотелот",
+    amen:[["Сала за појадок", "Од рецепцијата лево, низ лаунџот. Однадвор: левата врата, само во времето за појадок."], ["Лаунџ", "Поминете покрај рецепцијата кон задната зграда; лаунџот е лево, веднаш по скулптурата „Hammering Man“."], ["Хотелски бар", "Поминете ја рецепцијата, потоа лево, веднаш до салата за појадок."], ["Автомат за пијалаци и грицки", "Во лобито, близу до рецепцијата. Достапен 6:45–22:00."], ["Компјутери и печатач", "Во долгиот ходник со црвените кино-седишта."], ["Сала за состаноци Милано", "Во предната зграда, копче 1 во лифтот."], ["Сала за состаноци Барселона", "Под лобито, меѓу предната и задната зграда. Не е пристапно за инвалидска количка."], ["Паркинг", "Зад хотелот. Влезете од напред низ десната или средната врата, Eschersheimer Landstraße 20. Со картичката за собата можете да влезете во задната зграда и директно од паркингот. Таму има две врати со тркалезни читачи на картички: вашата картичка ја отвора само вратата до салата за состаноци Барселона на крајот од скалите (3 скалила), а не вратата кон барот десно."]],
+    closing:"Ви посакуваме пријатен престој!"},
+  bg:{name:"Български", hallo:"Сърдечно добре дошли!", welt:"Целият свят под един покрив", zurueck:"Преглед", sprache:"Изберете език", fragen:"Въпроси? Обадете ни се:", fussInfo:"Информация за гости", fussRecht:"Правна информация и поверителност", fussHaupt:"Основен сайт",
+    title:"Как да стигнете до стаята си", lead:"Изберете език и следвайте указанията.",
+    from:"Начална точка: пред хотела, Eschersheimer Landstraße 20",
+    startH:"Влизане в хотела", startNote:"След главния или нощния вход се намирате в предната сграда. По стълбите или с малкия асансьор се качете един етаж нагоре до конферентна зала Милано (бутон 1 в асансьора).", start:["Главен вход: дясната врата, отворена 6:45–22:00. Води до рецепцията. Оттам се стига до залата за закуска, лобито и стаи 102–510.", "Нощен вход: средната врата. Отворете я с картата за стаята или с личния си код. Отвътре винаги се отваря (авариен изход). Вдясно от асансьора е вратата към лобито."],
+    mainH:"В предната сграда (11–55)",
+    loc:"Вие сте тук: сейф за ключове в предната сграда.", mainNote:"Вие сте тук: сейф за ключове в предната сграда. От рецепцията се стига дотук през стъклената врата.", annexNote:"Вие сте тук: сейф за ключове в предната сграда. На рецепцията ли сте? Тогава започнете от втората стъпка.",
+    main:["Отляво надясно: стълбище (нагоре към стаите, надолу към тоалетните), сейф за ключове, асансьор, стъклена врата към рецепцията, нощен вход.", "Асансьорът в предната сграда е особен: моля, не докосвайте металната кабина с куфара.", "Стаи 11–55 се намират в предната сграда.", "Стая 13 не съществува: там е конферентна зала Милано.", "Моля, затворете плътно вратата на асансьора, когато слезете на своя етаж."],
+    annexH:"В задната сграда (102–510)",
+    annex:["Минете през стъклената врата до рецепцията и завийте наляво.", "Минете покрай рецепцията през лобито до огледалото и слезте 5 стъпала.", "Минете по дългия коридор с червените киноседалки (~50 m). След още 7 стъпала завийте надясно.", "Там е асансьорът за стаи 102–510."],
+    hint:"Първата цифра от номера на стаята е бутонът в асансьора. Пример: стая 34 или 304 = бутон 3.", lift:"Бутон в асансьора",
+    amenH:"Всичко останало в хотела",
+    amen:[["Зала за закуска", "От рецепцията наляво, през лаунджа. Отвън: лявата врата, само в часовете за закуска."], ["Лаундж", "Минете покрай рецепцията към задната сграда; лаунджът е вляво, веднага след скулптурата „Hammering Man“."], ["Хотелски бар", "Минете покрай рецепцията, после наляво, точно до залата за закуска."], ["Автомат за напитки и закуски", "В лобито, близо до рецепцията. Достъпен 6:45–22:00."], ["Компютри и принтер", "В дългия коридор с червените киноседалки."], ["Конферентна зала Милано", "В предната сграда, бутон 1 в асансьора."], ["Конферентна зала Барселона", "Под лобито, между предната и задната сграда. Няма достъп за инвалидни колички."], ["Паркинг", "Зад хотела. Влезте отпред през дясната или средната врата, Eschersheimer Landstraße 20. С картата за стаята можете да влезете в задната сграда и директно от паркинга. Там има две врати с кръгли четци за карти: вашата карта отваря само вратата до конферентна зала Барселона в края на стълбите (3 стъпала), а не вратата към бара вдясно."]],
+    closing:"Желаем ви приятен престой!"},
+  ro:{name:"Română", hallo:"Bine ați venit!", welt:"Întreaga lume sub același acoperiș", zurueck:"Prezentare", sprache:"Alegeți limba", fragen:"Întrebări? Sunați-ne:", fussInfo:"Informații pentru oaspeți", fussRecht:"Mențiuni legale și confidențialitate", fussHaupt:"Site principal",
+    title:"Cum să ajungeți la camera dumneavoastră", lead:"Alegeți limba și urmați indicațiile.",
+    from:"Punct de plecare: în fața hotelului, Eschersheimer Landstraße 20",
+    startH:"Intrarea în hotel", startNote:"După intrarea principală sau de noapte vă aflați în clădirea din față. Pe scări sau cu liftul mic urcați un etaj până la sala de conferințe Milano (butonul 1 în lift).", start:["Intrarea principală: ușa din dreapta, deschisă 6:45–22:00. Duce la recepție. De acolo ajungeți la sala de mic dejun, în hol și la camerele 102–510.", "Intrarea de noapte: ușa din mijloc. Deschideți-o cu cardul camerei sau cu codul personal. Din interior se deschide întotdeauna (ieșire de urgență). În dreapta liftului este ușa spre hol."],
+    mainH:"În clădirea din față (11–55)",
+    loc:"Vă aflați aici: seiful pentru chei din clădirea din față.", mainNote:"Vă aflați aici: seiful pentru chei din clădirea din față. De la recepție ajungeți aici prin ușa de sticlă.", annexNote:"Vă aflați aici: seiful pentru chei din clădirea din față. Sunteți la recepție? Atunci începeți cu al doilea pas.",
+    main:["De la stânga la dreapta: scara (în sus spre camere, în jos spre toalete), seiful pentru chei, liftul, ușa de sticlă spre recepție, intrarea de noapte.", "Liftul din clădirea din față este special: vă rugăm să nu atingeți cabina metalică cu valiza.", "Camerele 11–55 se află în clădirea din față.", "Camera 13 nu există — acolo se află sala de conferințe Milano.", "Vă rugăm să închideți bine ușile liftului când ieșiți la etajul superior."],
+    annexH:"În clădirea din spate (102–510)",
+    annex:["Mergeți prin ușa de sticlă de lângă recepție și virați la stânga.", "Treceți pe lângă recepție, prin hol, până la oglindă și coborâți 5 trepte.", "Mergeți pe coridorul lung cu fotolii roșii de cinema (~50 m). După alte 7 trepte, virați la dreapta.", "Acolo se află liftul spre camerele 102–510."],
+    hint:"Prima cifră a numărului camerei este butonul liftului. Exemplu: camera 34 sau 304 = butonul 3.", lift:"Butonul liftului",
+    amenH:"Toate celelalte din hotel",
+    amen:[["Sala de mic dejun", "De la recepție la stânga, prin lounge. Din exterior: ușa din stânga, numai în orele de mic dejun."], ["Lounge", "Treceți de recepție spre clădirea din spate; lounge-ul este în stânga, imediat după sculptura „Hammering Man”."], ["Barul hotelului", "Treceți de recepție, apoi la stânga, chiar lângă sala de mic dejun."], ["Automat de băuturi și gustări", "În hol, lângă recepție. Disponibil 6:45–22:00."], ["Calculatoare și imprimantă", "Pe coridorul lung cu fotolii roșii de cinema."], ["Sala de conferințe Milano", "În clădirea din față, butonul 1 al liftului."], ["Sala de conferințe Barcelona", "Sub hol, între clădirea din față și cea din spate. Fără acces pentru scaune rulante."], ["Parcare", "În spatele hotelului. Intrați prin față, pe ușa din dreapta sau din mijloc, Eschersheimer Landstraße 20. Cu cardul camerei puteți intra în clădirea din spate și direct din parcare. Acolo sunt două uși cu cititoare de carduri rotunde: cardul dumneavoastră deschide numai ușa de lângă sala de conferințe Barcelona, la capătul scării (3 trepte), nu și ușa barului din dreapta."]],
+    closing:"Vă dorim o ședere plăcută!"},
+  hu:{name:"Magyar", hallo:"Szeretettel üdvözöljük!", welt:"Az egész világ egy fedél alatt", zurueck:"Áttekintés", sprache:"Válasszon nyelvet", fragen:"Kérdése van? Hívjon minket:", fussInfo:"Vendéginformáció", fussRecht:"Impresszum és adatvédelem", fussHaupt:"Főoldal",
+    title:"Útvonal a szobájához", lead:"Válasszon nyelvet, és kövesse az útmutatást.",
+    from:"Kiindulópont: a szálloda előtt, Eschersheimer Landstraße 20",
+    startH:"Belépés a szállodába", startNote:"A főbejárat vagy az éjszakai bejárat után az elülső épületben van. A lépcsőn vagy a kis lifttel egy emelettel feljebb találja a Milánó tárgyalótermet (1-es gomb a liftben).", start:["Főbejárat: a jobb oldali ajtó, nyitva 6:45–22:00. A recepcióhoz vezet. Onnan juthat el a reggelizőterembe, az előcsarnokba és a 102–510-es szobákhoz.", "Éjszakai bejárat: a középső ajtó. Nyissa ki a szobakártyájával vagy a személyes kódjával. Belülről mindig nyitható (vészkijárat). A lifttől jobbra van az előcsarnok ajtaja."],
+    mainH:"Az elülső épületben (11–55)",
+    loc:"Ön itt áll: kulcsszéf az elülső épületben.", mainNote:"Ön itt áll: kulcsszéf az elülső épületben. A recepciótól az üvegajtón át jut ide.", annexNote:"Ön itt áll: kulcsszéf az elülső épületben. A recepciónál áll? Akkor kezdje a második lépéssel.",
+    main:["Balról jobbra: lépcsőház (fel a szobákhoz, le a mosdókhoz), kulcsszéf, lift, üvegajtó a recepcióhoz, éjszakai bejárat.", "Az elülső épület liftje különleges: kérjük, ne érjen a bőröndjével a fémkabinhoz.", "A 11–55-ös szobák az elülső épületben vannak.", "13-as szoba nincs: ott a Milánó tárgyalóterem található.", "Kérjük, fent kiszálláskor nyomja vissza szorosan a liftajtót."],
+    annexH:"A hátsó épületben (102–510)",
+    annex:["Menjen át a recepció melletti üvegajtón, és forduljon balra.", "Menjen el a recepció mellett az előcsarnokon át a tükörig, majd ott 5 lépcsőfokot le.", "Menjen végig a hosszú folyosón a piros moziszékek mellett (~50 m). További 7 lépcsőfok után forduljon jobbra.", "Ott található a lift a 102–510-es szobákhoz."],
+    hint:"A szobaszám első számjegye a lift gombja. Példa: 34-es vagy 304-es szoba = 3-as gomb.", lift:"Liftgomb",
+    amenH:"Minden más a szállodában",
+    amen:[["Reggelizőterem", "A recepciótól balra, a lounge-on keresztül. Kívülről: a bal oldali ajtó, csak reggeliidőben."], ["Lounge", "Menjen el a recepció mellett a hátsó épület felé; a lounge balra van, közvetlenül a „Hammering Man” szobor után."], ["Szállodai bár", "Menjen el a recepció mellett, majd balra, közvetlenül a reggelizőterem mellett."], ["Ital- és snackautomata", "Az előcsarnokban, a recepció közelében. Használható 6:45–22:00."], ["Számítógépek és nyomtató", "A hosszú folyosón, a piros moziszékeknél."], ["Milánó tárgyalóterem", "Az elülső épületben, 1-es liftgomb."], ["Barcelona tárgyalóterem", "Az előcsarnok alatt, az elülső és a hátsó épület között. Nem akadálymentes."], ["Parkoló", "A szálloda mögött. Elöl, a jobb oldali vagy a középső ajtón lépjen be, Eschersheimer Landstraße 20. A szobakártyájával közvetlenül a parkolóból is bejuthat a hátsó épületbe. Ott két ajtó van kerek kártyaolvasóval: a kártyája csak a Barcelona tárgyalóterem melletti ajtót nyitja a lépcső végén (3 lépcsőfok), a jobb oldali bárajtót nem."]],
+    closing:"Kellemes tartózkodást kívánunk!"},
+  ru:{name:"Русский", hallo:"Добро пожаловать!", welt:"Весь мир под одной крышей", zurueck:"Обзор", sprache:"Выберите язык", fragen:"Есть вопросы? Позвоните нам:", fussInfo:"Информация для гостей", fussRecht:"Правовая информация и конфиденциальность", fussHaupt:"Основной сайт",
+    title:"Как добраться до вашего номера", lead:"Выберите язык и следуйте указаниям.",
+    from:"Начало пути: перед отелем, Eschersheimer Landstraße 20",
+    startH:"Вход в отель", startNote:"После главного или ночного входа вы находитесь в переднем здании. По лестнице или на маленьком лифте поднимитесь на один этаж выше, к переговорной «Милан» (кнопка 1 в лифте).", start:["Главный вход: правая дверь, открыта с 6:45 до 22:00. Она ведёт к стойке регистрации. Оттуда можно пройти в зал для завтраков, в лобби и к номерам 102–510.", "Ночной вход: средняя дверь. Откройте её картой от номера или личным кодом. Изнутри она всегда открывается (аварийный выход). Справа от лифта находится дверь в лобби."],
+    mainH:"В переднем здании (11–55)",
+    loc:"Вы здесь: сейф с ключами в переднем здании.", mainNote:"Вы здесь: сейф с ключами в переднем здании. От стойки регистрации сюда можно пройти через стеклянную дверь.", annexNote:"Вы здесь: сейф с ключами в переднем здании. Вы у стойки регистрации? Тогда начните со второго шага.",
+    main:["Слева направо: лестница (вверх к номерам, вниз к туалетам), сейф с ключами, лифт, стеклянная дверь к стойке регистрации, ночной вход.", "Лифт в переднем здании особенный: пожалуйста, не касайтесь чемоданом металлической кабины.", "Номера 11–55 находятся в переднем здании.", "Номера 13 не существует — там находится конференц-зал «Милан».", "Пожалуйста, плотно закрывайте двери лифта при выходе на верхнем этаже."],
+    annexH:"В заднем здании (102–510)",
+    annex:["Пройдите через стеклянную дверь рядом со стойкой регистрации и поверните налево.", "Пройдите мимо стойки регистрации через лобби до зеркала и спуститесь на 5 ступенек.", "Пройдите по длинному коридору с красными кинокреслами (~50 m). После ещё 7 ступенек поверните направо.", "Там находится лифт к номерам 102–510."],
+    hint:"Первая цифра номера комнаты — это кнопка лифта. Пример: номер 34 или 304 = кнопка 3.", lift:"Кнопка лифта",
+    amenH:"Всё остальное в отеле",
+    amen:[["Зал для завтраков", "От стойки регистрации налево, через лаунж. С улицы: левая дверь, только во время завтрака."], ["Лаунж", "Пройдите мимо стойки регистрации в сторону заднего здания; лаунж находится слева, сразу за скульптурой «Hammering Man»."], ["Бар отеля", "Пройдите мимо стойки регистрации, затем налево, рядом с залом для завтраков."], ["Автомат с напитками и закусками", "В лобби, рядом со стойкой регистрации. Доступен с 6:45 до 22:00."], ["Компьютеры и принтер", "В длинном коридоре с красными кинокреслами."], ["Переговорная «Милан»", "В переднем здании, кнопка лифта 1."], ["Переговорная «Барселона»", "Под лобби, между передним и задним зданиями. Недоступно для инвалидных колясок."], ["Парковка", "За отелем. Вход спереди, через правую или среднюю дверь, Eschersheimer Landstraße 20. С картой от номера в заднее здание можно войти и прямо с парковки. Там две двери с круглыми считывателями карт: ваша карта открывает только дверь рядом с переговорной «Барселона» в конце лестницы (3 ступеньки), но не дверь в бар справа."]],
+    closing:"Желаем вам приятного проживания!"},
+  uk:{name:"Українська", hallo:"Ласкаво просимо!", welt:"Увесь світ під одним дахом", zurueck:"Огляд", sprache:"Виберіть мову", fragen:"Є запитання? Зателефонуйте нам:", fussInfo:"Інформація для гостей", fussRecht:"Правова інформація та конфіденційність", fussHaupt:"Основний сайт",
+    title:"Як дістатися до вашого номера", lead:"Виберіть мову та дотримуйтесь вказівок.",
+    from:"Початок шляху: перед готелем, Eschersheimer Landstraße 20",
+    startH:"Вхід до готелю", startNote:"Після головного або нічного входу ви перебуваєте в передній будівлі. Сходами або маленьким ліфтом підніміться на один поверх вище до конференц-залу «Мілан» (кнопка 1 у ліфті).", start:["Головний вхід: праві двері, відчинені з 6:45 до 22:00. Вони ведуть до рецепції. Звідти можна пройти до залу для сніданків, лобі та номерів 102–510.", "Нічний вхід: середні двері. Відчиніть їх карткою від номера або особистим кодом. Зсередини вони завжди відчиняються (аварійний вихід). Праворуч від ліфта є двері до лобі."],
+    mainH:"У передній будівлі (11–55)",
+    loc:"Ви тут: сейф із ключами в передній будівлі.", mainNote:"Ви тут: сейф із ключами в передній будівлі. Від рецепції сюди можна пройти через скляні двері.", annexNote:"Ви тут: сейф із ключами в передній будівлі. Ви біля рецепції? Тоді почніть із другого кроку.",
+    main:["Зліва направо: сходи (вгору до номерів, вниз до туалетів), сейф із ключами, ліфт, скляні двері до рецепції, нічний вхід.", "Ліфт у передній будівлі особливий: будь ласка, не торкайтеся валізою металевої кабіни.", "Номери 11–55 розташовані в передній будівлі.", "Номера 13 не існує — там знаходиться конференц-зал «Мілан».", "Будь ласка, щільно зачиняйте двері ліфта при виході на верхньому поверсі."],
+    annexH:"У задній будівлі (102–510)",
+    annex:["Пройдіть через скляні двері поруч з рецепцією та поверніть ліворуч.", "Пройдіть повз рецепцію через лобі до дзеркала і спустіться на 5 сходинок.", "Пройдіть довгим коридором із червоними кінокріслами (~50 m). Після ще 7 сходинок поверніть праворуч.", "Там розташований ліфт до номерів 102–510."],
+    hint:"Перша цифра номера кімнати — це кнопка ліфта. Приклад: номер 34 або 304 = кнопка 3.", lift:"Кнопка ліфта",
+    amenH:"Усе інше в готелі",
+    amen:[["Зал для сніданків", "Від рецепції ліворуч, через лаунж. З вулиці: ліві двері, лише під час сніданку."], ["Лаунж", "Пройдіть повз рецепцію в бік задньої будівлі; лаунж розташований ліворуч, одразу за скульптурою «Hammering Man»."], ["Бар готелю", "Пройдіть повз рецепцію, потім ліворуч, поруч із залом для сніданків."], ["Автомат із напоями та закусками", "У лобі, біля рецепції. Доступний з 6:45 до 22:00."], ["Комп'ютери та принтер", "У довгому коридорі з червоними кінокріслами."], ["Конференц-зал «Мілан»", "У передній будівлі, кнопка ліфта 1."], ["Конференц-зал «Барселона»", "Під лобі, між передньою та задньою будівлями. Недоступно для інвалідних візків."], ["Паркування", "За готелем. Вхід спереду, через праві або середні двері, Eschersheimer Landstraße 20. З карткою від номера до задньої будівлі можна зайти й безпосередньо з парковки. Там двоє дверей із круглими зчитувачами карток: ваша картка відчиняє лише двері поруч із конференц-залом «Барселона» в кінці сходів (3 сходинки), але не двері до бару праворуч."]],
+    closing:"Бажаємо вам приємного перебування!"},
+  lt:{name:"Lietuvių", hallo:"Nuoširdžiai sveiki atvykę!", welt:"Visas pasaulis po vienu stogu", zurueck:"Apžvalga", sprache:"Pasirinkite kalbą", fragen:"Turite klausimų? Skambinkite:", fussInfo:"Informacija svečiams", fussRecht:"Teisinė informacija ir privatumas", fussHaupt:"Pagrindinė svetainė",
+    title:"Kelias į jūsų kambarį", lead:"Pasirinkite kalbą ir sekite nurodymus.",
+    from:"Pradžia: priešais viešbutį, Eschersheimer Landstraße 20",
+    startH:"Įėjimas į viešbutį", startNote:"Įėję pro pagrindinį arba naktinį įėjimą, esate priekiniame pastate. Laiptais arba mažuoju liftu pakilkite vienu aukštu aukščiau iki posėdžių salės „Milanas“ (lifto mygtukas 1).", start:["Pagrindinis įėjimas: dešinės durys, atidarytos 6:45–22:00. Jos veda į registratūrą. Iš ten pateksite į pusryčių salę, vestibiulį ir 102–510 kambarius.", "Naktinis įėjimas: vidurinės durys. Atidarykite jas kambario kortele arba asmeniniu kodu. Iš vidaus jos visada atsidaro (avarinis išėjimas). Dešinėje nuo lifto yra durys į vestibiulį."],
+    mainH:"Priekiniame pastate (11–55)",
+    loc:"Jūs esate čia: raktų seifas priekiniame pastate.", mainNote:"Jūs esate čia: raktų seifas priekiniame pastate. Iš registratūros čia ateisite pro stiklines duris.", annexNote:"Jūs esate čia: raktų seifas priekiniame pastate. Esate prie registratūros? Tuomet pradėkite nuo antro žingsnio.",
+    main:["Iš kairės į dešinę: laiptinė (aukštyn į kambarius, žemyn į tualetus), raktų seifas, liftas, stiklinės durys į registratūrą, naktinis įėjimas.", "Liftas priekiniame pastate ypatingas: nelieskite lagaminu metalinės kabinos.", "11–55 kambariai yra priekiniame pastate.", "13 kambario nėra: ten yra posėdžių salė „Milanas“.", "Išlipę savo aukšte, vėl tvirtai uždarykite lifto duris."],
+    annexH:"Galiniame pastate (102–510)",
+    annex:["Eikite pro stiklines duris šalia registratūros ir pasukite į kairę.", "Eikite pro registratūrą per vestibiulį iki veidrodžio ir nulipkite 5 laiptelius.", "Eikite ilgu koridoriumi su raudonomis kino kėdėmis (~50 m). Po dar 7 laiptelių pasukite į dešinę.", "Ten yra liftas į 102–510 kambarius."],
+    hint:"Pirmasis kambario numerio skaitmuo yra lifto mygtukas. Pavyzdys: 34 arba 304 kambarys = mygtukas 3.", lift:"Lifto mygtukas",
+    amenH:"Visa kita viešbutyje",
+    amen:[["Pusryčių salė", "Nuo registratūros į kairę, per poilsio zoną. Iš lauko: kairiosios durys, tik pusryčių metu."], ["Poilsio zona (lounge)", "Eikite pro registratūrą galinio pastato link; poilsio zona yra kairėje, iškart už skulptūros „Hammering Man“."], ["Viešbučio baras", "Eikite pro registratūrą, tada į kairę, iškart šalia pusryčių salės."], ["Gėrimų ir užkandžių automatas", "Vestibiulyje, netoli registratūros. Veikia 6:45–22:00."], ["Kompiuteriai ir spausdintuvas", "Ilgame koridoriuje su raudonomis kino kėdėmis."], ["Posėdžių salė „Milanas“", "Priekiniame pastate, lifto mygtukas 1."], ["Posėdžių salė „Barselona“", "Po vestibiuliu, tarp priekinio ir galinio pastatų. Nepritaikyta neįgaliųjų vežimėliams."], ["Automobilių stovėjimo aikštelė", "Už viešbučio. Įeikite iš priekio pro dešines arba vidurines duris, Eschersheimer Landstraße 20. Su kambario kortele į galinį pastatą galite patekti ir tiesiai iš automobilių aikštelės. Ten yra dvejos durys su apvaliais kortelių skaitytuvais: jūsų kortelė atidaro tik duris šalia posėdžių salės „Barselona“ laiptų gale (3 laipteliai), bet ne baro duris dešinėje."]],
+    closing:"Linkime malonios viešnagės!"},
+  lv:{name:"Latviešu", hallo:"Sirsnīgi laipni lūdzam!", welt:"Visa pasaule zem viena jumta", zurueck:"Pārskats", sprache:"Izvēlieties valodu", fragen:"Jautājumi? Zvaniet mums:", fussInfo:"Informācija viesiem", fussRecht:"Juridiskā informācija un privātums", fussHaupt:"Galvenā vietne",
+    title:"Ceļš uz jūsu numuru", lead:"Izvēlieties valodu un sekojiet norādēm.",
+    from:"Sākumpunkts: viesnīcas priekšā, Eschersheimer Landstraße 20",
+    startH:"Ieeja viesnīcā", startNote:"Aiz galvenās vai nakts ieejas jūs atrodaties priekšējā ēkā. Pa kāpnēm vai ar mazo liftu dodieties vienu stāvu augstāk uz sanāksmju telpu „Milāna” (lifta poga 1).", start:["Galvenā ieeja: labās puses durvis, atvērtas 6:45–22:00. Tās ved uz reģistratūru. No turienes nokļūsiet brokastu telpā, vestibilā un pie numuriem 102–510.", "Nakts ieeja: vidējās durvis. Atveriet tās ar numura karti vai savu personīgo kodu. No iekšpuses tās vienmēr var atvērt (avārijas izeja). Pa labi no lifta ir durvis uz vestibilu."],
+    mainH:"Priekšējā ēkā (11–55)",
+    loc:"Jūs atrodaties šeit: atslēgu seifs priekšējā ēkā.", mainNote:"Jūs atrodaties šeit: atslēgu seifs priekšējā ēkā. No reģistratūras šeit nokļūsiet pa stikla durvīm.", annexNote:"Jūs atrodaties šeit: atslēgu seifs priekšējā ēkā. Esat pie reģistratūras? Tad sāciet ar otro soli.",
+    main:["No kreisās uz labo: kāpņu telpa (augšup uz numuriem, lejup uz tualetēm), atslēgu seifs, lifts, stikla durvis uz reģistratūru, nakts ieeja.", "Lifts priekšējā ēkā ir īpašs: lūdzu, nepieskarieties ar koferi metāla kabīnei.", "Numuri 11–55 atrodas priekšējā ēkā.", "13. numura nav: tur atrodas sanāksmju telpa „Milāna”.", "Lūdzu, cieši aizveriet lifta durvis, kad izkāpjat savā stāvā."],
+    annexH:"Aizmugurējā ēkā (102–510)",
+    annex:["Ejiet pa stikla durvīm blakus reģistratūrai un pagriezieties pa kreisi.", "Ejiet garām reģistratūrai caur vestibilu līdz spogulim un tur nokāpiet 5 pakāpienus.", "Ejiet pa garo gaiteni ar sarkanajiem kino krēsliem (~50 m). Pēc vēl 7 pakāpieniem pagriezieties pa labi.", "Tur ir lifts uz numuriem 102–510."],
+    hint:"Numura pirmais cipars ir lifta poga. Piemērs: 34. vai 304. numurs = poga 3.", lift:"Lifta poga",
+    amenH:"Viss pārējais viesnīcā",
+    amen:[["Brokastu telpa", "No reģistratūras pa kreisi, caur atpūtas zonu. No ārpuses: kreisās puses durvis, tikai brokastu laikā."], ["Atpūtas zona (lounge)", "Ejiet garām reģistratūrai aizmugurējās ēkas virzienā; atpūtas zona ir pa kreisi, uzreiz aiz skulptūras „Hammering Man”."], ["Viesnīcas bārs", "Ejiet garām reģistratūrai, tad pa kreisi, tieši blakus brokastu telpai."], ["Dzērienu un uzkodu automāts", "Vestibilā, netālu no reģistratūras. Pieejams 6:45–22:00."], ["Datori un printeris", "Garajā gaitenī ar sarkanajiem kino krēsliem."], ["Sanāksmju telpa „Milāna”", "Priekšējā ēkā, lifta poga 1."], ["Sanāksmju telpa „Barselona”", "Zem vestibila, starp priekšējo un aizmugurējo ēku. Nav piekļuves ratiņkrēsliem."], ["Autostāvvieta", "Aiz viesnīcas. Ieejiet no priekšpuses pa labās puses vai vidējām durvīm, Eschersheimer Landstraße 20. Ar numura karti aizmugurējā ēkā varat iekļūt arī tieši no autostāvvietas. Tur ir divas durvis ar apaļiem karšu lasītājiem: jūsu karte atver tikai durvis blakus sanāksmju telpai „Barselona” kāpņu galā (3 pakāpieni), nevis bāra durvis pa labi."]],
+    closing:"Vēlam jums patīkamu uzturēšanos!"},
+  et:{name:"Eesti", hallo:"Südamlikult tere tulemast!", welt:"Kogu maailm ühe katuse all", zurueck:"Ülevaade", sprache:"Valige keel", fragen:"Küsimusi? Helistage meile:", fussInfo:"Info külalistele", fussRecht:"Õigusteave ja andmekaitse", fussHaupt:"Põhileht",
+    title:"Tee teie tuppa", lead:"Valige keel ja järgige juhiseid.",
+    from:"Alguspunkt: hotelli ees, Eschersheimer Landstraße 20",
+    startH:"Hotelli sisenemine", startNote:"Pea- või öisest sissepääsust sisenedes olete eesmises hoones. Trepist või väikese liftiga jõuate ühe korruse võrra kõrgemale koosolekuruumi Milano (lifti nupp 1).", start:["Peasissepääs: parempoolne uks, avatud 6:45–22:00. See viib vastuvõttu. Sealt pääsete hommikusöögiruumi, fuajeesse ja tubadesse 102–510.", "Öine sissepääs: keskmine uks. Avage see toakaardi või oma isikliku koodiga. Seestpoolt avaneb see alati (avariiväljapääs). Liftist paremal on uks fuajeesse."],
+    mainH:"Eesmises hoones (11–55)",
+    loc:"Olete siin: võtmeseif eesmises hoones.", mainNote:"Olete siin: võtmeseif eesmises hoones. Vastuvõtust pääsete siia läbi klaasukse.", annexNote:"Olete siin: võtmeseif eesmises hoones. Olete vastuvõtu juures? Siis alustage teisest sammust.",
+    main:["Vasakult paremale: trepikoda (üles tubadesse, alla WC-desse), võtmeseif, lift, klaasuks vastuvõttu, öine sissepääs.", "Eesmise hoone lift on eriline: palun ärge puudutage kohvriga metallkabiini.", "Toad 11–55 asuvad eesmises hoones.", "Tuba 13 ei ole: seal asub koosolekuruum Milano.", "Palun lükake lifti uks korralikult kinni, kui oma korrusel väljute."],
+    annexH:"Tagumises hoones (102–510)",
+    annex:["Minge läbi vastuvõtu kõrval oleva klaasukse ja pöörake vasakule.", "Minge vastuvõtust mööda läbi fuajee peeglini ja seal 5 astet alla.", "Minge mööda pikka koridori, kus on punased kinotoolid (~50 m). Veel 7 astme järel pöörake paremale.", "Seal on lift tubadesse 102–510."],
+    hint:"Toanumbri esimene number on lifti nupp. Näide: tuba 34 või 304 = nupp 3.", lift:"Lifti nupp",
+    amenH:"Kõik muu hotellis",
+    amen:[["Hommikusöögiruum", "Vastuvõtust vasakule, läbi puhkeala. Väljast: vasakpoolne uks, ainult hommikusöögi ajal."], ["Puhkeala (lounge)", "Minge vastuvõtust mööda tagumise hoone poole; puhkeala on vasakul, kohe pärast skulptuuri „Hammering Man“."], ["Hotelli baar", "Minge vastuvõtust mööda, siis vasakule, kohe hommikusöögiruumi kõrval."], ["Joogi- ja suupisteautomaat", "Fuajees, vastuvõtu lähedal. Kasutatav 6:45–22:00."], ["Arvutid ja printer", "Pikas koridoris, kus on punased kinotoolid."], ["Koosolekuruum Milano", "Eesmises hoones, lifti nupp 1."], ["Koosolekuruum Barcelona", "Fuajee all, eesmise ja tagumise hoone vahel. Ratastooliga ei pääse."], ["Parkla", "Hotelli taga. Sisenege eest parempoolsest või keskmisest uksest, Eschersheimer Landstraße 20. Toakaardiga pääsete tagumisse hoonesse ka otse parklast. Seal on kaks ust ümmarguste kaardilugejatega: teie kaart avab ainult koosolekuruumi Barcelona kõrval oleva ukse trepi lõpus (3 astet), mitte paremal asuvat baari ust."]],
+    closing:"Soovime teile meeldivat viibimist!"},
+  fi:{name:"Suomi", hallo:"Lämpimästi tervetuloa!", welt:"Koko maailma saman katon alla", zurueck:"Yleiskatsaus", sprache:"Valitse kieli", fragen:"Kysyttävää? Soita meille:", fussInfo:"Tietoa vieraille", fussRecht:"Oikeudelliset tiedot ja tietosuoja", fussHaupt:"Pääsivusto",
+    title:"Reitti huoneeseesi", lead:"Valitse kieli ja seuraa ohjeita.",
+    from:"Lähtöpaikka: hotellin edessä, Eschersheimer Landstraße 20",
+    startH:"Sisään hotelliin", startNote:"Pääsisäänkäynnin tai yösisäänkäynnin jälkeen olet etutalossa. Portaita tai pientä hissiä pitkin pääset yhden kerroksen ylemmäs kokoushuoneeseen Milano (hissin painike 1).", start:["Pääsisäänkäynti: oikeanpuoleinen ovi, avoinna 6:45–22:00. Siitä pääsee vastaanottoon. Sieltä pääset aamiaishuoneeseen, aulaan ja huoneisiin 102–510.", "Yösisäänkäynti: keskimmäinen ovi. Avaa se huonekortilla tai henkilökohtaisella koodillasi. Sisäpuolelta se aukeaa aina (hätäuloskäynti). Hissin oikealla puolella on ovi aulaan."],
+    mainH:"Etutalossa (11–55)",
+    loc:"Olet tässä: avainkaappi etutalossa.", mainNote:"Olet tässä: avainkaappi etutalossa. Vastaanotosta pääset tänne lasiovesta.", annexNote:"Olet tässä: avainkaappi etutalossa. Oletko vastaanotossa? Aloita silloin toisesta vaiheesta.",
+    main:["Vasemmalta oikealle: portaikko (ylös huoneisiin, alas WC-tiloihin), avainkaappi, hissi, lasiovi vastaanottoon, yösisäänkäynti.", "Etutalon hissi on erikoinen: älä kosketa metallikoria matkalaukullasi.", "Huoneet 11–55 ovat etutalossa.", "Huonetta 13 ei ole: sen paikalla on kokoushuone Milano.", "Työnnä hissin ovi kunnolla kiinni, kun poistut omassa kerroksessasi."],
+    annexH:"Takatalossa (102–510)",
+    annex:["Kulje vastaanoton vieressä olevasta lasiovesta ja käänny vasemmalle.", "Kulje vastaanoton ohi aulan läpi peilille ja laskeudu 5 porrasta.", "Kulje pitkää käytävää punaisten elokuvateatterituolien ohi (~50 m). Käänny oikealle vielä 7 portaan jälkeen.", "Siellä on hissi huoneisiin 102–510."],
+    hint:"Huonenumeron ensimmäinen numero on hissin painike. Esimerkki: huone 34 tai 304 = painike 3.", lift:"Hissin painike",
+    amenH:"Kaikki muu hotellissa",
+    amen:[["Aamiaishuone", "Vastaanotosta vasemmalle loungen läpi. Ulkoa: vasemmanpuoleinen ovi, vain aamiaisaikaan."], ["Lounge", "Kulje vastaanoton ohi takatalon suuntaan; lounge on vasemmalla, heti ”Hammering Man” -veistoksen jälkeen."], ["Hotellin baari", "Kulje vastaanoton ohi ja sitten vasemmalle, aivan aamiaishuoneen vieressä."], ["Juoma- ja välipala-automaatti", "Aulassa lähellä vastaanottoa. Käytettävissä 6:45–22:00."], ["Tietokoneet ja tulostin", "Pitkässä käytävässä punaisten elokuvateatterituolien luona."], ["Kokoushuone Milano", "Etutalossa, hissin painike 1."], ["Kokoushuone Barcelona", "Aulan alapuolella, etutalon ja takatalon välissä. Ei esteetöntä pääsyä."], ["Pysäköinti", "Hotellin takana. Sisään edestä oikeanpuoleisesta tai keskimmäisestä ovesta, Eschersheimer Landstraße 20. Huonekortilla pääset takataloon myös suoraan pysäköintialueelta. Siellä on kaksi ovea, joissa on pyöreät kortinlukijat: korttisi avaa vain kokoushuone Barcelonan viereisen oven portaiden päässä (3 porrasta), ei oikealla olevaa baarin ovea."]],
+    closing:"Toivotamme miellyttävää oleskelua!"},
+  sv:{name:"Svenska", hallo:"Varmt välkommen!", welt:"Hela världen under ett tak", zurueck:"Översikt", sprache:"Välj språk", fragen:"Frågor? Ring oss:", fussInfo:"Gästinformation", fussRecht:"Juridisk information och integritet", fussHaupt:"Huvudsida",
+    title:"Vägen till ditt rum", lead:"Välj språk och följ vägbeskrivningen.",
+    from:"Startpunkt: framför hotellet, Eschersheimer Landstraße 20",
+    startH:"In på hotellet", startNote:"Efter huvudentrén eller nattentrén är du i den främre byggnaden. Ta trappan eller den lilla hissen en våning upp till mötesrum Milano (hissknapp 1).", start:["Huvudentré: dörren till höger, öppen 6:45–22:00. Den leder till receptionen. Därifrån når du frukostrummet, lobbyn och rum 102–510.", "Nattentré: dörren i mitten. Öppna den med ditt rumskort eller din personliga kod. Inifrån går den alltid att öppna (nödutgång). Till höger om hissen finns dörren till lobbyn."],
+    mainH:"I den främre byggnaden (11–55)",
+    loc:"Du är här: nyckelskåpet i den främre byggnaden.", mainNote:"Du är här: nyckelskåpet i den främre byggnaden. Från receptionen kommer du hit genom glasdörren.", annexNote:"Du är här: nyckelskåpet i den främre byggnaden. Står du vid receptionen? Börja då med det andra steget.",
+    main:["Från vänster till höger: trapphus (upp till rummen, ner till toaletterna), nyckelskåp, hiss, glasdörr till receptionen, nattentré.", "Hissen i den främre byggnaden är speciell: låt inte resväskan röra vid metallkorgen.", "Rum 11–55 ligger i den främre byggnaden.", "Rum 13 finns inte: där ligger mötesrum Milano.", "Tryck igen hissdörren ordentligt när du går ut på ditt våningsplan."],
+    annexH:"I den bakre byggnaden (102–510)",
+    annex:["Gå genom glasdörren bredvid receptionen och sväng vänster.", "Gå förbi receptionen genom lobbyn till spegeln och gå 5 trappsteg ner.", "Gå genom den långa korridoren med de röda biostolarna (~50 m). Sväng höger efter ytterligare 7 trappsteg.", "Där finns hissen till rum 102–510."],
+    hint:"Den första siffran i ditt rumsnummer är hissknappen. Exempel: rum 34 eller 304 = knapp 3.", lift:"Hissknapp",
+    amenH:"Allt annat på hotellet",
+    amen:[["Frukostrum", "Från receptionen till vänster, genom loungen. Utifrån: dörren till vänster, endast under frukosttid."], ["Lounge", "Gå förbi receptionen mot den bakre byggnaden; loungen ligger till vänster, precis efter skulpturen ”Hammering Man”."], ["Hotellbar", "Gå förbi receptionen och sedan till vänster, precis bredvid frukostrummet."], ["Dryckes- och snacksautomat", "I lobbyn, nära receptionen. Kan användas 6:45–22:00."], ["Datorer och skrivare", "I den långa korridoren med de röda biostolarna."], ["Mötesrum Milano", "I den främre byggnaden, hissknapp 1."], ["Mötesrum Barcelona", "Under lobbyn, mellan den främre och den bakre byggnaden. Inte tillgängligt för rullstol."], ["Parkering", "Bakom hotellet. Gå in på framsidan genom dörren till höger eller i mitten, Eschersheimer Landstraße 20. Med ditt rumskort kan du också gå in i den bakre byggnaden direkt från parkeringen. Där finns två dörrar med runda kortläsare: ditt kort öppnar bara dörren bredvid mötesrum Barcelona i slutet av trappan (3 trappsteg), inte dörren till baren till höger."]],
+    closing:"Vi önskar dig en trevlig vistelse!"},
+  no:{name:"Norsk", hallo:"Hjertelig velkommen!", welt:"Hele verden under ett tak", zurueck:"Oversikt", sprache:"Velg språk", fragen:"Spørsmål? Ring oss:", fussInfo:"Gjesteinformasjon", fussRecht:"Juridisk informasjon og personvern", fussHaupt:"Hovednettsted",
+    title:"Veien til rommet ditt", lead:"Velg språk og følg veibeskrivelsen.",
+    from:"Startpunkt: foran hotellet, Eschersheimer Landstraße 20",
+    startH:"Inn på hotellet", startNote:"Etter hovedinngangen eller nattinngangen er du i den fremre bygningen. Ta trappen eller den lille heisen én etasje opp til møterom Milano (heisknapp 1).", start:["Hovedinngang: døren til høyre, åpen 6:45–22:00. Den fører til resepsjonen. Derfra kommer du til frokostrommet, lobbyen og rom 102–510.", "Nattinngang: døren i midten. Åpne den med romkortet eller din personlige kode. Fra innsiden kan den alltid åpnes (nødutgang). Til høyre for heisen er døren til lobbyen."],
+    mainH:"I den fremre bygningen (11–55)",
+    loc:"Du er her: nøkkelsafen i den fremre bygningen.", mainNote:"Du er her: nøkkelsafen i den fremre bygningen. Fra resepsjonen kommer du hit gjennom glassdøren.", annexNote:"Du er her: nøkkelsafen i den fremre bygningen. Står du ved resepsjonen? Begynn da med det andre trinnet.",
+    main:["Fra venstre til høyre: trappehus (opp til rommene, ned til toalettene), nøkkelsafe, heis, glassdør til resepsjonen, nattinngang.", "Heisen i den fremre bygningen er spesiell: ikke la kofferten berøre metallkupeen.", "Rom 11–55 ligger i den fremre bygningen.", "Rom 13 finnes ikke: der ligger møterom Milano.", "Skyv heisdøren godt igjen når du går ut i etasjen din."],
+    annexH:"I den bakre bygningen (102–510)",
+    annex:["Gå gjennom glassdøren ved siden av resepsjonen og ta til venstre.", "Gå forbi resepsjonen gjennom lobbyen til speilet, og gå 5 trinn ned.", "Gå gjennom den lange korridoren med de røde kinostolene (~50 m). Ta til høyre etter 7 trinn til.", "Der finner du heisen til rom 102–510."],
+    hint:"Det første sifferet i romnummeret er heisknappen. Eksempel: rom 34 eller 304 = knapp 3.", lift:"Heisknapp",
+    amenH:"Alt annet på hotellet",
+    amen:[["Frokostrom", "Fra resepsjonen til venstre, gjennom loungen. Utenfra: døren til venstre, bare i frokosttiden."], ["Lounge", "Gå forbi resepsjonen mot den bakre bygningen; loungen er til venstre, rett etter skulpturen «Hammering Man»."], ["Hotellbar", "Gå forbi resepsjonen og deretter til venstre, rett ved siden av frokostrommet."], ["Drikke- og snacksautomat", "I lobbyen, nær resepsjonen. Kan brukes 6:45–22:00."], ["PC-er og skriver", "I den lange korridoren med de røde kinostolene."], ["Møterom Milano", "I den fremre bygningen, heisknapp 1."], ["Møterom Barcelona", "Under lobbyen, mellom den fremre og den bakre bygningen. Ikke tilgjengelig for rullestol."], ["Parkering", "Bak hotellet. Gå inn foran gjennom døren til høyre eller i midten, Eschersheimer Landstraße 20. Med romkortet kan du også gå inn i den bakre bygningen direkte fra parkeringsplassen. Der er det to dører med runde kortlesere: kortet ditt åpner bare døren ved siden av møterom Barcelona i enden av trappen (3 trinn), ikke døren til baren til høyre."]],
+    closing:"Vi ønsker deg et hyggelig opphold!"},
+  da:{name:"Dansk", hallo:"Hjertelig velkommen!", welt:"Hele verden under ét tag", zurueck:"Oversigt", sprache:"Vælg sprog", fragen:"Spørgsmål? Ring til os:", fussInfo:"Gæsteinformation", fussRecht:"Juridiske oplysninger og privatliv", fussHaupt:"Hovedwebsted",
+    title:"Vej til dit værelse", lead:"Vælg dit sprog, og følg vejbeskrivelsen.",
+    from:"Startpunkt: foran hotellet, Eschersheimer Landstraße 20",
+    startH:"Ind på hotellet", startNote:"Efter hovedindgangen eller natindgangen er du i den forreste bygning. Tag trappen eller den lille elevator én etage op til mødelokale Milano (elevatorknap 1).", start:["Hovedindgang: døren til højre, åben 6:45–22:00. Den fører til receptionen. Derfra kommer du til morgenmadslokalet, lobbyen og værelse 102–510.", "Natindgang: døren i midten. Åbn den med dit værelseskort eller din personlige kode. Indefra kan den altid åbnes (nødudgang). Til højre for elevatoren er døren til lobbyen."],
+    mainH:"I den forreste bygning (11–55)",
+    loc:"Du er her: nøgleboksen i den forreste bygning.", mainNote:"Du er her: nøgleboksen i den forreste bygning. Fra receptionen kommer du hertil gennem glasdøren.", annexNote:"Du er her: nøgleboksen i den forreste bygning. Står du ved receptionen? Så begynd med det andet trin.",
+    main:["Fra venstre mod højre: trappe (op til værelserne, ned til toiletterne), nøgleboks, elevator, glasdør til receptionen, natindgang.", "Elevatoren i den forreste bygning er speciel: lad ikke kufferten røre ved metalkabinen.", "Værelse 11–55 ligger i den forreste bygning.", "Værelse 13 findes ikke: der ligger mødelokale Milano.", "Skub elevatordøren helt i igen, når du går ud på din etage."],
+    annexH:"I den bageste bygning (102–510)",
+    annex:["Gå gennem glasdøren ved siden af receptionen, og drej til venstre.", "Gå forbi receptionen gennem lobbyen til spejlet, og gå 5 trin ned.", "Gå gennem den lange gang med de røde biografstole (~50 m). Drej til højre efter yderligere 7 trin.", "Der finder du elevatoren til værelse 102–510."],
+    hint:"Det første ciffer i dit værelsesnummer er knappen i elevatoren. Eksempel: værelse 34 eller 304 = knap 3.", lift:"Elevatorknap",
+    amenH:"Alt andet på hotellet",
+    amen:[["Morgenmadslokale", "Fra receptionen til venstre, gennem loungen. Udefra: døren til venstre, kun i morgenmadstiden."], ["Lounge", "Gå forbi receptionen mod den bageste bygning; loungen er til venstre, lige efter skulpturen »Hammering Man«."], ["Hotelbar", "Gå forbi receptionen og derefter til venstre, lige ved siden af morgenmadslokalet."], ["Drikke- og snackautomat", "I lobbyen, tæt på receptionen. Kan bruges 6:45–22:00."], ["Pc'er og printer", "I den lange gang med de røde biografstole."], ["Mødelokale Milano", "I den forreste bygning, elevatorknap 1."], ["Mødelokale Barcelona", "Under lobbyen, mellem den forreste og den bageste bygning. Ikke tilgængeligt for kørestol."], ["Parkering", "Bag hotellet. Gå ind foran gennem døren til højre eller i midten, Eschersheimer Landstraße 20. Med dit værelseskort kan du også gå ind i den bageste bygning direkte fra parkeringspladsen. Der er to døre med runde kortlæsere: dit kort åbner kun døren ved siden af mødelokale Barcelona for enden af trappen (3 trin), ikke døren til baren til højre."]],
+    closing:"Vi ønsker dig et behageligt ophold!"},
+  is:{name:"Íslenska", hallo:"Hjartanlega velkomin!", welt:"Allur heimurinn undir einu þaki", zurueck:"Yfirlit", sprache:"Veldu tungumál", fragen:"Spurningar? Hringdu í okkur:", fussInfo:"Upplýsingar fyrir gesti", fussRecht:"Lagalegar upplýsingar og persónuvernd", fussHaupt:"Aðalvefur",
+    title:"Leiðin að herberginu þínu", lead:"Veldu tungumál og fylgdu leiðbeiningunum.",
+    from:"Upphafsstaður: fyrir framan hótelið, Eschersheimer Landstraße 20",
+    startH:"Inn á hótelið", startNote:"Eftir aðalinnganginn eða næturinnganginn ertu í fremri byggingunni. Farðu stigann eða litlu lyftuna einni hæð ofar í fundarherbergið Mílanó (lyftuhnappur 1).", start:["Aðalinngangur: dyrnar til hægri, opnar 6:45–22:00. Þær liggja að móttökunni. Þaðan kemstu í morgunverðarsalinn, anddyrið og að herbergjum 102–510.", "Næturinngangur: dyrnar í miðjunni. Opnaðu þær með herbergiskortinu eða persónulega kóðanum þínum. Að innanverðu er alltaf hægt að opna þær (neyðarútgangur). Hægra megin við lyftuna eru dyrnar inn í anddyrið."],
+    mainH:"Í fremri byggingunni (11–55)",
+    loc:"Þú ert hér: lyklaskápurinn í fremri byggingunni.", mainNote:"Þú ert hér: lyklaskápurinn í fremri byggingunni. Frá móttökunni kemstu hingað í gegnum glerdyrnar.", annexNote:"Þú ert hér: lyklaskápurinn í fremri byggingunni. Ertu við móttökuna? Byrjaðu þá á öðru skrefinu.",
+    main:["Frá vinstri til hægri: stigagangur (upp að herbergjunum, niður að salernunum), lyklaskápur, lyfta, glerdyr að móttökunni, næturinngangur.", "Lyftan í fremri byggingunni er sérstök: vinsamlegast látið ferðatöskuna ekki snerta málmklefann.", "Herbergi 11–55 eru í fremri byggingunni.", "Herbergi 13 er ekki til: þar er fundarherbergið Mílanó.", "Vinsamlegast ýttu lyftuhurðinni vel aftur þegar þú ferð út á þinni hæð."],
+    annexH:"Í aftari byggingunni (102–510)",
+    annex:["Gakktu í gegnum glerdyrnar við hliðina á móttökunni og beygðu til vinstri.", "Gakktu fram hjá móttökunni í gegnum anddyrið að speglinum og farðu niður 5 þrep.", "Gakktu eftir langa ganginum með rauðu bíósætunum (~50 m). Eftir 7 þrep í viðbót skaltu beygja til hægri.", "Þar er lyftan að herbergjum 102–510."],
+    hint:"Fyrsti tölustafurinn í herbergisnúmerinu er lyftuhnappurinn. Dæmi: herbergi 34 eða 304 = hnappur 3.", lift:"Lyftuhnappur",
+    amenH:"Allt annað á hótelinu",
+    amen:[["Morgunverðarsalur", "Til vinstri frá móttökunni, í gegnum setustofuna. Að utan: dyrnar til vinstri, aðeins á morgunverðartíma."], ["Setustofa", "Gakktu fram hjá móttökunni í átt að aftari byggingunni; setustofan er til vinstri, rétt handan við höggmyndina „Hammering Man“."], ["Hótelbar", "Gakktu fram hjá móttökunni og síðan til vinstri, beint við hliðina á morgunverðarsalnum."], ["Drykkja- og snarlsjálfsali", "Í anddyrinu, nálægt móttökunni. Í boði 6:45–22:00."], ["Tölvur og prentari", "Á langa ganginum með rauðu bíósætunum."], ["Fundarherbergið Mílanó", "Í fremri byggingunni, lyftuhnappur 1."], ["Fundarherbergið Barcelona", "Undir anddyrinu, á milli fremri og aftari byggingarinnar. Ekki aðgengilegt fyrir hjólastóla."], ["Bílastæði", "Fyrir aftan hótelið. Gakktu inn að framan um dyrnar til hægri eða í miðjunni, Eschersheimer Landstraße 20. Með herbergiskortinu kemstu einnig inn í aftari bygginguna beint frá bílastæðinu. Þar eru tvennar dyr með kringlóttum kortalesurum: kortið þitt opnar aðeins dyrnar við hliðina á fundarherberginu Barcelona við enda stigans (3 þrep), ekki dyrnar að barnum til hægri."]],
+    closing:"Við óskum þér ánægjulegrar dvalar!"},
+  ar:{name:"العربية", hallo:"أهلًا وسهلًا بكم!", welt:"العالم كله تحت سقف واحد", zurueck:"نظرة عامة", sprache:"اختر لغتك", fragen:"لديك أسئلة؟ اتصل بنا:", fussInfo:"معلومات للضيوف", fussRecht:"البيانات القانونية والخصوصية", fussHaupt:"الموقع الرئيسي",
+    rtl:true, title:"كيفية الوصول إلى غرفتك", lead:"اختر لغتك واتبع الإرشادات.",
+    from:"نقطة البداية: أمام الفندق، Eschersheimer Landstraße 20",
+    startH:"الدخول إلى الفندق", startNote:"بعد المدخل الرئيسي أو الليلي تكون في المبنى الأمامي. اصعد طابقًا واحدًا بالدرج أو بالمصعد الصغير إلى قاعة اجتماعات ميلانو (زر المصعد 1).", start:["المدخل الرئيسي: الباب الأيمن، مفتوح من 6:45 إلى 22:00، ويؤدي إلى الاستقبال. من هناك تصل إلى قاعة الإفطار والردهة والغرف 102–510.", "المدخل الليلي: الباب الأوسط. افتحه ببطاقة الغرفة أو برمزك الشخصي. يمكن فتحه دائمًا من الداخل (مخرج طوارئ). باب الردهة على يمين المصعد."],
+    mainH:"في المبنى الأمامي (11–55)",
+    loc:"موقعك: خزنة المفاتيح في المبنى الأمامي.", mainNote:"موقعك: خزنة المفاتيح في المبنى الأمامي. من الاستقبال تصل إلى هنا عبر الباب الزجاجي.", annexNote:"موقعك: خزنة المفاتيح في المبنى الأمامي. هل أنت عند الاستقبال؟ إذن ابدأ بالخطوة الثانية.",
+    main:["من اليسار إلى اليمين: الدرج (صعودًا إلى الغرف، ونزولًا إلى دورات المياه)، خزنة المفاتيح، المصعد، الباب الزجاجي إلى الاستقبال، المدخل الليلي.", "المصعد في المبنى الأمامي له طبيعة خاصة: يرجى عدم ملامسة الكابينة المعدنية بالحقيبة.", "تقع الغرف من 11 إلى 55 في المبنى الأمامي.", "لا توجد غرفة رقم 13 — يوجد في مكانها قاعة اجتماعات ميلانو.", "يرجى إغلاق أبواب المصعد بإحكام عند الخروج في الطابق العلوي."],
+    annexH:"في المبنى الخلفي (102–510)",
+    annex:["اذهب عبر الباب الزجاجي بجوار الاستقبال وانعطف إلى اليسار.", "مرّ بجانب الاستقبال عبر الردهة حتى المرآة، ثم انزل 5 درجات.", "امشِ في الممر الطويل ذي مقاعد السينما الحمراء (~50 m). بعد 7 درجات أخرى انعطف إلى اليمين.", "هناك تجد المصعد إلى الغرف من 102 إلى 510."],
+    hint:"الرقم الأول من رقم غرفتك هو زر المصعد. مثال: الغرفة 34 أو 304 = الزر 3.", lift:"زر المصعد",
+    amenH:"بقية المرافق في الفندق",
+    amen:[["قاعة الإفطار", "من الاستقبال إلى اليسار عبر الصالة. من الخارج: الباب الأيسر، في أوقات الإفطار فقط."], ["الصالة (اللاونج)", "مرّ بجانب الاستقبال باتجاه المبنى الخلفي؛ الصالة على اليسار بعد تمثال «Hammering Man» مباشرة."], ["بار الفندق", "مرّ بجانب الاستقبال ثم إلى اليسار، بجوار قاعة الإفطار مباشرة."], ["آلة المشروبات والوجبات الخفيفة", "في الردهة بالقرب من الاستقبال. متاحة من 6:45 إلى 22:00."], ["أجهزة الكمبيوتر والطابعة", "في الممر الطويل ذي مقاعد السينما الحمراء."], ["قاعة اجتماعات ميلانو", "في المبنى الأمامي، زر المصعد 1."], ["قاعة اجتماعات برشلونة", "أسفل الردهة، بين المبنى الأمامي والمبنى الخلفي. غير مهيأ للكراسي المتحركة."], ["موقف السيارات", "خلف الفندق. الدخول من الأمام عبر الباب الأيمن أو الأوسط، Eschersheimer Landstraße 20. ببطاقة الغرفة يمكنك أيضًا دخول المبنى الخلفي مباشرة من موقف السيارات. يوجد هناك بابان بقارئي بطاقات مستديرين: بطاقتك تفتح فقط الباب المجاور لقاعة اجتماعات برشلونة في نهاية الدرج (3 درجات)، وليس باب البار على اليمين."]],
+    closing:"نتمنى لك إقامة ممتعة!"},
+  he:{name:"עברית", hallo:"ברוכים הבאים!", welt:"העולם כולו תחת קורת גג אחת", zurueck:"סקירה", sprache:"בחרו שפה", fragen:"שאלות? התקשרו אלינו:", fussInfo:"מידע לאורחים", fussRecht:"מידע משפטי ופרטיות", fussHaupt:"האתר הראשי",
+    rtl:true, title:"הדרך לחדר שלכם", lead:"בחרו שפה ופעלו לפי ההנחיות.",
+    from:"נקודת ההתחלה: מול המלון, Eschersheimer Landstraße 20",
+    startH:"הכניסה למלון", startNote:"אחרי הכניסה הראשית או כניסת הלילה נמצאים בבניין הקדמי. במדרגות או במעלית הקטנה עולים קומה אחת לחדר הישיבות מילאנו (כפתור 1 במעלית).", start:["הכניסה הראשית: הדלת הימנית, פתוחה 6:45–22:00. היא מובילה לקבלה. משם מגיעים לחדר ארוחת הבוקר, ללובי ולחדרים 102–510.", "כניסת הלילה: הדלת האמצעית. יש לפתוח אותה בכרטיס החדר או בקוד האישי. מבפנים היא נפתחת תמיד (יציאת חירום). מימין למעלית נמצאת הדלת ללובי."],
+    mainH:"בבניין הקדמי (11–55)",
+    loc:"אתם נמצאים כאן: כספת המפתחות בבניין הקדמי.", mainNote:"אתם נמצאים כאן: כספת המפתחות בבניין הקדמי. מהקבלה מגיעים לכאן דרך דלת הזכוכית.", annexNote:"אתם נמצאים כאן: כספת המפתחות בבניין הקדמי. אתם ליד הקבלה? התחילו בשלב השני.",
+    main:["משמאל לימין: חדר מדרגות (למעלה לחדרים, למטה לשירותים), כספת המפתחות, מעלית, דלת זכוכית לקבלה, כניסת לילה.", "המעלית בבניין הקדמי מיוחדת: נא לא לגעת בתא המתכת עם המזוודה.", "חדרים 11–55 נמצאים בבניין הקדמי.", "אין חדר 13: שם נמצא חדר הישיבות מילאנו.", "אנא סגרו היטב את דלת המעלית כשאתם יוצאים בקומה שלכם."],
+    annexH:"בבניין האחורי (102–510)",
+    annex:["עברו בדלת הזכוכית ליד הקבלה ופנו שמאלה.", "עברו ליד הקבלה דרך הלובי עד המראה, ורדו שם 5 מדרגות.", "לכו לאורך המסדרון הארוך עם מושבי הקולנוע האדומים (~50 m). אחרי עוד 7 מדרגות פנו ימינה.", "שם נמצאת המעלית לחדרים 102–510."],
+    hint:"הספרה הראשונה במספר החדר היא כפתור המעלית. דוגמה: חדר 34 או 304 = כפתור 3.", lift:"כפתור המעלית",
+    amenH:"כל השאר במלון",
+    amen:[["חדר ארוחת הבוקר", "מהקבלה שמאלה, דרך הלאונג'. מבחוץ: הדלת השמאלית, רק בשעות ארוחת הבוקר."], ["לאונג'", "עברו ליד הקבלה לכיוון הבניין האחורי; הלאונג' משמאל, מיד אחרי הפסל «Hammering Man»."], ["בר המלון", "עברו את הקבלה ואז שמאלה, ממש ליד חדר ארוחת הבוקר."], ["מכונת שתייה וחטיפים", "בלובי, ליד הקבלה. זמינה 6:45–22:00."], ["מחשבים ומדפסת", "במסדרון הארוך עם מושבי הקולנוע האדומים."], ["חדר ישיבות מילאנו", "בבניין הקדמי, כפתור מעלית 1."], ["חדר ישיבות ברצלונה", "מתחת ללובי, בין הבניין הקדמי לבניין האחורי. ללא גישה לכיסאות גלגלים."], ["חניה", "מאחורי המלון. הכניסה מלפנים דרך הדלת הימנית או האמצעית, Eschersheimer Landstraße 20. עם כרטיס החדר אפשר להיכנס לבניין האחורי גם ישירות מהחניה. יש שם שתי דלתות עם קוראי כרטיסים עגולים: הכרטיס שלכם פותח רק את הדלת ליד חדר הישיבות ברצלונה בקצה המדרגות (3 מדרגות), ולא את הדלת לבר מימין."]],
+    closing:"אנו מאחלים לכם שהייה נעימה!"},
+  fa:{name:"فارسی", hallo:"صمیمانه خوش آمدید!", welt:"همهٔ دنیا زیر یک سقف", zurueck:"نمای کلی", sprache:"زبان خود را انتخاب کنید", fragen:"سؤالی دارید؟ با ما تماس بگیرید:", fussInfo:"اطلاعات مهمانان", fussRecht:"اطلاعات حقوقی و حریم خصوصی", fussHaupt:"وب‌سایت اصلی",
+    rtl:true, title:"مسیر اتاق شما", lead:"زبان خود را انتخاب کنید و راهنما را دنبال کنید.",
+    from:"نقطه شروع: جلوی هتل، Eschersheimer Landstraße 20",
+    startH:"ورود به هتل", startNote:"پس از ورودی اصلی یا ورودی شب، در ساختمان جلویی هستید. با پله یا آسانسور کوچک یک طبقه بالا بروید تا به اتاق جلسات میلان برسید (دکمهٔ 1 آسانسور).", start:["ورودی اصلی: درِ سمت راست، باز از 6:45 تا 22:00. به پذیرش می‌رسد. از آنجا به سالن صبحانه، لابی و اتاق‌های 102–510 می‌رسید.", "ورودی شب: درِ وسط. آن را با کارت اتاق یا کد شخصی خود باز کنید. از داخل همیشه باز می‌شود (خروج اضطراری). درِ لابی سمت راست آسانسور است."],
+    mainH:"در ساختمان جلویی (11–55)",
+    loc:"شما اینجا هستید: صندوق کلید در ساختمان جلویی.", mainNote:"شما اینجا هستید: صندوق کلید در ساختمان جلویی. از پذیرش، از راه درِ شیشه‌ای به اینجا می‌رسید.", annexNote:"شما اینجا هستید: صندوق کلید در ساختمان جلویی. کنار پذیرش هستید؟ پس از مرحلهٔ دوم شروع کنید.",
+    main:["از چپ به راست: راه‌پله (بالا به اتاق‌ها، پایین به سرویس بهداشتی)، صندوق کلید، آسانسور، درِ شیشه‌ای به پذیرش، ورودی شب.", "آسانسور ساختمان جلویی خاص است: لطفاً چمدان را به کابین فلزی نزنید.", "اتاق‌های 11 تا 55 در ساختمان جلویی هستند.", "اتاق 13 وجود ندارد: آنجا اتاق جلسات میلان است.", "لطفاً هنگام خروج در طبقه خود، درِ آسانسور را محکم ببندید."],
+    annexH:"در ساختمان پشتی (102–510)",
+    annex:["از درِ شیشه‌ای کنار پذیرش عبور کنید و به چپ بپیچید.", "از کنار پذیرش و از میان لابی تا آینه بروید و آنجا 5 پله پایین بروید.", "از راهروی طولانی با صندلی‌های قرمز سینما عبور کنید (~50 m). پس از 7 پله دیگر به راست بپیچید.", "آسانسور اتاق‌های 102 تا 510 آنجاست."],
+    hint:"رقم اول شماره اتاق شما دکمه آسانسور است. مثال: اتاق 34 یا 304 = دکمه 3.", lift:"دکمه آسانسور",
+    amenH:"سایر امکانات هتل",
+    amen:[["سالن صبحانه", "از پذیرش به سمت چپ، از میان لانج. از بیرون: درِ سمت چپ، فقط در ساعات صبحانه."], ["لانج", "از کنار پذیرش به سمت ساختمان پشتی بروید؛ لانج سمت چپ است، درست بعد از مجسمهٔ «Hammering Man»."], ["بار هتل", "از کنار پذیرش بگذرید، سپس به چپ، درست کنار سالن صبحانه."], ["دستگاه نوشیدنی و تنقلات", "در لابی، نزدیک پذیرش. قابل استفاده از 6:45 تا 22:00."], ["کامپیوتر و چاپگر", "در راهروی طولانی با صندلی‌های قرمز سینما."], ["اتاق جلسات میلان", "در ساختمان جلویی، دکمه 1 آسانسور."], ["اتاق جلسات بارسلونا", "زیر لابی، بین ساختمان جلویی و ساختمان پشتی. بدون دسترسی برای ویلچر."], ["پارکینگ", "پشت هتل. از جلو، از درِ سمت راست یا وسط وارد شوید، Eschersheimer Landstraße 20. با کارت اتاق می‌توانید مستقیماً از پارکینگ هم وارد ساختمان پشتی شوید. آنجا دو در با کارت‌خوان گرد وجود دارد: کارت شما فقط درِ کنار اتاق جلسات بارسلونا در انتهای پله‌ها (3 پله) را باز می‌کند، نه درِ بار در سمت راست را."]],
+    closing:"اقامت خوشی برایتان آرزو می‌کنیم!"},
+  hi:{name:"हिन्दी", hallo:"हार्दिक स्वागत है!", welt:"पूरी दुनिया एक ही छत के नीचे", zurueck:"अवलोकन", sprache:"अपनी भाषा चुनें", fragen:"कोई प्रश्न? हमें फ़ोन करें:", fussInfo:"अतिथि जानकारी", fussRecht:"कानूनी सूचना और गोपनीयता", fussHaupt:"मुख्य वेबसाइट",
+    title:"अपने कमरे तक का रास्ता", lead:"अपनी भाषा चुनें और निर्देशों का पालन करें।",
+    from:"शुरुआत: होटल के सामने, Eschersheimer Landstraße 20",
+    startH:"होटल में प्रवेश", startNote:"मुख्य द्वार या रात्रि प्रवेश के बाद आप सामने वाले भवन में होते हैं। सीढ़ियों या छोटी लिफ़्ट से एक मंज़िल ऊपर मीटिंग रूम मिलान है (लिफ़्ट का बटन 1)।", start:["मुख्य द्वार: दाईं ओर का दरवाज़ा, 6:45–22:00 तक खुला। यह रिसेप्शन तक जाता है। वहाँ से नाश्ते का कमरा, लॉबी और कमरे 102–510 तक पहुँचते हैं।", "रात्रि प्रवेश: बीच का दरवाज़ा। इसे अपने कमरे के कार्ड या अपने निजी कोड से खोलें। अंदर से यह हमेशा खुलता है (आपातकालीन निकास)। लिफ़्ट के दाईं ओर लॉबी का दरवाज़ा है।"],
+    mainH:"सामने वाले भवन में (11–55)",
+    loc:"आप यहाँ हैं: सामने वाले भवन में चाबी की तिजोरी।", mainNote:"आप यहाँ हैं: सामने वाले भवन में चाबी की तिजोरी। रिसेप्शन से काँच के दरवाज़े से होकर यहाँ आएँ।", annexNote:"आप यहाँ हैं: सामने वाले भवन में चाबी की तिजोरी। क्या आप रिसेप्शन पर हैं? तो दूसरे चरण से शुरू करें।",
+    main:["बाएँ से दाएँ: सीढ़ियाँ (ऊपर कमरे, नीचे शौचालय), चाबी की तिजोरी, लिफ़्ट, रिसेप्शन का काँच का दरवाज़ा, रात्रि प्रवेश।", "सामने वाले भवन की लिफ़्ट विशेष है: कृपया सूटकेस से धातु के केबिन को न छुएँ।", "कमरे 11–55 सामने वाले भवन में हैं।", "कमरा 13 नहीं है: वहाँ मीटिंग रूम मिलान है।", "अपनी मंज़िल पर उतरने के बाद कृपया लिफ़्ट का दरवाज़ा ठीक से बंद करें।"],
+    annexH:"पीछे वाले भवन में (102–510)",
+    annex:["रिसेप्शन के बगल वाले काँच के दरवाज़े से जाएँ और बाएँ मुड़ें।", "रिसेप्शन के सामने से लॉबी होते हुए दर्पण तक जाएँ और वहाँ 5 सीढ़ियाँ नीचे उतरें।", "लाल सिनेमा सीटों वाले लंबे गलियारे से जाएँ (~50 m)। 7 और सीढ़ियों के बाद दाएँ मुड़ें।", "वहाँ कमरा 102–510 के लिए लिफ़्ट है।"],
+    hint:"आपके कमरा नंबर का पहला अंक लिफ़्ट का बटन है। उदाहरण: कमरा 34 या 304 = बटन 3।", lift:"लिफ़्ट बटन",
+    amenH:"होटल में बाकी सब कुछ",
+    amen:[["नाश्ते का कमरा", "रिसेप्शन से बाईं ओर, लाउंज से होकर। बाहर से: बाईं ओर का दरवाज़ा, केवल नाश्ते के समय।"], ["लाउंज", "रिसेप्शन के सामने से पीछे वाले भवन की ओर जाएँ; लाउंज बाईं ओर है, ‘Hammering Man’ मूर्ति के ठीक बाद।"], ["होटल बार", "रिसेप्शन से आगे, फिर बाईं ओर, नाश्ते के कमरे के ठीक बगल में।"], ["पेय और स्नैक मशीन", "लॉबी में, रिसेप्शन के पास। 6:45–22:00 तक उपलब्ध।"], ["कंप्यूटर और प्रिंटर", "लाल सिनेमा सीटों वाले लंबे गलियारे में।"], ["मीटिंग रूम मिलान", "सामने वाले भवन में, लिफ़्ट बटन 1।"], ["मीटिंग रूम बार्सिलोना", "लॉबी के नीचे, सामने वाले और पीछे वाले भवन के बीच। व्हीलचेयर के लिए सुलभ नहीं।"], ["पार्किंग", "होटल के पीछे। सामने से दाएँ या बीच वाले दरवाज़े से अंदर आएँ, Eschersheimer Landstraße 20। कमरे के कार्ड से आप पार्किंग से सीधे पीछे वाले भवन में भी जा सकते हैं। वहाँ गोल कार्ड रीडर वाले दो दरवाज़े हैं: आपका कार्ड केवल सीढ़ियों (3 सीढ़ियाँ) के अंत में मीटिंग रूम बार्सिलोना के बगल वाला दरवाज़ा खोलता है, दाईं ओर का बार वाला दरवाज़ा नहीं।"]],
+    closing:"हम आपके सुखद प्रवास की कामना करते हैं!"},
+  th:{name:"ภาษาไทย", hallo:"ยินดีต้อนรับอย่างอบอุ่น!", welt:"ทั้งโลกอยู่ใต้หลังคาเดียวกัน", zurueck:"ภาพรวม", sprache:"เลือกภาษาของท่าน", fragen:"มีคำถามหรือไม่ โทรหาเรา:", fussInfo:"ข้อมูลสำหรับแขก", fussRecht:"ข้อมูลทางกฎหมายและความเป็นส่วนตัว", fussHaupt:"เว็บไซต์หลัก",
+    title:"ทางไปห้องพักของท่าน", lead:"เลือกภาษาของท่านและทำตามคำแนะนำ",
+    from:"จุดเริ่มต้น: หน้าโรงแรม Eschersheimer Landstraße 20",
+    startH:"เข้าสู่โรงแรม", startNote:"เมื่อผ่านทางเข้าหลักหรือทางเข้ากลางคืน ท่านจะอยู่ในอาคารด้านหน้า ใช้บันไดหรือลิฟต์ตัวเล็กขึ้นไปหนึ่งชั้นถึงห้องประชุมมิลาน (ปุ่มลิฟต์ 1)", start:["ทางเข้าหลัก: ประตูด้านขวา เปิด 6:45–22:00 นำไปสู่แผนกต้อนรับ จากที่นั่นไปยังห้องอาหารเช้า ล็อบบี้ และห้อง 102–510 ได้", "ทางเข้ากลางคืน: ประตูกลาง เปิดด้วยบัตรห้องพักหรือรหัสส่วนตัวของท่าน จากด้านในเปิดได้เสมอ (ทางออกฉุกเฉิน) ประตูไปล็อบบี้อยู่ทางขวาของลิฟต์"],
+    mainH:"ในอาคารด้านหน้า (11–55)",
+    loc:"ท่านอยู่ที่นี่: ตู้เซฟกุญแจในอาคารด้านหน้า", mainNote:"ท่านอยู่ที่นี่: ตู้เซฟกุญแจในอาคารด้านหน้า จากแผนกต้อนรับ เดินผ่านประตูกระจกมาที่นี่", annexNote:"ท่านอยู่ที่นี่: ตู้เซฟกุญแจในอาคารด้านหน้า หากท่านอยู่ที่แผนกต้อนรับ ให้เริ่มจากขั้นตอนที่สอง",
+    main:["จากซ้ายไปขวา: บันได (ขึ้นไปห้องพัก ลงไปห้องน้ำ) ตู้เซฟกุญแจ ลิฟต์ ประตูกระจกไปแผนกต้อนรับ ทางเข้ากลางคืน", "ลิฟต์ในอาคารด้านหน้ามีลักษณะพิเศษ: โปรดอย่าให้กระเป๋าเดินทางสัมผัสตัวลิฟต์โลหะ", "ห้อง 11–55 อยู่ในอาคารด้านหน้า", "ไม่มีห้อง 13 ตรงนั้นเป็นห้องประชุมมิลาน", "กรุณาปิดประตูลิฟต์ให้สนิทเมื่อออกที่ชั้นของท่าน"],
+    annexH:"ในอาคารด้านหลัง (102–510)",
+    annex:["เดินผ่านประตูกระจกข้างแผนกต้อนรับแล้วเลี้ยวซ้าย", "เดินผ่านแผนกต้อนรับและล็อบบี้ไปจนถึงกระจกเงา แล้วลงบันได 5 ขั้น", "เดินผ่านทางเดินยาวที่มีเก้าอี้โรงหนังสีแดง (~50 m) หลังจากบันไดอีก 7 ขั้น ให้เลี้ยวขวา", "ที่นั่นมีลิฟต์ไปยังห้อง 102–510"],
+    hint:"ตัวเลขตัวแรกของหมายเลขห้องคือปุ่มลิฟต์ ตัวอย่าง: ห้อง 34 หรือ 304 = ปุ่ม 3", lift:"ปุ่มลิฟต์",
+    amenH:"สิ่งอำนวยความสะดวกอื่น ๆ ในโรงแรม",
+    amen:[["ห้องอาหารเช้า", "จากแผนกต้อนรับไปทางซ้าย ผ่านเลานจ์ จากด้านนอก: ประตูด้านซ้าย เฉพาะเวลาอาหารเช้า"], ["เลานจ์", "เดินผ่านแผนกต้อนรับไปทางอาคารด้านหลัง เลานจ์อยู่ทางซ้าย ถัดจากประติมากรรม “Hammering Man”"], ["บาร์ของโรงแรม", "เดินผ่านแผนกต้อนรับแล้วไปทางซ้าย อยู่ติดกับห้องอาหารเช้า"], ["ตู้ขายเครื่องดื่มและขนมอัตโนมัติ", "ในล็อบบี้ ใกล้แผนกต้อนรับ ใช้ได้ 6:45–22:00"], ["คอมพิวเตอร์และเครื่องพิมพ์", "ในทางเดินยาวที่มีเก้าอี้โรงหนังสีแดง"], ["ห้องประชุมมิลาน", "ในอาคารด้านหน้า ปุ่มลิฟต์ 1"], ["ห้องประชุมบาร์เซโลนา", "ใต้ล็อบบี้ ระหว่างอาคารด้านหน้ากับอาคารด้านหลัง ไม่รองรับรถเข็นผู้พิการ"], ["ที่จอดรถ", "ด้านหลังโรงแรม เข้าทางด้านหน้าผ่านประตูด้านขวาหรือประตูกลาง Eschersheimer Landstraße 20 ท่านสามารถใช้บัตรห้องพักเข้าอาคารด้านหลังได้โดยตรงจากที่จอดรถ ที่นั่นมีประตูสองบานพร้อมเครื่องอ่านบัตรทรงกลม: บัตรของท่านเปิดได้เฉพาะประตูข้างห้องประชุมบาร์เซโลนาที่สุดบันได (3 ขั้น) ไม่ใช่ประตูบาร์ทางขวา"]],
+    closing:"ขอให้ท่านพักผ่อนอย่างมีความสุข!"},
+  zh:{name:"中文", hallo:"热烈欢迎！", welt:"全世界同在一个屋檐下", zurueck:"概览", sprache:"选择您的语言", fragen:"有问题吗？请致电：", fussInfo:"宾客信息", fussRecht:"法律声明与隐私", fussHaupt:"主网站",
+    title:"如何前往您的房间", lead:"请选择语言并按照指示前往。",
+    from:"起点：酒店正门前，Eschersheimer Landstraße 20",
+    startH:"进入酒店", startNote:"从正门或夜间入口进入后，您就在前楼。走楼梯或乘小电梯上一层，即到米兰会议室（电梯按钮1）。", start:["正门：右侧的门，开放时间 6:45–22:00，通往前台。从那里可前往早餐厅、大堂和102–510号房间。", "夜间入口：中间的门。请用房卡或您的个人密码开门。从里面随时可以打开（紧急出口）。电梯右侧的门通往大堂。"],
+    mainH:"在前楼 (11–55)",
+    loc:"您的位置：前楼的钥匙保险箱。", mainNote:"您的位置：前楼的钥匙保险箱。从前台穿过玻璃门即可到达这里。", annexNote:"您的位置：前楼的钥匙保险箱。如果您在前台，请从第二步开始。",
+    main:["从左到右：楼梯间（上楼到客房，下楼到洗手间）、钥匙保险箱、电梯、通往前台的玻璃门、夜间入口。", "前楼的电梯比较特殊：请勿让行李箱碰到金属轿厢。", "11–55号房间位于前楼。", "没有13号房间 — 那里是米兰会议室。", "到达楼层出电梯后，请将电梯门重新推紧。"],
+    annexH:"在后楼 (102–510)",
+    annex:["请通过前台旁的玻璃门，向左转。", "经过前台，穿过大堂走到镜子处，然后下5级台阶。", "穿过有红色影院座椅的长走廊（约50米）。再走7级台阶后，向右转。", "那里有通往102–510号房间的电梯。"],
+    hint:"房间号的第一位数字就是电梯按钮。例如：34号或304号房间 = 按钮3。", lift:"电梯按钮",
+    amenH:"酒店内其他设施",
+    amen:[["早餐厅", "从前台向左，穿过休息厅。从外面：左侧的门，仅在早餐时间开放。"], ["休息厅", "经过前台，朝后楼方向走；休息厅在左侧，就在“Hammering Man”雕塑之后。"], ["酒店酒吧", "经过前台后向左，就在早餐厅旁边。"], ["饮料和零食自动售货机", "在大堂，靠近前台。使用时间 6:45–22:00。"], ["电脑和打印机", "在有红色影院座椅的长走廊里。"], ["米兰会议室", "在前楼，电梯按钮1。"], ["巴塞罗那会议室", "位于大堂下方，前楼与后楼之间。不设无障碍通道。"], ["停车场", "在酒店后面。请从酒店正面右侧或中间的门进入，Eschersheimer Landstraße 20。持房卡也可从停车场直接进入后楼。那里有两扇装有圆形读卡器的门：您的房卡只能打开台阶（3级）尽头巴塞罗那会议室旁边的门，不能打开右侧通往酒吧的门。"]],
+    closing:"祝您住宿愉快！"},
+  ja:{name:"日本語", hallo:"ようこそお越しくださいました！", welt:"世界がひとつ屋根の下に", zurueck:"一覧", sprache:"言語を選択", fragen:"ご質問はお電話ください：", fussInfo:"お客様向け情報", fussRecht:"運営者情報とプライバシー", fussHaupt:"公式サイト",
+    title:"お部屋までの行き方", lead:"言語を選んで案内に従ってください。",
+    from:"出発点：ホテル正面、Eschersheimer Landstraße 20",
+    startH:"ホテルに入る", startNote:"正面入口または夜間入口から入ると、手前の建物にいます。階段または小さいエレベーターで1つ上の階へ上がると、会議室ミラノがあります（エレベーターのボタン1）。", start:["正面入口：右側のドア。6:45～22:00に開いており、フロントに通じています。そこから朝食ルーム、ロビー、102～510号室へ行けます。", "夜間入口：中央のドア。ルームカードまたはお客様専用のコードで開けてください。内側からはいつでも開きます（非常口）。エレベーターの右側にロビーへのドアがあります。"],
+    mainH:"手前の建物 (11–55)",
+    loc:"現在地：手前の建物のキーボックス。", mainNote:"現在地：手前の建物のキーボックス。フロントからはガラスのドアを通って来られます。", annexNote:"現在地：手前の建物のキーボックス。フロントにいらっしゃる場合は、二番目のステップから始めてください。",
+    main:["左から右へ：階段（上は客室、下はトイレ）、キーボックス、エレベーター、フロントへのガラスのドア、夜間入口。", "手前の建物のエレベーターは特殊です。スーツケースが金属製のかごに触れないようにしてください。", "11～55号室は手前の建物にあります。", "13号室はありません—その場所はミラノ会議室です。", "上の階で降りるときは、エレベーターのドアをしっかり閉めてください。"],
+    annexH:"奥の建物 (102–510)",
+    annex:["フロントの横にあるガラスのドアを通り、左に曲がってください。", "フロントの前を通り、ロビーを抜けて鏡のところまで進み、階段を5段下ります。", "赤いシネマシートのある長い廊下を進みます（約50 m）。さらに7段の階段の後、右に曲がります。", "そこに102～510号室へのエレベーターがあります。"],
+    hint:"お部屋番号の最初の数字がエレベーターのボタンです。例：34号室または304号室＝ボタン3。", lift:"エレベーターのボタン",
+    amenH:"館内のその他の施設",
+    amen:[["朝食ルーム", "フロントから左へ、ラウンジを通ります。外からは左側のドア（朝食時間のみ）。"], ["ラウンジ", "フロントの前を通り、奥の建物の方へ進みます。ラウンジは彫刻「Hammering Man」を過ぎてすぐ左側です。"], ["ホテルバー", "フロントの前を通り過ぎて左側、朝食ルームのすぐ隣です。"], ["飲み物・スナックの自動販売機", "ロビーのフロント近く。利用時間 6:45～22:00。"], ["パソコンとプリンター", "赤いシネマシートのある長い廊下にあります。"], ["会議室ミラノ", "手前の建物、エレベーターのボタン1。"], ["会議室バルセロナ", "ロビーの下、手前の建物と奥の建物の間にあります。バリアフリーではありません。"], ["駐車場", "ホテルの裏側です。入館は正面の右側または中央のドアから、Eschersheimer Landstraße 20。ルームカードがあれば、駐車場から直接奥の建物に入ることもできます。丸いカードリーダーの付いたドアが二つあります。お客様のカードで開くのは、階段（3段）の先にある会議室バルセロナの隣のドアだけで、右側のバーのドアは開きません。"]],
+    closing:"快適なご滞在をお祈りいたします！"},
+  ko:{name:"한국어", hallo:"진심으로 환영합니다!", welt:"온 세상이 한 지붕 아래", zurueck:"개요", sprache:"언어를 선택하세요", fragen:"질문이 있으십니까? 전화 주십시오:", fussInfo:"투숙객 안내", fussRecht:"법적 고지 및 개인정보 보호", fussHaupt:"공식 웹사이트",
+    title:"객실 찾아가는 길", lead:"언어를 선택하고 안내를 따라 주십시오.",
+    from:"출발 지점: 호텔 앞, Eschersheimer Landstraße 20",
+    startH:"호텔로 들어가기", startNote:"정문이나 야간 출입구로 들어오면 앞쪽 건물입니다. 계단이나 작은 엘리베이터로 한 층 올라가면 밀라노 회의실이 있습니다(엘리베이터 버튼 1).", start:["정문: 오른쪽 문, 6:45–22:00 개방. 프런트로 이어집니다. 그곳에서 조식당, 로비, 102–510호 객실로 갈 수 있습니다.", "야간 출입구: 가운데 문. 객실 카드 또는 개인 코드로 여십시오. 안쪽에서는 항상 열립니다(비상구). 엘리베이터 오른쪽에 로비로 가는 문이 있습니다."],
+    mainH:"앞쪽 건물 (11–55)",
+    loc:"현재 위치: 앞쪽 건물의 열쇠 보관함.", mainNote:"현재 위치: 앞쪽 건물의 열쇠 보관함. 프런트에서는 유리문을 지나 이곳으로 올 수 있습니다.", annexNote:"현재 위치: 앞쪽 건물의 열쇠 보관함. 프런트에 계십니까? 그러면 두 번째 단계부터 시작하십시오.",
+    main:["왼쪽에서 오른쪽으로: 계단(위층 객실, 아래층 화장실), 열쇠 보관함, 엘리베이터, 프런트로 가는 유리문, 야간 출입구.", "앞쪽 건물의 엘리베이터는 특수합니다. 여행 가방이 금속 벽에 닿지 않게 해 주십시오.", "11–55호는 앞쪽 건물에 있습니다.", "13호는 없습니다. 그 자리에는 밀라노 회의실이 있습니다.", "해당 층에서 내리신 후 엘리베이터 문을 꼭 닫아 주십시오."],
+    annexH:"뒤쪽 건물 (102–510)",
+    annex:["프런트 옆 유리문을 지나 왼쪽으로 도십시오.", "프런트를 지나 로비를 통과해 거울까지 간 다음, 계단 5칸을 내려가십시오.", "빨간 영화관 좌석이 있는 긴 복도를 지나십시오 (~50 m). 계단 7칸을 더 지난 뒤 오른쪽으로 도십시오.", "그곳에 102–510호로 가는 엘리베이터가 있습니다."],
+    hint:"객실 번호의 첫 번째 숫자가 엘리베이터 버튼입니다. 예: 34호 또는 304호 = 버튼 3.", lift:"엘리베이터 버튼",
+    amenH:"호텔 내 다른 시설",
+    amen:[["조식당", "프런트에서 왼쪽으로, 라운지를 지나서. 외부에서는 왼쪽 문(조식 시간에만 개방)."], ["라운지", "프런트를 지나 뒤쪽 건물 방향으로 가십시오. 라운지는 ‘Hammering Man’ 조각상을 지나 바로 왼쪽에 있습니다."], ["호텔 바", "프런트를 지나 왼쪽, 조식당 바로 옆입니다."], ["음료 및 스낵 자판기", "로비, 프런트 근처. 이용 시간 6:45–22:00."], ["PC와 프린터", "빨간 영화관 좌석이 있는 긴 복도에 있습니다."], ["밀라노 회의실", "앞쪽 건물, 엘리베이터 버튼 1."], ["바르셀로나 회의실", "로비 아래, 앞쪽 건물과 뒤쪽 건물 사이에 있습니다. 휠체어로 이용할 수 없습니다."], ["주차장", "호텔 뒤편에 있습니다. 정면의 오른쪽 또는 가운데 문으로 들어오십시오, Eschersheimer Landstraße 20. 객실 카드가 있으면 주차장에서 뒤쪽 건물로 바로 들어갈 수도 있습니다. 둥근 카드 리더기가 있는 문이 두 개 있습니다. 고객님의 카드로는 계단(3칸) 끝 바르셀로나 회의실 옆문만 열리고, 오른쪽 바 문은 열리지 않습니다."]],
+    closing:"편안한 시간 보내시기 바랍니다!"},
+  sw:{name:"Kiswahili", hallo:"Karibuni sana!", welt:"Dunia nzima chini ya paa moja", zurueck:"Muhtasari", sprache:"Chagua lugha yako", fragen:"Maswali? Tupigie simu:", fussInfo:"Taarifa kwa wageni", fussRecht:"Taarifa za kisheria na faragha", fussHaupt:"Tovuti kuu",
+    title:"Njia ya kwenda chumbani kwako", lead:"Chagua lugha yako na ufuate maelekezo.",
+    from:"Mahali pa kuanzia: mbele ya hoteli, Eschersheimer Landstraße 20",
+    startH:"Kuingia hotelini", startNote:"Baada ya lango kuu au lango la usiku uko katika jengo la mbele. Panda ngazi au lifti ndogo ghorofa moja juu hadi chumba cha mikutano Milan (kitufe 1 cha lifti).", start:["Lango kuu: mlango wa kulia, hufunguliwa 6:45–22:00. Unaelekea mapokezi. Kutoka hapo unafika chumba cha kifungua kinywa, ukumbi wa kuingilia na vyumba 102–510.", "Lango la usiku: mlango wa katikati. Ufungue kwa kadi ya chumba au namba yako binafsi ya siri. Kutoka ndani hufunguka kila wakati (mlango wa dharura). Mlango wa ukumbi wa kuingilia uko kulia mwa lifti."],
+    mainH:"Katika jengo la mbele (11–55)",
+    loc:"Upo hapa: sefu ya funguo katika jengo la mbele.", mainNote:"Upo hapa: sefu ya funguo katika jengo la mbele. Kutoka mapokezi unafika hapa kupitia mlango wa kioo.", annexNote:"Upo hapa: sefu ya funguo katika jengo la mbele. Uko mapokezi? Basi anza na hatua ya pili.",
+    main:["Kutoka kushoto kwenda kulia: ngazi (juu kwenye vyumba, chini kwenye vyoo), sefu ya funguo, lifti, mlango wa kioo wa mapokezi, lango la usiku.", "Lifti ya jengo la mbele ni ya kipekee: tafadhali usiguse kibanda cha chuma kwa sanduku lako.", "Vyumba 11–55 viko katika jengo la mbele.", "Hakuna chumba 13: hapo kuna chumba cha mikutano Milan.", "Tafadhali funga mlango wa lifti vizuri unapotoka kwenye ghorofa yako."],
+    annexH:"Katika jengo la nyuma (102–510)",
+    annex:["Pita kwenye mlango wa kioo kando ya mapokezi, kisha geuka kushoto.", "Pita mapokezi kupitia ukumbi wa kuingilia hadi kwenye kioo, kisha shuka ngazi 5.", "Pita kwenye korido ndefu yenye viti vyekundu vya sinema (~50 m). Baada ya ngazi nyingine 7, geuka kulia.", "Hapo kuna lifti ya kwenda vyumba 102–510."],
+    hint:"Tarakimu ya kwanza ya namba ya chumba chako ni kitufe cha lifti. Mfano: chumba 34 au 304 = kitufe 3.", lift:"Kitufe cha lifti",
+    amenH:"Mengine yote hotelini",
+    amen:[["Chumba cha kifungua kinywa", "Kutoka mapokezi nenda kushoto, kupitia sebule. Kutoka nje: mlango wa kushoto, wakati wa kifungua kinywa tu."], ["Sebule (lounge)", "Pita mapokezi kuelekea jengo la nyuma; sebule iko kushoto, mara tu baada ya sanamu ya “Hammering Man”."], ["Baa ya hoteli", "Pita mapokezi, kisha kushoto, karibu kabisa na chumba cha kifungua kinywa."], ["Mashine ya vinywaji na vitafunio", "Kwenye ukumbi wa kuingilia, karibu na mapokezi. Inapatikana 6:45–22:00."], ["Kompyuta na printa", "Kwenye korido ndefu yenye viti vyekundu vya sinema."], ["Chumba cha mikutano Milan", "Katika jengo la mbele, kitufe cha lifti 1."], ["Chumba cha mikutano Barcelona", "Chini ya ukumbi wa kuingilia, kati ya jengo la mbele na jengo la nyuma. Hakufikiki kwa kiti cha magurudumu."], ["Maegesho", "Nyuma ya hoteli. Ingia kwa mbele kupitia mlango wa kulia au wa katikati, Eschersheimer Landstraße 20. Kwa kadi ya chumba unaweza pia kuingia katika jengo la nyuma moja kwa moja kutoka maegesho. Kuna milango miwili yenye visoma kadi vya mviringo: kadi yako hufungua tu mlango ulio kando ya chumba cha mikutano Barcelona mwishoni mwa ngazi (3), si mlango wa baa ulio kulia."]],
+    closing:"Tunakutakia ukaaji mwema!"}
 };
 
-const order = ["de","en","es","it","fr","ru","uk","ja","zh","ro","pl","cs","sr","hr","pt","ar"];
+const order = ["de", "en", "es", "it", "fr", "pt", "nl", "nl-BE", "pl", "cs", "sl", "hr", "sr", "mk", "bg", "ro", "hu", "ru", "uk", "lt", "lv", "et", "fi", "sv", "no", "da", "is", "ar", "he", "fa", "hi", "th", "zh", "ja", "ko", "sw"];
 
-// Bild vor jedem Schritt (Symbole oben im <body>), Reihenfolge wie main[] und annex[]
+// Bild vor jedem Schritt (Symbole oben im <body>)
 function schritt(text, bild){
   return `<li><svg class="bild" aria-hidden="true" focusable="false"><use href="#b-${bild}"/></svg><span>${text}</span></li>`;
 }
@@ -428,40 +754,60 @@ const DACH = `<svg class="haus-dach" viewBox="0 0 560 46" aria-hidden="true" foc
 function renderFloors(d, roomsForBuilding){
   let html = "";
   for (let n = 5; n >= 1; n--){
-    const label = d["f" + n];
+    const label = d.lift + " " + n;
     const nums = roomsForBuilding["f" + n];
-    if (label && nums){
+    if (nums){
       html += `<li><b>${label}:</b> <span dir="ltr">${nums}</span>${FENSTER}</li>`;
     }
   }
   return DACH + `<ul role="list">${html}</ul>`;
 }
 
+// Reihenfolge wie amen[]: Fruehstueck, Lounge, Bar, Automat, PCs, Mailand, Barcelona, Parkplatz
+const ZIEL_ICONS = ["🥐","🛋️","🍸","🥤","🖨️","👥","💼","🅿️"];
+
 function render(code){
   const d = L[code];
   document.documentElement.lang = code;
   document.documentElement.dir = d.rtl ? "rtl" : "ltr";
 
-  document.getElementById("eyebrow").textContent = d.eyebrow;
+  document.title = d.title + " · Turm Hotel Frankfurt";
   document.getElementById("page-title").textContent = d.title;
   document.getElementById("page-lead").textContent = d.lead;
-  document.getElementById("guide-title").textContent = d.guide;
+  document.getElementById("location-note").textContent = d.from;
 
-  const locationNoteEl = document.getElementById("location-note");
-  if (d.locationNote) { locationNoteEl.textContent = d.locationNote; locationNoteEl.style.display = ""; }
-  else { locationNoteEl.style.display = "none"; }
+  const setze = (id, text) => document.getElementById(id).textContent = text;
+  setze("hallo", d.hallo);
+  setze("welt", d.welt);
+  setze("back-text", d.zurueck);
+  setze("back-pfeil", d.rtl ? "→" : "←");
+  setze("lang-label", code === "en" ? d.sprache : d.sprache + " · " + L.en.sprache);
+  document.getElementById("langGrid").setAttribute("aria-label", d.sprache);
+  setze("fragen", d.fragen);
+  setze("fuss-info", d.fussInfo);
+  setze("fuss-recht", d.fussRecht);
+  setze("fuss-haupt", d.fussHaupt);
 
-  const questionEl = document.getElementById("page-question");
-  if (d.question) { questionEl.textContent = d.question; questionEl.style.display = ""; }
-  else { questionEl.style.display = "none"; }
+  const liste = (id, texte, bilder) =>
+    document.getElementById(id).innerHTML = texte.map((s,i)=>schritt(s,bilder[i])).join("");
+
+  document.getElementById("start-h").textContent = d.startH;
+  document.getElementById("start-note").textContent = d.startNote;
+  liste("start-steps", d.start, ["s1","s2"]);
 
   document.getElementById("main-h").textContent = d.mainH;
-  document.getElementById("main-steps").innerHTML = d.main.map((s,i)=>schritt(s,"m"+(i+1))).join("");
+  document.getElementById("main-note").textContent = d.mainNote;
+  liste("main-steps", [...d.main, d.hint], ["m2","m3","m4","m5","m6","taste"]);
   document.getElementById("main-rooms").innerHTML = renderFloors(d, ROOMS.main);
 
   document.getElementById("annex-h").textContent = d.annexH;
-  document.getElementById("annex-steps").innerHTML = d.annex.map((s,i)=>schritt(s,"a"+(i+1))).join("");
+  document.getElementById("annex-note").textContent = d.annexNote;
+  liste("annex-steps", [...d.annex, d.hint], ["m1","a1","a2","lift","taste"]);
   document.getElementById("annex-rooms").innerHTML = renderFloors(d, ROOMS.annex);
+
+  document.getElementById("amen-h").textContent = d.amenH;
+  document.getElementById("amen-list").innerHTML = d.amen.map((z,i)=>
+    `<li><span aria-hidden="true">${ZIEL_ICONS[i]}</span><span><b>${z[0]}</b>${z[1]}</span></li>`).join("");
 
   document.getElementById("closing").textContent = d.closing;
 
@@ -482,9 +828,21 @@ order.forEach(code=>{
   grid.appendChild(b);
 });
 
-// auto-detect browser language, fallback de
-const nav=(navigator.language||"de").slice(0,2).toLowerCase();
-render(L[nav]?nav:"de");
+// Sprache: erst ?lang=xx aus dem Link, dann Browser, sonst Englisch
+function findeSprache(){
+  const alt = {nb:"no", nn:"no", iw:"he"};
+  const wunsch = [new URLSearchParams(location.search).get("lang"), ...(navigator.languages || [navigator.language])];
+  for (const w of wunsch){
+    if (!w) continue;
+    const voll = order.find(c => c.toLowerCase() === w.toLowerCase());
+    if (voll) return voll;
+    const kurz = w.slice(0,2).toLowerCase();
+    const code = alt[kurz] || kurz;
+    if (order.includes(code)) return code;
+  }
+  return "en";
+}
+render(findeSprache());
 </script>
 </body>
 </html>
