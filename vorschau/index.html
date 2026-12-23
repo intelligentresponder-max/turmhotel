@@ -62,6 +62,8 @@ h3{font-size:1.4rem}
 @keyframes fall{to{transform:translate(var(--dx,0),110vh)}}
 @keyframes funkeln{0%,100%{opacity:1}50%{opacity:.35}}
 .kugel{animation:funkeln 2.6s ease-in-out infinite}
+.anhalten .flocke,.anhalten .kugel{animation-play-state:paused}
+button.chip{font:inherit;font-size:.85rem;min-height:32px;background:none;cursor:pointer}
 /* Saison: Baum und Schnee nur bis 6.1., Nikolausmuetze nur zu Weihnachten */
 .baum,.nikolausmuetze{display:none}
 html[data-saison="weihnachten"] .baum,html[data-saison="rutsch"] .baum,html[data-saison="neujahr"] .baum{display:block}
@@ -137,6 +139,7 @@ body{font-weight:400}.karte,.box{border-radius:5px}
       <div class="meta" style="margin-top:16px">
         <span id="lesezeit">Lesezeit wird berechnet …</span>
         <span class="chip">Gäste</span><span class="chip">Team</span><span class="chip">Leitung</span>
+        <button type="button" class="chip" id="schnee-knopf" hidden>⏸ Schnee anhalten</button>
       </div>
     </div>
     <svg class="baum" viewBox="0 0 240 300" role="img" aria-label="Grüner Tannenbaum mit goldenen Kugeln und einem Stern">
@@ -450,6 +453,12 @@ if (window.SAISON) {
       f.style.animationDelay = (-Math.random() * 14) + 's';
       schnee.appendChild(f);
     }
+    var sk = document.getElementById('schnee-knopf');
+    sk.hidden = false;
+    sk.addEventListener('click', function () {
+      var an = document.documentElement.classList.toggle('anhalten');
+      sk.textContent = an ? '▶ Schnee weiter' : '⏸ Schnee anhalten';
+    });
   }
 })();
 </script>
