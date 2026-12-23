@@ -285,10 +285,10 @@ footer{
   border-bottom:1px solid var(--brass);
   display:flex;align-items:center;justify-content:space-between;gap:.6rem;
 }
-.guest-panel-head h3{font-size:1.15rem;margin:0;color:var(--ink)}
+.guest-panel-head h2{text-transform:none;font-size:1.15rem;margin:0;color:var(--ink)}
 .guest-panel-head p{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin-top:.15rem}
 .guest-panel-head-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
-.guest-panel-close{
+.guest-panel-close{min-width:28px;min-height:28px;
   background:none;border:0;color:var(--ink);opacity:.7;cursor:pointer;font-size:1.3rem;line-height:1;
   padding:.2rem .3rem;
 }
@@ -332,15 +332,15 @@ footer{
   border-bottom:1px solid var(--brass);
   display:flex;align-items:center;justify-content:space-between;gap:.6rem;
 }
-.legal-modal-head h3{color:var(--ink);font-size:1.3rem;margin:0}
-.legal-close{
+.legal-modal-head h2{text-transform:none;color:var(--ink);font-size:1.3rem;margin:0}
+.legal-close{min-width:28px;min-height:28px;
   background:none;border:0;color:var(--ink);opacity:.7;cursor:pointer;font-size:1.3rem;line-height:1;
   padding:.2rem .3rem;
 }
 .legal-close:hover{opacity:1}
 .legal-modal-body{padding:1.2rem 1.3rem 1.4rem;overflow-y:auto;flex:1;font-size:.92rem;color:var(--ink)}
 .legal-modal-body h3{font-size:1.05rem;margin:1rem 0 .4rem;color:var(--brass-deep)}
-.legal-modal-body h4:first-child{margin-top:0}
+.legal-modal-body h3:first-child{margin-top:0}
 .legal-modal-body p{margin-bottom:.6rem;color:var(--ink)}
 .legal-modal-body ul{margin:0 0 .6rem 1.2rem;color:var(--ink)}
 .legal-modal-body li{margin-bottom:.4rem}
@@ -359,7 +359,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .hero h1{letter-spacing:.01em;line-height:1;font-size:clamp(2.8rem,9vw,4.6rem)}
 .hero h1 .accent{color:#fff;font-size:clamp(1.3rem,4vw,1.9rem);letter-spacing:0}
 .card,.step,.gallery figure,.note{border-radius:5px}
-.card h3,.step h3,.btn-cta,.nav-links,.guest-panel-head h3,.legal-modal-head h3{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.09em}
+.card h3,.step h3,.btn-cta,.nav-links,.guest-panel-head h2,.legal-modal-head h2{text-transform:none;font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.09em}
 .card h3,.step h3{font-size:1.4rem}.btn-cta{font-size:1rem}.nav-links{font-size:1rem}
 .block h2{font-size:clamp(2.2rem,5vw,3.1rem)}
 .brand b{font-size:1.7rem}.brand small{letter-spacing:.12em}
@@ -778,6 +778,7 @@ footer{background:#000}
   guestSearchInput.addEventListener('input', renderQuestions);
 
   function showAnswer(i){
+    document.getElementById('guestStatus').textContent = '';
     var item = GUEST_FAQ[i];
     guestQWrap.innerHTML = '';
     var back = document.createElement('button');

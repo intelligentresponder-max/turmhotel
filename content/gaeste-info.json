@@ -961,8 +961,8 @@
     "alt.lounge": {
       "de": "Langer Gang zum Hinterhaus des Turm Hotels: Reihe roter Kinosessel, darüber Gemälde an der Wand",
       "en": "Long hallway to the rear building: a row of red cinema seats with paintings on the wall above",
-      "fr": "Long couloir vers le bâtiment arrière : rangée de fauteuils de cinéma rouges, tableaux au mur",
-      "es": "Pasillo largo hacia el edificio trasero: fila de butacas de cine rojas y cuadros en la pared",
+      "fr": "Long couloir vers le bâtiment arrière : rangée de fauteuils de cinéma rouges, tableaux au mur au-dessus",
+      "es": "Pasillo largo hacia el edificio trasero: fila de butacas de cine rojas y, encima, cuadros en la pared",
       "zh": "通往后楼的长走廊：一排红色影院座椅，上方墙上挂着画作"
     },
     "alt.zimmer": {
@@ -1022,11 +1022,11 @@
       "zh": "关闭"
     },
     "a11y.treffer": {
-      "de": "{n} Treffer",
-      "en": "{n} results",
-      "fr": "{n} résultats",
-      "es": "{n} resultados",
-      "zh": "{n} 条结果"
+      "de": "Treffer: {n}",
+      "en": "Results: {n}",
+      "fr": "Résultats : {n}",
+      "es": "Resultados: {n}",
+      "zh": "结果：{n} 条"
     },
     "a11y.suche": {
       "de": "Stichwort suchen",

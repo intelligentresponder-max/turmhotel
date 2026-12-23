@@ -8,16 +8,17 @@
   --paper: #f6f3ec;        /* Seitenhintergrund */
   --card: #ffffff;
   --line: #ded8cc;
-  --signal: #d9600f;       /* Signal-Orange: Handlung, CTA */
-  --signal-strong: #b84d06;
+  --signal: #b04804;       /* Signal-Orange: Handlung, CTA */
+  --signal-strong: #8f3a02;
   --signal-soft: #fbe6d6;
+  --on-signal: #ffffff;     /* Schrift auf Signal-Orange */
   --teal: #0e6b62;         /* „erledigt“, Vertrauen */
   --teal-soft: #d8eeea;
   --blue: #1f5f99;         /* „in Arbeit“ */
   --blue-soft: #dce9f5;
   --red: #b3261e;          /* hohe Priorität, Notfall */
   --red-soft: #f8dedc;
-  --amber: #9a6400;
+  --amber: #855600;
   --amber-soft: #f6ebcf;
   --focus: #1f5f99;
   --shadow: 0 1px 2px rgba(19, 33, 44, .06), 0 8px 24px rgba(19, 33, 44, .08);
@@ -34,7 +35,7 @@
   :root:not([data-theme="light"]) {
     --ink: #eef1f3; --ink-2: #dfe5e9; --ink-soft: #a9b6bf;
     --paper: #0f1a22; --card: #16242f; --line: #2a3b48;
-    --signal: #f2823a; --signal-strong: #ff9a55; --signal-soft: #3a2516;
+    --signal: #f2823a; --on-signal: #13212c; --signal-strong: #ff9a55; --signal-soft: #3a2516;
     --teal: #4cc2b3; --teal-soft: #12302d;
     --blue: #79b4ea; --blue-soft: #15293b;
     --red: #f08a82; --red-soft: #3a1b19;
@@ -79,7 +80,7 @@ p { margin: 0 0 1em; }
   transition: background .15s, color .15s, border-color .15s, transform .15s;
 }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--signal); color: #fff; }
+.btn-primary { background: var(--signal); color: var(--on-signal); }
 .btn-primary:hover { background: var(--signal-strong); }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); color: var(--paper); }
@@ -199,7 +200,7 @@ section { padding: clamp(56px, 9vw, 104px) 0; }
 .steps li::before {
   counter-increment: step; content: counter(step);
   display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
-  background: var(--signal); color: #fff; font: 800 1rem var(--font-head); margin-bottom: 14px;
+  background: var(--signal); color: var(--on-signal); font: 800 1rem var(--font-head); margin-bottom: 14px;
 }
 .steps p { color: var(--ink-soft); margin: 0; font-size: .98rem; }
 @media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
