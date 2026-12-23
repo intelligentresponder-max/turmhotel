@@ -51,6 +51,10 @@ Gilt fuer Repo, Commits, Tests, Beispiele, Screenshots und den KI-Kontext.
 - Passwoerter (z. B. fuer `e-rechnung/leitung/`, spaeter das Team-Konto)
   nie ins Repo, in Commits oder in den Chat.
 - Schriften nur lokal (`schriften/`), keine Einbindung von Google-Diensten.
+- **Stimmaufnahmen** sind personenbezogen. Ins Repo nur fertige Wegbeschreibungen
+  (`audio/wege/`) von Personen, die der Veröffentlichung vorher zugestimmt haben.
+  Keine Namen in Dateinamen oder Metadaten, keine Gäste, keine Gespräche.
+  Auf Wunsch wird die Aufnahme von der Seite genommen. Rohaufnahmen nie ins Repo.
 
 ## 5. Im Zweifel
 
