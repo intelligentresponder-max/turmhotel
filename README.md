@@ -35,6 +35,11 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Turmhotel digital startklar für den 1.1.2027 — 23.12.2026
+- `vorschau/`: „Vorschau“ aus Titel, Kopf und Fuß entfernt, ebenso „Team-Login folgt“.
+  Der Beispiel-Vorteilscode ist ausgeblendet (`hidden`), bis es einen echten gibt.
+- Adresse und QR-Code bleiben gleich, die Seite bleibt `noindex` (Team-Links).
+
 ### Vorschau wechselt die Saison von selbst + Anbieterkennzeichnung — 23.12.2026
 - `vorschau/index.html`: Begrüßung, Titel und Lounge-Tafel richten sich nach dem
   Datum: bis 26.12. Weihnachten, 27.–31.12. guter Rutsch, 1.–6.1. frohes neues Jahr,
