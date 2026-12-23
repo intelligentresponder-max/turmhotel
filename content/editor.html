@@ -307,12 +307,25 @@ function renderFaq(){
   wrap.innerHTML = '';
   state.faq.forEach(function(item){
     var node = makeCollapsible(item.q.de || '(ohne Titel)', function(body){
+      if (item.id) body.appendChild(el('p', { class: 'hint', text: 'Kennung für den QR-Code: ' + item.id + ' (nie ändern, steht auf gedruckten Codes)' }));
       body.appendChild(langField('Frage', item.q, 'de'));
       body.appendChild(langField('Antwort', item.a, 'de', true));
+      body.appendChild(kurzField(item));
       body.appendChild(otherLangsBlockFaq(item));
     });
     wrap.appendChild(node);
   });
+}
+// "Auf einen Blick" (Vorlage A): höchstens 3 kurze Zeilen, wird nur gespeichert, wenn etwas drinsteht.
+function kurzField(item, code){
+  code = code || 'de';
+  var wrap = el('div');
+  wrap.appendChild(el('label', { text: 'Auf einen Blick, höchstens 3 Zeilen (' + (LANGS.filter(function(l){return l.code===code;})[0]||{}).label + ')' }));
+  var input = el('textarea');
+  input.value = (item.kurz && item.kurz[code]) || '';
+  input.addEventListener('input', function(){ item.kurz = item.kurz || {}; item.kurz[code] = input.value; });
+  wrap.appendChild(input);
+  return wrap;
 }
 function otherLangsBlockFaq(item){
   var toggle = el('span', { class: 'lang-toggle', text: '🌐 Alle Sprachen zeigen' });
@@ -320,6 +333,7 @@ function otherLangsBlockFaq(item){
   LANGS.filter(function(l){ return l.code !== 'de'; }).forEach(function(l){
     body.appendChild(langField('Frage', item.q, l.code));
     body.appendChild(langField('Antwort', item.a, l.code, true));
+    body.appendChild(kurzField(item, l.code));
   });
   toggle.addEventListener('click', function(){
     body.classList.toggle('open');
