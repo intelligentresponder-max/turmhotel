@@ -48,6 +48,7 @@ Damit der Betrieb nicht an einer Person hängt:
   goldene Sterne in den Schrittbildern (ruhig bei „weniger Bewegung“). Auch Übersicht, Sprachwahl, Telefonzeile und Fußlinks wechseln mit.
 - Frühstücksraum von der Rezeption aus links (vorher „rechts“). Tagungsraum Barcelona: unterhalb der Lobby, zwischen Vorder- und Hinterhaus,
   nicht barrierefrei. Tagungsraum Mailand: Vorderhaus, 1. Etage.
+- Parkplatz: Zugang ins Hinterhaus mit Zimmerkarte über die Tür neben Barcelona (3 Stufen), nicht über die Bartür.
 - Neu: `scripts/wegweiser-pruefung.py` prüft alle Sprachen auf fehlende Texte, abweichende Zahlen und stehen gebliebenes Deutsch.
 
 ### Wegweiser ab Hoteleingang, 36 Sprachen, alle Ziele im Haus — 23.12.2026
