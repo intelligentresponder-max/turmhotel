@@ -940,9 +940,9 @@
     "gallery.sitzecke": {
       "de": "Lounge",
       "en": "Lounge",
-      "fr": "Lounge",
-      "es": "Lounge",
-      "zh": "休息厅"
+      "fr": "Salon",
+      "es": "Salón",
+      "zh": "休闲区"
     },
     "gallery.bar": {
       "de": "Hotelbar",
