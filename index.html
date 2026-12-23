@@ -77,7 +77,7 @@
   --white-hard:#ffffff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:90px}
+html{scroll-padding-top:110px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #d4b468;outline-offset:3px}
 main:focus{outline:none}
@@ -135,7 +135,7 @@ header{
 .lang-switch button{
   font:inherit;font-size:.68rem;font-weight:600;letter-spacing:.04em;
   background:none;border:1px solid var(--brass);color:var(--ink);opacity:.7;
-  border-radius:3px;padding:.22rem .5rem;min-width:28px;min-height:28px;cursor:pointer;transition:opacity .15s ease,background .15s ease;
+  border-radius:3px;padding:.22rem .5rem;min-width:28px;min-height:32px;cursor:pointer;transition:opacity .15s ease,background .15s ease;
 }
 .lang-switch button:hover{opacity:1}
 .lang-switch button.active{background:var(--brass);color:var(--maroon);opacity:1}
@@ -288,7 +288,7 @@ footer{
 .guest-panel-head h2{text-transform:none;font-size:1.15rem;margin:0;color:var(--ink)}
 .guest-panel-head p{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin-top:.15rem}
 .guest-panel-head-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
-.guest-panel-close{min-width:28px;min-height:28px;
+.guest-panel-close{min-width:44px;min-height:44px;
   background:none;border:0;color:var(--ink);opacity:.7;cursor:pointer;font-size:1.3rem;line-height:1;
   padding:.2rem .3rem;
 }
@@ -333,7 +333,7 @@ footer{
   display:flex;align-items:center;justify-content:space-between;gap:.6rem;
 }
 .legal-modal-head h2{text-transform:none;color:var(--ink);font-size:1.3rem;margin:0}
-.legal-close{min-width:28px;min-height:28px;
+.legal-close{min-width:44px;min-height:44px;
   background:none;border:0;color:var(--ink);opacity:.7;cursor:pointer;font-size:1.3rem;line-height:1;
   padding:.2rem .3rem;
 }
@@ -359,7 +359,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .hero h1{letter-spacing:.01em;line-height:1;font-size:clamp(2.8rem,9vw,4.6rem)}
 .hero h1 .accent{color:#fff;font-size:clamp(1.3rem,4vw,1.9rem);letter-spacing:0}
 .card,.step,.gallery figure,.note{border-radius:5px}
-.card h3,.step h3,.btn-cta,.nav-links,.guest-panel-head h2,.legal-modal-head h2{text-transform:none;font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.09em}
+.card h3,.step h3,.btn-cta,.nav-links,.guest-panel-head h2,.legal-modal-head h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.09em}
 .card h3,.step h3{font-size:1.4rem}.btn-cta{font-size:1rem}.nav-links{font-size:1rem}
 .block h2{font-size:clamp(2.2rem,5vw,3.1rem)}
 .brand b{font-size:1.7rem}.brand small{letter-spacing:.12em}

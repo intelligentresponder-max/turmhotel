@@ -351,3 +351,6 @@ legend { font: 750 1.3rem var(--font-head); margin-bottom: 6px; padding: 0; }
 /* Reveal-Animation beim Scrollen (nur wenn JS läuft) */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
+
+/* Fokusrahmen auf dunklen Flächen heller */
+.site-footer, .section-dark { --focus: #79b4ea; }
