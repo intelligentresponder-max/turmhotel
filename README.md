@@ -40,7 +40,7 @@ Damit der Betrieb nicht an einer Person hängt:
 - Das bisherige Foto „Lounge“ (`lounge.jpg`) zeigt den Gang zum Hinterhaus und heißt jetzt so; es steht auch im Wegweiser.
 - Wegweiser, 36 Sprachen: Weg ins Hinterhaus in zwei Schritten mit neuem Bild. An der Sitzecke links zu Bar und Frühstücksraum, geradeaus
   durch den etwa 20 m langen Gang, am Spiegel 5 Stufen hinunter. Frühstücksraum: an der Lounge vorbei, bei der roten Kordel.
-- Lageplan vom Schlüsselsafe bis zum Aufzug im Hinterhaus, Schritte nummeriert. Zum Frühstücksraum geht es durch die Bar, kein direkter
+- Lageplan mit Eschersheimer Landstraße, drei Türen (Zeiten), Parkplatz und Weg vom Schlüsselsafe bis zum Aufzug im Hinterhaus, Schritte nummeriert. Zum Frühstücksraum geht es durch die Bar, kein direkter
   Zugang vom Schlüsselsafe.
 - Toiletten: neuer Punkt in 36 Sprachen und im Lageplan (Untergeschoss Vorderhaus, Treppe neben dem Schlüsselsafe oder Aufzugtaste −1).
 
