@@ -46,6 +46,8 @@ Damit der Betrieb nicht an einer Person hängt:
   Aufzug-Hinweis neu, Gästeportal (Late Check-in, 5 Sprachen) an den Weg angeglichen.
 - Willkommensgruß und „Die ganze Welt unter einem Dach“ in 36 Sprachen, Sternenhimmel mit Weltkugel und Grüßen in der Empfangsszene,
   goldene Sterne in den Schrittbildern (ruhig bei „weniger Bewegung“). Auch Übersicht, Sprachwahl, Telefonzeile und Fußlinks wechseln mit.
+- Frühstücksraum von der Rezeption aus links (vorher „rechts“). Tagungsraum Barcelona: unterhalb der Lobby, zwischen Vorder- und Hinterhaus,
+  nicht barrierefrei. Tagungsraum Mailand: Vorderhaus, 1. Etage.
 - Neu: `scripts/wegweiser-pruefung.py` prüft alle Sprachen auf fehlende Texte, abweichende Zahlen und stehen gebliebenes Deutsch.
 
 ### Wegweiser ab Hoteleingang, 36 Sprachen, alle Ziele im Haus — 23.12.2026
@@ -55,7 +57,7 @@ Damit der Betrieb nicht an einer Person hängt:
 - „Aufzugtaste 1–5“ statt „1.–5. Etage“ (Etagen zählen je nach Land anders). Link mit `?lang=xx` öffnet direkt
   eine Sprache, unbekannte Browsersprachen bekommen Englisch.
 - `content/gaeste-info.json`: Automat nur 6:45–22:00 Uhr nutzbar (5 Sprachen).
-- Offen: Übersetzungen von Muttersprachlern gegenlesen lassen, Lage Raum Barcelona bestätigen.
+- Offen: Übersetzungen von Muttersprachlern gegenlesen lassen, erledigt: Lage Raum Barcelona.
 
 ### Drei Türen vor dem Hotel — 23.12.2026
 - Gästeportal: neuer Abschnitt „Drei Türen, ein Hotel“ in fünf Sprachen, mit Zeichnung und Foto vom Haupteingang.
