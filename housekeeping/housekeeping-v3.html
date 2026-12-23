@@ -1644,6 +1644,7 @@ function toggleDa(i) {
   staff[i].da = !staff[i].da;
   saveStaffData(staff);
   renderPersonal();
+  const b = document.querySelectorAll('.pres-btn')[i]; if (b) b.focus({ preventScroll: true });
 }
 
 function renderPersonal() {
