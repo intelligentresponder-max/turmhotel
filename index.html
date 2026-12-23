@@ -381,6 +381,7 @@ footer{background:#000}
 .tueren-foto .tuer-nr{position:absolute;left:57%;top:52%;box-shadow:0 0 0 3px #000}
 .tueren-foto figcaption{padding:.65rem .9rem;font-size:.85rem;color:var(--muted)}
 @media(max-width:760px){.tueren-raster{grid-template-columns:minmax(0,1fr)}}
+.guest-blick{border-left:5px solid #124a31;background:#e6eee9;color:#16241d;padding:10px 14px;margin:0 0 12px;border-radius:0 6px 6px 0}.guest-blick b{display:block;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}.guest-blick p{margin:2px 0}
 </style>
 </head>
 <body>
@@ -789,6 +790,17 @@ footer{background:#000}
     var a = document.createElement('div');
     a.className = 'guest-a';
     a.innerHTML = item.a[SITE_LANG];
+    // Vorlage A (docs/VORLAGE-KAPITEL.md): Sofort-Antwort oben, nur wenn sie in der JSON steht.
+    var kurz = item.kurz && item.kurz[SITE_LANG];
+    if (kurz){
+      var blick = document.createElement('div');
+      blick.className = 'guest-blick';
+      var et = document.createElement('b');
+      et.textContent = (SITE_I18N['gm.blick'] && SITE_I18N['gm.blick'][SITE_LANG]) || 'Auf einen Blick';
+      blick.appendChild(et);
+      String(kurz).split('\n').slice(0, 3).forEach(function(z){ var p = document.createElement('p'); p.textContent = z; blick.appendChild(p); });
+      a.insertBefore(blick, a.firstChild);
+    }
     guestQWrap.appendChild(back);
     guestQWrap.appendChild(a);
     guestQWrap.appendChild(back.cloneNode(true));
@@ -821,6 +833,20 @@ footer{background:#000}
     guestFab.setAttribute('aria-expanded', 'false');
     if (warDrin) guestFab.focus();
   }
+
+  // QR-Sprungmarken der Gästemappe (q/gm/<kennung>/ leitet hierher): öffnet das Kapitel direkt.
+  function oeffneKapitelAusAdresse(){
+    var m = /^#gm-([a-z0-9-]{1,40})$/.exec(location.hash);
+    if (!m) return;
+    CONTENT_READY.then(function(){
+      var i = -1;
+      GUEST_FAQ.forEach(function(f, k){ if (f.id === m[1]) i = k; });
+      if (i < 0) return;
+      if (!guestPanel.classList.contains('open')) openGuestPanel();
+      return CONTENT_READY.then(function(){ showAnswer(i); });
+    });
+  }
+  window.addEventListener('hashchange', oeffneKapitelAusAdresse);
 
   guestFab.addEventListener('click', function(){
     guestPanel.classList.contains('open') ? closeGuestPanel() : openGuestPanel();
@@ -1036,6 +1062,13 @@ document.getElementById('legalOverlay').addEventListener('keydown', function(e){
 
   renderLangSwitch(document.getElementById('siteLangSwitch'));
   renderLangSwitch(document.getElementById('guestLangSwitch'));
+
+  // Sprache aus der Adresse (?lang=en), zum Beispiel vom QR-Code einer englischen Seite.
+  (function(){
+    var l = (new URLSearchParams(location.search).get('lang') || '').replace(/[^a-z]/g, '').slice(0, 2);
+    if (l && l !== SITE_LANG && document.querySelector('#siteLangSwitch [data-lang="' + l + '"]')) setSiteLang(l);
+    if (typeof oeffneKapitelAusAdresse === 'function') oeffneKapitelAusAdresse();
+  })();
 
 
 function sendFruehstueckAnfrage(e){

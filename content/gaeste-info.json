@@ -1,6 +1,7 @@
 {
   "faq": [
     {
+      "id": "checkin",
       "q": {
         "de": "Check-in / Check-out?",
         "en": "Check-in / check-out?",
@@ -17,6 +18,7 @@
       }
     },
     {
+      "id": "late-checkin",
       "q": {
         "de": "Ich komme nach 22:00 Uhr an / Wie funktioniert der Late Check-in genau?",
         "en": "I'm arriving after 10:00 pm — how exactly does late check-in work?",
@@ -33,6 +35,7 @@
       }
     },
     {
+      "id": "fruehstueck",
       "q": {
         "de": "Frühstückszeiten?",
         "en": "Breakfast times?",
@@ -49,6 +52,7 @@
       }
     },
     {
+      "id": "automat",
       "q": {
         "de": "Gibt es einen Snack- oder Getränkeautomaten?",
         "en": "Is there a snack or drinks vending machine?",
@@ -65,6 +69,7 @@
       }
     },
     {
+      "id": "wellness",
       "q": {
         "de": "Gibt es einen Spa- oder Wellnessbereich?",
         "en": "Is there a spa or wellness area?",
@@ -81,6 +86,7 @@
       }
     },
     {
+      "id": "zimmer-finden",
       "q": {
         "de": "Wie finde ich mein Zimmer?",
         "en": "How do I find my room?",
@@ -97,6 +103,7 @@
       }
     },
     {
+      "id": "rezeption",
       "q": {
         "de": "Rezeption kontaktieren",
         "en": "Contact reception",
@@ -113,6 +120,7 @@
       }
     },
     {
+      "id": "umgebung",
       "q": {
         "de": "Was ist in der Nähe sehenswert?",
         "en": "What's worth seeing nearby?",
@@ -129,6 +137,7 @@
       }
     },
     {
+      "id": "anfahrt-bahnhof",
       "q": {
         "de": "Wie komme ich vom Hauptbahnhof zum Hotel?",
         "en": "How do I get from the main train station to the hotel?",
@@ -145,6 +154,7 @@
       }
     },
     {
+      "id": "anfahrt-flughafen",
       "q": {
         "de": "Wie komme ich vom Flughafen zum Hotel?",
         "en": "How do I get from the airport to the hotel?",
@@ -161,6 +171,7 @@
       }
     },
     {
+      "id": "parken",
       "q": {
         "de": "Gibt es Parkplätze?",
         "en": "Is parking available?",
@@ -177,6 +188,7 @@
       }
     },
     {
+      "id": "zimmerkategorien",
       "q": {
         "de": "Welche Zimmerkategorien gibt es?",
         "en": "What room categories are there?",
@@ -193,6 +205,7 @@
       }
     },
     {
+      "id": "ausstattung",
       "q": {
         "de": "Kann ich mir zusätzliche Ausstattung aufs Zimmer bringen lassen?",
         "en": "Can I have extra equipment brought to my room?",
@@ -209,6 +222,7 @@
       }
     },
     {
+      "id": "haustier",
       "q": {
         "de": "Kann ich mein Haustier mitbringen?",
         "en": "Can I bring my pet?",
@@ -225,6 +239,7 @@
       }
     },
     {
+      "id": "gepaeck",
       "q": {
         "de": "Kann ich mein Gepäck aufbewahren lassen?",
         "en": "Can I store my luggage?",
@@ -241,6 +256,7 @@
       }
     },
     {
+      "id": "konferenzraum",
       "q": {
         "de": "Gibt es Konferenzräume?",
         "en": "Are there conference rooms?",
@@ -257,6 +273,7 @@
       }
     },
     {
+      "id": "fahrrad",
       "q": {
         "de": "Kann ich ein Fahrrad leihen?",
         "en": "Can I rent a bicycle?",
@@ -273,6 +290,7 @@
       }
     },
     {
+      "id": "nachts-problem",
       "q": {
         "de": "Ich habe nachts ein Problem — was tue ich?",
         "en": "I have a problem at night — what should I do?",
@@ -289,6 +307,7 @@
       }
     },
     {
+      "id": "verlaengern",
       "q": {
         "de": "Ich möchte meine Buchung um einen Tag verlängern — was kann ich tun?",
         "en": "I'd like to extend my stay by one night — what can I do?",
@@ -305,6 +324,7 @@
       }
     },
     {
+      "id": "heizung",
       "q": {
         "de": "Wie schalte ich die Heizung im Zimmer ein?",
         "en": "How do I turn on the heating in my room?",
@@ -321,6 +341,7 @@
       }
     },
     {
+      "id": "andere-angaben",
       "q": {
         "de": "Auf einer anderen Webseite stehen andere Angaben zum Hotel — was gilt?",
         "en": "Another website shows different information about the hotel — which is correct?",
@@ -337,6 +358,7 @@
       }
     },
     {
+      "id": "etwas-anderes",
       "q": {
         "de": "Etwas anderes",
         "en": "Something else",
@@ -1118,6 +1140,13 @@
       "fr": "Libre ce soir",
       "es": "Libre esta noche",
       "zh": "今晚仍有空房"
+    },
+    "gm.blick": {
+      "de": "Auf einen Blick",
+      "en": "At a glance",
+      "fr": "En bref",
+      "es": "De un vistazo",
+      "zh": "一览"
     }
   }
 }
