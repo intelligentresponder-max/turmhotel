@@ -35,6 +35,10 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Wegweiser: Vorderhaus und Wege hinter Tür 1 — 23.12.2026
+- Neuer Hinweis in 36 Sprachen: Haupt- und Nachteingang führen ins Vorderhaus, Treppe oder kleiner Aufzug zum Tagungsraum Mailand.
+- Tür 1 ergänzt: rechts zum Frühstücksraum und in die Lobby, von dort auch zu den Zimmern 102–510.
+
 ### Wegweiser ab Hoteleingang, 36 Sprachen, alle Ziele im Haus — 23.12.2026
 - `wegweiser.html`: beginnt jetzt vor dem Hotel (Haupt- und Nachteingang), Weg ins Hinterhaus nach Andrés
   Angaben neu (Spiegel, 5 Stufen, Gang, 7 Stufen, rechts), dazu Frühstück, Lounge, Bar, Automat, PCs,
