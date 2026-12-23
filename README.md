@@ -37,7 +37,7 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ### Wegweiser: Vorderhaus und Wege hinter Tür 1 — 23.12.2026
 - Neuer Hinweis in 36 Sprachen: Haupt- und Nachteingang führen ins Vorderhaus, Treppe oder kleiner Aufzug zum Tagungsraum Mailand.
-- Tür 1 ergänzt: rechts zum Frühstücksraum und in die Lobby, von dort auch zu den Zimmern 102–510.
+- Tür 1 ergänzt: von dort geht es zum Frühstücksraum, in die Lobby und zu den Zimmern 102–510.
 - Beide Wege beginnen am Schlüsselsafe im Vorderhaus: Treppe und Aufzug direkt daneben (11–55), ins Hinterhaus durch die Glastür
   und **links** (vorher falsch „rechts“), Gang ca. 50 m. Zimmertafel hinten um 201, 301, 401 und 501 ergänzt.
 - Zeichnungen nach Hausangaben: Treppenhaus (oben Zimmer, unten WCs), Schlüsselsafe, Aufzug, Glastür, Nachteingang; Gang nach der Treppe
@@ -59,7 +59,7 @@ Damit der Betrieb nicht an einer Person hängt:
 - „Aufzugtaste 1–5“ statt „1.–5. Etage“ (Etagen zählen je nach Land anders). Link mit `?lang=xx` öffnet direkt
   eine Sprache, unbekannte Browsersprachen bekommen Englisch.
 - `content/gaeste-info.json`: Automat nur 6:45–22:00 Uhr nutzbar (5 Sprachen).
-- Offen: Übersetzungen von Muttersprachlern gegenlesen lassen, erledigt: Lage Raum Barcelona.
+- Offen: Übersetzungen von Muttersprachlern gegenlesen lassen.
 
 ### Drei Türen vor dem Hotel — 23.12.2026
 - Gästeportal: neuer Abschnitt „Drei Türen, ein Hotel“ in fünf Sprachen, mit Zeichnung und Foto vom Haupteingang.
