@@ -42,6 +42,8 @@ Damit der Betrieb nicht an einer Person hängt:
   durch den etwa 20 m langen Gang, am Spiegel 5 Stufen hinunter. Frühstücksraum: an der Lounge vorbei, bei der roten Kordel.
 - Lageplan mit Eschersheimer Landstraße, drei Türen (Zeiten), Parkplatz und Weg vom Schlüsselsafe bis zum Aufzug im Hinterhaus, Schritte nummeriert. Zum Frühstücksraum geht es durch die Bar, kein direkter
   Zugang vom Schlüsselsafe.
+- Schrittzahlen ab dem Schlüsselsafe (3 + 15 bis zum Snackautomaten, 20 bis zur Treppe, 34 zur Bar), Gang mit den Kinosesseln 20 m statt 50 m.
+- Vier Ziel-Knöpfe oben: Zimmer vorne, Zimmer hinten (~70 Schritte), Frühstück (~50), Toiletten.
 - Toiletten: neuer Punkt in 36 Sprachen und im Lageplan (Untergeschoss Vorderhaus, Treppe neben dem Schlüsselsafe oder Aufzugtaste −1).
 
 ### Tür 3 und Tagungsraum Barcelona genauer — 23.12.2026
