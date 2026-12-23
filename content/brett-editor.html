@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Schwarzes Brett bearbeiten · Turm Hotel</title>
+<link href="../schriften/schriften.css" rel="stylesheet">
 <style>
 :root{
-  --ink:#1a1a1a;--bg:#f7f5f0;--panel:#ffffff;--line:#e0dcd2;
-  --brass:#b8901f;--brass-deep:#8f6f18;--ok:#2e7d4f;--err:#b33636;
+  --ink:#1a1a1a;--bg:#ffffff;--panel:#ffffff;--line:#a9bcb2;
+  --brass:#124a31;--brass-deep:#124a31;--ok:#2e7d4f;--err:#b33636;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
@@ -41,11 +42,16 @@ textarea{min-height:70px;resize:vertical}
 .sticky-save{position:sticky;bottom:0;background:linear-gradient(to top, var(--bg) 60%, transparent);padding:16px 0 8px;margin-top:8px}
 .hint{font-size:.78rem;color:#8a8373;margin-top:4px}
 .empty-note{color:#8a8373;font-size:.9rem;padding:14px 0;text-align:center}
+
+/* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
+body,button,input,textarea,select{font-family:'Manrope','Segoe UI',Arial,sans-serif}h1,h2,h3{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.03em}
+header{background:#000!important;color:#fff;border-bottom:2px solid #c3941d}header h1{color:#fff;margin-top:.6rem}header p{color:#d6d6d6}
 </style>
 </head>
 <body>
 
 <header>
+  <img src="../img/logo/turmhotel-schriftzug.svg" alt="Turm Hotel Frankfurt am Main" width="307" height="59" style="display:block;width:auto;height:40px;max-width:100%">
   <h1>Schwarzes Brett bearbeiten</h1>
   <p>Geburtstage, Ankündigungen, Aktuelles — erscheint sofort auf schwarzes-brett.html.</p>
 </header>

@@ -8,16 +8,16 @@
 <link href="schriften/schriften.css" rel="stylesheet">
 <style>
   :root {
-    --gruen: #1f3d2b;
-    --gruen-hell: #eef3ef;
-    --messing: #b08d4c;
-    --tinte: #22261f;
-    --linie: #c9cec6;
+    --gruen: #124a31;
+    --gruen-hell: #e6eeea;
+    --messing: #7d5c0e;
+    --tinte: #1a1a1a;
+    --linie: #a9bcb2;
     --markierung: #fdf6dc; /* dezentes Gelb wie in der Excel-Vorlage */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Jost', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-weight: 400;
     color: var(--tinte);
     background: #f4f4f2;
@@ -42,7 +42,7 @@
     margin-bottom: 10px;
   }
   .marke {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Bebas Neue', serif;
     font-weight: 700;
     font-size: 24px;
     letter-spacing: .06em;
@@ -50,7 +50,7 @@
   }
   .marke small {
     display: block;
-    font-family: 'Jost', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-weight: 500;
     font-size: 10px;
     letter-spacing: .28em;
@@ -60,7 +60,7 @@
   }
   .titelblock { text-align: right; }
   .titelblock h1 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Bebas Neue', serif;
     font-weight: 600;
     font-size: 17px;
     color: var(--gruen);
@@ -84,7 +84,7 @@
   }
   .gd-box { border: 1px solid var(--linie); }
   .gd-box h2 {
-    font-family: 'Jost', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-weight: 600;
     font-size: 10px;
     letter-spacing: .14em;
@@ -143,7 +143,7 @@
     height: 22px;
   }
   .liste .abschnitt td {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Bebas Neue', serif;
     font-weight: 700;
     font-size: 14px;
     color: var(--gruen);
@@ -190,7 +190,7 @@
     text-align: right;
   }
   .druckleiste button {
-    font-family: 'Jost', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-weight: 500;
     font-size: 13px;
     letter-spacing: .08em;
@@ -200,7 +200,7 @@
     padding: 9px 22px;
     cursor: pointer;
   }
-  .druckleiste button:hover { background: #2c5540; }
+  .druckleiste button:hover { background: #0f3d28; }
   .druckleiste button:focus-visible { outline: 3px solid var(--messing); outline-offset: 2px; }
 
   /* ── Druck ────────────────────────── */
@@ -212,6 +212,7 @@
     .liste tr, .gd-box, .kenntnis { break-inside: avoid; }
     .abschnitt { break-after: avoid; }
   }
+h1,h2,h3,.marke,.section-title{font-weight:400!important}.marke{margin-right:auto}
 </style>
 </head>
 <body>
@@ -221,7 +222,7 @@
 <div class="blatt">
 
   <header>
-    <div class="marke">Turmhotel<small>Frankfurt am Main</small></div>
+    <img src="img/logo/turm-dunkel.svg" alt="" width="74" height="114" style="width:auto;height:56px;margin-right:12px"><div class="marke">Turmhotel<small>Frankfurt am Main</small></div>
     <div class="titelblock">
       <h1>Onboarding-Checkliste · Firmen- &amp; Gruppenbuchung</h1>
       <div class="datum">Aufnahmedatum: <span class="feld">&nbsp;</span></div>

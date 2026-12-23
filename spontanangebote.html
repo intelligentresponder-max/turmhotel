@@ -7,15 +7,16 @@
 <meta name="description" content="Kurzfristig freie Zimmer im Turm Hotel Frankfurt — direkt beim Hotel anfragen, ohne Umweg über ein Buchungsportal.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://intelligentresponder-max.github.io/turmhotel/spontanangebote.html">
+<link href="schriften/schriften.css" rel="stylesheet">
 <style>
 :root{
-  --ink:#f2ece1;--cream:#0a0d0a;--cream-2:#111b15;--white:#142720;
-  --brass:#d4af37;--brass-deep:#b8901f;--line:rgba(212,175,55,.22);
-  --muted:#9db0a1;--maroon:#3a1414;--white-hard:#fdfaf3;
+  --ink:#ffffff;--cream:#000000;--cream-2:#0b2a1c;--white:#124a31;
+  --brass:#d4b468;--brass-deep:#d4b468;--line:#c3941d;
+  --muted:#d6d6d6;--maroon:#3e0000;--white-hard:#ffffff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  font-family:'Jost',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:300;
+  font-family:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:300;
   background:var(--cream);color:var(--ink);line-height:1.6;
 }
 a{color:var(--brass-deep)}
@@ -24,8 +25,8 @@ header{
   background:var(--cream-2);border-bottom:1px solid var(--line);
   padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;
 }
-header .brand{font-family:'Anton',sans-serif;letter-spacing:.03em;font-size:1.1rem}
-header .brand small{display:block;font-family:'Jost',sans-serif;font-weight:300;font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+header .brand{font-family:'Bebas Neue',sans-serif;letter-spacing:.03em;font-size:1.1rem}
+header .brand small{display:block;font-family:'Manrope',sans-serif;font-weight:300;font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 header nav a{font-size:.85rem;text-decoration:none;margin-left:1rem}
 main{max-width:56rem;margin:0 auto;padding:2.4rem 1.5rem 4rem}
 h1{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:.6rem}
@@ -52,7 +53,7 @@ h1{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:.6rem}
   background:var(--maroon);color:var(--ink);border:1px solid var(--brass);border-radius:2px;
   text-decoration:none;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;
 }
-.btn:hover{background:#4c1a1a;color:var(--ink)}
+.btn:hover{background:#5c0000;color:var(--ink)}
 .empty{
   background:var(--white);border:1px solid var(--line);border-radius:4px;
   padding:2.2rem 1.5rem;text-align:center;color:var(--muted);
@@ -65,12 +66,16 @@ footer{text-align:center;padding:2rem;color:var(--muted);font-size:.82rem;border
   padding:.3rem .6rem;border-radius:2px;font-size:.72rem;cursor:pointer;
 }
 .lang-switch button.active{border-color:var(--brass);color:var(--brass)}
+
+h1,h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.02em}h1{font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.05}header{background:#000!important}
+/* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
+body{font-weight:400}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">TURM HOTEL<small>Frankfurt am Main</small></div>
+  <div class="brand"><img src="img/logo/turmhotel-schriftzug.svg" alt="Turm Hotel Frankfurt am Main" width="307" height="59" style="display:block;width:auto;height:40px;max-width:100%"></div>
   <div class="lang-switch" id="langSwitch"></div>
 </header>
 

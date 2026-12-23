@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hausmeister-Helfer werden in Frankfurt | Offenes Onboarding · ASGlobal</title>
+    <meta
+      name="description"
+      content="Offenes Onboarding für Hausmeister-Helfer in Frankfurt am Main: So arbeiten wir, Sicherheitsregeln, Kurztest und Kontakt. Ohne Anmeldung, einfach anschauen."
+    />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://intelligentresponder-max.github.io/turmhotel/hausmeister/helfer.html"
+    />
+    <meta name="theme-color" content="#13212c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content="Hausmeister-Helfer werden in Frankfurt" />
+    <meta
+      property="og:description"
+      content="In 6 Schritten sehen, wie wir arbeiten. Ohne Anmeldung."
+    />
+    <meta
+      property="og:url"
+      content="https://intelligentresponder-max.github.io/turmhotel/hausmeister/helfer.html"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link href="assets/schriften.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <style>
+      .hf-stand {
+        position: sticky;
+        top: 68px;
+        z-index: 5;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-bottom: 18px;
+      }
+      .hf-stand progress {
+        width: 100%;
+        height: 10px;
+        accent-color: var(--signal);
+      }
+      .hf-liste {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 16px;
+      }
+      .hf-liste > li {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+      }
+      .hf-liste h3 {
+        margin-top: 0;
+      }
+      .hf-liste ul {
+        padding-left: 1.2em;
+        margin: 0.4em 0 1em;
+      }
+      .hf-liste ul li {
+        margin: 4px 0;
+      }
+      .hf-ok {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        min-height: 44px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .hf-ok input {
+        width: 24px;
+        height: 24px;
+        accent-color: var(--signal);
+      }
+      .hf-kat {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0 16px;
+      }
+      .hf-nie {
+        border-left: 5px solid var(--red) !important;
+      }
+      .hf-frage {
+        border: 0;
+        padding: 0;
+        margin: 0 0 26px;
+        min-width: 0;
+      }
+      .hf-frage legend {
+        font: 700 1.1rem var(--font-head);
+        margin-bottom: 10px;
+        padding: 0;
+      }
+      .hf-antw {
+        display: grid;
+        gap: 8px;
+      }
+      .hf-antw button {
+        min-height: 48px;
+        text-align: left;
+        padding: 10px 16px;
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+        color: var(--ink);
+        font: 600 1rem var(--font-body);
+        cursor: pointer;
+      }
+      .hf-antw button:hover {
+        border-color: var(--ink);
+      }
+      .hf-antw .ja {
+        border-color: var(--teal);
+        background: var(--teal-soft);
+      }
+      .hf-antw .nein {
+        border-color: var(--red);
+        background: var(--red-soft);
+      }
+      .hf-warum {
+        margin: 10px 0 0;
+        font-weight: 600;
+      }
+      .hf-wahl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .hf-wahl label {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        font-weight: 600;
+        margin: 0;
+        cursor: pointer;
+      }
+      .hf-wahl input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--signal);
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a
+          class="brand"
+          href="./"
+          aria-label="ASGlobal Hausmeister-Service Frankfurt – zur Startseite"
+        >
+          <img class="brand-mark" src="assets/favicon.svg" alt="" width="38" height="38" />
+          <span class="brand-text">
+            <span class="brand-name">ASGlobal</span>
+            <span class="brand-sub">Hausmeister-Service Frankfurt</span>
+          </span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+          <ul class="nav-list">
+            <li><a href="#schritte">In 6 Schritten</a></li>
+            <li><a href="#sicherheit">Sicherheit</a></li>
+            <li><a href="#test">Kurztest</a></li>
+            <li><a href="#melde-dich">Mitmachen</a></li>
+            <li><a href="./">Zur Startseite</a></li>
+          </ul>
+        </nav>
+        <div class="header-cta">
+          <a class="tel-link" data-cfg-tel href="tel:+4915256044541">01525&nbsp;6044541</a>
+          <a class="btn btn-primary btn-small" href="#melde-dich">Ich mache mit</a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Menü öffnen"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="wrap">
+          <p class="eyebrow">Offenes Onboarding · Frankfurt am Main</p>
+          <h1>Du packst gern an? <em>Werde Hausmeister-Helfer.</em></h1>
+          <p class="lead">
+            Hier siehst du vorab, wie wir arbeiten: sechs kurze Schritte, ein kleiner Test, dann
+            meldest du dich. Ohne Anmeldung und ohne Passwort.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#schritte">👉 Onboarding starten</a>
+            <a class="btn btn-ghost" href="#melde-dich">Direkt melden</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-alt" id="schritte" aria-labelledby="h-schritte">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">In 6 Schritten</p>
+            <h2 id="h-schritte">🧭 So läuft dein Einstieg</h2>
+            <p class="lead">
+              Lies jeden Schritt und hake ihn ab. Die Haken bleiben nur, solange die Seite offen
+              ist.
+            </p>
+          </div>
+          <div class="hf-stand">
+            <label for="hf-balken" id="hf-text" aria-live="polite"
+              >0 von 6 Schritten geschafft</label
+            ><progress id="hf-balken" max="6" value="0"></progress>
+          </div>
+          <ol class="hf-liste">
+            <li>
+              <h3>1 · 🔧 Deine Aufgaben</h3>
+              <p>Du hilfst bei allem, was ein Gebäude im Alltag braucht:</p>
+              <ul>
+                <li>Kleinreparaturen und Rundgänge</li>
+                <li>Mülltonnen, Laub, Hof und Eingang</li>
+                <li>Winterdienst: räumen und streuen</li>
+                <li>
+                  Unterstützung im Hotel, zum Beispiel Leuchtmittel wechseln (nur ausgeschaltet und
+                  abgekühlt)
+                </li>
+              </ul>
+              <label class="hf-ok"><input type="checkbox" /> Verstanden</label>
+            </li>
+            <li>
+              <h3>2 · 📋 Jede Meldung ist ein Ticket</h3>
+              <p>
+                Wir arbeiten mit einem digitalen Board. Ein Ticket wandert von
+                <strong>Offen</strong> zu <strong>In Arbeit</strong> und dann zu
+                <strong>Erledigt</strong>.
+              </p>
+              <ul>
+                <li>Fängst du an, stellst du das Ticket auf „In Arbeit“.</li>
+                <li>
+                  Bist du fertig, stellst du es auf „Erledigt“ und schreibst kurz dazu, was du
+                  gemacht hast.
+                </li>
+                <li>
+                  Geht etwas nicht, schreibst du den Grund dazu. Ein Ticket verschwindet nie still.
+                </li>
+              </ul>
+              <label class="hf-ok"><input type="checkbox" /> Verstanden</label>
+            </li>
+            <li>
+              <h3>3 · 🚦 Was zuerst?</h3>
+              <p>
+                Die Kategorie schlägt die Dringlichkeit vor. Hoch heißt heute, mittel diese Woche,
+                niedrig bei Gelegenheit.
+              </p>
+              <div class="hf-kat" id="hf-kat"></div>
+              <label class="hf-ok"><input type="checkbox" /> Verstanden</label>
+            </li>
+            <li class="hf-nie" id="sicherheit">
+              <h3>4 · ⚠️ Sicherheit geht vor</h3>
+              <p>
+                Davon lässt du als Helfer die Finger. Du meldest es, und wir holen den Fachbetrieb:
+              </p>
+              <ul>
+                <li>Strom: Steckdosen, Leitungen, Sicherungskasten</li>
+                <li>Gas und Heizungsanlage</li>
+                <li>Arbeiten auf dem Dach oder in großer Höhe</li>
+                <li>Alles, bei dem du unsicher bist</li>
+              </ul>
+              <p>
+                <strong>Wasser läuft aus?</strong> Sofort anrufen:
+                <a data-cfg-tel href="tel:+4915256044541">01525&nbsp;6044541</a>. Absperren nur,
+                wenn du sicher drankommst und kein Strom in der Nähe ist.
+              </p>
+              <p>
+                <strong>Gasgeruch?</strong> Keine Schalter und kein Handy im Gebäude benutzen, alle
+                warnen, rausgehen und draußen die <a href="tel:112">112</a> rufen.
+                <strong>Feuer?</strong> In Sicherheit bringen, andere warnen,
+                <a href="tel:112">112</a>.
+              </p>
+              <label class="hf-ok"><input type="checkbox" /> Verstanden</label>
+            </li>
+            <li>
+              <h3>5 · 🤝 Bei Kunden und Gästen</h3>
+              <ul>
+                <li>Klopfen, warten, freundlich vorstellen.</li>
+                <li>Schlüssel nie weitergeben und nie beschriften.</li>
+                <li>
+                  Keine Fotos von Menschen, Namen oder Türcodes. Schäden darfst du fotografieren.
+                </li>
+                <li>Den Arbeitsplatz sauber hinterlassen.</li>
+              </ul>
+              <label class="hf-ok"><input type="checkbox" /> Verstanden</label>
+            </li>
+            <li>
+              <h3>6 · 🎮 Üben ohne Risiko</h3>
+              <p>Probiere das Board mit Beispielen aus. Du kannst dort nichts kaputt machen.</p>
+              <p><a class="btn btn-ghost" href="./#board-demo">Übungs-Board öffnen</a></p>
+              <label class="hf-ok"><input type="checkbox" /> Ausprobiert</label>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="test" aria-labelledby="h-test">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Kurztest</p>
+            <h2 id="h-test">🧠 Was machst du zuerst?</h2>
+            <p class="lead">
+              Vier Situationen aus dem Alltag. Du darfst so oft tippen, wie du willst.
+            </p>
+          </div>
+          <div id="hf-fragen"></div>
+        </div>
+      </section>
+
+      <section class="section-alt" id="melde-dich" aria-labelledby="h-melde">
+        <div class="wrap report">
+          <div>
+            <p class="eyebrow">Mitmachen</p>
+            <h2 id="h-melde">👋 Melde dich bei uns</h2>
+            <p class="lead">
+              Zeugnisse brauchst du für die erste Nachricht nicht. Bezahlung, Zeiten und Vertrag
+              besprechen wir persönlich, bevor du anfängst.
+            </p>
+            <p>
+              Lieber direkt? <a data-cfg-tel href="tel:+4915256044541">01525&nbsp;6044541</a
+              ><br /><a data-cfg-mail href="mailto:intelligent.responder@gmail.com"
+                >intelligent.responder@gmail.com</a
+              >
+            </p>
+          </div>
+          <form class="wizard" id="hf-form" novalidate>
+            <div class="row-2">
+              <div class="field">
+                <label for="hf-name">Dein Name (Pflicht)</label
+                ><input class="input" id="hf-name" maxlength="80" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="hf-tel">Telefon oder E-Mail (Pflicht)</label
+                ><input class="input" id="hf-tel" maxlength="120" required />
+              </div>
+            </div>
+            <fieldset class="field" style="border: 0; padding: 0; min-width: 0">
+              <legend class="label">Was machst du gern? <span class="opt">(optional)</span></legend>
+              <div class="hf-wahl" id="hf-gern">
+                <label><input type="checkbox" value="Kleinreparaturen" />Kleinreparaturen</label
+                ><label><input type="checkbox" value="Garten und Hof" />Garten und Hof</label
+                ><label><input type="checkbox" value="Winterdienst" />Winterdienst</label
+                ><label><input type="checkbox" value="Rundgänge" />Rundgänge</label
+                ><label><input type="checkbox" value="Hotel" />Hotel</label>
+              </div>
+            </fieldset>
+            <fieldset class="field" style="border: 0; padding: 0; min-width: 0">
+              <legend class="label">Wann hast du Zeit? <span class="opt">(optional)</span></legend>
+              <div class="hf-wahl" id="hf-zeit">
+                <label><input type="checkbox" value="vormittags" />vormittags</label
+                ><label><input type="checkbox" value="nachmittags" />nachmittags</label
+                ><label><input type="checkbox" value="abends" />abends</label
+                ><label><input type="checkbox" value="Wochenende" />Wochenende</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="hf-text2"
+                >Willst du uns noch etwas sagen? <span class="opt">(optional)</span></label
+              ><textarea class="textarea" id="hf-text2" maxlength="800"></textarea>
+            </div>
+            <p class="hint">
+              Der Knopf öffnet dein E-Mail-Programm. Erst wenn du dort auf Senden tippst, bekommen
+              wir deine Angaben. Mehr dazu im <a href="datenschutz.html#helfer">Datenschutz</a>.
+            </p>
+            <p class="error" id="hf-fehler" role="alert">
+              Bitte trage deinen Namen und Telefon oder E-Mail ein.
+            </p>
+            <div class="done-actions">
+              <button class="btn btn-primary" type="submit">E-Mail vorbereiten</button
+              ><button class="btn btn-ghost" type="button" id="hf-kopie">
+                Text kopieren (WhatsApp/SMS)
+              </button>
+            </div>
+            <p class="hint" id="hf-status" aria-live="polite" style="margin-top: 10px"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <h2>ASGlobal</h2>
+            <p>
+              Hausmeister-Service, Facility Management und technische Gebäudebetreuung in Frankfurt
+              am Main.
+            </p>
+            <p>Am Lausberg 8<br />60435 Frankfurt am Main-Preungesheim</p>
+          </div>
+          <div>
+            <h2>Seiten</h2>
+            <ul>
+              <li><a href="./#leistungen">Leistungen</a></li>
+              <li><a href="./#melden">Schaden melden</a></li>
+              <li><a href="./#hotel">Hotel &amp; Gewerbe</a></li>
+              <li><a href="./#faq">Fragen</a></li>
+              <li><a href="helfer.html" aria-current="page">Hausmeister-Helfer werden</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Rechtliches</h2>
+            <ul>
+              <li><a href="impressum.html">Impressum</a></li>
+              <li><a href="datenschutz.html">Datenschutz</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> ASGlobal · Hausmeister-Service Frankfurt</span>
+          <span>Kein Tracking, keine Cookies.</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="action-bar">
+      <a class="btn btn-ghost" data-cfg-tel href="tel:+4915256044541">Anrufen</a>
+      <a class="btn btn-primary" href="#melde-dich">Ich mache mit</a>
+    </div>
+
+    <script src="../kategorien.js"></script>
+    <script src="assets/site.js"></script>
+    <script src="assets/helfer.js"></script>
+  </body>
+</html>

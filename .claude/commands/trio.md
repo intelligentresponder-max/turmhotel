@@ -8,7 +8,7 @@ Pruefe alle noch nicht committeten Aenderungen (`git status`, `git diff`).
    Dann `bash check.sh` (nur pruefen). Bewerte nur Funde in Dateien, die
    diese Aenderung beruehrt; Altbestand nennen, nicht reparieren.
    Nie `bash check.sh fix` auf das ganze Repo (riesige Diffs, `e-rechnung/`
-   ist bis 01.01.2027 gesperrt). Formatieren nur gezielt pro Datei und nur
+   wird nie automatisch formatiert). Formatieren nur gezielt pro Datei und nur
    nach Rueckfrage.
 2. Lass nacheinander die drei Sub-Agenten pruefen:
    - datenschutz-waechter (gegen DATENREGELN.md und Rechtstexte)

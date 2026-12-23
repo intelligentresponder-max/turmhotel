@@ -1,7 +1,7 @@
 # TURMHOTEL HOUSEKEEPING — ÜBERGABE (Trigger: HSK777)
 
-Stand: **21.12.2026** · Basis: `cd0a3a1` (Merge PR #41) · Branch `paket2b-freigabe-hinweis`
-(Phase 1, Paket 2b: Hinweis-Kasten „Neu: Dein Freigabe-Recht“ im Housekeeping Manager — oben für Personen
+Stand: **23.12.2026** · Basis: `ba19310` (Merge PR #47) · Branch `neues-design`
+(Neues Design nach turmhotel-frankfurt.de: nur Farben, Schriften, Logo; Logik und Statusfarben unverändert. Davor Phase 1, Paket 2b: Hinweis-Kasten „Neu: Dein Freigabe-Recht“ im Housekeeping Manager — oben für Personen
 mit Rolle Freigabe, sonst im Tab Personal; „Verstanden“ blendet ihn per localStorage auf dem Gerät aus;
 optionaler Gruß aus `#fuer=` nur im Browser. Davor Paket 2: Mitarbeiter- und Leitungsnamen durch Rollen ersetzt; HSK startet ohne
 Personal-Seed und lädt das Personal nur aus der Cloud, „Team aus Dienstplan laden“ entfernt,

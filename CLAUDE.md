@@ -74,7 +74,7 @@ Datum: JJJJ-MM-TT
 - `python3 scripts/datenschutz-pruefung.py` muss ohne Fehler enden (am Windows-PC: `python`).
 - `bash check.sh` (Prettier + HTMLHint) prüft nur neue und geänderte Dateien; formatiert werden
   nur **neue** Dateien (auch der Format-Hook). Bestehende Seiten nie komplett umformatieren
-  (riesige Diffs, `e-rechnung/` bis 01.01.2027 gesperrt). Alte Hook-Fassungen: `archiv/best-practices-paket/`.
+  (riesige Diffs). Alte Hook-Fassungen: `archiv/best-practices-paket/`.
 - Kein Testframework. Seiten im Browser prüfen; Playwright + Chromium sind in Cloud-Sitzungen
   vorinstalliert (`require('playwright')`), Seiten per `file://` öffnen.
 - Mindestens 375 px und 1366 px Breite: kein horizontales Scrollen, keine Konsolenfehler.
@@ -91,4 +91,5 @@ Korrigiert André einen Fehler: beheben, eine Regel mit Datum unten eintragen,
 André die Zeile zeigen, bevor sie bleibt. Alle paar Wochen aufräumen.
 
 ### Gelernte Regeln
-- [2026-12-21] Prettier nie automatisch über große Einzeldatei-Seiten laufen lassen (riesige Diffs, `e-rechnung/` bis 01.01.2027 gesperrt).
+- [2026-12-21] Prettier nie automatisch über große Einzeldatei-Seiten laufen lassen (riesige Diffs).
+- [2026-12-23] `e-rechnung/` ist nicht mehr gesperrt und hat höchste Priorität (André). Design überall nach `docs/LAYOUT.md`, Abschnitt 0.
