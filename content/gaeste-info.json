@@ -9,20 +9,20 @@
         "zh": "入住/退房时间？"
       },
       "a": {
-        "de": "Check-in ab 15:00 Uhr, Check-out bis 11:00 Uhr. Die Rezeption ist täglich von 6:45 bis 22:30 Uhr besetzt. Kommen Sie nach 22:30 Uhr an, teilen Sie uns das bitte vorab mit — dann stellen wir Ihnen rechtzeitig die Zugangsdaten für die Nachteingangstür zur Verfügung.",
-        "en": "Check-in from 3:00 pm, check-out by 11:00 am. The reception desk is staffed daily from 6:45 am to 10:30 pm. If you arrive after 10:30 pm, please let us know in advance — we'll send you the access details for the night entrance in good time.",
-        "fr": "Arrivée à partir de 15h00, départ jusqu'à 11h00. La réception est ouverte tous les jours de 6h45 à 22h30. Si vous arrivez après 22h30, merci de nous en informer à l'avance — nous vous communiquerons à temps les informations d'accès à l'entrée de nuit.",
-        "es": "Check-in a partir de las 15:00 h, check-out hasta las 11:00 h. La recepción está atendida todos los días de 6:45 a 22:30 h. Si llega después de las 22:30 h, avísenos con antelación — le enviaremos a tiempo los datos de acceso a la entrada nocturna.",
-        "zh": "入住时间为15:00起，退房时间为11:00前。前台每日服务时间为6:45至22:30。如您将在22:30后抵达，请提前告知我们——我们会及时为您提供夜间入口的门禁信息。"
+        "de": "Check-in ab 15:00 Uhr, Check-out bis 11:00 Uhr. Die Rezeption ist täglich von 6:45 bis 22:00 Uhr besetzt. Kommen Sie nach 22:00 Uhr an, teilen Sie uns das bitte vorab mit — dann stellen wir Ihnen rechtzeitig die Zugangsdaten für die Nachteingangstür zur Verfügung.",
+        "en": "Check-in from 3:00 pm, check-out by 11:00 am. The reception desk is staffed daily from 6:45 am to 10:00 pm. If you arrive after 10:00 pm, please let us know in advance — we'll send you the access details for the night entrance in good time.",
+        "fr": "Arrivée à partir de 15h00, départ jusqu'à 11h00. La réception est ouverte tous les jours de 6h45 à 22h00. Si vous arrivez après 22h00, merci de nous en informer à l'avance — nous vous communiquerons à temps les informations d'accès à l'entrée de nuit.",
+        "es": "Check-in a partir de las 15:00 h, check-out hasta las 11:00 h. La recepción está atendida todos los días de 6:45 a 22:00 h. Si llega después de las 22:00 h, avísenos con antelación — le enviaremos a tiempo los datos de acceso a la entrada nocturna.",
+        "zh": "入住时间为15:00起，退房时间为11:00前。前台每日服务时间为6:45至22:00。如您将在22:00后抵达，请提前告知我们——我们会及时为您提供夜间入口的门禁信息。"
       }
     },
     {
       "q": {
-        "de": "Ich komme nach 22:30 Uhr an / Wie funktioniert der Late Check-in genau?",
-        "en": "I'm arriving after 10:30 pm — how exactly does late check-in work?",
-        "fr": "J'arrive après 22h30 — comment fonctionne exactement l'arrivée tardive (late check-in) ?",
-        "es": "Llego después de las 22:30 h — ¿cómo funciona exactamente el check-in tardío?",
-        "zh": "我将在22:30后抵达——迟到入住（late check-in）具体如何操作？"
+        "de": "Ich komme nach 22:00 Uhr an / Wie funktioniert der Late Check-in genau?",
+        "en": "I'm arriving after 10:00 pm — how exactly does late check-in work?",
+        "fr": "J'arrive après 22h00 — comment fonctionne exactement l'arrivée tardive (late check-in) ?",
+        "es": "Llego después de las 22:00 h — ¿cómo funciona exactamente el check-in tardío?",
+        "zh": "我将在22:00后抵达——迟到入住（late check-in）具体如何操作？"
       },
       "a": {
         "de": "In drei Schritten: 1. Sie gelangen über die Nachteingangstür ins Haus — haben Sie bereits eine Schlüsselkarte, halten Sie diese einfach an das Lesegerät (der PIN ist darauf bereits hinterlegt); haben Sie noch keine Karte, geben Sie stattdessen Ihren persönlichen PIN direkt am Lesegerät ein. Diesen PIN erhalten Sie ausschließlich für den Late Check-in nach Rezeptionsschluss. Vor dem Haus gibt es drei Türen: Die linke Tür führt zum Frühstücksraum (nur zu den Frühstückszeiten geöffnet), die mittlere ist die Nachteingangstür, die rechte ist der Haupteingang. 2. Ihre Zimmerkarte holen Sie aus dem Schlüsselsafe im Bereich der Nachteingangstür, neben dem Aufzug — auch hier öffnet die Eingabe Ihres persönlichen PINs den Safe. Rechts neben dem Aufzug liegt die Tür zur Lobby und Rezeption. 3. Vom Schlüsselsafe aus geht es weiter: Für Zimmer 11–55 im Vorderhaus nehmen Sie einfach die Treppe direkt neben dem Schlüsselsafe nach oben — das ist bereits die richtige Treppe in die Obergeschosse. Alternativ steht Ihnen rechter Hand auch ein Aufzug zur Verfügung. Für Zimmer 102–510 im Hinterhaus gehen Sie durch die Glastür an der Rezeption vorbei, durch den Gang mit den roten Kinosesseln und biegen dort rechts ab — dort finden Sie den Aufzug in die Obergeschosse.",
@@ -511,11 +511,11 @@
       "zh": "每日"
     },
     "card.reception.dailyHours": {
-      "de": "6.45 – 22.30 Uhr",
-      "en": "6:45 am – 10:30 pm",
-      "fr": "6h45 – 22h30",
-      "es": "6:45 – 22:30 h",
-      "zh": "6:45 – 22:30"
+      "de": "6.45 – 22.00 Uhr",
+      "en": "6:45 am – 10:00 pm",
+      "fr": "6h45 – 22h00",
+      "es": "6:45 – 22:00 h",
+      "zh": "6:45 – 22:00"
     },
     "card.reception.checkin": {
       "de": "ab 15.00 Uhr",

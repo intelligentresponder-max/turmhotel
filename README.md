@@ -35,6 +35,10 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Rezeption bis 22:00 Uhr — 23.12.2026
+- Rezeptionszeit auf Andrés Angabe von 22:30 auf 22:00 Uhr geändert: Gästeportal (`content/gaeste-info.json`,
+  5 Sprachen, `index.html`), `llms.txt` und Bildschirmfoto. Anreise nach 22:00 Uhr läuft über die Nachteingangstür.
+
 ### Neues Design und Original-Logos überall, Helfer-Onboarding — 23.12.2026
 - Alle Hotel-Seiten in Farben, Schriften und Logos der Hauptseite turmhotel-frankfurt.de
   (Regeln: `docs/LAYOUT.md`, Abschnitt 0; Logos: `img/logo/`). Inhalte und Abläufe unverändert, Statusfarben bleiben.
