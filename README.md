@@ -35,6 +35,11 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Barrierefreiheit (WCAG 2.2 AA) — 23.12.2026
+- Gästeportal und Wegweiser: Sprunglink und Hauptbereich. Gästeportal: Fenster per Tastatur bedienbar, Bildbeschreibungen in fünf Sprachen (`alt.*`, `a11y.*` in
+  `content/gaeste-info.json`; bei Bildtausch dort und in `index.html` ändern). Dazu Spontanangebote: sichtbarer Fokus, gewählte Sprache wird vorgelesen.
+- Hausmeister-Seite: dunkleres Orange (`--signal`), Schrift auf Orange im Dunkelmodus dunkel (`--on-signal`), Bereiche benannt.
+
 ### Hinweis: Gemälde im Gang zu verkaufen — 23.12.2026
 - Satz unter dem Gang-Foto im Gästeportal, fünf Sprachen (`gallery.lounge.kauf`), Auskunft an der Rezeption.
 

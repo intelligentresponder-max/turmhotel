@@ -77,7 +77,13 @@
   --white-hard:#ffffff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-padding-top:110px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #d4b468;outline-offset:3px}
+main:focus{outline:none}
+.sprung{position:absolute;left:1rem;top:-5rem;z-index:100;background:#d4b468;color:#000;padding:.7rem 1.1rem;border-radius:0 0 5px 5px;font-weight:700}
+.sprung:focus{top:0;color:#000}
+.nur-vorlesen{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body{
   font-family:'Manrope',sans-serif;
   font-weight:400;
@@ -129,7 +135,7 @@ header{
 .lang-switch button{
   font:inherit;font-size:.68rem;font-weight:600;letter-spacing:.04em;
   background:none;border:1px solid var(--brass);color:var(--ink);opacity:.7;
-  border-radius:3px;padding:.22rem .5rem;cursor:pointer;transition:opacity .15s ease,background .15s ease;
+  border-radius:3px;padding:.22rem .5rem;min-width:28px;min-height:32px;cursor:pointer;transition:opacity .15s ease,background .15s ease;
 }
 .lang-switch button:hover{opacity:1}
 .lang-switch button.active{background:var(--brass);color:var(--maroon);opacity:1}
@@ -245,9 +251,10 @@ footer{
   font-size:.85rem;color:var(--muted);
 }
 .foot-inner .tower-icon{width:14px;height:21px;vertical-align:-4px}
-.foot-links a{color:var(--brass-deep);margin-left:1rem}
+.foot-links a,.foot-links button{display:inline-block;min-height:24px;padding:.2rem 0;color:var(--brass-deep);margin-left:1rem}
+.foot-links button{font:inherit;background:none;border:0;cursor:pointer}.foot-links button:hover{color:var(--brass);text-decoration:underline}
 .staff-link{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
-@media(max-width:680px){.foot-inner{flex-direction:column}.foot-links a{margin:0 1rem 0 0}}
+@media(max-width:680px){.foot-inner{flex-direction:column}.foot-links a,.foot-links button{margin:0 1rem 0 0}}
 
 /* ---- Gäste-Fragen Widget ---- */
 .guest-fab{
@@ -278,10 +285,10 @@ footer{
   border-bottom:1px solid var(--brass);
   display:flex;align-items:center;justify-content:space-between;gap:.6rem;
 }
-.guest-panel-head h3{font-size:1.15rem;margin:0;color:var(--ink)}
+.guest-panel-head h2{text-transform:none;font-size:1.15rem;margin:0;color:var(--ink)}
 .guest-panel-head p{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin-top:.15rem}
 .guest-panel-head-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
-.guest-panel-close{
+.guest-panel-close{min-width:44px;min-height:44px;
   background:none;border:0;color:var(--ink);opacity:.7;cursor:pointer;font-size:1.3rem;line-height:1;
   padding:.2rem .3rem;
 }
@@ -299,7 +306,7 @@ footer{
   background:var(--cream-2);border-left:2px solid var(--brass);
   padding:.8rem 1rem;margin-bottom:.9rem;font-size:.88rem;color:var(--ink);line-height:1.55;
 }
-.guest-a a{color:var(--brass-deep)}
+.guest-a a,.legal-modal-body a,.note a{color:var(--brass-deep);text-decoration:underline}
 .guest-back{
   font-family:inherit;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;
   background:none;border:0;color:var(--brass-deep);cursor:pointer;padding:.2rem 0;margin-bottom:.4rem;
@@ -325,15 +332,15 @@ footer{
   border-bottom:1px solid var(--brass);
   display:flex;align-items:center;justify-content:space-between;gap:.6rem;
 }
-.legal-modal-head h3{color:var(--ink);font-size:1.3rem;margin:0}
-.legal-close{
+.legal-modal-head h2{text-transform:none;color:var(--ink);font-size:1.3rem;margin:0}
+.legal-close{min-width:44px;min-height:44px;
   background:none;border:0;color:var(--ink);opacity:.7;cursor:pointer;font-size:1.3rem;line-height:1;
   padding:.2rem .3rem;
 }
 .legal-close:hover{opacity:1}
 .legal-modal-body{padding:1.2rem 1.3rem 1.4rem;overflow-y:auto;flex:1;font-size:.92rem;color:var(--ink)}
-.legal-modal-body h4{font-size:1.05rem;margin:1rem 0 .4rem;color:var(--brass-deep)}
-.legal-modal-body h4:first-child{margin-top:0}
+.legal-modal-body h3{font-size:1.05rem;margin:1rem 0 .4rem;color:var(--brass-deep)}
+.legal-modal-body h3:first-child{margin-top:0}
 .legal-modal-body p{margin-bottom:.6rem;color:var(--ink)}
 .legal-modal-body ul{margin:0 0 .6rem 1.2rem;color:var(--ink)}
 .legal-modal-body li{margin-bottom:.4rem}
@@ -352,7 +359,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .hero h1{letter-spacing:.01em;line-height:1;font-size:clamp(2.8rem,9vw,4.6rem)}
 .hero h1 .accent{color:#fff;font-size:clamp(1.3rem,4vw,1.9rem);letter-spacing:0}
 .card,.step,.gallery figure,.note{border-radius:5px}
-.card h3,.step h3,.btn-cta,.nav-links,.guest-panel-head h3,.legal-modal-head h3{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.09em}
+.card h3,.step h3,.btn-cta,.nav-links,.guest-panel-head h2,.legal-modal-head h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.09em}
 .card h3,.step h3{font-size:1.4rem}.btn-cta{font-size:1rem}.nav-links{font-size:1rem}
 .block h2{font-size:clamp(2.2rem,5vw,3.1rem)}
 .brand b{font-size:1.7rem}.brand small{letter-spacing:.12em}
@@ -377,12 +384,13 @@ footer{background:#000}
 </style>
 </head>
 <body>
+<a class="sprung" href="#inhalt" data-i18n="a11y.inhalt">Zum Inhalt springen</a>
 
 <header>
   <div class="nav">
     <div class="brand"><img src="img/logo/turmhotel-schriftzug.svg" alt="Turm Hotel Frankfurt am Main" width="307" height="59"></div>
     <div class="nav-right">
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Seitenbereiche" data-i18n-aria="a11y.bereiche">
         <a href="#ankunft" data-i18n="nav.ankunft">Ankunft</a>
         <a href="#zeiten" data-i18n="nav.zeiten">Zeiten</a>
         <a href="#lounge" data-i18n="nav.lounge">Lounge</a>
@@ -394,6 +402,7 @@ footer{background:#000}
   </div>
 </header>
 
+<main id="inhalt" tabindex="-1">
 <div class="hero">
   <div class="hero-card">
     <img class="hero-tower-icon" src="img/logo/turm.svg" alt="" width="74" height="114">
@@ -422,19 +431,19 @@ footer{background:#000}
   <h2 data-i18n="ankunft.h2">Das Wichtigste auf einen Blick</h2>
   <div class="cards">
     <div class="card">
-      <div class="ico">☎</div>
+      <div class="ico" aria-hidden="true">☎</div>
       <h3 data-i18n="card.phone.h3">Rund um die Uhr erreichbar</h3>
       <p data-i18n="card.phone.p">Sie erreichen uns jederzeit telefonisch:</p>
       <p class="big"><a href="tel:+4969154050">+49 (0)69 15 40 50</a></p>
     </div>
     <div class="card">
-      <div class="ico">✉</div>
+      <div class="ico" aria-hidden="true">✉</div>
       <h3 data-i18n="card.mail.h3">Schreiben Sie uns</h3>
       <p data-i18n="card.mail.p">Gerne per E-Mail:</p>
       <p class="big"><a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>
     </div>
     <div class="card">
-      <div class="ico">⌖</div>
+      <div class="ico" aria-hidden="true">⌖</div>
       <h3 data-i18n="card.map.h3">So finden Sie uns</h3>
       <p>Eschersheimer Landstraße 20<br>60322 Frankfurt am Main</p>
       <p style="margin-top:.5rem"><a href="https://maps.google.com/?q=Eschersheimer+Landstraße+20,+60322+Frankfurt" data-i18n="card.map.link">In Google Maps öffnen →</a></p>
@@ -445,7 +454,7 @@ footer{background:#000}
 <section class="block" id="zeiten" style="padding-top:0">
   <div class="cards">
     <div class="card">
-      <div class="ico">⌚</div>
+      <div class="ico" aria-hidden="true">⌚</div>
       <h3 data-i18n="card.reception.h3">Rezeption</h3>
       <div class="times">
         <div><span data-i18n="card.reception.daily">Täglich</span><span data-i18n="card.reception.dailyHours">6.45 – 22.00 Uhr</span></div>
@@ -454,7 +463,7 @@ footer{background:#000}
       </div>
     </div>
     <div class="card">
-      <div class="ico">☕</div>
+      <div class="ico" aria-hidden="true">☕</div>
       <h3 data-i18n="card.breakfast.h3">Frühstücksbuffet</h3>
       <div class="times">
         <div><span data-i18n="card.breakfast.weekday">Mo – Fr</span><span data-i18n="card.breakfast.weekdayHours">6.30 – 10.00 Uhr</span></div>
@@ -472,39 +481,39 @@ footer{background:#000}
   <p style="color:var(--muted);max-width:38rem" data-i18n="lounge.lead">Unsere gemütlich gestylte Lounge steht Ihnen während Ihres Aufenthalts für berufliche Meetings, Ausarbeitungen am Laptop, Gespräche mit Freunden oder Geschäftspartnern oder einfach zum Chillen jederzeit zur Verfügung.</p>
   <div class="gallery">
     <figure>
-      <img src="img/hotel/lounge-sitzecke.jpg" width="1000" height="750" alt="Sitzecke in der Lounge des Turm Hotels: grünes Sofa, gelbe Sessel und Holztisch vor roter Wand mit großen Gemälden" loading="lazy">
+      <img src="img/hotel/lounge-sitzecke.jpg" width="1000" height="750" data-i18n-alt="alt.sitzecke" alt="Sitzecke in der Lounge des Turm Hotels: grünes Sofa, gelbe Sessel und Holztisch vor roter Wand mit großen Gemälden" loading="lazy">
       <figcaption data-i18n="gallery.sitzecke">Lounge</figcaption>
     </figure>
     <figure>
-      <img src="img/hotel/hotelbar.jpg" width="1000" height="750" alt="Hotelbar im Turm Hotel: dunkle Theke mit orange leuchtender Kante, Barhocker, Gläser und kleine Lampen" loading="lazy">
+      <img src="img/hotel/hotelbar.jpg" width="1000" height="750" data-i18n-alt="alt.bar" alt="Hotelbar im Turm Hotel: dunkle Theke mit orange leuchtender Kante, Barhocker, Gläser und kleine Lampen" loading="lazy">
       <figcaption data-i18n="gallery.bar">Hotelbar</figcaption>
     </figure>
     <figure>
-      <img src="img/hotel/lounge-tische.jpg" width="1000" height="750" alt="Tische im Barbereich des Turm Hotels neben dem Frühstücksraum mit kleinen Grünpflanzen, Kerzenleuchter und gelben Wandlampen" loading="lazy">
+      <img src="img/hotel/lounge-tische.jpg" width="1000" height="750" data-i18n-alt="alt.tische" alt="Tische im Barbereich des Turm Hotels neben dem Frühstücksraum mit kleinen Grünpflanzen, Kerzenleuchter und gelben Wandlampen" loading="lazy">
       <figcaption data-i18n="gallery.tische">Tische an der Bar</figcaption>
     </figure>
     <figure>
-      <img src="img/hotel/lounge-blumen.jpg" width="1000" height="750" alt="Blumenstrauß mit Sonnenblumen und Rosen in einer hellen Vase vor einem Gemälde im Turm Hotel" loading="lazy">
+      <img src="img/hotel/lounge-blumen.jpg" width="1000" height="750" data-i18n-alt="alt.blumen" alt="Blumenstrauß mit Sonnenblumen und Rosen in einer hellen Vase vor einem Gemälde im Turm Hotel" loading="lazy">
       <figcaption data-i18n="gallery.blumen">Blumen und Kunst</figcaption>
     </figure>
     <figure>
-      <img src="img/hotel/lounge.jpg" alt="Langer Gang zum Hinterhaus des Turm Hotels: Reihe roter Kinosessel, darüber Gemälde an der Wand" loading="lazy">
+      <img src="img/hotel/lounge.jpg" data-i18n-alt="alt.lounge" alt="Langer Gang zum Hinterhaus des Turm Hotels: Reihe roter Kinosessel, darüber Gemälde an der Wand" loading="lazy">
       <figcaption><span data-i18n="gallery.lounge">Gang mit den roten Kinosesseln</span><span class="kauf" data-i18n="gallery.lounge.kauf">Die Gemälde im Gang können Sie kaufen. Fragen Sie gern an der Rezeption.</span></figcaption>
     </figure>
     <figure>
-      <img src="img/hotel/zimmer-1.jpg" alt="Zimmer im Turm Hotel mit blauem Wandbild über den Betten" loading="lazy">
+      <img src="img/hotel/zimmer-1.jpg" data-i18n-alt="alt.zimmer" alt="Zimmer im Turm Hotel mit blauem Wandbild über den Betten" loading="lazy">
       <figcaption data-i18n="gallery.zimmer">Zimmer</figcaption>
     </figure>
     <figure>
-      <img src="img/hotel/zimmer-2.jpg" alt="Zimmer im Turm Hotel mit Doppelbett und blauem Kopfteil" loading="lazy">
+      <img src="img/hotel/zimmer-2.jpg" data-i18n-alt="alt.zimmer2" alt="Zimmer im Turm Hotel mit Doppelbett und blauem Kopfteil" loading="lazy">
       <figcaption data-i18n="gallery.zimmer2">Zimmer</figcaption>
     </figure>
     <figure>
-      <img src="img/hotel/fruehstueck.jpg" alt="Frühstücksbereich im Turm Hotel" loading="lazy">
+      <img src="img/hotel/fruehstueck.jpg" data-i18n-alt="alt.fruehstueck" alt="Frühstücksbereich im Turm Hotel" loading="lazy">
       <figcaption data-i18n="gallery.fruehstueck">Frühstücksbuffet</figcaption>
     </figure>
     <figure>
-      <img src="img/hotel/tagungsraum.jpg" alt="Tagungsraum im Turm Hotel mit Präsentationstechnik" loading="lazy">
+      <img src="img/hotel/tagungsraum.jpg" data-i18n-alt="alt.tagungsraum" alt="Tagungsraum im Turm Hotel mit Präsentationstechnik" loading="lazy">
       <figcaption data-i18n="gallery.tagungsraum">Tagungsraum „Mailand"</figcaption>
     </figure>
   </div>
@@ -542,7 +551,7 @@ footer{background:#000}
       </div>
     </div>
     <figure class="tueren-foto">
-      <img src="img/hotel/haupteingang.jpg" width="540" height="580" alt="Haupteingang des Turm Hotels: Glastür mit drei geschwungenen Griffen unter dem grünen Schild „Turm Hotel“, davor zwei Bäumchen in grauen Kübeln" loading="lazy">
+      <img src="img/hotel/haupteingang.jpg" width="540" height="580" data-i18n-alt="alt.haupteingang" alt="Haupteingang des Turm Hotels: Glastür mit drei geschwungenen Griffen unter dem grünen Schild „Turm Hotel“, davor zwei Bäumchen in grauen Kübeln" loading="lazy">
       <span class="tuer-nr" aria-hidden="true">1</span>
       <figcaption data-i18n="tueren.foto">Tür 1, der Haupteingang</figcaption>
     </figure>
@@ -620,6 +629,8 @@ footer{background:#000}
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="foot-inner">
     <div>
@@ -631,8 +642,8 @@ footer{background:#000}
     <div class="foot-links">
       <a href="spontanangebote.html" data-i18n="footer.spontan">Heute noch frei</a>
       <a href="https://www.turmhotel-frankfurt.de/" data-i18n="footer.mainsite">Hauptseite</a>
-      <a href="#" onclick="openLegal('impressum');return false;" data-i18n="footer.impressum">Impressum</a>
-      <a href="#" onclick="openLegal('datenschutz');return false;" data-i18n="footer.privacy">Datenschutz</a>
+      <button type="button" onclick="openLegal('impressum')" data-i18n="footer.impressum">Impressum</button>
+      <button type="button" onclick="openLegal('datenschutz')" data-i18n="footer.privacy">Datenschutz</button>
       <a href="manager.html" class="staff-link">Manager Platform</a>
     </div>
   </div>
@@ -641,10 +652,10 @@ footer{background:#000}
 <div class="legal-overlay" id="legalOverlay" onclick="if(event.target===this)closeLegal()">
   <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
     <div class="legal-modal-head">
-      <h3 id="legalTitle" class="serif">Impressum</h3>
-      <button class="legal-close" id="legalClose" aria-label="Schließen" onclick="closeLegal()">×</button>
+      <h2 id="legalTitle" class="serif">Impressum</h2>
+      <button class="legal-close" id="legalClose" aria-label="Schließen" data-i18n-aria="a11y.schliessen" onclick="closeLegal()">×</button>
     </div>
-    <div class="legal-modal-body" id="legalBody"></div>
+    <div class="legal-modal-body" id="legalBody" tabindex="0" role="region" aria-labelledby="legalTitle"></div>
   </div>
 </div>
 
@@ -660,16 +671,17 @@ footer{background:#000}
   <div class="guest-panel-head">
     <div>
       <p>Turm Hotel</p>
-      <h3 id="guestPanelTitle" class="serif">Fragen zu Ihrem Aufenthalt</h3>
+      <h2 id="guestPanelTitle" class="serif">Fragen zu Ihrem Aufenthalt</h2>
     </div>
     <div class="guest-panel-head-actions">
       <div class="lang-switch" id="guestLangSwitch" role="group" aria-label="Sprache · Language · Langue · Idioma · 语言"></div>
-      <button class="guest-panel-close" id="guestClose" aria-label="Schließen">×</button>
+      <button class="guest-panel-close" id="guestClose" aria-label="Schließen" data-i18n-aria="a11y.schliessen">×</button>
     </div>
   </div>
   <div class="guest-panel-body" id="guestBody">
     <p class="intro" id="guestIntro">Kurze Antworten auf die häufigsten Fragen. Für alles andere sind wir rund um die Uhr telefonisch da.</p>
-    <input type="text" id="guestSearch" placeholder="Stichwort eingeben, z. B. 'Parken' oder 'Frühstück'…" style="width:100%;padding:.6rem .8rem;margin-bottom:.8rem;border:1px solid var(--line, #ccc);border-radius:8px;font-size:.95rem;box-sizing:border-box;">
+    <input type="search" id="guestSearch" aria-label="Stichwort eingeben" data-i18n-aria="a11y.suche" placeholder="Stichwort eingeben, z. B. 'Parken' oder 'Frühstück'…" style="width:100%;padding:.6rem .8rem;margin-bottom:.8rem;border:1px solid var(--line, #ccc);border-radius:8px;font-size:.95rem;box-sizing:border-box;">
+    <p class="nur-vorlesen" role="status" id="guestStatus"></p>
     <div id="guestQuestions"></div>
   </div>
 </div>
@@ -744,6 +756,7 @@ footer{background:#000}
         })
       : GUEST_FAQ;
     guestQWrap.innerHTML = '';
+    document.getElementById('guestStatus').textContent = term ? (list.length ? SITE_I18N['a11y.treffer'][SITE_LANG].replace('{n}', list.length) : UI_TEXT[SITE_LANG].none) : '';
     if (list.length === 0){
       var none = document.createElement('p');
       none.className = 'intro';
@@ -755,6 +768,7 @@ footer{background:#000}
       var i = GUEST_FAQ.indexOf(item);
       var btn = document.createElement('button');
       btn.className = 'guest-q';
+      btn.setAttribute('data-frage', i);
       btn.type = 'button';
       btn.textContent = item.q[SITE_LANG];
       btn.addEventListener('click', function(){ showAnswer(i); });
@@ -764,20 +778,30 @@ footer{background:#000}
   guestSearchInput.addEventListener('input', renderQuestions);
 
   function showAnswer(i){
+    document.getElementById('guestStatus').textContent = '';
     var item = GUEST_FAQ[i];
     guestQWrap.innerHTML = '';
     var back = document.createElement('button');
     back.className = 'guest-back';
     back.type = 'button';
     back.textContent = UI_TEXT[SITE_LANG].back;
-    back.addEventListener('click', renderQuestions);
+    back.addEventListener('click', function(){ zurueckZurFrage(i); });
     var a = document.createElement('div');
     a.className = 'guest-a';
     a.innerHTML = item.a[SITE_LANG];
     guestQWrap.appendChild(back);
     guestQWrap.appendChild(a);
     guestQWrap.appendChild(back.cloneNode(true));
-    guestQWrap.lastChild.addEventListener('click', renderQuestions);
+    guestQWrap.lastChild.addEventListener('click', function(){ zurueckZurFrage(i); });
+    a.tabIndex = -1;
+    a.setAttribute('role', 'group');
+    a.setAttribute('aria-label', item.q[SITE_LANG]);
+    a.focus();
+  }
+  function zurueckZurFrage(i){
+    renderQuestions();
+    var b = guestQWrap.querySelector('[data-frage="' + i + '"]');
+    if (b) b.focus();
   }
 
   function refreshChatLanguage(){
@@ -789,10 +813,13 @@ footer{background:#000}
     guestPanel.classList.add('open');
     guestFab.setAttribute('aria-expanded', 'true');
     CONTENT_READY.then(refreshChatLanguage);
+    guestCloseBtn.focus();
   }
   function closeGuestPanel(){
+    var warDrin = guestPanel.contains(document.activeElement);
     guestPanel.classList.remove('open');
     guestFab.setAttribute('aria-expanded', 'false');
+    if (warDrin) guestFab.focus();
   }
 
   guestFab.addEventListener('click', function(){
@@ -806,7 +833,7 @@ footer{background:#000}
 
 var LEGAL_CONTENT = {
   impressum: {
-    de: { title: 'Impressum', html: '<h4>Anbieterkennzeichnung</h4>' +
+    de: { title: 'Impressum', html: '<h3>Anbieterkennzeichnung</h3>' +
       '<p>Turm Hotel GmbH<br>Eschersheimer Landstraße 20<br>60322 Frankfurt am Main<br>Deutschland</p>' +
       '<p>Geschäftsführung: Tanja Will<br>' +
       'Handelsregister: HRB 42905 (Amtsgericht Frankfurt am Main)<br>' +
@@ -816,7 +843,7 @@ var LEGAL_CONTENT = {
       'E-Mail: <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
       '<p class="legal-redaktion"><strong>Hinweis der Redaktion:</strong> Das Telemediengesetz wurde im Mai 2024 durch das Digitale-Dienste-Gesetz ersetzt. Die Pflichtangaben im Impressum sind inhaltlich gleich geblieben. Stand: 23.12.2026.</p>' +
       '<p class="legal-note">Vollständiges Impressum: <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    en: { title: 'Legal notice', html: '<h4>Provider information</h4>' +
+    en: { title: 'Legal notice', html: '<h3>Provider information</h3>' +
       '<p>Turm Hotel GmbH<br>Eschersheimer Landstraße 20<br>60322 Frankfurt am Main<br>Germany</p>' +
       '<p>Management: Tanja Will<br>' +
       'Commercial register: HRB 42905 (Frankfurt am Main Local Court)<br>' +
@@ -826,7 +853,7 @@ var LEGAL_CONTENT = {
       'Email: <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
       '<p class="legal-redaktion"><strong>Editor’s note:</strong> In May 2024 Germany’s Telemedia Act was replaced by the Digital Services Act (Digitale-Dienste-Gesetz). The details required in a legal notice have stayed the same in substance. As of 23 December 2026.</p>' +
       '<p class="legal-note">Full legal notice (in German): <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    fr: { title: 'Mentions légales', html: '<h4>Informations sur l’éditeur du site</h4>' +
+    fr: { title: 'Mentions légales', html: '<h3>Informations sur l’éditeur du site</h3>' +
       '<p>Turm Hotel GmbH<br>Eschersheimer Landstraße 20<br>60322 Frankfurt am Main<br>Allemagne</p>' +
       '<p>Direction : Tanja Will<br>' +
       'Registre du commerce : HRB 42905 (tribunal de Francfort-sur-le-Main)<br>' +
@@ -836,7 +863,7 @@ var LEGAL_CONTENT = {
       'E-mail : <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
       '<p class="legal-redaktion"><strong>Note de la rédaction :</strong> En mai 2024, la loi allemande sur les télémédias a été remplacée par la loi sur les services numériques (Digitale-Dienste-Gesetz). Les mentions obligatoires restent les mêmes sur le fond. Mise à jour : 23/12/2026.</p>' +
       '<p class="legal-note">Mentions légales complètes (en allemand) : <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    es: { title: 'Aviso legal', html: '<h4>Información del titular del sitio web</h4>' +
+    es: { title: 'Aviso legal', html: '<h3>Información del titular del sitio web</h3>' +
       '<p>Turm Hotel GmbH<br>Eschersheimer Landstraße 20<br>60322 Fráncfort del Meno<br>Alemania</p>' +
       '<p>Dirección: Tanja Will<br>' +
       'Registro mercantil: HRB 42905 (Juzgado de Fráncfort del Meno)<br>' +
@@ -846,7 +873,7 @@ var LEGAL_CONTENT = {
       'Correo electrónico: <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
       '<p class="legal-redaktion"><strong>Nota de la redacción:</strong> En mayo de 2024, la ley alemana de telemedios fue sustituida por la ley de servicios digitales (Digitale-Dienste-Gesetz). Los datos obligatorios del aviso legal no han cambiado en lo esencial. Fecha: 23/12/2026.</p>' +
       '<p class="legal-note">Aviso legal completo (en alemán): <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    zh: { title: '法律声明', html: '<h4>网站经营者信息</h4>' +
+    zh: { title: '法律声明', html: '<h3>网站经营者信息</h3>' +
       '<p>Turm Hotel GmbH<br>Eschersheimer Landstraße 20<br>60322 法兰克福<br>德国</p>' +
       '<p>管理层：Tanja Will<br>' +
       '商业登记：HRB 42905（法兰克福地方法院）<br>' +
@@ -858,7 +885,7 @@ var LEGAL_CONTENT = {
       '<p class="legal-note">完整法律声明（德文）：<a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' }
   },
   datenschutz: {
-    de: { title: 'Datenschutz', html: '<h4>Datenschutzerklärung für das Gästeportal (Stand Dezember 2026)</h4>' +
+    de: { title: 'Datenschutz', html: '<h3>Datenschutzerklärung für das Gästeportal (Stand Dezember 2026)</h3>' +
       '<ul>' +
       '<li><strong>Verantwortlicher:</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main, <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></li>' +
       '<li><strong>Beim Besuch der Seite:</strong> Verarbeitet werden IP-Adresse, Datum und Uhrzeit, abgerufene Datei, zuvor besuchte Seite sowie Browser und Betriebssystem. Das ist nötig, um die Seite sicher anzuzeigen. Rechtsgrundlage ist unser berechtigtes Interesse nach der Datenschutz-Grundverordnung (DSGVO).</li>' +
@@ -867,10 +894,10 @@ var LEGAL_CONTENT = {
       '<li><strong>Cookies und Karten:</strong> Das Gästeportal setzt keine Cookies und kein Tracking ein. Karten und Buchungsseite sind nur verlinkt. Erst nach Ihrem Klick gelten die Datenschutzregeln des jeweiligen Anbieters.</li>' +
       '<li><strong>Ihre Rechte:</strong> Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</li>' +
       '</ul>' +
-      '<h4>Widerspruchsrecht</h4><p>Sie können der Verarbeitung, die auf unserem berechtigten Interesse beruht, jederzeit aus Gründen Ihrer besonderen Situation widersprechen. Eine E-Mail an <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> genügt.</p>' +
+      '<h3>Widerspruchsrecht</h3><p>Sie können der Verarbeitung, die auf unserem berechtigten Interesse beruht, jederzeit aus Gründen Ihrer besonderen Situation widersprechen. Eine E-Mail an <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> genügt.</p>' +
       '<p class="legal-redaktion"><strong>Hinweis der Redaktion:</strong> Das deutsche Gesetz zu Cookies und Endgeräten (früher TTDSG) heißt seit Mai 2024 TDDDG. Die Regeln für Cookies sind dabei inhaltlich gleich geblieben. Stand: 23.12.2026.</p>' +
       '<p class="legal-note">Datenschutzerklärung der Hauptseite: <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    en: { title: 'Privacy', html: '<h4>Privacy policy for the guest portal (as of December 2026)</h4>' +
+    en: { title: 'Privacy', html: '<h3>Privacy policy for the guest portal (as of December 2026)</h3>' +
       '<ul>' +
       '<li><strong>Controller:</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main, Germany, <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></li>' +
       '<li><strong>When you visit this site:</strong> We process your IP address, date and time, the file accessed, the page visited before, and your browser and operating system. This is needed to display the site securely. The legal basis is our legitimate interest under the General Data Protection Regulation (GDPR).</li>' +
@@ -879,10 +906,10 @@ var LEGAL_CONTENT = {
       '<li><strong>Cookies and maps:</strong> The guest portal uses no cookies and no tracking. Maps and the booking page are links only. The provider’s own privacy rules apply once you click.</li>' +
       '<li><strong>Your rights:</strong> Access, rectification, erasure, restriction of processing and data portability. You may also lodge a complaint with a data protection authority, for example the Hessian Commissioner for Data Protection and Freedom of Information.</li>' +
       '</ul>' +
-      '<h4>Right to object</h4><p>You may object at any time, on grounds relating to your particular situation, to processing based on our legitimate interest. An email to <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> is enough.</p>' +
+      '<h3>Right to object</h3><p>You may object at any time, on grounds relating to your particular situation, to processing based on our legitimate interest. An email to <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> is enough.</p>' +
       '<p class="legal-redaktion"><strong>Editor’s note:</strong> The German law on cookies and devices (formerly TTDSG) has been called TDDDG since May 2024. The rules on cookies have stayed the same in substance. As of 23 December 2026.</p>' +
       '<p class="legal-note">Privacy policy of the main website (in German): <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    fr: { title: 'Confidentialité', html: '<h4>Politique de confidentialité du portail clients (décembre 2026)</h4>' +
+    fr: { title: 'Confidentialité', html: '<h3>Politique de confidentialité du portail clients (décembre 2026)</h3>' +
       '<ul>' +
       '<li><strong>Responsable du traitement :</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main, Allemagne, <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></li>' +
       '<li><strong>Lors de votre visite :</strong> Nous traitons l’adresse IP, la date et l’heure, le fichier consulté, la page visitée auparavant, le navigateur et le système d’exploitation. Ces données sont nécessaires pour afficher le site en toute sécurité. La base légale est notre intérêt légitime au sens du Règlement général sur la protection des données (RGPD).</li>' +
@@ -891,10 +918,10 @@ var LEGAL_CONTENT = {
       '<li><strong>Cookies et cartes :</strong> Le portail n’utilise ni cookies ni suivi. Les cartes et la page de réservation sont de simples liens. Les règles du fournisseur concerné s’appliquent après votre clic.</li>' +
       '<li><strong>Vos droits :</strong> Accès, rectification, effacement, limitation du traitement et portabilité des données. Vous pouvez aussi introduire une réclamation auprès d’une autorité de protection des données, par exemple celle du Land de Hesse.</li>' +
       '</ul>' +
-      '<h4>Droit d’opposition</h4><p>Vous pouvez à tout moment, pour des raisons tenant à votre situation particulière, vous opposer au traitement fondé sur notre intérêt légitime. Un e-mail à <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> suffit.</p>' +
+      '<h3>Droit d’opposition</h3><p>Vous pouvez à tout moment, pour des raisons tenant à votre situation particulière, vous opposer au traitement fondé sur notre intérêt légitime. Un e-mail à <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> suffit.</p>' +
       '<p class="legal-redaktion"><strong>Note de la rédaction :</strong> La loi allemande sur les cookies et les terminaux (anciennement TTDSG) s’appelle TDDDG depuis mai 2024. Les règles sur les cookies restent les mêmes sur le fond. Mise à jour : 23/12/2026.</p>' +
       '<p class="legal-note">Politique de confidentialité du site principal (en allemand) : <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    es: { title: 'Privacidad', html: '<h4>Política de privacidad del portal de huéspedes (diciembre de 2026)</h4>' +
+    es: { title: 'Privacidad', html: '<h3>Política de privacidad del portal de huéspedes (diciembre de 2026)</h3>' +
       '<ul>' +
       '<li><strong>Responsable:</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Fráncfort del Meno, Alemania, <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></li>' +
       '<li><strong>Al visitar el sitio:</strong> Tratamos la dirección IP, la fecha y la hora, el archivo consultado, la página visitada antes, el navegador y el sistema operativo. Estos datos son necesarios para mostrar el sitio de forma segura. La base jurídica es nuestro interés legítimo según el Reglamento General de Protección de Datos (RGPD).</li>' +
@@ -903,10 +930,10 @@ var LEGAL_CONTENT = {
       '<li><strong>Cookies y mapas:</strong> El portal no utiliza cookies ni seguimiento. Los mapas y la página de reservas son solo enlaces. Las normas de cada proveedor se aplican después de su clic.</li>' +
       '<li><strong>Sus derechos:</strong> Acceso, rectificación, supresión, limitación del tratamiento y portabilidad de los datos. También puede presentar una reclamación ante una autoridad de protección de datos, por ejemplo la del estado de Hesse.</li>' +
       '</ul>' +
-      '<h4>Derecho de oposición</h4><p>Puede oponerse en cualquier momento, por motivos relacionados con su situación particular, al tratamiento basado en nuestro interés legítimo. Basta con un correo a <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a>.</p>' +
+      '<h3>Derecho de oposición</h3><p>Puede oponerse en cualquier momento, por motivos relacionados con su situación particular, al tratamiento basado en nuestro interés legítimo. Basta con un correo a <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a>.</p>' +
       '<p class="legal-redaktion"><strong>Nota de la redacción:</strong> La ley alemana sobre cookies y dispositivos (antes TTDSG) se llama TDDDG desde mayo de 2024. Las normas sobre cookies no han cambiado en lo esencial. Fecha: 23/12/2026.</p>' +
       '<p class="legal-note">Política de privacidad del sitio principal (en alemán): <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    zh: { title: '隐私政策', html: '<h4>宾客门户隐私政策（2026年12月）</h4>' +
+    zh: { title: '隐私政策', html: '<h3>宾客门户隐私政策（2026年12月）</h3>' +
       '<ul>' +
       '<li><strong>责任方：</strong> Turm Hotel GmbH，Eschersheimer Landstraße 20，60322 法兰克福，德国，<a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></li>' +
       '<li><strong>访问本网站时：</strong> 我们处理IP地址、日期和时间、访问的文件、之前访问的页面、浏览器和操作系统。这是安全显示网站所必需的。法律依据是《通用数据保护条例》（GDPR）规定的合法利益。</li>' +
@@ -915,13 +942,14 @@ var LEGAL_CONTENT = {
       '<li><strong>Cookie与地图：</strong> 本门户不使用Cookie，也不进行跟踪。地图和预订页面仅为链接，点击后适用相应提供商的隐私规则。</li>' +
       '<li><strong>您的权利：</strong> 查阅、更正、删除、限制处理以及数据可携带权。您也可以向数据保护监管机构投诉，例如黑森州的数据保护机构。</li>' +
       '</ul>' +
-      '<h4>反对权</h4><p>对于基于我们合法利益的数据处理，您可以随时基于自身特殊情况提出反对。发送电子邮件至 <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> 即可。</p>' +
+      '<h3>反对权</h3><p>对于基于我们合法利益的数据处理，您可以随时基于自身特殊情况提出反对。发送电子邮件至 <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> 即可。</p>' +
       '<p class="legal-redaktion"><strong>编辑说明：</strong> 德国关于Cookie和终端设备的法律（原TTDSG）自2024年5月起更名为TDDDG，有关Cookie的规定实质未变。截至2026年12月23日。</p>' +
       '<p class="legal-note">主网站隐私政策（德文）：<a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' }
   }
 };
 
 var legalOpenType = null;
+var legalZurueck = null;   // Element, das nach dem Schließen wieder den Fokus bekommt
 function openLegal(type){
   legalOpenType = type;
   var overlay = document.getElementById('legalOverlay');
@@ -930,12 +958,24 @@ function openLegal(type){
   var data = LEGAL_CONTENT[type][SITE_LANG] || LEGAL_CONTENT[type].de;
   titleEl.textContent = data.title;
   bodyEl.innerHTML = data.html;
+  if (!overlay.classList.contains('open')) legalZurueck = document.activeElement;
   overlay.classList.add('open');
   bodyEl.scrollTop = 0;
+  if (!overlay.contains(document.activeElement)) document.getElementById('legalClose').focus();
 }
 function closeLegal(){
   document.getElementById('legalOverlay').classList.remove('open');
+  if (legalZurueck) legalZurueck.focus();
+  legalZurueck = null;
 }
+// Tabulator bleibt im offenen Rechtstext-Fenster
+document.getElementById('legalOverlay').addEventListener('keydown', function(e){
+  if (e.key !== 'Tab') return;
+  var f = this.querySelectorAll('a[href],button,[tabindex="0"]');
+  var erstes = f[0], letztes = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === erstes){ e.preventDefault(); letztes.focus(); }
+  else if (!e.shiftKey && document.activeElement === letztes){ e.preventDefault(); erstes.focus(); }
+});
 
   var LANGS = [
     { code: 'de', label: 'DE' },
@@ -951,11 +991,20 @@ function closeLegal(){
       var entry = SITE_I18N[el.getAttribute('data-i18n')];
       if (entry) el.textContent = entry[SITE_LANG] || entry.de;
     });
+    [['data-i18n-alt', 'alt'], ['data-i18n-aria', 'aria-label']].forEach(function(p){
+      document.querySelectorAll('[' + p[0] + ']').forEach(function(el){
+        var entry = SITE_I18N[el.getAttribute(p[0])];
+        if (entry) el.setAttribute(p[1], entry[SITE_LANG] || entry.de);
+      });
+    });
+    var titel = SITE_I18N['a11y.titel'];
+    if (titel) document.title = titel[SITE_LANG] || titel.de;
   }
 
   function syncAllLangButtons(){
     document.querySelectorAll('.lang-switch button').forEach(function(b){
       b.classList.toggle('active', b.getAttribute('data-lang') === SITE_LANG);
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === SITE_LANG ? 'true' : 'false');
     });
   }
 
@@ -967,6 +1016,8 @@ function closeLegal(){
       b.type = 'button';
       b.textContent = l.label;
       b.setAttribute('data-lang', l.code);
+      b.lang = l.code;
+      b.setAttribute('aria-pressed', l.code === SITE_LANG ? 'true' : 'false');
       if (l.code === SITE_LANG) b.classList.add('active');
       b.addEventListener('click', function(){ setSiteLang(l.code); });
       container.appendChild(b);
