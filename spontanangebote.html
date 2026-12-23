@@ -21,6 +21,7 @@ body{
 }
 a{color:var(--brass-deep)}
 a:hover{color:var(--brass)}
+a:focus-visible,button:focus-visible{outline:3px solid #d4b468;outline-offset:3px}
 header{
   background:var(--cream-2);border-bottom:1px solid var(--line);
   padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;
@@ -76,7 +77,7 @@ body{font-weight:400}
 
 <header>
   <div class="brand"><img src="img/logo/turmhotel-schriftzug.svg" alt="Turm Hotel Frankfurt am Main" width="307" height="59" style="display:block;width:auto;height:40px;max-width:100%"></div>
-  <div class="lang-switch" id="langSwitch"></div>
+  <div class="lang-switch" id="langSwitch" role="group" aria-label="Sprache · Language"></div>
 </header>
 
 <main>
@@ -126,6 +127,7 @@ function t(key){ return (I18N[key] && I18N[key][LANG]) || (I18N[key] && I18N[key
 
 function applyStaticI18n(){
   document.documentElement.lang = LANG;
+  document.title = t('h1') + ' · Turm Hotel Frankfurt';
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     el.textContent = t(el.getAttribute('data-i18n'));
   });
@@ -139,8 +141,10 @@ function renderLangSwitch(){
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = l.label;
+    b.lang = l.code;
+    b.setAttribute('aria-pressed', l.code === LANG ? 'true' : 'false');
     if (l.code === LANG) b.classList.add('active');
-    b.addEventListener('click', function(){ LANG = l.code; renderLangSwitch(); applyStaticI18n(); });
+    b.addEventListener('click', function(){ LANG = l.code; renderLangSwitch(); applyStaticI18n(); wrap.querySelector('.active').focus(); });
     wrap.appendChild(b);
   });
 }

@@ -35,6 +35,10 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Barrierefreiheit (WCAG 2.2 AA) — 23.12.2026
+- Gästeportal, Wegweiser, Spontanangebote: Sprunglink, Hauptbereich, sichtbarer Fokus, Fenster per Tastatur bedienbar (Fokus hinein, Esc, zurück), gewählte Sprache wird vorgelesen,
+  Bildbeschreibungen und Seitentitel in allen Portalsprachen (`alt.*`, `a11y.*` in `content/gaeste-info.json`), weniger Bewegung bei entsprechender Geräteeinstellung.
+
 ### Hinweis: Gemälde im Gang zu verkaufen — 23.12.2026
 - Satz unter dem Gang-Foto im Gästeportal, fünf Sprachen (`gallery.lounge.kauf`), Auskunft an der Rezeption.
 

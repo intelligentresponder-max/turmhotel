@@ -930,6 +930,118 @@
       "es": "Nuestro acogedor salón está a su disposición durante toda su estancia — para reuniones de trabajo, para trabajar con el portátil, para charlar con amigos o socios, o simplemente para relajarse.",
       "zh": "我们风格舒适的休闲区在您入住期间随时开放——无论是商务会议、笔记本电脑办公、与朋友或商业伙伴交谈，还是单纯放松身心，都非常适合。"
     },
+    "alt.sitzecke": {
+      "de": "Sitzecke in der Lounge des Turm Hotels: grünes Sofa, gelbe Sessel und Holztisch vor roter Wand mit großen Gemälden",
+      "en": "Seating area in the Turm Hotel lounge: green sofa, yellow armchairs and wooden table in front of a red wall with large paintings",
+      "fr": "Coin salon du Turm Hotel : canapé vert, fauteuils jaunes et table en bois devant un mur rouge avec de grands tableaux",
+      "es": "Zona de estar del salón del Turm Hotel: sofá verde, sillones amarillos y mesa de madera ante una pared roja con cuadros grandes",
+      "zh": "Turm Hotel 休闲区：绿色沙发、黄色扶手椅和木桌，红色墙面上挂着大幅画作"
+    },
+    "alt.bar": {
+      "de": "Hotelbar im Turm Hotel: dunkle Theke mit orange leuchtender Kante, Barhocker, Gläser und kleine Lampen",
+      "en": "Hotel bar at the Turm Hotel: dark counter with a glowing orange edge, bar stools, glasses and small lamps",
+      "fr": "Bar du Turm Hotel : comptoir sombre au bord orange lumineux, tabourets, verres et petites lampes",
+      "es": "Bar del Turm Hotel: barra oscura con borde naranja iluminado, taburetes, vasos y lámparas pequeñas",
+      "zh": "Turm Hotel 酒吧：深色吧台边缘发出橙色灯光，配有吧椅、酒杯和小灯"
+    },
+    "alt.tische": {
+      "de": "Tische im Barbereich des Turm Hotels neben dem Frühstücksraum mit kleinen Grünpflanzen, Kerzenleuchter und gelben Wandlampen",
+      "en": "Tables in the bar area next to the breakfast room, with small green plants, a candelabra and yellow wall lamps",
+      "fr": "Tables du bar à côté de la salle du petit-déjeuner, avec petites plantes vertes, chandelier et appliques jaunes",
+      "es": "Mesas en la zona del bar junto a la sala de desayunos, con plantas pequeñas, candelabro y apliques amarillos",
+      "zh": "早餐厅旁酒吧区的桌子，配有小绿植、烛台和黄色壁灯"
+    },
+    "alt.blumen": {
+      "de": "Blumenstrauß mit Sonnenblumen und Rosen in einer hellen Vase vor einem Gemälde im Turm Hotel",
+      "en": "Bouquet of sunflowers and roses in a light vase in front of a painting",
+      "fr": "Bouquet de tournesols et de roses dans un vase clair devant un tableau",
+      "es": "Ramo de girasoles y rosas en un jarrón claro ante un cuadro",
+      "zh": "浅色花瓶中的向日葵和玫瑰花束，背后是一幅画作"
+    },
+    "alt.lounge": {
+      "de": "Langer Gang zum Hinterhaus des Turm Hotels: Reihe roter Kinosessel, darüber Gemälde an der Wand",
+      "en": "Long hallway to the rear building: a row of red cinema seats with paintings on the wall above",
+      "fr": "Long couloir vers le bâtiment arrière : rangée de fauteuils de cinéma rouges, tableaux au mur",
+      "es": "Pasillo largo hacia el edificio trasero: fila de butacas de cine rojas y cuadros en la pared",
+      "zh": "通往后楼的长走廊：一排红色影院座椅，上方墙上挂着画作"
+    },
+    "alt.zimmer": {
+      "de": "Zimmer im Turm Hotel mit blauem Wandbild über den Betten",
+      "en": "Room at the Turm Hotel with a blue mural above the beds",
+      "fr": "Chambre du Turm Hotel avec un tableau mural bleu au-dessus des lits",
+      "es": "Habitación del Turm Hotel con un mural azul sobre las camas",
+      "zh": "Turm Hotel 客房，床上方有蓝色壁画"
+    },
+    "alt.zimmer2": {
+      "de": "Zimmer im Turm Hotel mit Doppelbett und blauem Kopfteil",
+      "en": "Room at the Turm Hotel with a double bed and blue headboard",
+      "fr": "Chambre du Turm Hotel avec lit double et tête de lit bleue",
+      "es": "Habitación del Turm Hotel con cama doble y cabecero azul",
+      "zh": "Turm Hotel 客房，配有双人床和蓝色床头"
+    },
+    "alt.fruehstueck": {
+      "de": "Frühstücksbereich im Turm Hotel",
+      "en": "Breakfast area at the Turm Hotel",
+      "fr": "Espace petit-déjeuner du Turm Hotel",
+      "es": "Zona de desayunos del Turm Hotel",
+      "zh": "Turm Hotel 早餐区"
+    },
+    "alt.tagungsraum": {
+      "de": "Tagungsraum im Turm Hotel mit Präsentationstechnik",
+      "en": "Meeting room at the Turm Hotel with presentation equipment",
+      "fr": "Salle de réunion du Turm Hotel avec équipement de présentation",
+      "es": "Sala de reuniones del Turm Hotel con equipo de presentación",
+      "zh": "Turm Hotel 会议室，配有演示设备"
+    },
+    "alt.haupteingang": {
+      "de": "Haupteingang des Turm Hotels: Glastür mit drei geschwungenen Griffen unter dem grünen Schild „Turm Hotel“, davor zwei Bäumchen in grauen Kübeln",
+      "en": "Main entrance of the Turm Hotel: glass door with three curved handles under the green “Turm Hotel” sign, with two small trees in grey pots",
+      "fr": "Entrée principale du Turm Hotel : porte vitrée à trois poignées courbes sous l’enseigne verte « Turm Hotel », avec deux arbustes en pots gris",
+      "es": "Entrada principal del Turm Hotel: puerta de cristal con tres tiradores curvos bajo el letrero verde «Turm Hotel», con dos arbolitos en macetas grises",
+      "zh": "Turm Hotel 正门：绿色“Turm Hotel”招牌下的玻璃门，有三个弧形把手，门前有两棵灰盆小树"
+    },
+    "a11y.inhalt": {
+      "de": "Zum Inhalt springen",
+      "en": "Skip to content",
+      "fr": "Aller au contenu",
+      "es": "Ir al contenido",
+      "zh": "跳到主要内容"
+    },
+    "a11y.bereiche": {
+      "de": "Seitenbereiche",
+      "en": "Page sections",
+      "fr": "Rubriques de la page",
+      "es": "Secciones de la página",
+      "zh": "页面导航"
+    },
+    "a11y.schliessen": {
+      "de": "Schließen",
+      "en": "Close",
+      "fr": "Fermer",
+      "es": "Cerrar",
+      "zh": "关闭"
+    },
+    "a11y.treffer": {
+      "de": "{n} Treffer",
+      "en": "{n} results",
+      "fr": "{n} résultats",
+      "es": "{n} resultados",
+      "zh": "{n} 条结果"
+    },
+    "a11y.suche": {
+      "de": "Stichwort suchen",
+      "en": "Search by keyword",
+      "fr": "Rechercher par mot-clé",
+      "es": "Buscar por palabra clave",
+      "zh": "按关键词搜索"
+    },
+    "a11y.titel": {
+      "de": "Gäste-Information · Turm Hotel Frankfurt | Boutique Hotel im Zentrum",
+      "en": "Guest information · Turm Hotel Frankfurt | Boutique hotel in the city centre",
+      "fr": "Informations pour les clients · Turm Hotel Frankfurt | Boutique-hôtel au centre-ville",
+      "es": "Información para huéspedes · Turm Hotel Frankfurt | Hotel boutique en el centro",
+      "zh": "宾客信息 · Turm Hotel Frankfurt | 市中心精品酒店"
+    },
     "gallery.lounge.kauf": {
       "de": "Die Gemälde im Gang können Sie kaufen. Fragen Sie gern an der Rezeption.",
       "en": "The paintings in the hallway are for sale. Please ask at reception.",
