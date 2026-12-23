@@ -77,6 +77,11 @@
         border-left: 3px solid #c9a227;
         padding-left: 8px;
       }
+      h2,
+      h3 {
+        break-after: avoid;
+      }
+      main { zoom: 0.98; }
     </style>
   </head>
   <body>
@@ -181,7 +186,7 @@
       Abgleich: Polling alle 8 s (<code>syncFromCloud</code>). localStorage dient als Spiegel und
       Offline-Puffer.
     </p>
-    <h3>Datenmodell</h3>
+    <h3 style="break-before: page">Datenmodell</h3>
     <table>
       <tr>
         <th>Pfad</th>

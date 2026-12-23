@@ -140,6 +140,7 @@ Die veröffentlichte Fassung hier ist weiter als das Repo `E-Rechnung`; Änderun
 ## 🖨️ 5c. Druckseiten (`docs/`)
 
 Interne Druckvorlagen, aus denen PDFs erzeugt werden (z. B. `docs/uebergabe-it-2026-10-30.html`).
+Ausnahme: `docs/pdf-quellen/` (Team-Merkblätter) folgt Abschnitt 0, Arabisch in Noto Sans Arabic (lokal).
 Systemschrift Helvetica/Arial (Drucker-sicher, wie der Druckbericht im Housekeeping), kein Webfont.
 
 | Token | Wert | Verwendung |
