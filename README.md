@@ -40,7 +40,7 @@ Damit der Betrieb nicht an einer Person hängt:
   (Regeln: `docs/LAYOUT.md`, Abschnitt 0; Logos: `img/logo/`). Inhalte und Abläufe unverändert, Statusfarben bleiben.
 - `e-rechnung/`: Schulung, App und Leitungsbereich im selben Design, neue App-Symbole, Offline-Speicher erneuert.
 - **Neu** `hausmeister/helfer.html`: offenes Onboarding für Hausmeister-Helfer (6 Schritte, Kurztest,
-  Interesse per E-Mail), ohne Login. Design bleibt ASGlobal.
+  Interesse per E-Mail samt Wunsch zu Bezahlung, Zeiten und Vertrag, Glossar), ohne Login. Design bleibt ASGlobal.
 
 ### Wegweiser zum Zimmer durchgehend bebildert — 23.12.2026
 - `wegweiser.html`: Zeichnung am Empfang, ein Bild zu jedem der 10 Schritte, Haus mit Etagen
