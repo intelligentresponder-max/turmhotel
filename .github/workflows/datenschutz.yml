@@ -1,5 +1,7 @@
 name: Datenschutz-Prüfung
 # Läuft bei jeder Änderung. Meldet fremde Schriften, fremde Server und Lücken in der Datenschutzerklärung.
+# Paket S: Secret-Scan mit gitleaks. Findet er ein Passwort oder einen Schlüssel, wird der Lauf rot.
+# Er prüft nur, er lädt keine Daten hoch.
 on:
   push:
     branches: [main]
@@ -12,3 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/datenschutz-pruefung.py
+  geheimnisse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
+          GITLEAKS_ENABLE_SUMMARY: true

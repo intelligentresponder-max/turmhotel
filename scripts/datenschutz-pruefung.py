@@ -84,6 +84,18 @@ for pfad in sorted(WURZEL.rglob('*')):
     if pfad.name == 'impressum.html' and re.search(r'§\s*5\s*TMG|ec\.europa\.eu/consumers/odr', text):
         fehler.append(f'{datei}: veraltete Angabe (TMG oder EU-Streitplattform)')
 
+# Paket S: Jede Seite braucht im <head> eine Content-Security-Policy und eine Referrer-Policy.
+# Sonst vergisst man sie bei neuen Seiten. Nur Hinweis, kein Fehler.
+for pfad in sorted(WURZEL.rglob('*.html')):
+    datei = pfad.relative_to(WURZEL).as_posix()
+    if datei.startswith(AUSNAHMEN):
+        continue
+    kopf = pfad.read_text(encoding='utf-8', errors='replace').split('</head>', 1)[0]
+    if 'http-equiv="Content-Security-Policy"' not in kopf:
+        hinweise.append(f'{datei}: Content-Security-Policy fehlt im <head> (Vorlage: docs/SICHERHEIT.md)')
+    if 'name="referrer"' not in kopf:
+        hinweise.append(f'{datei}: Referrer-Policy fehlt im <head> (Vorlage: docs/SICHERHEIT.md)')
+
 # Paket 2: Personal-Seeds dürfen nur Rollen-Platzhalter enthalten (DATENREGELN.md Abschnitt 4).
 # Ein Objekt { ... } mit den Schlüsseln name und abb (beliebige Reihenfolge, auch JSON mit "name":)
 OBJEKT = re.compile(r'\{[^{}]*\}')
