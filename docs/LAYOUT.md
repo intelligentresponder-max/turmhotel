@@ -19,7 +19,7 @@ Dunkles, edles Grün-Schwarz mit Messing.
 | `--brass-deep` | `#b8901f` | Akzent dunkel, Hover |
 | `--muted` | `#9db0a1` | Nebentext |
 | `--maroon` | `#3a1414` | Hinweisflächen |
-| `--green-call` | `#2f6b4c` | Anruf-/Aktionsknopf |
+| `--green-call` | `#2f6b4c` | Anruf-/Aktionsknopf, „Hinweis der Redaktion“ |
 
 ## 📄 1b. Infoseiten hell (`wegweiser.html`, `onboarding-checkliste.html`)
 
