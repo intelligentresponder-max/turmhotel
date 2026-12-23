@@ -1,0 +1,9 @@
+# Einstellungen für den Secret-Scan (gitleaks) in .github/workflows/datenschutz.yml.
+# Es gelten alle Standard-Regeln. Ausnahme unten, mit Grund.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Firebase-Web-Schlüssel (FIREBASE_API_KEY) ist absichtlich öffentlich. Geschützt werden die Daten über die Firebase-Regeln (Paket 4)."
+regexTarget = "line"
+regexes = ['''FIREBASE_API_KEY\s*=''']
