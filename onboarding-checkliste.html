@@ -212,14 +212,18 @@
     .liste tr, .gd-box, .kenntnis { break-inside: avoid; }
     .abschnitt { break-after: avoid; }
   }
+@media screen and (max-width:760px){.liste,.kenntnis,.gd-box{overflow-x:auto}.blatt{padding-inline:14px!important}}
 h1,h2,h3,.marke,.section-title{font-weight:400!important}.marke{margin-right:auto}
+
+/* Sichtbarer Tastaturfokus, auf hellem und dunklem Grund */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[contenteditable]:focus-visible{outline:3px solid #0b2a1c!important;outline-offset:1px;box-shadow:0 0 0 6px #d4b468!important}
 </style>
 </head>
 <body>
 
 <div class="druckleiste"><button onclick="window.print()">Drucken (A4)</button></div>
 
-<div class="blatt">
+<main class="blatt">
 
   <header>
     <img src="img/logo/turm-dunkel.svg" alt="" width="74" height="114" style="width:auto;height:56px;margin-right:12px"><div class="marke">Turmhotel<small>Frankfurt am Main</small></div>
@@ -254,7 +258,7 @@ h1,h2,h3,.marke,.section-title{font-weight:400!important}.marke{margin-right:aut
   </div>
 
   <!-- Kenntnisnahme -->
-  <div class="kenntnis">
+  <div class="kenntnis" role="region" aria-label="Kenntnisnahme" tabindex="0">
     <table>
       <tr>
         <th colspan="6">Zur Kenntnis von (Kürzel + Datum)</th>
@@ -269,7 +273,7 @@ h1,h2,h3,.marke,.section-title{font-weight:400!important}.marke{margin-right:aut
   </div>
 
   <!-- Checkliste -->
-  <div class="liste">
+  <div class="liste" role="region" aria-label="Checkliste" tabindex="0">
     <table>
       <thead>
         <tr>
@@ -336,7 +340,7 @@ h1,h2,h3,.marke,.section-title{font-weight:400!important}.marke{margin-right:aut
     <span>Version 1.0 · Nur für den internen Gebrauch</span>
   </footer>
 
-</div>
+</main>
 
 </body>
 </html>

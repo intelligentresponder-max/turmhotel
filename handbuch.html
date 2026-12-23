@@ -84,6 +84,9 @@ nav{position:sticky;top:0;z-index:200;background:rgba(12,10,8,.95);backdrop-filt
 
 /* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
 h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{border-bottom-color:#c3941d}
+
+/* Sichtbarer Tastaturfokus, auf hellem und dunklem Grund */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[contenteditable]:focus-visible{outline:3px solid #0b2a1c!important;outline-offset:1px;box-shadow:0 0 0 6px #d4b468!important}
 </style>
 </head>
 <body>
@@ -97,7 +100,7 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
   </div>
 </nav>
 
-<div class="wrap">
+<main class="wrap">
 
   <div class="hero">
     <div class="eyebrow" data-key="eyebrow">Turmhotel Frankfurt · Housekeeping</div>
@@ -411,7 +414,7 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
     <div class="warn" style="margin-top:20px"><strong data-key="fire_t">🔥 Brandfall:</strong> <span data-key="fire_d">Ruhig bleiben · Gäste informieren · Haus verlassen · 112 rufen · Aufzug NICHT benutzen.</span></div>
   </div>
 
-</div><!-- /wrap -->
+</main><!-- /wrap -->
 
 <script>
 const T = {

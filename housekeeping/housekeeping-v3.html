@@ -31,7 +31,7 @@
   --radius: 5px;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;}}
 body{
   font-family:'Manrope',sans-serif;
   background:var(--ink);color:var(--paper);
@@ -212,7 +212,7 @@ nav{
 .mine-room.done{background:rgba(42,122,75,.16);border-color:rgba(42,122,75,.55);}
 .mine-room.done .nr{color:var(--clean);text-decoration:line-through;}
 .mine-pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
-.mine-pick button{padding:16px 22px;border-radius:8px;border:1px solid var(--line);
+.mine-pick button{color:var(--paper);padding:16px 22px;border-radius:8px;border:1px solid var(--line);
   background:rgba(255,255,255,.04);font-family:'Spline Sans Mono',monospace;font-size:1rem;cursor:pointer;}
 .room-card.dirty::before{background:var(--gold);opacity:.45;}
 .room-card.checkout::before{background:var(--checkout-col);}
@@ -398,7 +398,7 @@ nav{
 .btn-apply:hover{opacity:.9;}
 .btn-apply:disabled{opacity:.4;cursor:not-allowed;}
 .manual-add-form{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px;}
-.manual-add-form h3{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--gold);margin-bottom:14px;}
+.manual-add-form h2{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--gold);margin-bottom:14px;}
 
 /* ── RESET ROW ── */
 .reset-row{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;}
@@ -419,6 +419,8 @@ nav{
 
 
 /* ── CHECKLIST ── */
+.room-oeffnen{background:none;border:0;padding:0;text-align:left;cursor:pointer;min-width:28px;min-height:24px;}
+button.check-item{width:100%;text-align:left;font:inherit;color:inherit;}
 .check-item{
   display:flex;align-items:center;gap:12px;
   background:rgba(255,255,255,.04);border:1px solid var(--line);
@@ -452,6 +454,7 @@ nav{
 .tech-desc-input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--paper);padding:8px 11px;border-radius:2px;font-family:'Manrope',sans-serif;font-size:.84rem;resize:none;height:62px;}
 .tech-desc-input:focus{outline:none;border-color:var(--warn);}
 .tech-ticket-sent{display:none;font-family:'Spline Sans Mono',monospace;font-size:.72rem;color:#4ecb82;margin-top:8px;}
+@media(max-width:360px){.nav-right{flex-wrap:wrap;}}
 @media(max-width:640px){
   .room-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));}
   .main{padding:16px;}
@@ -496,6 +499,9 @@ nav{
 
 /* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
 h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{border-bottom-color:#c3941d}
+
+/* Sichtbarer Tastaturfokus, auf hellem und dunklem Grund */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[contenteditable]:focus-visible{outline:3px solid #0b2a1c!important;outline-offset:1px;box-shadow:0 0 0 6px #d4b468!important}
 </style>
 </head>
 <body>
@@ -510,25 +516,25 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
 
 <div class="hausdame-banner" id="hausdame-banner" role="alert"><span>⚠️ Keine Freigabe (Hausdame / Vertretung) angelegt – bitte Team im Tab <button type="button" onclick="showTab('personal')">Personal</button> prüfen</span></div>
 <div id="freigabe-info-oben"></div>
-<div class="sync-offline-banner" id="sync-offline-banner">⚠️ Offline – Änderungen werden nur lokal gespeichert, nicht mit anderen Geräten abgeglichen.</div>
+<div class="sync-offline-banner" id="sync-offline-banner" role="status">⚠️ Offline – Änderungen werden nur lokal gespeichert, nicht mit anderen Geräten abgeglichen.</div>
 
-<div class="tool-header">
+<header class="tool-header">
   <p class="eyebrow" id="lbl-eyebrow">Digitalisierungsprojekt · Turmhotel Frankfurt</p>
   <h1 class="tool-title"><img src="../img/logo/turm.svg" alt="" width="74" height="114" style="width:auto;height:1.5em;vertical-align:middle;margin-right:.35em">Housekeeping <em>Manager</em> <span style="font-family:'Spline Sans Mono',monospace;font-size:.55em;color:var(--muted);font-weight:400;font-style:normal;">v3</span></h1>
   <p class="tool-meta" id="lbl-meta">Entwickelt von <span>André Schwarz — ASGlobal</span> · Daten werden über die Cloud mit allen Geräten abgeglichen</p>
-</div>
+</header>
 
 <!-- PROGRESS -->
-<div class="progress-wrap">
+<div class="progress-wrap" role="region" aria-label="Tagesfortschritt">
   <div class="progress-label-row">
     <span id="lbl-progress-text" style="font-family:'Spline Sans Mono',monospace;font-size:.72rem;color:var(--muted);">Tagesfortschritt Reinigung</span>
     <span class="progress-pct" id="progress-pct">0%</span>
   </div>
-  <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  <div class="progress-track" role="progressbar" aria-labelledby="lbl-progress-text" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
 </div>
 
 <!-- STATS -->
-<div class="stats-bar">
+<div class="stats-bar" role="region" aria-label="Überblick">
   <div class="stat"><div class="stat-dot" style="background:#4ecb82"></div><span class="stat-num" id="stat-clean">0</span><span class="stat-label" id="lbl-clean">gereinigt</span></div>
   <div class="stat"><div class="stat-dot" style="background:var(--gold-bright)"></div><span class="stat-num" id="stat-approved">0</span><span class="stat-label" id="lbl-approved">freigegeben</span></div>
   <div class="stat"><div class="stat-dot" style="background:var(--gold)"></div><span class="stat-num" id="stat-dirty">0</span><span class="stat-label" id="lbl-dirty">ausstehend</span></div>
@@ -540,16 +546,16 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
 </div>
 
 <!-- TABS -->
-<div class="tabs">
-  <button class="tab active" id="tab-btn-zimmer" onclick="showTab('zimmer')">Zimmer</button>
-  <button class="tab" id="tab-btn-meine" onclick="showTab('meine')">Meine Zimmer</button>
-  <button class="tab" id="tab-btn-uebersicht" onclick="showTab('uebersicht')">Übersicht</button>
-  <button class="tab" id="tab-btn-gaeste" onclick="showTab('gaeste')">Gästeliste</button>
-  <button class="tab" id="tab-btn-personal" onclick="showTab('personal')">Personal</button>
-  <button class="tab" id="tab-btn-verlauf" onclick="showTab('verlauf')">Verlauf</button>
+<div class="tabs" role="navigation" aria-label="Ansichten">
+  <button class="tab active" type="button" aria-pressed="true" id="tab-btn-zimmer" onclick="showTab('zimmer')">Zimmer</button>
+  <button class="tab" type="button" aria-pressed="false" id="tab-btn-meine" onclick="showTab('meine')">Meine Zimmer</button>
+  <button class="tab" type="button" aria-pressed="false" id="tab-btn-uebersicht" onclick="showTab('uebersicht')">Übersicht</button>
+  <button class="tab" type="button" aria-pressed="false" id="tab-btn-gaeste" onclick="showTab('gaeste')">Gästeliste</button>
+  <button class="tab" type="button" aria-pressed="false" id="tab-btn-personal" onclick="showTab('personal')">Personal</button>
+  <button class="tab" type="button" aria-pressed="false" id="tab-btn-verlauf" onclick="showTab('verlauf')">Verlauf</button>
 </div>
 
-<div class="main">
+<main class="main">
 
 <!-- ══ TAB: ZIMMER ══ -->
 <div id="tab-zimmer">
@@ -561,10 +567,10 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
 
   <!-- Filter -->
   <div class="filter-row">
-    <button class="filter-btn active" id="f-all" onclick="setFilter('all')">Alle</button>
+    <button class="filter-btn active" type="button" aria-pressed="true" id="f-all" onclick="setFilter('all')">Alle</button>
     <button class="filter-btn f-checkout" id="f-checkout" onclick="setFilter('checkout')">Abreise</button>
     <button class="filter-btn f-dirty" id="f-dirty" onclick="setFilter('dirty')">Offen</button>
-    <button class="filter-btn" id="f-unassigned" onclick="setFilter('unassigned')">Nicht zugewiesen</button>
+    <button class="filter-btn" type="button" aria-pressed="false" id="f-unassigned" onclick="setFilter('unassigned')">Nicht zugewiesen</button>
   </div>
 
   <!-- Nebenhaus -->
@@ -655,14 +661,15 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
 
     <!-- Import Mode Toggle -->
     <div style="display:flex;gap:8px;margin-bottom:16px;">
-      <button class="filter-btn active" id="mode-btn-csv" onclick="switchImportMode('csv')">📋 CSV-Datei</button>
-      <button class="filter-btn" id="mode-btn-scan" onclick="switchImportMode('scan')">📷 Foto-Scan</button>
-      <button class="filter-btn" id="mode-btn-json" onclick="switchImportMode('json')">⚡ JSON-Funktion</button>
+      <button class="filter-btn active" type="button" aria-pressed="true" id="mode-btn-csv" onclick="switchImportMode('csv')">📋 CSV-Datei</button>
+      <button class="filter-btn" type="button" aria-pressed="false" id="mode-btn-scan" onclick="switchImportMode('scan')">📷 Foto-Scan</button>
+      <button class="filter-btn" type="button" aria-pressed="false" id="mode-btn-json" onclick="switchImportMode('json')">⚡ JSON-Funktion</button>
     </div>
 
     <!-- CSV Mode -->
     <div id="import-mode-csv">
-      <div class="import-zone" id="csv-dropzone" onclick="document.getElementById('csv-file-input').click()"
+      <div class="import-zone" id="csv-dropzone" role="button" tabindex="0" onclick="document.getElementById('csv-file-input').click()"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"
            ondragover="event.preventDefault();this.style.borderColor='var(--gold)'"
            ondragleave="this.style.borderColor=''"
            ondrop="handleCsvDrop(event)">
@@ -796,12 +803,12 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
     <div class="manual-add-form">
       <div style="margin:20px 0;padding:16px;border:1px solid rgba(230,126,34,.35);border-radius:4px;background:rgba(230,126,34,.06)">
   <div style="font-size:.78rem;color:var(--muted);margin-bottom:10px">Setzt Belegung, Reinigung und Zuweisung fuer ALLE Zimmer zurueck. Personal bleibt erhalten.</div>
-  <button class="btn" style="background:var(--checkout-col);color:#fff" onclick="resetRoomStatus()">Zimmerstatus zuruecksetzen</button>
+  <button class="btn" style="background:var(--checkout-col);color:#000" onclick="resetRoomStatus()">Zimmerstatus zuruecksetzen</button>
 </div>
-<h3>Zimmer manuell markieren</h3>
+<h2>Zimmer manuell markieren</h2>
       <div class="form-row">
         <input class="form-input" id="manual-room" placeholder="Zimmernr." style="max-width:120px;">
-        <select class="staff-select" id="manual-type" style="margin-bottom:0;flex:1;">
+        <select class="staff-select" id="manual-type" aria-label="Abreise oder Bleibt" style="margin-bottom:0;flex:1;">
           <option value="checkout">Abreise heute</option>
           <option value="overnight">Overnight (bleibt)</option>
           <option value="none">Zurücksetzen</option>
@@ -853,7 +860,7 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
     Hier lässt sich der Übergabebericht eines vergangenen Tages erneut ansehen.
   </p>
   <div class="form-row">
-    <select class="staff-select" id="verlauf-datum" style="flex:1;margin-bottom:0;">
+    <select class="staff-select" id="verlauf-datum" aria-label="Tag auswählen" style="flex:1;margin-bottom:0;">
       <option value="">Lade Verlauf …</option>
     </select>
     <button class="btn btn-save" onclick="verlaufBerichtAnzeigen()" style="white-space:nowrap;">Bericht ansehen</button>
@@ -863,36 +870,36 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
   </p>
 </div>
 
-</div><!-- /main -->
+</main><!-- /main -->
 
 <!-- ══ MODAL ══ -->
 <div class="overlay" id="overlay" onclick="closeModal(event)">
-  <div class="modal">
-    <div class="modal-title" id="modal-title">Zimmer 101</div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <h2 class="modal-title" id="modal-title" style="font-weight:400">Zimmer 101</h2>
     <div class="modal-guest-info" id="modal-guest-info"></div>
 
     <div class="field-label">Reinigung</div>
-    <div class="toggle-row">
+    <div class="toggle-row" role="group" aria-label="Reinigung">
       <button class="toggle-btn" id="btn-clean" onclick="setClean(true)">✓ Gereinigt</button>
       <button class="toggle-btn" id="btn-dirty" onclick="setClean(false)">⏳ Ausstehend</button>
     </div>
 
     <div class="field-label">Belegung</div>
-    <div class="toggle-row">
+    <div class="toggle-row" role="group" aria-label="Belegung">
       <button class="toggle-btn" id="btn-free" onclick="setOccupied(false)">○ Frei</button>
       <button class="toggle-btn" id="btn-occupied" onclick="setOccupied(true)">● Belegt</button>
     </div>
 
     <div class="field-label">Betriebsstatus</div>
-    <div class="toggle-row">
+    <div class="toggle-row" role="group" aria-label="Betriebsstatus">
       <button class="toggle-btn" id="btn-ok" onclick="setOOO(false)">✓ Im Verkauf</button>
       <button class="toggle-btn" id="btn-ooo" onclick="setOOO(true)">⛔ Außer Betrieb (OOO)</button>
     </div>
 
-    <div class="field-label">Mitarbeiter</div>
+    <label class="field-label" for="modal-staff" style="display:block">Mitarbeiter</label>
     <select class="staff-select" id="modal-staff"></select>
 
-    <div class="field-label">Notiz</div>
+    <label class="field-label" for="modal-note" style="display:block">Notiz</label>
     <textarea class="note-input" id="modal-note" placeholder="z.B. Handtücher fehlen..."></textarea>
 
     <div class="modal-verlauf" id="modal-verlauf"></div>
@@ -907,8 +914,8 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
 
 <!-- ══ CHECKLIST MODAL ══ -->
 <div class="overlay" id="checklist-overlay" onclick="closeChecklist(event)">
-  <div class="modal" style="max-width:480px">
-    <div class="modal-title" id="checklist-room-title" style="margin-bottom:4px">Zimmer fertig?</div>
+  <div class="modal" style="max-width:480px" role="dialog" aria-modal="true" aria-labelledby="checklist-room-title" tabindex="-1">
+    <h2 class="modal-title" id="checklist-room-title" style="margin-bottom:4px;font-weight:400">Zimmer fertig?</h2>
     <div style="font-family:'Spline Sans Mono',monospace;font-size:.7rem;color:var(--muted);margin-bottom:20px" id="checklist-subtitle">Bitte bestätigen:</div>
     <div id="checklist-items" style="display:grid;gap:9px;margin-bottom:24px"></div>
     <!-- TECHNIK PROBLEM -->
@@ -920,8 +927,8 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
       </div>
       <div class="tech-fields" id="tech-fields">
         <div class="tech-cat-row" id="tech-cat-row"></div>
-        <textarea class="tech-desc-input" id="tech-desc" placeholder="z.B. Glühbirne Bad defekt, Fernbedienung fehlt..."></textarea>
-        <div class="tech-ticket-sent" id="tech-ticket-sent">✓ Ticket erstellt — Facility Manager informiert</div>
+        <textarea class="tech-desc-input" id="tech-desc" aria-label="Technik-Problem beschreiben" placeholder="z.B. Glühbirne Bad defekt, Fernbedienung fehlt..."></textarea>
+        <div class="tech-ticket-sent" id="tech-ticket-sent" role="status">✓ Ticket erstellt — Facility Manager informiert</div>
       </div>
     </div>
     <div class="modal-actions">
@@ -931,7 +938,7 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
   </div>
 </div>
 
-<div class="tool-footer">
+<div class="tool-footer" role="contentinfo">
   Entwickelt von André Schwarz — ASGlobal · Turmhotel Frankfurt
 </div>
 
@@ -1184,6 +1191,7 @@ function setFilter(f) {
   activeFilter = f;
   ['all','checkout','dirty','unassigned'].forEach(k => {
     document.getElementById('f-' + k).classList.toggle('active', k === f);
+    document.getElementById('f-' + k).setAttribute('aria-pressed', k === f);
   });
   renderRooms();
 }
@@ -1214,6 +1222,7 @@ function renderRooms() {
       else if (rs.guestType === 'checkout') cardClass += 'checkout';
       else cardClass += 'dirty';
       card.className = cardClass;
+      card.dataset.zimmer = r;
       card.onclick = () => openModal(r);
       // Feature: Zimmerfarbe = Putzkraft-Farbe bei Zuweisung
       if (staffObj) {
@@ -1241,14 +1250,14 @@ function renderRooms() {
       const sdhBdg = roomType ? `<span class="badge" style="${typeColors[roomType]||''}">${roomType}</span>` : '';
 
       card.innerHTML = `
-        <div class="room-num">${r}</div>
+        <button type="button" class="room-num room-oeffnen" aria-label="${r} – Zimmer öffnen">${r}</button>
         <div class="room-status-row">
           <span class="badge ${rs.approved ? 'badge-approved' : (rs.clean ? 'badge-clean' : 'badge-dirty')}">${rs.approved ? 'Freigegeben' : (rs.clean ? 'Gereinigt' : 'Offen')}</span>
           <span class="badge ${(rs.occupied || rs.guestType) ? 'badge-occupied' : 'badge-free'}">${(rs.occupied || rs.guestType) ? 'Belegt' : 'Frei'}</span>
           ${sdhBdg}${typeBadge}${typBdg}${kinderBdg}${oooBdg}${lateBdg}
         </div>
         ${staffObj ? `<div class="room-staff"><span class="staff-chip" style="background:${staffObj.color}">${staffObj.abb}</span></div>` : ''}
-        ${rs.note ? `<div class="room-note">${rs.note}</div>` : ''}
+        ${rs.note ? `<div class="room-note">${escHtml(rs.note)}</div>` : ''}
         ${!rs.clean && rs.rueckgabe ? `<div class="room-return">↩ ${escHtml(rs.rueckgabe)}</div>` : ''}
         ${rs.clean && r !== '101' ? `<div class="approve-row">${rs.approved ? '' : `<button class="approve-btn" onclick="event.stopPropagation();freigeben('${r}')">✓ Freigeben</button>`}<button class="return-btn" onclick="event.stopPropagation();zurueckAnReinigung('${r}')">↩ Zurück</button></div>` : ''}
         ${!rs.clean && rs.staff ? `<div style="margin-top:7px"><button
@@ -1291,11 +1300,40 @@ function updateStats() {
   const pct = total ? Math.round(clean / total * 100) : 0;
   document.getElementById('progress-pct').textContent = pct + '%';
   document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-track').setAttribute('aria-valuenow', pct);
 
   const d = new Date();
   document.getElementById('date-chip').textContent =
     d.toLocaleDateString('de-DE', {weekday:'short', day:'2-digit', month:'2-digit', year:'numeric'});
 }
+
+// ══ FENSTER: TASTATUR ══
+// Fokus geht ins Fenster, bleibt darin, Esc schließt, danach zurück zur Zimmerkarte.
+let fensterZimmer = null, fensterVorher = null;
+function fensterAuf(id, roomId) {
+  const o = document.getElementById(id);
+  fensterZimmer = roomId; fensterVorher = document.activeElement;
+  o.classList.add('show');
+  o.querySelector('.modal').focus();
+}
+function fensterZu(id) {
+  const o = document.getElementById(id);
+  if (!o.classList.contains('show')) return;
+  o.classList.remove('show');
+  let ziel = fensterVorher && fensterVorher.isConnected && fensterVorher !== document.body ? fensterVorher : null;
+  if (!ziel) ziel = [...document.querySelectorAll('.room-card[data-zimmer]')].filter(k => k.dataset.zimmer === fensterZimmer && k.offsetParent).map(k => k.querySelector('.room-oeffnen'))[0];
+  if (ziel) ziel.focus({ preventScroll: true });
+}
+document.addEventListener('keydown', e => {
+  const o = document.querySelector('.overlay.show');
+  if (!o) return;
+  if (e.key === 'Escape') { o.id === 'overlay' ? closeModalDirect() : closeChecklistDirect(); return; }
+  if (e.key !== 'Tab') return;
+  const f = [...o.querySelectorAll('button,select,textarea,input,a[href]')].filter(x => !x.disabled && x.offsetParent);
+  const a = document.activeElement;
+  if (e.shiftKey && (a === f[0] || !f.includes(a))) { e.preventDefault(); f[f.length - 1].focus(); }
+  else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+});
 
 // ══ MODAL ══
 let currentRoom = null;
@@ -1331,7 +1369,7 @@ function openModal(roomId) {
   document.getElementById('modal-note').value = rs.note || '';
   document.getElementById('modal-verlauf').innerHTML = verlaufHtml(rs);
   refreshModalButtons();
-  document.getElementById('overlay').classList.add('show');
+  fensterAuf('overlay', roomId);
 }
 
 function refreshModalButtons() {
@@ -1341,6 +1379,7 @@ function refreshModalButtons() {
   document.getElementById('btn-occupied').className = 'toggle-btn' + (tempState.occupied ? ' active-occupied' : '');
   document.getElementById('btn-ok').className = 'toggle-btn' + (!tempState.ooo ? ' active-ok' : '');
   document.getElementById('btn-ooo').className = 'toggle-btn' + (tempState.ooo ? ' active-ooo' : '');
+  document.querySelectorAll('#overlay .toggle-btn').forEach(b => b.setAttribute('aria-pressed', / active-/.test(b.className)));
 }
 
 function setClean(v) { tempState.clean = v; refreshModalButtons(); }
@@ -1371,7 +1410,7 @@ function saveRoom() {
   closeModalDirect();
 }
 
-function closeModalDirect() { document.getElementById('overlay').classList.remove('show'); currentRoom = null; }
+function closeModalDirect() { fensterZu('overlay'); currentRoom = null; }
 function closeModal(e) { if (e.target === document.getElementById('overlay')) closeModalDirect(); }
 
 // ══ OVERVIEW ══
@@ -1475,7 +1514,7 @@ function renderMine() {
   if (!ich || !staff.some(s => s.name === ich)) {
     box.innerHTML = '<div class="building-label">Wer bist du?</div>' +
       '<p style="color:var(--muted);font-family:\'Spline Sans Mono\',monospace;font-size:.82rem">' +
-      'Einmal antippen — das Handy merkt sich den Namen.</p><div class="mine-pick" id="mine-pick"></div>';
+      'Einmal antippen — das Handy merkt sich den Namen.</p><div class="mine-pick" id="mine-pick" role="group" aria-label="Name auswählen"></div>';
     const p = document.getElementById('mine-pick');
     if (!staff.length) { p.innerHTML = '<span style="color:var(--muted)">Noch kein Personal angelegt.</span>'; return; }
     staff.forEach(function(s){
@@ -1531,7 +1570,7 @@ function renderOverview() {
           <span class="staff-chip" style="background:${s.color}">${s.abb}</span>${s.name}
         </div>
         <span style="font-family:'Spline Sans Mono',monospace;font-size:.76rem;color:var(--muted)">
-          ${done.length}/${assigned.length} · <span style="color:${s.color}">${pct}%</span>
+          ${done.length}/${assigned.length} · <span style="border-bottom:3px solid ${s.color}">${pct}%</span>
         </span>
       </div>
       <div class="staff-progress-bar"><div class="staff-progress-fill" style="width:${pct}%;background:${s.color}"></div></div>
@@ -1559,7 +1598,7 @@ function renderOverview() {
       const tag = document.createElement('div');
       tag.className = 'room-card ' + (rs.clean ? 'clean' : 'dirty');
       tag.onclick = () => { showTab('zimmer'); openModal(r); };
-      tag.innerHTML = `<div class="room-num">${r}</div><div class="room-status-row"><span class="badge ${rs.clean ? 'badge-clean':'badge-dirty'}">${rs.clean?'Sauber':'Offen'}</span></div>`;
+      tag.innerHTML = `<button type="button" class="room-num room-oeffnen" aria-label="${r} – Zimmer öffnen">${r}</button><div class="room-status-row"><span class="badge ${rs.clean ? 'badge-clean':'badge-dirty'}">${rs.clean?'Sauber':'Offen'}</span></div>`;
       ugrid.appendChild(tag);
     });
   }
@@ -1656,6 +1695,7 @@ function showTab(tab) {
   ['zimmer','meine','uebersicht','gaeste','personal','verlauf'].forEach(id => {
     document.getElementById('tab-' + id).style.display = id === tab ? '' : 'none';
     document.getElementById('tab-btn-' + id).classList.toggle('active', id === tab);
+    document.getElementById('tab-btn-' + id).setAttribute('aria-pressed', id === tab);
   });
   if (tab === 'meine') renderMine();
   if (tab === 'uebersicht') renderOverview();
@@ -2941,25 +2981,30 @@ function openChecklist(roomId) {
   const container = document.getElementById('checklist-items');
   container.innerHTML = '';
   CHECKLIST.forEach((label, i) => {
-    const div = document.createElement('div');
+    const div = document.createElement('button');
+    div.type = 'button';
+    div.setAttribute('role', 'checkbox');
+    div.setAttribute('aria-checked', 'false');
     div.className = 'check-item';
     div.id = 'ci-' + i;
     div.onclick = () => toggleCheckItem(i, div);
-    div.innerHTML = `<div class="check-box" id="cb-${i}"></div><div class="check-label">${label}</div>`;
+    div.innerHTML = `<span class="check-box" id="cb-${i}" aria-hidden="true"></span><span class="check-label">${label}</span>`;
     container.appendChild(div);
   });
   updateChecklistBtn();
   initTechSection();
-  document.getElementById('checklist-overlay').classList.add('show');
+  fensterAuf('checklist-overlay', roomId);
 }
 
 function toggleCheckItem(i, el) {
   if (checklistDone.has(i)) {
     checklistDone.delete(i);
+    el.setAttribute('aria-checked', 'false');
     el.classList.remove('checked');
     document.getElementById('cb-'+i).textContent = '';
   } else {
     checklistDone.add(i);
+    el.setAttribute('aria-checked', 'true');
     el.classList.add('checked');
     document.getElementById('cb-'+i).textContent = '✓';
   }
@@ -2986,7 +3031,7 @@ function confirmChecklist() {
 }
 
 function closeChecklistDirect() {
-  document.getElementById('checklist-overlay').classList.remove('show');
+  fensterZu('checklist-overlay');
   checklistRoom = null;
 }
 function closeChecklist(e) {
@@ -3015,6 +3060,7 @@ function initTechSection() {
   TECH_CATS.forEach(k => {
     const btn = document.createElement('button');
     btn.className = 'tech-cat-btn';
+    btn.setAttribute('aria-pressed', 'false');
     btn.textContent = k.icon + ' ' + k.name;
     btn.onclick = () => selectTechCat(k.name, btn);
     row.appendChild(btn);
@@ -3023,14 +3069,17 @@ function initTechSection() {
 
 function selectTechCat(cat, btn) {
   selectedTechCat = cat;
-  document.querySelectorAll('.tech-cat-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.tech-cat-btn').forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); });
   btn.classList.add('selected');
+  btn.setAttribute('aria-pressed', 'true');
 }
 
 function setTechProblem(hasP) {
   techProblem = hasP;
   document.getElementById('tech-nein').classList.toggle('active-tech', !hasP);
   document.getElementById('tech-ja').classList.toggle('active-tech', hasP);
+  document.getElementById('tech-nein').setAttribute('aria-pressed', !hasP);
+  document.getElementById('tech-ja').setAttribute('aria-pressed', hasP);
   document.getElementById('tech-fields').classList.toggle('show', hasP);
 }
 

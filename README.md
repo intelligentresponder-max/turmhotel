@@ -38,6 +38,8 @@ Damit der Betrieb nicht an einer Person hängt:
 ### Barrierefreiheit (WCAG 2.2 AA) — 23.12.2026
 - Gästeportal und Wegweiser: Sprunglink und Hauptbereich. Gästeportal: Fenster per Tastatur bedienbar, Bildbeschreibungen in fünf Sprachen (`alt.*`, `a11y.*` in
   `content/gaeste-info.json`; bei Bildtausch dort und in `index.html` ändern). Dazu Spontanangebote: sichtbarer Fokus, gewählte Sprache wird vorgelesen.
+- Personalseiten: Hauptbereich, sichtbarer Fokus, benannte Felder und Ansichten. Housekeeping: Zimmerkarten, Checkliste und Fenster per Tastatur bedienbar
+  (Esc schließt, Fokus kehrt zur Karte zurück), Zimmernotizen werden vor der Anzeige maskiert. Facility-Board zeichnet nur bei Änderungen neu. Linkliste und Checkliste passen aufs Handy.
 - Hausmeister-Seite: dunkleres Orange (`--signal`), Schrift auf Orange im Dunkelmodus dunkel (`--on-signal`), Bereiche benannt.
 
 ### Hinweis: Gemälde im Gang zu verkaufen — 23.12.2026

@@ -68,6 +68,9 @@ footer a{color:var(--brass-deep)}
 /* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
 h1,h2,h3{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.03em}
 body>header{background:#000;color:#fff;border-bottom:2px solid #c3941d}body>header h1,body>header a{color:#fff}body>header p{color:#d6d6d6}
+
+/* Sichtbarer Tastaturfokus, auf hellem und dunklem Grund */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[contenteditable]:focus-visible{outline:3px solid #0b2a1c!important;outline-offset:1px;box-shadow:0 0 0 6px #d4b468!important}
 </style>
 </head>
 <body>
@@ -85,7 +88,7 @@ body>header{background:#000;color:#fff;border-bottom:2px solid #c3941d}body>head
 </main>
 
 <footer>
-  <a href="content/brett-editor.html">Beitrag hinzufügen/bearbeiten →</a><br>
+  <a href="content/brett-editor.html" style="display:inline-block;padding:.25rem 0">Beitrag hinzufügen/bearbeiten →</a><br>
   Zurück zur <a href="manager.html">Manager Platform</a>
 </footer>
 

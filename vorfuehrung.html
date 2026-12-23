@@ -135,6 +135,10 @@ a.done-item:hover{border-color:#4ecb82;background:rgba(42,122,75,.12);}
 
 /* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
 h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{border-bottom-color:#c3941d}
+
+/* Sichtbarer Tastaturfokus, auf hellem und dunklem Grund */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[contenteditable]:focus-visible{outline:3px solid #0b2a1c!important;outline-offset:1px;box-shadow:0 0 0 6px #d4b468!important}
+code{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -144,7 +148,7 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
   <a class="nav-link" href="housekeeping/housekeeping-v3.html">Tool öffnen →</a>
 </nav>
 
-<div class="wrap">
+<main class="wrap">
 
   <div class="hero">
     <div class="eyebrow">Turmhotel Frankfurt · Housekeeping · Stand 25.09.2026</div>
@@ -394,7 +398,7 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
       HK-Tag stimmen exakt mit der Alpha-Liste überein. Zusätzlich die ganze Woche
       zum Vorausplanen:</p>
 
-    <div class="table-wrap">
+    <div class="table-wrap" role="region" aria-label="Tabelle Zimmerverfügbarkeit" tabindex="0">
       <table class="pms-table">
         <thead>
           <tr><th>Tag</th><th>Verfügbarkeit</th><th>Abreisen Zi.</th><th>Anreisen Zi.</th><th>Belegung</th><th>Kinder im Haus</th></tr>
@@ -583,7 +587,7 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
       </div>
 
       <p style="margin-top:18px">Die Alternativen haben wir doppelt geprüft, jeweils auf Nutzen, Sicherheit und Aufwand:</p>
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-label="Tabelle Vergleich" tabindex="0">
         <table class="pms-table wrap-cells">
           <tr><th>Weg</th><th>Nutzen</th><th>Sicherheit / Seriosität</th><th>Einschätzung</th></tr>
           <tr><td>Direktbuchung über die eigene Hotel-Website</td><td>Keine Provision, Gast bleibt direkt beim Haus</td><td>Volle Kontrolle</td><td class="rate-good">Erste Wahl</td></tr>
@@ -642,7 +646,7 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
     <p style="margin-top:20px">Alles hier liegt bereit, falls einer von euch nach dem Termin noch einmal nachlesen will — Direktion, Inhaberin, Front Office Manager, Technische Geschäftsführung.</p>
   </div>
 
-</div><!-- /wrap -->
+</main><!-- /wrap -->
 
 </body>
 </html>
