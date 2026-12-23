@@ -49,8 +49,9 @@ td.link a{color:var(--brass-deep);text-decoration:none;font-size:.85rem}
 td.link a:hover{text-decoration:underline}
 .badge{display:inline-block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;padding:.15rem .5rem;border-radius:4px;margin-left:.4rem;vertical-align:middle}
 .badge.repo{background:#e8dfc9;color:var(--brass-deep)}
-.badge.off{background:#f0d9d3;color:#a1483a}
-.badge.pdf{background:#dbe8dd;color:#3f7a52}
+.badge.off{background:#f0d9d3;color:#8a3527}
+.badge.pdf{background:#dbe8dd;color:#2b5e3b}
+@media(max-width:640px){td{display:block;padding:.15rem 0}tr{display:block;padding:.7rem 0}td.name,td.link{white-space:normal;overflow-wrap:anywhere}td.link{text-align:left}td.link a{display:inline-block;min-height:24px}}
 footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem}
 footer a{color:var(--brass-deep)}
 code{background:var(--cream-2);padding:.1rem .35rem;border-radius:4px;font-size:.85em}
@@ -58,6 +59,9 @@ code{background:var(--cream-2);padding:.1rem .35rem;border-radius:4px;font-size:
 /* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
 h1,h2,h3{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.03em}
 body>header{background:#000;color:#fff;border-bottom:2px solid #c3941d}body>header h1,body>header a{color:#fff}body>header p{color:#d6d6d6}
+
+/* Sichtbarer Tastaturfokus, auf hellem und dunklem Grund */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[contenteditable]:focus-visible{outline:3px solid #0b2a1c!important;outline-offset:1px;box-shadow:0 0 0 6px #d4b468!important}
 </style>
 </head>
 <body>
@@ -76,7 +80,7 @@ body>header{background:#000;color:#fff;border-bottom:2px solid #c3941d}body>head
       <tr>
         <td class="name">Vorführung heute</td>
         <td class="desc">Mit allen Live-Zahlen (Suite8, Testergebnisse), direkt an die Direktion, die Inhaberin, den Front Office Manager und die Technische Geschäftsführung adressiert.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/vorfuehrung.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/vorfuehrung.html" target="_blank" rel="noopener" aria-label="Öffnen → Vorführung heute (neuer Tab)">Öffnen →</a></td>
       </tr>
     </table>
   </div>
@@ -87,22 +91,22 @@ body>header{background:#000;color:#fff;border-bottom:2px solid #c3941d}body>head
       <tr>
         <td class="name">Housekeeping Manager v3</td>
         <td class="desc">Zimmerverteilung, Foto-Scan, Personal, Verlauf. Kurzlink: <code>bit.ly/turm7</code></td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/housekeeping/housekeeping-v3.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/housekeeping/housekeeping-v3.html" target="_blank" rel="noopener" aria-label="Öffnen → Housekeeping Manager v3 (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Housekeeping-Kurzanleitung</td>
         <td class="desc">Kurzanleitung für das Team, als eigene Seite.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/housekeeping/housekeeping-anleitung.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/housekeeping/housekeeping-anleitung.html" target="_blank" rel="noopener" aria-label="Öffnen → Housekeeping-Kurzanleitung (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Alpha-Scan (alt)<span class="badge off">abgeschaltet</span></td>
         <td class="desc">Seit 25.09.2026 abgeschaltet — Kurzlink <code>bit.ly/turmhsk</code> bleibt gültig, leitet automatisch auf den Housekeeping Manager weiter.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/housekeeping/alpha-scan.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/housekeeping/alpha-scan.html" target="_blank" rel="noopener" aria-label="Öffnen → Alpha-Scan (alt) (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Gebrauchsanweisung<span class="badge pdf">PDF</span></td>
         <td class="desc">Team-Anleitung zum Ausdrucken, mehrsprachig (DE/EN/HR/HU/AF).</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/Gebrauchsanweisung-Housekeeping-App.pdf" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/Gebrauchsanweisung-Housekeeping-App.pdf" target="_blank" rel="noopener" aria-label="Öffnen → Gebrauchsanweisung (neuer Tab)">Öffnen →</a></td>
       </tr>
     </table>
   </div>
@@ -113,12 +117,12 @@ body>header{background:#000;color:#fff;border-bottom:2px solid #c3941d}body>head
       <tr>
         <td class="name">Nachtdienst-Liste<span class="badge repo">turmhotel</span></td>
         <td class="desc">Fotos der Gästeliste ablegen — wer kommt noch, welches Safe, welcher PIN. Läuft nur im Browser-Tab, nichts wird gespeichert oder synchronisiert.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/nachtdienst.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/nachtdienst.html" target="_blank" rel="noopener" aria-label="Öffnen → Nachtdienst-Liste (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Spontanangebote pflegen<span class="badge repo">turmhotel</span></td>
         <td class="desc">Kurzfristig frei gewordene Zimmer eintragen — erscheint sofort auf der öffentlichen Gästeseite.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/content/spontan-editor.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/content/spontan-editor.html" target="_blank" rel="noopener" aria-label="Öffnen → Spontanangebote pflegen (neuer Tab)">Öffnen →</a></td>
       </tr>
     </table>
   </div>
@@ -129,42 +133,42 @@ body>header{background:#000;color:#fff;border-bottom:2px solid #c3941d}body>head
       <tr>
         <td class="name">Manager Platform</td>
         <td class="desc">Interner Einstiegspunkt mit Kacheln zu allen Werkzeugen.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/manager.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/manager.html" target="_blank" rel="noopener" aria-label="Öffnen → Manager Platform (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Facility Manager</td>
         <td class="desc">Haustechnik &amp; Instandhaltung.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/facility.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/facility.html" target="_blank" rel="noopener" aria-label="Öffnen → Facility Manager (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">E-Rechnung (App)</td>
         <td class="desc">Schulung mit Bildern, Test und Quiz, Deutsch und Kroatisch</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/e-rechnung/app/" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/e-rechnung/app/" target="_blank" rel="noopener" aria-label="Öffnen → E-Rechnung (App) (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Rezeptionshandbuch</td>
         <td class="desc">Ausführliches Housekeeping-Handbuch für neue Mitarbeiter.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/handbuch.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/handbuch.html" target="_blank" rel="noopener" aria-label="Öffnen → Rezeptionshandbuch (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Onboarding-Checkliste</td>
         <td class="desc">Firmen- &amp; Gruppenbuchungen.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/onboarding-checkliste.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/onboarding-checkliste.html" target="_blank" rel="noopener" aria-label="Öffnen → Onboarding-Checkliste (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Gäste-Info bearbeiten<span class="badge repo">turmhotel</span></td>
         <td class="desc">FAQ, Öffnungszeiten, Kontakttexte — in 5 Sprachen (DE/EN/FR/ES/中文). Für Sprachkorrekturen: 🌐-Umschalter pro Feld.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/content/editor.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/content/editor.html" target="_blank" rel="noopener" aria-label="Öffnen → Gäste-Info bearbeiten (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Schwarzes Brett<span class="badge repo">turmhotel</span></td>
         <td class="desc">Geburtstage, Ankündigungen, Aktuelles fürs Team — als Pinnwand.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/schwarzes-brett.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/schwarzes-brett.html" target="_blank" rel="noopener" aria-label="Öffnen → Schwarzes Brett (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Schwarzes Brett pflegen<span class="badge repo">turmhotel</span></td>
         <td class="desc">Beiträge hinzufügen/entfernen.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/content/brett-editor.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/content/brett-editor.html" target="_blank" rel="noopener" aria-label="Öffnen → Schwarzes Brett pflegen (neuer Tab)">Öffnen →</a></td>
       </tr>
     </table>
   </div>
@@ -175,17 +179,17 @@ body>header{background:#000;color:#fff;border-bottom:2px solid #c3941d}body>head
       <tr>
         <td class="name">Gäste-Information</td>
         <td class="desc">Öffentliche Startseite mit FAQ-Widget — einzige Seite, die für Suchmaschinen offen ist.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/" target="_blank" rel="noopener" aria-label="Öffnen → Gäste-Information (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Wegweiser zum Zimmer</td>
         <td class="desc">36 Sprachen, nur per QR-Code gedacht. Entwurf, noch nicht final.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/wegweiser.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/wegweiser.html" target="_blank" rel="noopener" aria-label="Öffnen → Wegweiser zum Zimmer (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Heute noch frei</td>
         <td class="desc">Spontan freie Zimmer, direkt beim Hotel anfragen. DE/EN, öffentlich indexiert.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/spontanangebote.html" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/spontanangebote.html" target="_blank" rel="noopener" aria-label="Öffnen → Heute noch frei (neuer Tab)">Öffnen →</a></td>
       </tr>
     </table>
   </div>
@@ -196,12 +200,12 @@ body>header{background:#000;color:#fff;border-bottom:2px solid #c3941d}body>head
       <tr>
         <td class="name">GitHub-Repo</td>
         <td class="desc"><code>intelligentresponder-max/turmhotel</code> — Quellcode, Versionsverlauf, alle Pull Requests.</td>
-        <td class="link"><a href="https://github.com/intelligentresponder-max/turmhotel" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://github.com/intelligentresponder-max/turmhotel" target="_blank" rel="noopener" aria-label="Öffnen → GitHub-Repo (neuer Tab)">Öffnen →</a></td>
       </tr>
       <tr>
         <td class="name">Sitemap</td>
         <td class="desc">Nur die öffentliche Gäste-Startseite ist gelistet — alle internen Seiten sind bewusst <code>noindex</code>.</td>
-        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/sitemap.xml" target="_blank" rel="noopener">Öffnen →</a></td>
+        <td class="link"><a href="https://intelligentresponder-max.github.io/turmhotel/sitemap.xml" target="_blank" rel="noopener" aria-label="Öffnen → Sitemap (neuer Tab)">Öffnen →</a></td>
       </tr>
     </table>
   </div>

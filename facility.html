@@ -99,12 +99,12 @@ nav{position:sticky;top:0;z-index:200;background:rgba(12,10,8,.95);backdrop-filt
 .task-btn.btn-done:hover{background:var(--clean-bg);}
 .task-btn.btn-del{border-color:rgba(192,57,43,.3);color:#e87070;}
 .task-btn.btn-del:hover{background:var(--danger-bg);}
-.empty-col{font-family:'Spline Sans Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center;padding:24px 0;opacity:.6;}
+.empty-col{font-family:'Spline Sans Mono',monospace;font-size:.72rem;color:var(--muted);text-align:center;padding:24px 0;}
 
 /* NEW TASK FORM */
 .form-panel{max-width:600px;}
 .form-section{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:20px;}
-.form-section h3{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold);margin-bottom:18px;}
+.form-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold);margin-bottom:18px;}
 .form-group{margin-bottom:14px;}
 .field-label{font-family:'Spline Sans Mono',monospace;font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
 .form-input,.form-select,.form-textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--paper);padding:9px 12px;border-radius:2px;font-family:'Manrope',sans-serif;font-size:.88rem;}
@@ -140,6 +140,9 @@ nav{position:sticky;top:0;z-index:200;background:rgba(12,10,8,.95);backdrop-filt
 /* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
 h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em,.tool-title em{font-style:normal!important}nav{border-bottom-color:#c3941d}
 .col-progress .col-title{color:#5bb3e8}.col-done .col-title{color:#4ecb82}
+
+/* Sichtbarer Tastaturfokus, auf hellem und dunklem Grund */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[contenteditable]:focus-visible{outline:3px solid #0b2a1c!important;outline-offset:1px;box-shadow:0 0 0 6px #d4b468!important}
 </style>
 </head>
 <body>
@@ -150,15 +153,15 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em,.tool-title em{font-style:normal
     <a class="nav-link" href="housekeeping/housekeeping-v3.html">← Housekeeping</a>
   </div>
 </nav>
-<div class="sync-offline-banner" id="sync-offline-banner">⚠️ Offline – Aufgaben werden nur auf diesem Gerät gespeichert und später nachgesendet.</div>
+<div class="sync-offline-banner" id="sync-offline-banner" role="status">⚠️ Offline – Aufgaben werden nur auf diesem Gerät gespeichert und später nachgesendet.</div>
 
-<div class="tool-header">
+<header class="tool-header">
   <div class="eyebrow">Turmhotel Frankfurt · Facility & Beschwerden</div>
-  <div class="tool-title">Aufgaben & <em>Beschwerden</em></div>
+  <h1 class="tool-title" style="font-weight:400">Aufgaben & <em>Beschwerden</em></h1>
   <div class="tool-meta">Hausmeister · Handwerker · Rezeption · Gästefeedback</div>
-</div>
+</header>
 
-<div class="stats-bar">
+<div class="stats-bar" role="region" aria-label="Überblick">
   <div class="stat"><div class="stat-dot" style="background:var(--warn)"></div><span class="stat-num" id="stat-offen">0</span><span class="stat-label">offen</span></div>
   <div class="stat"><div class="stat-dot" style="background:var(--info)"></div><span class="stat-num" id="stat-progress">0</span><span class="stat-label">in Arbeit</span></div>
   <div class="stat"><div class="stat-dot" style="background:var(--clean)"></div><span class="stat-num" id="stat-done">0</span><span class="stat-label">erledigt</span></div>
@@ -167,22 +170,22 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em,.tool-title em{font-style:normal
   <div class="date-chip" id="date-chip"></div>
 </div>
 
-<div class="tabs">
-  <button class="tab active" id="tab-btn-board" onclick="showTab('board')">Board</button>
-  <button class="tab" id="tab-btn-neu" onclick="showTab('neu')">+ Neue Aufgabe</button>
-  <button class="tab" id="tab-btn-beschwerde" onclick="showTab('beschwerde')">Gast-Beschwerde</button>
+<div class="tabs" role="navigation" aria-label="Ansichten">
+  <button class="tab active" type="button" aria-pressed="true" id="tab-btn-board" onclick="showTab('board')">Board</button>
+  <button class="tab" type="button" aria-pressed="false" id="tab-btn-neu" onclick="showTab('neu')">+ Neue Aufgabe</button>
+  <button class="tab" type="button" aria-pressed="false" id="tab-btn-beschwerde" onclick="showTab('beschwerde')">Gast-Beschwerde</button>
 </div>
 
-<div class="main">
+<main class="main">
 
   <!-- BOARD TAB -->
   <div id="tab-board">
     <div class="filter-row">
-      <button class="filter-btn active" id="f-all" onclick="setFilter('all')">Alle</button>
-      <button class="filter-btn" id="f-hoch" onclick="setFilter('hoch')">🔴 Hohe Prio</button>
-      <button class="filter-btn" id="f-beschwerde" onclick="setFilter('beschwerde')">💬 Beschwerden</button>
-      <button class="filter-btn" id="f-sanitaer" onclick="setFilter('Sanitär')">🔧 Sanitär / Heizung</button>
-      <button class="filter-btn" id="f-elektro" onclick="setFilter('Elektro')">⚡ Elektro</button>
+      <button class="filter-btn active" type="button" aria-pressed="true" id="f-all" onclick="setFilter('all')">Alle</button>
+      <button class="filter-btn" type="button" aria-pressed="false" id="f-hoch" onclick="setFilter('hoch')">🔴 Hohe Prio</button>
+      <button class="filter-btn" type="button" aria-pressed="false" id="f-beschwerde" onclick="setFilter('beschwerde')">💬 Beschwerden</button>
+      <button class="filter-btn" type="button" aria-pressed="false" id="f-sanitaer" onclick="setFilter('Sanitär')">🔧 Sanitär / Heizung</button>
+      <button class="filter-btn" type="button" aria-pressed="false" id="f-elektro" onclick="setFilter('Elektro')">⚡ Elektro</button>
     </div>
     <div class="board">
       <div class="column col-offen">
@@ -213,18 +216,18 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em,.tool-title em{font-style:normal
   <div id="tab-neu" style="display:none">
     <div class="form-panel">
       <div class="form-section">
-        <h3>Neue Aufgabe erstellen</h3>
+        <h2>Neue Aufgabe erstellen</h2>
         <div class="form-group">
-          <div class="field-label">Titel / Kurzbeschreibung</div>
+          <label class="field-label" for="new-title" style="display:block">Titel / Kurzbeschreibung</label>
           <input class="form-input" id="new-title" placeholder="z.B. Wasserhahn tropft" maxlength="80">
         </div>
         <div class="form-row">
           <div class="form-group">
-            <div class="field-label">Kategorie</div>
+            <label class="field-label" for="new-cat" style="display:block">Kategorie</label>
             <select class="form-select" id="new-cat" onchange="vorschlagPrio()"></select>
           </div>
           <div class="form-group">
-            <div class="field-label">Priorität</div>
+            <label class="field-label" for="new-prio" style="display:block">Priorität</label>
             <select class="form-select" id="new-prio">
               <option value="mittel">Mittel</option>
               <option value="hoch">🔴 Hoch</option>
@@ -233,11 +236,11 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em,.tool-title em{font-style:normal
           </div>
         </div>
         <div class="form-group">
-          <div class="field-label">Ort / Zimmer</div>
+          <label class="field-label" for="new-location" style="display:block">Ort / Zimmer</label>
           <input class="form-input" id="new-location" placeholder="z.B. Zimmer 204 oder Lobby" maxlength="60">
         </div>
         <div class="form-group">
-          <div class="field-label">Details (optional)</div>
+          <label class="field-label" for="new-desc" style="display:block">Details (optional)</label>
           <textarea class="form-textarea" id="new-desc" placeholder="Zusätzliche Informationen für den Handwerker..."></textarea>
         </div>
         <button class="btn-submit" onclick="addTask()">+ Aufgabe erstellen</button>
@@ -252,23 +255,23 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em,.tool-title em{font-style:normal
         💬 Gast-Beschwerde wird automatisch als Aufgabe mit Kategorie <strong>Beschwerde</strong> und hoher Priorität ins Board eingetragen. Die Rezeption sieht sie sofort.
       </div>
       <div class="form-section">
-        <h3>Gast-Beschwerde erfassen</h3>
+        <h2>Gast-Beschwerde erfassen</h2>
         <div class="form-row">
           <div class="form-group">
-            <div class="field-label">Zimmer / Bereich</div>
+            <label class="field-label" for="b-location" style="display:block">Zimmer / Bereich</label>
             <input class="form-input" id="b-location" placeholder="z.B. Zimmer 310" maxlength="60">
           </div>
           <div class="form-group">
-            <div class="field-label">Gast-Name (optional)</div>
+            <label class="field-label" for="b-guest" style="display:block">Gast-Name (optional)</label>
             <input class="form-input" id="b-guest" placeholder="optional" maxlength="60">
           </div>
         </div>
         <div class="form-group">
-          <div class="field-label">Beschwerde</div>
+          <label class="field-label" for="b-title" style="display:block">Beschwerde</label>
           <input class="form-input" id="b-title" placeholder="z.B. Lärm aus Nachbarzimmer" maxlength="80">
         </div>
         <div class="form-group">
-          <div class="field-label">Details</div>
+          <label class="field-label" for="b-desc" style="display:block">Details</label>
           <textarea class="form-textarea" id="b-desc" placeholder="Was hat der Gast genau geschildert?"></textarea>
         </div>
         <button class="btn-submit btn-submit-purple" onclick="addBeschwerde()">Beschwerde → Board</button>
@@ -276,9 +279,9 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em,.tool-title em{font-style:normal
     </div>
   </div>
 
-</div><!-- /main -->
+</main><!-- /main -->
 
-<div class="tool-footer">
+<div class="tool-footer" role="contentinfo">
   Turmhotel Frankfurt · Facility Manager · Entwickelt von André Schwarz — ASGlobal
 </div>
 
@@ -379,9 +382,10 @@ async function syncFromCloud() {
       nurLokal.forEach(t => { body[t.id] = t; });
       checkFirebaseResponse(await fetch(await dbUrl('/facility/tasks.json'), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }));
     }
+    const vorher = JSON.stringify(tasks);
     tasks = cloudTasks.concat(nurLokal);
     save(tasks);
-    renderBoard();
+    if (JSON.stringify(tasks) !== vorher) renderBoard(); // nur bei Änderung, sonst verliert die Tastatur alle 8 Sekunden den Fokus
     setSyncStatus(true);
   } catch (e) {
     console.warn('Cloud-Sync fehlgeschlagen, nutze lokalen Stand', e);
@@ -435,6 +439,7 @@ function setFilter(f) {
     if (b.getAttribute('onclick') === `setFilter('${f}')`) b.classList.add('active');
     else b.classList.remove('active');
   });
+  document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('active')));
   renderBoard();
 }
 
@@ -591,6 +596,7 @@ function showTab(tab) {
   ['board','neu','beschwerde'].forEach(id => {
     document.getElementById('tab-' + id).style.display = id === tab ? '' : 'none';
     document.getElementById('tab-btn-' + id).classList.toggle('active', id === tab);
+    document.getElementById('tab-btn-' + id).setAttribute('aria-pressed', id === tab);
   });
 }
 

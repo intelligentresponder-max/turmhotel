@@ -35,7 +35,7 @@ header a.back:hover{color:var(--gold);border-color:var(--gold)}
 
 .upload-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.4rem}
 .upload-card{background:var(--ink-2);border:1px solid var(--line);border-radius:6px;padding:1.1rem}
-.upload-card h3{font-size:1rem;margin-bottom:.5rem;color:var(--gold-bright)}
+.upload-card h2{font-size:1rem;margin-bottom:.5rem;color:var(--gold-bright)}
 .upload-card .hint{font-size:.78rem;color:var(--muted);margin-bottom:.7rem}
 .upload-actions{display:flex;gap:.5rem;flex-wrap:wrap}
 .btn{
@@ -127,10 +127,13 @@ input.search{
 
 /* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
 h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{border-bottom-color:#c3941d}
+
+/* Sichtbarer Tastaturfokus, auf hellem und dunklem Grund */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[contenteditable]:focus-visible{outline:3px solid #0b2a1c!important;outline-offset:1px;box-shadow:0 0 0 6px #d4b468!important}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 
 <header>
   <a class="back" href="manager.html">← Manager Platform</a>
@@ -147,28 +150,28 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
 
 <div class="upload-grid">
   <div class="upload-card">
-    <h3>Seite 1 — Gästeliste</h3>
+    <h2>Seite 1 — Gästeliste</h2>
     <div class="hint">Die vollständige alphabetische Liste, erste Seite (z. B. „Seite 1 von 2“).</div>
     <input type="file" id="file1" accept="image/*" capture="environment" style="display:none">
     <div class="upload-actions">
-      <button type="button" class="btn" onclick="document.getElementById('file1').click()">📷 Foto aufnehmen / wählen</button>
-      <button type="button" class="btn small" id="rotate1" style="display:none" onclick="rotateImage(1)">↻ Drehen</button>
+      <button type="button" class="btn" aria-label="📷 Foto aufnehmen / wählen, Seite 1" onclick="document.getElementById('file1').click()">📷 Foto aufnehmen / wählen</button>
+      <button type="button" class="btn small" id="rotate1" aria-label="↻ Drehen, Seite 1" style="display:none" onclick="rotateImage(1)">↻ Drehen</button>
     </div>
     <div class="preview-wrap" id="preview1"><img id="img1" alt="Vorschau Seite 1"></div>
     <div class="progress-bar" id="progress1"><span></span></div>
-    <div class="preview-tools"><span class="status-chip" id="status1"></span></div>
+    <div class="preview-tools"><span class="status-chip" role="status" id="status1"></span></div>
   </div>
   <div class="upload-card">
-    <h3>Seite 2 — Gästeliste Ende + Schlüsselsafe <em style="font-style:normal;color:var(--muted);font-size:.7rem">(Safe-Tabelle optional)</em></h3>
+    <h2>Seite 2 — Gästeliste Ende + Schlüsselsafe <em style="font-style:normal;color:var(--muted);font-size:.7rem">(Safe-Tabelle optional)</em></h2>
     <div class="hint">Rest der Liste — die Safe-/Tür-PIN-Tabelle darunter nur mit drauf, wenn Sie den PIN-Abgleich nutzen möchten.</div>
     <input type="file" id="file2" accept="image/*" capture="environment" style="display:none">
     <div class="upload-actions">
-      <button type="button" class="btn" onclick="document.getElementById('file2').click()">📷 Foto aufnehmen / wählen</button>
-      <button type="button" class="btn small" id="rotate2" style="display:none" onclick="rotateImage(2)">↻ Drehen</button>
+      <button type="button" class="btn" aria-label="📷 Foto aufnehmen / wählen, Seite 2" onclick="document.getElementById('file2').click()">📷 Foto aufnehmen / wählen</button>
+      <button type="button" class="btn small" id="rotate2" aria-label="↻ Drehen, Seite 2" style="display:none" onclick="rotateImage(2)">↻ Drehen</button>
     </div>
     <div class="preview-wrap" id="preview2"><img id="img2" alt="Vorschau Seite 2"></div>
     <div class="progress-bar" id="progress2"><span></span></div>
-    <div class="preview-tools"><span class="status-chip" id="status2"></span></div>
+    <div class="preview-tools"><span class="status-chip" role="status" id="status2"></span></div>
   </div>
 </div>
 
@@ -215,7 +218,7 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
   <div class="section">
     <h2>Alle Gäste im Haus</h2>
     <div class="sub">Vollständige Liste aus beiden Fotos, durchsuchbar. Felder sind bei Bedarf antippbar/korrigierbar.</div>
-    <input type="text" class="search" id="guestSearch" placeholder="Suchen nach Name oder Zimmer …" oninput="renderGuestTable()">
+    <input type="text" class="search" id="guestSearch" aria-label="Suchen nach Name oder Zimmer" placeholder="Suchen nach Name oder Zimmer …" oninput="renderGuestTable()">
     <div class="table-scroll">
       <table class="data" id="guestTable">
         <thead><tr><th>Zi.</th><th>Name</th><th>Status</th><th>Anreise</th><th>Abreise</th><th>Kat.</th><th>Preis</th></tr></thead>
@@ -230,7 +233,7 @@ h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{
   </div>
 </div>
 
-</div>
+</main>
 
 <script>
 // ===== Nachtdienst-Liste =====
@@ -585,11 +588,11 @@ function renderArrivals(){
     card.className = 'arrival-card' + (guest ? '' : ' unmatched');
     card.innerHTML =
       '<div>' +
-        '<div class="name"><span class="editable" contenteditable="true">' + escapeHtml(displayName) + '</span></div>' +
-        '<div class="room">Zimmer <span class="editable" contenteditable="true" style="display:inline;width:auto">' + escapeHtml(s.zimmer) + '</span> · ' + arrivalLine + '</div>' +
+        '<div class="name"><span class="editable" contenteditable="true" role="textbox" aria-label="Name ändern">' + escapeHtml(displayName) + '</span></div>' +
+        '<div class="room">Zimmer <span class="editable" contenteditable="true" role="textbox" aria-label="Zimmer ändern" style="display:inline;width:auto">' + escapeHtml(s.zimmer) + '</span> · ' + arrivalLine + '</div>' +
       '</div>' +
       '<div class="pin-box">' +
-        '<div class="safe">Safe ' + escapeHtml(s.nr) + '</div><div class="pin' + (pinsRevealed ? ' editable" contenteditable="true"' : '"') + '>' + escapeHtml(pinsRevealed ? s.pin : maskPin(s.pin)) + '</div>' +
+        '<div class="safe">Safe ' + escapeHtml(s.nr) + '</div><div class="pin' + (pinsRevealed ? ' editable" contenteditable="true" role="textbox" aria-label="PIN ändern"' : '"') + '>' + escapeHtml(pinsRevealed ? s.pin : maskPin(s.pin)) + '</div>' +
       '</div>' +
       (guest ? '' : '<div class="warn-note">' + (isReserve ? 'Reserve-Safe — kein bestimmter Gast, zur Information.' : 'Bitte auf dem Originalfoto nachsehen.') + '</div>');
     wrap.appendChild(card);

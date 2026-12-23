@@ -80,9 +80,9 @@ body{font-family:'Manrope',sans-serif;font-weight:300;background:#ffffff;color:#
 .step-text .sub{font-size:.76rem;color:#666;margin-top:2px;display:block;}
 
 /* Color badges */
-.badge-red{display:inline-block;background:#faddd9;color:#c0392b;border:1px solid #f0b8b0;border-radius:3px;padding:1px 7px;font-size:.72rem;font-weight:500;}
-.badge-orange{display:inline-block;background:#fdebd0;color:#e67e22;border:1px solid #f5cba7;border-radius:3px;padding:1px 7px;font-size:.72rem;font-weight:500;}
-.badge-green{display:inline-block;background:#d5f0e0;color:#2a7a4b;border:1px solid #a9dbc0;border-radius:3px;padding:1px 7px;font-size:.72rem;font-weight:500;}
+.badge-red{display:inline-block;background:#faddd9;color:#9f2a1e;border:1px solid #f0b8b0;border-radius:3px;padding:1px 7px;font-size:.72rem;font-weight:500;}
+.badge-orange{display:inline-block;background:#fdebd0;color:#8a4a08;border:1px solid #f5cba7;border-radius:3px;padding:1px 7px;font-size:.72rem;font-weight:500;}
+.badge-green{display:inline-block;background:#d5f0e0;color:#1f6139;border:1px solid #a9dbc0;border-radius:3px;padding:1px 7px;font-size:.72rem;font-weight:500;}
 
 /* Checklist */
 .checklist{list-style:none;padding:0;}
@@ -116,10 +116,14 @@ body{font-family:'Manrope',sans-serif;font-weight:300;background:#ffffff;color:#
 /* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
 body{font-weight:400}
 h1,h2,h3,.marke,.section-title{font-weight:400!important}
+
+/* Sichtbarer Tastaturfokus, auf hellem und dunklem Grund */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[contenteditable]:focus-visible{outline:3px solid #0b2a1c!important;outline-offset:1px;box-shadow:0 0 0 6px #d4b468!important}
+.qr-info{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<div class="page">
+<main class="page">
 
   <!-- HEADER -->
   <div class="header">
@@ -210,7 +214,7 @@ h1,h2,h3,.marke,.section-title{font-weight:400!important}
         <li><div class="check-circle">2</div><span>🧹 <strong>Reinigung vollständig</strong> — Oberflächen, Boden (auch unter Bett), Regale/Schrank<br><em style="font-size:.75rem;color:#5f5f5f">Optional: Extra-Aufwand beschreiben</em></span></li>
         <li><div class="check-circle">3</div><span>🛏️ <strong>Bett & Gast</strong> — frisch bezogen, Sonderwünsche notiert<br><em style="font-size:.75rem;color:#5f5f5f">Optional: Stammgast-Besonderheiten eintragen</em></span></li>
       </ul>
-      <div style="margin-top:10px;padding:8px 12px;background:#d5f0e0;border-radius:5px;font-size:.8rem;color:#2a7a4b;">
+      <div style="margin-top:10px;padding:8px 12px;background:#d5f0e0;border-radius:5px;font-size:.8rem;color:#1f6139;">
         ✅ Alle 3 bestätigt → Zimmer wird <span class="badge-green">Grün</span> — fertig!
       </div>
     </div>
@@ -241,6 +245,6 @@ h1,h2,h3,.marke,.section-title{font-weight:400!important}
     Digitalisierung: André Schwarz — ASGlobal · Stand Juli 2026
   </div>
 
-</div>
+</main>
 </body>
 </html>
