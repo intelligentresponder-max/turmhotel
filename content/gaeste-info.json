@@ -930,6 +930,13 @@
       "es": "Nuestro acogedor salón está a su disposición durante toda su estancia — para reuniones de trabajo, para trabajar con el portátil, para charlar con amigos o socios, o simplemente para relajarse.",
       "zh": "我们风格舒适的休闲区在您入住期间随时开放——无论是商务会议、笔记本电脑办公、与朋友或商业伙伴交谈，还是单纯放松身心，都非常适合。"
     },
+    "gallery.lounge.kauf": {
+      "de": "Die Gemälde im Gang können Sie kaufen. Fragen Sie gern an der Rezeption.",
+      "en": "The paintings in the corridor are for sale. Please ask at reception.",
+      "fr": "Les tableaux du couloir sont à vendre. Renseignez-vous à la réception.",
+      "es": "Los cuadros del pasillo están a la venta. Pregunte en la recepción.",
+      "zh": "走廊里的画作可供出售，欢迎向前台咨询。"
+    },
     "gallery.lounge": {
       "de": "Gang mit den roten Kinosesseln",
       "en": "Hallway with the red cinema seats",
