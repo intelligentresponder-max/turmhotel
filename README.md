@@ -35,6 +35,9 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Hinweis: Gemälde im Gang zu verkaufen — 23.12.2026
+- Satz unter dem Gang-Foto im Gästeportal, fünf Sprachen (`gallery.lounge.kauf`), Auskunft an der Rezeption.
+
 ### Vier neue Fotos in der Lounge-Galerie — 23.12.2026
 - Lounge (Sitzecke), Hotelbar, Tische an der Bar, Blumen und Kunst: Bildunterschriften in fünf Sprachen, Alt-Texte, Dateien unter `img/hotel/`.
 - Das bisherige Foto „Lounge“ (`lounge.jpg`) zeigt den Gang zum Hinterhaus und heißt jetzt so; es steht auch im Wegweiser.
