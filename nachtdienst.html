@@ -9,17 +9,17 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.5/tesseract.min.js"></script>
 <style>
 :root{
-  --ink:#0c0a08;--ink-2:#161310;--paper:#f4ede0;--gold:#c9a227;--gold-bright:#e8c14f;
-  --muted:#9b9085;--line:rgba(201,162,39,.18);
+  --ink:#0a2116;--ink-2:#0d3122;--paper:#ffffff;--gold:#d4b468;--gold-bright:#e6cc8a;
+  --muted:#b9c4bd;--line:rgba(195,148,29,.4);
   --danger:#c0392b;--danger-bg:rgba(192,57,43,.14);
   --warn:#e67e22;--warn-bg:rgba(230,126,34,.14);
   --ok:#2a7a4b;--ok-bg:rgba(42,122,75,.15);
-  --radius:3px;
+  --radius:5px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Spline Sans',sans-serif;background:var(--ink);color:var(--paper);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.55}
-h1,h2,h3,.serif{font-family:'Fraunces',serif}
+body{font-family:'Manrope',sans-serif;background:var(--ink);color:var(--paper);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.55}
+h1,h2,h3,.serif{font-family:'Bebas Neue',sans-serif}
 a{color:var(--gold-bright)}
 .wrap{max-width:920px;margin:0 auto;padding:0 1.2rem 4rem}
 
@@ -71,8 +71,8 @@ header a.back:hover{color:var(--gold);border-color:var(--gold)}
   display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;justify-content:space-between;
 }
 .pin-hero .label{font-family:'Spline Sans Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#ff9a86}
-.pin-hero .value{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:700;letter-spacing:.08em;color:#fff}
-.pin-hero .value.empty{font-size:1rem;color:var(--muted);font-family:'Spline Sans',sans-serif;font-weight:400}
+.pin-hero .value{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;font-weight:700;letter-spacing:.08em;color:#fff}
+.pin-hero .value.empty{font-size:1rem;color:var(--muted);font-family:'Manrope',sans-serif;font-weight:400}
 
 .arrivals{display:grid;gap:.7rem}
 
@@ -124,6 +124,9 @@ input.search{
 
 .empty-hint{color:var(--muted);font-size:.85rem;padding:1.5rem;text-align:center;border:1px dashed var(--line);border-radius:6px}
 @media(max-width:600px){.arrival-card{grid-template-columns:1fr}.arrival-card .pin-box{text-align:left}}
+
+/* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
+h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{border-bottom-color:#c3941d}
 </style>
 </head>
 <body>
@@ -131,7 +134,7 @@ input.search{
 
 <header>
   <a class="back" href="manager.html">← Manager Platform</a>
-  <div class="crown"><svg style="width:14px;height:21px;vertical-align:-4px" viewBox="0 0 100 150" fill="none" aria-hidden="true"><path d="M15 38 L27 12 L39 32 L50 8 L61 32 L73 12 L85 38" stroke="#f4f0e8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 45 Q50 40 76 45" stroke="#c9a227" stroke-width="9" stroke-linecap="round"/><path d="M36 55 L26 136" stroke="#f4f0e8" stroke-width="7" stroke-linecap="round"/><path d="M64 55 L77 136" stroke="#f4f0e8" stroke-width="7" stroke-linecap="round"/><path d="M18 140 L82 140" stroke="#c9a227" stroke-width="8" stroke-linecap="round"/></svg> Turmhotel Frankfurt</div>
+  <div class="crown"><img src="img/logo/turm.svg" alt="" width="74" height="114" style="width:auto;height:30px;vertical-align:middle"> Turmhotel Frankfurt</div>
   <h1>Nachtdienst-Liste</h1>
   <p>Fotos der Gästeliste (Suite8, „Gäste im Haus alph.“) ablegen — Wer kommt heute noch, welches Safe, welcher PIN.</p>
 </header>

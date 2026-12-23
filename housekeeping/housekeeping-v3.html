@@ -10,13 +10,13 @@
 <script src="../kategorien.js"></script>
 <style>
 :root {
-  --ink: #0c0a08;
-  --ink-2: #161310;
-  --paper: #f4ede0;
-  --gold: #c9a227;
-  --gold-bright: #e8c14f;
-  --muted: #9b9085;
-  --line: rgba(201,162,39,.18);
+  --ink: #0a2116;
+  --ink-2: #0d3122;
+  --paper: #ffffff;
+  --gold: #d4b468;
+  --gold-bright: #e6cc8a;
+  --muted: #b9c4bd;
+  --line: rgba(195,148,29,.4);
   --clean: #2a7a4b;
   --clean-bg: rgba(42,122,75,.15);
   --occupied: #c0392b;
@@ -27,21 +27,21 @@
   --checkout-bg: rgba(230,126,34,.14);
   --overnight-col: #8e44ad;
   --overnight-bg: rgba(142,68,173,.14);
-  --dirty: rgba(201,162,39,.15);
-  --radius: 3px;
+  --dirty: rgba(195,148,29,.15);
+  --radius: 5px;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 body{
-  font-family:'Spline Sans',sans-serif;
+  font-family:'Manrope',sans-serif;
   background:var(--ink);color:var(--paper);
   min-height:100vh;-webkit-font-smoothing:antialiased;
 }
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(900px 500px at 80% -10%,rgba(201,162,39,.07),transparent 60%),
-    radial-gradient(700px 600px at -10% 100%,rgba(201,162,39,.04),transparent 60%);
+    radial-gradient(900px 500px at 80% -10%,rgba(195,148,29,.07),transparent 60%),
+    radial-gradient(700px 600px at -10% 100%,rgba(195,148,29,.04),transparent 60%);
 }
 
 /* ── NAV ── */
@@ -52,7 +52,7 @@ nav{
   padding:12px 24px;
   display:flex;justify-content:space-between;align-items:center;gap:12px;
 }
-.nav-brand{font-family:'Fraunces',serif;font-size:.95rem;color:var(--gold);text-decoration:none;}
+.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:.95rem;color:var(--gold);text-decoration:none;}
 .nav-right{display:flex;align-items:center;gap:10px;}
 .lang-btn{
   padding:4px 10px;border-radius:var(--radius);border:1px solid var(--line);
@@ -61,7 +61,7 @@ nav{
   cursor:pointer;transition:.15s;
 }
 .lang-btn:hover{color:var(--paper);}
-.lang-btn.active{background:rgba(201,162,39,.12);color:var(--gold);border-color:var(--gold);}
+.lang-btn.active{background:rgba(195,148,29,.12);color:var(--gold);border-color:var(--gold);}
 
 /* ── HEADER ── */
 .tool-header{
@@ -74,7 +74,7 @@ nav{
   color:var(--gold);margin-bottom:12px;
 }
 .tool-title{
-  font-family:'Fraunces',serif;
+  font-family:'Bebas Neue',sans-serif;
   font-size:clamp(1.7rem,4vw,2.6rem);font-weight:500;letter-spacing:-.01em;line-height:1.1;
 }
 .tool-title em{font-style:italic;color:var(--gold-bright);}
@@ -109,7 +109,7 @@ nav{
 .date-chip{
   margin-left:auto;
   font-family:'Spline Sans Mono',monospace;font-size:.72rem;
-  background:rgba(201,162,39,.1);border:1px solid var(--line);
+  background:rgba(195,148,29,.1);border:1px solid var(--line);
   padding:4px 10px;border-radius:2px;color:var(--gold);
 }
 
@@ -161,7 +161,7 @@ nav{
 .freigabe-info{background:var(--paper);color:var(--ink);border-left:6px solid var(--gold);border-radius:var(--radius);
   padding:18px 20px;margin:16px 24px;font-size:1.05rem;line-height:1.55;}
 #tab-personal .freigabe-info{margin:8px 0 20px;}
-.freigabe-info h2{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;margin:0 0 8px;color:var(--ink);}
+.freigabe-info h2{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;font-weight:700;margin:0 0 8px;color:var(--ink);}
 .freigabe-info p{margin:0 0 14px;}
 .freigabe-info .fi-aktionen{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
 .freigabe-info a,.freigabe-info button{min-height:44px;display:inline-flex;align-items:center;font-size:1rem;font-weight:700;border-radius:var(--radius);padding:0 18px;}
@@ -192,7 +192,7 @@ nav{
   border-radius:var(--radius);padding:12px 11px;
   cursor:pointer;transition:.2s;position:relative;overflow:hidden;
 }
-.room-card:hover{border-color:rgba(201,162,39,.4);transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.3);}
+.room-card:hover{border-color:rgba(195,148,29,.4);transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.3);}
 .room-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;transition:.2s;}
 .room-card.clean::before{background:var(--clean);}
 .pres-btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
@@ -217,7 +217,7 @@ nav{
 .room-card.dirty::before{background:var(--gold);opacity:.45;}
 .room-card.checkout::before{background:var(--checkout-col);}
 
-.room-num{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:600;line-height:1;color:var(--paper);}
+.room-num{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;font-weight:600;line-height:1;color:var(--paper);}
 .room-status-row{margin-top:7px;display:flex;gap:4px;flex-wrap:wrap;}
 .badge{
   font-family:'Spline Sans Mono',monospace;font-size:.56rem;letter-spacing:.05em;text-transform:uppercase;
@@ -237,11 +237,11 @@ nav{
 }
 .room-note{margin-top:4px;font-size:.67rem;color:var(--muted);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 /* B1: Freigabe durch die Hausdame */
-.badge-approved{background:rgba(201,162,39,.18);color:var(--gold-bright);border:1px solid rgba(201,162,39,.45);}
+.badge-approved{background:rgba(195,148,29,.18);color:var(--gold-bright);border:1px solid rgba(195,148,29,.45);}
 .room-return{margin-top:4px;font-size:.67rem;color:#ff6b4a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .approve-row{display:flex;gap:5px;margin-top:7px;}
 .approve-row button{flex:1;font-family:'Spline Sans Mono',monospace;font-size:.6rem;letter-spacing:.06em;padding:3px 6px;border-radius:2px;cursor:pointer;background:none;}
-.approve-btn{border:1px solid rgba(201,162,39,.5);color:var(--gold-bright);}
+.approve-btn{border:1px solid rgba(195,148,29,.5);color:var(--gold-bright);}
 .return-btn{border:1px solid rgba(192,57,43,.45);color:#ff6b4a;}
 .modal-verlauf{margin-top:12px;font-family:'Spline Sans Mono',monospace;font-size:.68rem;color:var(--muted);line-height:1.6;}
 
@@ -255,10 +255,10 @@ nav{
   font-family:'Spline Sans Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
   transition:.15s;
 }
-.filter-btn:hover{border-color:rgba(201,162,39,.4);color:var(--paper);}
-.filter-btn.active{background:rgba(201,162,39,.12);color:var(--gold);border-color:var(--gold);}
+.filter-btn:hover{border-color:rgba(195,148,29,.4);color:var(--paper);}
+.filter-btn.active{background:rgba(195,148,29,.12);color:var(--gold);border-color:var(--gold);}
 .filter-btn.f-checkout.active{background:var(--checkout-bg);color:var(--checkout-col);border-color:rgba(230,126,34,.4);}
-.filter-btn.f-dirty.active{background:var(--dirty);color:var(--gold-bright);border-color:rgba(201,162,39,.4);}
+.filter-btn.f-dirty.active{background:var(--dirty);color:var(--gold-bright);border-color:rgba(195,148,29,.4);}
 
 /* ── MODAL ── */
 .overlay{
@@ -273,7 +273,7 @@ nav{
   animation:slideUp .18s ease;
 }
 @keyframes slideUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
-.modal-title{font-family:'Fraunces',serif;font-size:1.4rem;margin-bottom:6px;color:var(--gold-bright);}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;margin-bottom:6px;color:var(--gold-bright);}
 .modal-guest-info{font-family:'Spline Sans Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:22px;min-height:18px;}
 .modal-guest-info .co-tag{color:var(--checkout-col);}
 .modal-guest-info .ov-tag{color:#c084fc;}
@@ -301,7 +301,7 @@ nav{
   padding:9px 12px;border-radius:2px;margin-bottom:18px;
   font-family:'Spline Sans Mono',monospace;font-size:.8rem;
 }
-.note-input{font-family:'Spline Sans',sans-serif;font-size:.88rem;resize:none;height:66px;}
+.note-input{font-family:'Manrope',sans-serif;font-size:.88rem;resize:none;height:66px;}
 .note-input:focus,.staff-select:focus{outline:none;border-color:var(--gold);}
 .modal-actions{display:flex;gap:9px;justify-content:flex-end;}
 .btn{
@@ -317,7 +317,7 @@ nav{
 .staff-overview{display:grid;gap:16px;margin-top:8px;}
 .staff-row{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;}
 .staff-row-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
-.staff-name-display{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-size:1.1rem;}
+.staff-name-display{display:flex;align-items:center;gap:10px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;}
 .staff-progress-bar{height:4px;background:rgba(255,255,255,.07);border-radius:2px;margin-bottom:8px;overflow:hidden;}
 .staff-progress-fill{height:100%;border-radius:2px;transition:width .5s;}
 .staff-rooms-list{font-family:'Spline Sans Mono',monospace;font-size:.7rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:5px;}
@@ -337,9 +337,9 @@ nav{
 .del-btn{background:none;border:1px solid rgba(192,57,43,.35);color:#e87070;cursor:pointer;padding:3px 9px;border-radius:2px;font-size:.72rem;transition:.15s;}
 .del-btn:hover{background:var(--occupied-bg);}
 .add-staff-form{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:var(--radius);padding:22px;}
-.add-staff-form h3{font-family:'Fraunces',serif;font-size:1rem;color:var(--gold);margin-bottom:16px;}
+.add-staff-form h3{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--gold);margin-bottom:16px;}
 .form-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
-.form-input{flex:1;min-width:110px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--paper);padding:8px 11px;border-radius:2px;font-family:'Spline Sans',sans-serif;font-size:.86rem;}
+.form-input{flex:1;min-width:110px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--paper);padding:8px 11px;border-radius:2px;font-family:'Manrope',sans-serif;font-size:.86rem;}
 .form-input:focus{outline:none;border-color:var(--gold);}
 .color-options{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap;}
 .color-opt{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.15s;}
@@ -364,13 +364,13 @@ nav{
 /* ── IMPORT TAB ── */
 .import-panel{max-width:640px;}
 .import-zone{
-  border:2px dashed rgba(201,162,39,.25);border-radius:var(--radius);
+  border:2px dashed rgba(195,148,29,.25);border-radius:var(--radius);
   padding:36px 24px;text-align:center;cursor:pointer;transition:.2s;
   margin-bottom:20px;
 }
-.import-zone:hover{border-color:rgba(201,162,39,.5);background:rgba(201,162,39,.04);}
+.import-zone:hover{border-color:rgba(195,148,29,.5);background:rgba(195,148,29,.04);}
 .import-zone-icon{font-size:2rem;margin-bottom:10px;}
-.import-zone-title{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--gold);margin-bottom:6px;}
+.import-zone-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold);margin-bottom:6px;}
 .import-zone-hint{font-family:'Spline Sans Mono',monospace;font-size:.72rem;color:var(--muted);}
 .import-info-box{
   background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:var(--radius);
@@ -379,7 +379,7 @@ nav{
 .import-info-title{font-family:'Spline Sans Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
 .csv-format-table{width:100%;border-collapse:collapse;font-family:'Spline Sans Mono',monospace;font-size:.72rem;}
 .csv-format-table th{text-align:left;color:var(--gold);padding:4px 8px;border-bottom:1px solid var(--line);}
-.csv-format-table td{padding:4px 8px;color:var(--muted);border-bottom:1px solid rgba(201,162,39,.07);}
+.csv-format-table td{padding:4px 8px;color:var(--muted);border-bottom:1px solid rgba(195,148,29,.07);}
 .csv-format-table td:first-child{color:var(--paper);}
 .import-preview{
   background:rgba(255,255,255,.03);border:1px solid rgba(230,126,34,.3);border-radius:var(--radius);
@@ -398,14 +398,14 @@ nav{
 .btn-apply:hover{opacity:.9;}
 .btn-apply:disabled{opacity:.4;cursor:not-allowed;}
 .manual-add-form{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px;}
-.manual-add-form h3{font-family:'Fraunces',serif;font-size:1rem;color:var(--gold);margin-bottom:14px;}
+.manual-add-form h3{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--gold);margin-bottom:14px;}
 
 /* ── RESET ROW ── */
 .reset-row{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;}
 .btn-reset{background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.35);color:#e87070;padding:8px 16px;border-radius:2px;font-family:'Spline Sans Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.15s;}
 .btn-reset:hover{background:rgba(192,57,43,.22);}
-.btn-reset-day{background:rgba(201,162,39,.1);border:1px solid var(--line);color:var(--gold);padding:8px 16px;border-radius:2px;font-family:'Spline Sans Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.15s;}
-.btn-reset-day:hover{background:rgba(201,162,39,.2);}
+.btn-reset-day{background:rgba(195,148,29,.1);border:1px solid var(--line);color:var(--gold);padding:8px 16px;border-radius:2px;font-family:'Spline Sans Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.15s;}
+.btn-reset-day:hover{background:rgba(195,148,29,.2);}
 .btn-export{background:rgba(26,111,168,.12);border:1px solid rgba(26,111,168,.35);color:#6ab0e0;padding:8px 16px;border-radius:2px;font-family:'Spline Sans Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.15s;}
 .btn-export:hover{background:rgba(26,111,168,.24);}
 .btn-import-json{background:rgba(42,122,75,.12);border:1px solid rgba(42,122,75,.35);color:#6ad4a0;padding:8px 16px;border-radius:2px;font-family:'Spline Sans Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.15s;}
@@ -424,7 +424,7 @@ nav{
   background:rgba(255,255,255,.04);border:1px solid var(--line);
   border-radius:2px;padding:11px 14px;cursor:pointer;transition:.15s;
 }
-.check-item:hover{border-color:rgba(201,162,39,.4);}
+.check-item:hover{border-color:rgba(195,148,29,.4);}
 .check-item.checked{background:var(--clean-bg);border-color:var(--clean);}
 .check-item .check-box{
   width:18px;height:18px;border-radius:2px;border:1.5px solid var(--line);
@@ -432,7 +432,7 @@ nav{
   font-size:.75rem;transition:.15s;
 }
 .check-item.checked .check-box{background:var(--clean);border-color:var(--clean);color:#fff;}
-.check-item .check-label{font-family:'Spline Sans',sans-serif;font-size:.88rem;color:var(--muted);}
+.check-item .check-label{font-family:'Manrope',sans-serif;font-size:.88rem;color:var(--muted);}
 .check-item.checked .check-label{color:var(--paper);}
 
 /* ── TECHNIK TICKET ── */
@@ -449,7 +449,7 @@ nav{
 .tech-cat-btn{padding:4px 10px;border-radius:1px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;font-family:'Spline Sans Mono',monospace;font-size:.62rem;letter-spacing:.05em;transition:.15s;}
 .tech-cat-btn:hover{border-color:var(--warn);color:var(--warn);}
 .tech-cat-btn.selected{background:var(--warn-bg);border-color:var(--warn);color:var(--warn);}
-.tech-desc-input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--paper);padding:8px 11px;border-radius:2px;font-family:'Spline Sans',sans-serif;font-size:.84rem;resize:none;height:62px;}
+.tech-desc-input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--paper);padding:8px 11px;border-radius:2px;font-family:'Manrope',sans-serif;font-size:.84rem;resize:none;height:62px;}
 .tech-desc-input:focus{outline:none;border-color:var(--warn);}
 .tech-ticket-sent{display:none;font-family:'Spline Sans Mono',monospace;font-size:.72rem;color:#4ecb82;margin-top:8px;}
 @media(max-width:640px){
@@ -491,8 +491,11 @@ nav{
 .scan-add-row-btn{margin-top:10px;background:none;border:1px dashed var(--line);color:var(--muted);border-radius:4px;padding:8px 14px;font-family:'Spline Sans Mono',monospace;font-size:.75rem;cursor:pointer;}
 .scan-add-row-btn:hover{border-color:var(--gold);color:var(--gold);}
 .scan-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
-.scan-section h3{font-family:'Fraunces',serif;font-size:1rem;font-weight:600;margin:0 0 8px;color:var(--paper);}
+.scan-section h3{font-family:'Bebas Neue',sans-serif;font-size:1rem;font-weight:600;margin:0 0 8px;color:var(--paper);}
 .scan-empty-note{color:var(--muted);font-size:.78rem;text-align:center;padding:16px 0;font-family:'Spline Sans Mono',monospace;}
+
+/* Marke nach turmhotel-frankfurt.de (docs/LAYOUT.md) */
+h1,h2,h3{letter-spacing:.03em}h1 em,h2 em,h3 em{font-style:normal!important}nav{border-bottom-color:#c3941d}
 </style>
 </head>
 <body>
@@ -511,7 +514,7 @@ nav{
 
 <div class="tool-header">
   <p class="eyebrow" id="lbl-eyebrow">Digitalisierungsprojekt · Turmhotel Frankfurt</p>
-  <h1 class="tool-title">Housekeeping <em>Manager</em> <span style="font-family:'Spline Sans Mono',monospace;font-size:.55em;color:var(--muted);font-weight:400;font-style:normal;">v3</span></h1>
+  <h1 class="tool-title"><img src="../img/logo/turm.svg" alt="" width="74" height="114" style="width:auto;height:1.5em;vertical-align:middle;margin-right:.35em">Housekeeping <em>Manager</em> <span style="font-family:'Spline Sans Mono',monospace;font-size:.55em;color:var(--muted);font-weight:400;font-style:normal;">v3</span></h1>
   <p class="tool-meta" id="lbl-meta">Entwickelt von <span>André Schwarz — ASGlobal</span> · Daten werden über die Cloud mit allen Geräten abgeglichen</p>
 </div>
 
@@ -573,7 +576,7 @@ nav{
   <div class="room-grid" id="grid-n1-a"></div>
   <div class="floor-label" style="margin-top:10px;color:var(--muted);">Tagungsraum Mailand — 1. OG (~6 Personen)</div>
   <div class="room-grid" id="grid-tagungsraum-mailand"></div>
-  <div class="floor-label" style="margin-top:10px">Block 1 (Forts.) &nbsp;·&nbsp; 14 <span style="font-size:.58rem;background:rgba(230,126,34,.15);color:var(--warn);border:1px solid rgba(230,126,34,.4);padding:1px 5px;border-radius:1px;">STS</span> &nbsp;15 <span style="font-size:.58rem;background:rgba(201,162,39,.18);color:var(--gold-bright);border:1px solid rgba(201,162,39,.4);padding:1px 5px;border-radius:1px;">LGH ❄️</span></div>
+  <div class="floor-label" style="margin-top:10px">Block 1 (Forts.) &nbsp;·&nbsp; 14 <span style="font-size:.58rem;background:rgba(230,126,34,.15);color:var(--warn);border:1px solid rgba(230,126,34,.4);padding:1px 5px;border-radius:1px;">STS</span> &nbsp;15 <span style="font-size:.58rem;background:rgba(195,148,29,.18);color:var(--gold-bright);border:1px solid rgba(195,148,29,.4);padding:1px 5px;border-radius:1px;">LGH ❄️</span></div>
   <div class="room-grid" id="grid-n1-b"></div>
   <div class="floor-label">Block 2 &nbsp;·&nbsp; 21 <span style="font-size:.58rem;background:rgba(42,122,75,.18);color:#4ecb82;border:1px solid rgba(42,122,75,.4);padding:1px 5px;border-radius:1px;">SDH</span> &nbsp;22–23 <span style="font-size:.58rem;background:rgba(26,111,168,.18);color:#5bb3e8;border:1px solid rgba(26,111,168,.4);padding:1px 5px;border-radius:1px;">SDS</span> &nbsp;24 <span style="font-size:.58rem;background:rgba(230,126,34,.15);color:var(--warn);border:1px solid rgba(230,126,34,.4);padding:1px 5px;border-radius:1px;">STS</span> &nbsp;25 <span style="font-size:.58rem;background:rgba(142,68,173,.15);color:#c084fc;border:1px solid rgba(142,68,173,.4);padding:1px 5px;border-radius:1px;">STH</span></div>
   <div class="room-grid" id="grid-n2"></div>
@@ -761,7 +764,7 @@ nav{
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
         <button class="btn btn-save" onclick="parseJsonInput()" style="flex:1;">⚡ JSON einlesen</button>
         <button class="btn btn-cancel" onclick="document.getElementById('json-input').value='';document.getElementById('json-preview').classList.remove('show');">✕ Leeren</button>
-        <button class="btn btn-save" onclick="pasteFromClipboard()" style="background:rgba(201,162,39,.3);color:var(--gold-bright);">📋 Einfügen</button>
+        <button class="btn btn-save" onclick="pasteFromClipboard()" style="background:rgba(195,148,29,.3);color:var(--gold-bright);">📋 Einfügen</button>
       </div>
 
       <!-- JSON Preview -->
@@ -1222,7 +1225,7 @@ function renderRooms() {
       let typeBadge = '';
       if (rs.guestType === 'checkout') typeBadge = '<span class="badge badge-checkout">Abreise</span>';
       else if (rs.guestType === 'overnight') typeBadge = '<span class="badge badge-overnight">Overnight</span>';
-      const typBdg = rs.roomType ? `<span class="badge" style="background:rgba(201,162,39,.1);color:var(--gold)">${rs.roomType}</span>` : '';
+      const typBdg = rs.roomType ? `<span class="badge" style="background:rgba(195,148,29,.1);color:var(--gold)">${rs.roomType}</span>` : '';
       const kinderBdg = rs.kinderbett ? `<span class="badge" style="background:rgba(91,179,232,.15);color:#5bb3e8;border:1px solid rgba(91,179,232,.4)">+Kind</span>` : '';
       const oooBdg = rs.ooo ? `<span class="badge" style="background:rgba(192,57,43,.18);color:#ff6b4a;border:1px solid rgba(192,57,43,.45)">OOO</span>` : '';
       const lateBdg = spaeteAnreisenRooms.has(r) ? `<span class="badge" style="background:rgba(99,102,241,.18);color:#a5a9f5;border:1px solid rgba(99,102,241,.45)" title="Aus der Nachtdienst-Uebergabe: Gast war bei Schichtende noch nicht da">🌙 Späte Anreise</span>` : '';
@@ -1232,7 +1235,7 @@ function renderRooms() {
         'SDS': 'background:rgba(26,111,168,.18);color:#5bb3e8;border:1px solid rgba(26,111,168,.4)',
         'STS': 'background:rgba(230,126,34,.15);color:var(--warn);border:1px solid rgba(230,126,34,.4)',
         'STH': 'background:rgba(142,68,173,.15);color:#c084fc;border:1px solid rgba(142,68,173,.4)',
-        'LGH ❄️': 'background:rgba(201,162,39,.18);color:var(--gold-bright);border:1px solid rgba(201,162,39,.4)',
+        'LGH ❄️': 'background:rgba(195,148,29,.18);color:var(--gold-bright);border:1px solid rgba(195,148,29,.4)',
         'MASSAGE': 'background:rgba(192,57,43,.12);color:#e87070;border:1px solid rgba(192,57,43,.35)',
       };
       const sdhBdg = roomType ? `<span class="badge" style="${typeColors[roomType]||''}">${roomType}</span>` : '';

@@ -4,6 +4,31 @@
 > Abgeleitet aus dem Bestand (Stand 21.12.2026). Neue Farben oder Schriften
 > erst hier eintragen, dann verwenden.
 
+## ⭐ 0. Marke seit 23.12.2026 (gilt vor allen älteren Werten)
+
+Vorbild ist die Hauptseite turmhotel-frankfurt.de. Weichen Tabellen weiter unten ab, gilt dieser Abschnitt;
+die genauen Tokens stehen im `:root` der jeweiligen Seite.
+
+| Wert | Verwendung |
+|---|---|
+| `#124a31` | Hotelgrün: Karten, Flächen, Knöpfe auf hellen Seiten |
+| `#c3941d` | Gold: Linien, Rahmen, Flächen. Nicht für kleinen Text |
+| `#d4b468` | helles Gold für Text auf Grün und Schwarz (Kontrast über 4,5 : 1) |
+| `#7d5c0e` | dunkles Gold für Text auf Weiß |
+| `#000000` | Kopfzeile, Fußzeile, Seitengrund Gäste |
+| `#0a2116` | Seitengrund der dunklen Team-Werkzeuge |
+| Verlauf `#000` → `#3e0000` | Aktionsknopf mit Goldrand, eckig |
+
+- **Schriften:** Bebas Neue (Überschriften), Manrope (Text), Nothing You Could Do (nur „Creative Moments“ und Grußtafel).
+  Spline Sans Mono bleibt für Zahlen und Zimmernummern. Karten 5 px Eckenradius.
+- **Logos** (Originale der Hauptseite, nicht nachzeichnen, nicht umfärben), Ordner `img/logo/`:
+  `turmhotel-schriftzug.svg` (Kopfzeile, nur auf dunkel), `turm.svg` (auf dunkel), `turm-dunkel.svg` (auf hell),
+  `krone.svg`, `turmhotel-hoch.svg`.
+- **Statusfarben** im Housekeeping und Facility-Board bleiben (Abschnitt 2); als kleiner Text auf Grün die helleren
+  Varianten `#5bb3e8` (Info) und `#4ecb82` (erledigt).
+- Die Tabellen in den Abschnitten 1 bis 3 zeigen teils noch die Werte **vor** dem 23.12.2026.
+- Nicht betroffen: Hausmeister-Seite (ASGlobal, Abschnitt 5) und Druckseiten (Abschnitt 5c).
+
 ## 🏨 1. Gästeportal (`index.html`, `spontanangebote.html`)
 
 Dunkles, edles Grün-Schwarz mit Messing.
@@ -95,15 +120,8 @@ Statusfarben haben immer zusätzlich Text oder Symbol (nie nur Farbe).
 
 ## 🗼 4. Logo
 
-- Turm-Symbol als Inline-SVG (Klasse `tower-icon`, `viewBox 0 0 100 150`):
-  Linien in `#f4f0e8`, Querbalken in `#c9a227`. Nicht umfärben, nicht verzerren.
-- Daneben Wortmarke **„Turm Hotel“** in Anton (Versalien, leicht gesperrt),
-  Unterzeile „Frankfurt am Main“ klein, gesperrt, in `--brass`.
-- Rein dekorativ eingebunden: `aria-hidden="true"`, der Name steht als Text daneben.
-  Als Bild eingebunden immer mit Alt-Text „Turm Hotel Frankfurt, Logo“.
-- **Variante für hellen Hintergrund** (Infoseiten, z. B. Fuß von `wegweiser.html`):
-  Linien in Turm-Grün `#2e6b4f` statt `#f4f0e8`, Querbalken bleiben `#c9a227`.
-  Andere Umfärbungen sind nicht erlaubt.
+Siehe Abschnitt 0. Das frühere, selbst gezeichnete Turm-Symbol (`viewBox 0 0 100 150`) wird nicht mehr verwendet.
+Rein dekorativ eingebunden mit `alt=""`, sonst Alt-Text „Turm Hotel Frankfurt am Main“.
 
 ## 🧰 5. Hausmeister-Seite (`hausmeister/`)
 
@@ -115,9 +133,8 @@ Turmhotel-Farben dort **nicht** verwenden und umgekehrt.
 
 ## 🧾 5b. E-Rechnung (`e-rechnung/`)
 
-Eigenes Erscheinungsbild der Schulung, Quelle ist das Repo `E-Rechnung`.
-Bis 01.01.2027 nicht umbauen. Prüfgrundlage sind die Tokens in den Dateien
-selbst (`--font-body: Inter …`), nicht diese Datei.
+Seit 23.12.2026 in der Marke aus Abschnitt 0 (Sperre durch André aufgehoben, höchste Priorität).
+Die veröffentlichte Fassung hier ist weiter als das Repo `E-Rechnung`; Änderungen hier machen.
 
 ## 🖨️ 5c. Druckseiten (`docs/`)
 

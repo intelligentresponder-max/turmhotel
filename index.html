@@ -64,23 +64,23 @@
    schwarzer Header, dunkles Grün im Blickfang, Gold-Akzente,
    weinrote Buttons mit Goldrand, fette Headline-Schrift + Schreibschrift-Zusatz. */
 :root{
-  --ink:#f2ece1;         /* helle Schrift auf dunklem Grund */
-  --cream:#0a0d0a;       /* fast schwarzer Seitenhintergrund */
-  --cream-2:#111b15;     /* dunkles Grün-Panel (RAUM-Leiste, Zitate) */
-  --white:#142720;       /* Karten-/Flächen-Grund, dunkles Waldgrün */
-  --brass:#d4af37;       /* Gold-Akzent */
-  --brass-deep:#b8901f;  /* etwas gedeckteres Gold, Standard-Linkfarbe */
-  --line:rgba(212,175,55,.22); /* Gold-Haarlinie */
-  --muted:#9db0a1;       /* gedecktes Salbeigrau für Eyebrow/Nebentext */
-  --maroon:#3a1414;      /* Button-/Leisten-Grund, wie die CTA-Buttons der echten Seite */
-  --green-call:#2f6b4c;  /* Grün wie der Anruf-Button der echten Seite */
-  --white-hard:#fdfaf3;
+  --ink:#ffffff;         /* helle Schrift auf dunklem Grund */
+  --cream:#000000;       /* fast schwarzer Seitenhintergrund */
+  --cream-2:#0b2a1c;     /* dunkles Grün-Panel (RAUM-Leiste, Zitate) */
+  --white:#124a31;       /* Karten-/Flächen-Grund, dunkles Waldgrün */
+  --brass:#d4b468;       /* Gold-Akzent */
+  --brass-deep:#d4b468;  /* etwas gedeckteres Gold, Standard-Linkfarbe */
+  --line:#c3941d; /* Gold-Haarlinie */
+  --muted:#d6d6d6;       /* gedecktes Salbeigrau für Eyebrow/Nebentext */
+  --maroon:#3e0000;      /* Button-/Leisten-Grund, wie die CTA-Buttons der echten Seite */
+  --green-call:#0f3d28;  /* Grün wie der Anruf-Button der echten Seite */
+  --white-hard:#ffffff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:'Jost',sans-serif;
-  font-weight:300;
+  font-family:'Manrope',sans-serif;
+  font-weight:400;
   color:var(--ink);
   background:var(--cream);
   line-height:1.65;
@@ -89,16 +89,16 @@ body{
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(1100px 650px at 12% -8%, rgba(212,175,55,.06), transparent 60%),
+    radial-gradient(1100px 650px at 12% -8%, rgba(195,148,29,.06), transparent 60%),
     radial-gradient(900px 700px at 105% 8%, rgba(47,107,76,.16), transparent 60%);
 }
-h1,h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
-h3,.serif{font-family:'Jost',sans-serif;font-weight:600;letter-spacing:.015em}
+h1,h2{font-family:'Bebas Neue',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+h3,.serif{font-family:'Manrope',sans-serif;font-weight:600;letter-spacing:.015em}
 a{color:var(--brass-deep);text-decoration:none}
 a:hover{color:var(--brass);text-decoration:underline}
 
 .eyebrow{
-  font-family:'Jost',sans-serif;font-weight:500;
+  font-family:'Manrope',sans-serif;font-weight:500;
   text-transform:uppercase;letter-spacing:.32em;
   font-size:.7rem;color:var(--muted);
 }
@@ -116,7 +116,7 @@ header{
 }
 .brand{display:flex;align-items:center;gap:.7rem;line-height:1}
 .brand .tower-icon{width:22px;height:33px;flex-shrink:0}
-.brand b{font-family:'Anton',sans-serif;font-weight:400;font-size:1.2rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
+.brand b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.2rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink)}
 .brand small{display:block;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);margin-top:.15rem}
 .nav-links{display:flex;gap:1.4rem;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
 .nav-links a{color:var(--ink)}
@@ -138,8 +138,7 @@ header{
 .hero{
   padding:3.2rem 1.5rem 3.6rem;
   background:
-    linear-gradient(180deg, rgba(10,18,14,.72), rgba(7,11,9,.85)),
-    radial-gradient(1100px 620px at 50% 0%, rgba(28,58,45,.75) 0%, rgba(14,32,24,.82) 55%, rgba(7,11,9,.9) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.6)),
     url('img/hotel/aussenansicht.jpg') center 25%/cover no-repeat;
 }
 .hero-card{
@@ -155,7 +154,7 @@ header{
 }
 .hero h1 .accent{
   display:block;margin-top:.5rem;
-  font-family:'Alex Brush',cursive;font-weight:400;text-transform:none;
+  font-family:'Nothing You Could Do',cursive;font-weight:400;text-transform:none;
   font-size:clamp(1.6rem,4.5vw,2.3rem);color:var(--brass);letter-spacing:.01em;
 }
 .hero p.lead{
@@ -165,13 +164,13 @@ header{
 
 .btn-cta{
   display:inline-flex;align-items:center;gap:.55rem;
-  padding:.75rem 1.4rem;background:var(--maroon);color:var(--ink);
-  border:1px solid var(--brass);border-radius:2px;
-  font-family:'Jost',sans-serif;font-size:.82rem;font-weight:500;
+  padding:.75rem 1.4rem;background:linear-gradient(90deg,#000,#3e0000);color:var(--ink);
+  border:1px solid var(--line);border-radius:0;
+  font-family:'Manrope',sans-serif;font-size:.82rem;font-weight:500;
   text-transform:uppercase;letter-spacing:.1em;cursor:pointer;
   transition:background .15s ease,border-color .15s ease;
 }
-.btn-cta:hover{background:#4c1a1a;border-color:var(--brass);text-decoration:none}
+.btn-cta:hover{background:linear-gradient(90deg,#000,#5c0000);border-color:var(--brass);text-decoration:none}
 
 /* ---- RAUM signature strip ---- */
 .raum{
@@ -181,7 +180,7 @@ header{
 .raum-inner{
   max-width:1080px;margin:0 auto;padding:1.1rem 1.5rem;
   display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.6rem;
-  font-family:'Jost',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.1em;
+  font-family:'Manrope',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.1em;
   font-size:.82rem;color:var(--muted);
 }
 .raum-inner span b{color:var(--brass);font-weight:600;letter-spacing:.01em}
@@ -197,7 +196,7 @@ section.block{max-width:1080px;margin:0 auto;padding:3.4rem 1.5rem}
 }
 .card .ico{font-size:1.4rem;color:var(--brass);margin-bottom:.5rem}
 .card h3{font-size:1.15rem;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.04em;color:var(--brass)}
-.card .big{font-family:'Jost',sans-serif;font-weight:500;font-size:1.25rem;color:var(--ink)}
+.card .big{font-family:'Manrope',sans-serif;font-weight:500;font-size:1.25rem;color:var(--ink)}
 .card p{color:var(--muted);font-size:.95rem}
 .card .times{margin-top:.4rem}
 .card .times div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:.25rem 0;font-size:.92rem}
@@ -216,7 +215,7 @@ section.block{max-width:1080px;margin:0 auto;padding:3.4rem 1.5rem}
 }
 .step::before{
   counter-increment:step;content:counter(step);
-  font-family:'Anton',sans-serif;font-size:1.3rem;color:var(--brass);
+  font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--brass);
   border:1px solid var(--brass);border-radius:50%;
   width:2.4rem;height:2.4rem;min-width:2.4rem;
   display:flex;align-items:center;justify-content:center;
@@ -346,22 +345,27 @@ input,select,textarea{
   font-family:inherit;
 }
 input::placeholder,textarea::placeholder{color:var(--muted)}
+
+/* Marke nach turmhotel-frankfurt.de: Karten 5px, Gold-Rand, Kopfzeilen in Bebas Neue */
+.hero-card{background:rgba(18,74,49,.88);border-color:var(--line);border-radius:5px}
+.hero h1{letter-spacing:.01em;line-height:1;font-size:clamp(2.8rem,9vw,4.6rem)}
+.hero h1 .accent{color:#fff;font-size:clamp(1.3rem,4vw,1.9rem);letter-spacing:0}
+.card,.step,.gallery figure,.note{border-radius:5px}
+.card h3,.step h3,.btn-cta,.nav-links,.guest-panel-head h3,.legal-modal-head h3{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.09em}
+.card h3,.step h3{font-size:1.4rem}.btn-cta{font-size:1rem}.nav-links{font-size:1rem}
+.block h2{font-size:clamp(2.2rem,5vw,3.1rem)}
+.brand b{font-size:1.7rem}.brand small{letter-spacing:.12em}
+.brand img{display:block;width:auto;height:46px}
+@media(max-width:680px){.brand img{height:34px}.nav{padding:.7rem 1rem}}
+footer{background:#000}
+.raum{background:#000}
 </style>
 </head>
 <body>
 
 <header>
   <div class="nav">
-    <div class="brand">
-      <svg class="tower-icon" viewBox="0 0 100 150" fill="none" aria-hidden="true">
-        <path d="M15 38 L27 12 L39 32 L50 8 L61 32 L73 12 L85 38" stroke="#f4f0e8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M24 45 Q50 40 76 45" stroke="#c9a227" stroke-width="9" stroke-linecap="round"/>
-        <path d="M36 55 L26 136" stroke="#f4f0e8" stroke-width="7" stroke-linecap="round"/>
-        <path d="M64 55 L77 136" stroke="#f4f0e8" stroke-width="7" stroke-linecap="round"/>
-        <path d="M18 140 L82 140" stroke="#c9a227" stroke-width="8" stroke-linecap="round"/>
-      </svg>
-      <div><b>Turm Hotel</b><small>Frankfurt am Main</small></div>
-    </div>
+    <div class="brand"><img src="img/logo/turmhotel-schriftzug.svg" alt="Turm Hotel Frankfurt am Main" width="307" height="59"></div>
     <div class="nav-right">
       <nav class="nav-links">
         <a href="#ankunft" data-i18n="nav.ankunft">Ankunft</a>
@@ -377,13 +381,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 
 <div class="hero">
   <div class="hero-card">
-    <svg class="hero-tower-icon" viewBox="0 0 100 150" fill="none" aria-hidden="true">
-      <path d="M15 38 L27 12 L39 32 L50 8 L61 32 L73 12 L85 38" stroke="#f4f0e8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M24 45 Q50 40 76 45" stroke="#c9a227" stroke-width="9" stroke-linecap="round"/>
-      <path d="M36 55 L26 136" stroke="#f4f0e8" stroke-width="7" stroke-linecap="round"/>
-      <path d="M64 55 L77 136" stroke="#f4f0e8" stroke-width="7" stroke-linecap="round"/>
-      <path d="M18 140 L82 140" stroke="#c9a227" stroke-width="8" stroke-linecap="round"/>
-    </svg>
+    <img class="hero-tower-icon" src="img/logo/turm.svg" alt="" width="74" height="114">
     <span class="eyebrow" data-i18n="hero.eyebrow">Willkommen im</span>
     <h1>Turm Hotel<span class="accent">… Creative Moments</span></h1>
     <p class="lead" data-i18n="hero.lead">Schön, dass Sie da sind. Auf dieser Seite finden Sie alle wichtigen Informationen für Ihren Aufenthalt in unserem privat geführten Boutique Hotel im Zentrum Frankfurts.</p>
@@ -555,13 +553,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 <footer>
   <div class="foot-inner">
     <div>
-      <svg class="tower-icon" viewBox="0 0 100 150" fill="none" aria-hidden="true">
-        <path d="M15 38 L27 12 L39 32 L50 8 L61 32 L73 12 L85 38" stroke="#f4f0e8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M24 45 Q50 40 76 45" stroke="#c9a227" stroke-width="9" stroke-linecap="round"/>
-        <path d="M36 55 L26 136" stroke="#f4f0e8" stroke-width="7" stroke-linecap="round"/>
-        <path d="M64 55 L77 136" stroke="#f4f0e8" stroke-width="7" stroke-linecap="round"/>
-        <path d="M18 140 L82 140" stroke="#c9a227" stroke-width="8" stroke-linecap="round"/>
-      </svg>
+      <img class="tower-icon" src="img/logo/turm.svg" alt="" width="74" height="114">
       <b class="serif" style="font-size:1.1rem">Turm Hotel Frankfurt</b><br>
       Eschersheimer Landstraße 20 · 60322 Frankfurt am Main<br>
       <span data-i18n="footer.copyright">© 2026 Turm Hotel GmbH · Raum für Möglichkeiten</span>
