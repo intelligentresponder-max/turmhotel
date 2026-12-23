@@ -40,6 +40,8 @@ Damit der Betrieb nicht an einer Person hängt:
 - Das bisherige Foto „Lounge“ (`lounge.jpg`) zeigt den Gang zum Hinterhaus und heißt jetzt so; es steht auch im Wegweiser.
 - Wegweiser, 36 Sprachen: Weg ins Hinterhaus in zwei Schritten mit neuem Bild. An der Sitzecke links zu Bar und Frühstücksraum, geradeaus
   durch den etwa 20 m langen Gang, am Spiegel 5 Stufen hinunter. Frühstücksraum: an der Lounge vorbei, bei der roten Kordel.
+- Lageplan vom Schlüsselsafe bis zum Aufzug im Hinterhaus, Schritte nummeriert. Zum Frühstücksraum geht es durch die Bar, kein direkter
+  Zugang vom Schlüsselsafe.
 
 ### Tür 3 und Tagungsraum Barcelona genauer — 23.12.2026
 - Tür 3 (Frühstücksraum) nur von 6:40 bis 11:00 Uhr offen: Gästeportal (5 Sprachen) und Wegweiser (36 Sprachen).
