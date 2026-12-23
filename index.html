@@ -337,6 +337,7 @@ footer{
 .legal-modal-body p{margin-bottom:.6rem;color:var(--ink)}
 .legal-modal-body ul{margin:0 0 .6rem 1.2rem;color:var(--ink)}
 .legal-modal-body li{margin-bottom:.4rem}
+.legal-modal-body .legal-redaktion{background:var(--green-call);color:var(--ink);border-radius:8px;padding:.7rem .9rem;margin-top:.9rem;font-size:.85rem}
 .legal-modal-body .legal-note{color:var(--muted);font-size:.85rem;margin-top:.8rem}
 
 /* ---- Formularfelder auf dunklem Grund ---- */
@@ -751,6 +752,7 @@ var LEGAL_CONTENT = {
       '<p>Telefon: <a href="tel:+4969154050">+49 (0) 69 / 15 40 5-0</a><br>' +
       'Fax: +49 (0) 69 / 55 35 78<br>' +
       'E-Mail: <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
+      '<p class="legal-redaktion"><strong>Hinweis der Redaktion:</strong> Das Telemediengesetz wurde im Mai 2024 durch das Digitale-Dienste-Gesetz ersetzt. Die Pflichtangaben im Impressum sind inhaltlich gleich geblieben. Stand: 23.12.2026.</p>' +
       '<p class="legal-note">Vollständiges Impressum: <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
     en: { title: 'Legal notice', html: '<h4>Provider information</h4>' +
       '<p>Turm Hotel GmbH<br>Eschersheimer Landstraße 20<br>60322 Frankfurt am Main<br>Germany</p>' +
@@ -760,6 +762,7 @@ var LEGAL_CONTENT = {
       '<p>Phone: <a href="tel:+4969154050">+49 (0) 69 / 15 40 5-0</a><br>' +
       'Fax: +49 (0) 69 / 55 35 78<br>' +
       'Email: <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
+      '<p class="legal-redaktion"><strong>Editor’s note:</strong> In May 2024 Germany’s Telemedia Act was replaced by the Digital Services Act (Digitale-Dienste-Gesetz). The details required in a legal notice have stayed the same in substance. As of 23 December 2026.</p>' +
       '<p class="legal-note">Full legal notice (in German): <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
     fr: { title: 'Mentions légales', html: '<h4>Informations sur l’éditeur du site</h4>' +
       '<p>Turm Hotel GmbH<br>Eschersheimer Landstraße 20<br>60322 Frankfurt am Main<br>Allemagne</p>' +
@@ -769,6 +772,7 @@ var LEGAL_CONTENT = {
       '<p>Téléphone : <a href="tel:+4969154050">+49 (0) 69 / 15 40 5-0</a><br>' +
       'Fax : +49 (0) 69 / 55 35 78<br>' +
       'E-mail : <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
+      '<p class="legal-redaktion"><strong>Note de la rédaction :</strong> En mai 2024, la loi allemande sur les télémédias a été remplacée par la loi sur les services numériques (Digitale-Dienste-Gesetz). Les mentions obligatoires restent les mêmes sur le fond. Mise à jour : 23/12/2026.</p>' +
       '<p class="legal-note">Mentions légales complètes (en allemand) : <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
     es: { title: 'Aviso legal', html: '<h4>Información del titular del sitio web</h4>' +
       '<p>Turm Hotel GmbH<br>Eschersheimer Landstraße 20<br>60322 Fráncfort del Meno<br>Alemania</p>' +
@@ -778,6 +782,7 @@ var LEGAL_CONTENT = {
       '<p>Teléfono: <a href="tel:+4969154050">+49 (0) 69 / 15 40 5-0</a><br>' +
       'Fax: +49 (0) 69 / 55 35 78<br>' +
       'Correo electrónico: <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
+      '<p class="legal-redaktion"><strong>Nota de la redacción:</strong> En mayo de 2024, la ley alemana de telemedios fue sustituida por la ley de servicios digitales (Digitale-Dienste-Gesetz). Los datos obligatorios del aviso legal no han cambiado en lo esencial. Fecha: 23/12/2026.</p>' +
       '<p class="legal-note">Aviso legal completo (en alemán): <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
     zh: { title: '法律声明', html: '<h4>网站经营者信息</h4>' +
       '<p>Turm Hotel GmbH<br>Eschersheimer Landstraße 20<br>60322 法兰克福<br>德国</p>' +
@@ -787,54 +792,70 @@ var LEGAL_CONTENT = {
       '<p>电话：<a href="tel:+4969154050">+49 (0) 69 / 15 40 5-0</a><br>' +
       '传真：+49 (0) 69 / 55 35 78<br>' +
       '电子邮件：<a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
+      '<p class="legal-redaktion"><strong>编辑说明：</strong> 2024年5月，德国《电信媒体法》被《数字服务法》（Digitale-Dienste-Gesetz）取代。网站法律声明的必填信息实质未变。截至2026年12月23日。</p>' +
       '<p class="legal-note">完整法律声明（德文）：<a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' }
   },
   datenschutz: {
-    de: { title: 'Datenschutz', html: '<h4>Datenschutzerklärung — Kernpunkte (Stand April 2026)</h4>' +
-      '<p><strong>Verantwortlicher:</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main · ' +
-      '<a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
+    de: { title: 'Datenschutz', html: '<h4>Datenschutzerklärung für das Gästeportal (Stand Dezember 2026)</h4>' +
       '<ul>' +
-      '<li><strong>Datenerhebung beim Website-Besuch:</strong> IP-Adresse, Datum/Uhrzeit, abgerufene Datei, Referrer-URL, Browser/Betriebssystem — Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO.</li>' +
-      '<li><strong>Kontaktformular/Anfragen:</strong> Speicherung zur Bearbeitung, Rechtsgrundlage Art. 6 Abs. 1 lit. b DSGVO, Löschung nach Zweckerfüllung.</li>' +
-      '<li><strong>Betroffenenrechte:</strong> Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch (Art. 15–21 DSGVO), Beschwerderecht bei einer Aufsichtsbehörde.</li>' +
+      '<li><strong>Verantwortlicher:</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main, <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></li>' +
+      '<li><strong>Beim Besuch der Seite:</strong> Verarbeitet werden IP-Adresse, Datum und Uhrzeit, abgerufene Datei, zuvor besuchte Seite sowie Browser und Betriebssystem. Das ist nötig, um die Seite sicher anzuzeigen. Rechtsgrundlage ist unser berechtigtes Interesse nach der Datenschutz-Grundverordnung (DSGVO).</li>' +
+      '<li><strong>Hosting:</strong> Das Gästeportal liegt bei GitHub Pages (GitHub, Inc., USA). GitHub erhält dabei die oben genannten Zugriffsdaten, sie können in die USA übertragen werden. GitHub ist nach eigenen Angaben nach dem EU-US Data Privacy Framework zertifiziert. Über die Speicherdauer dieser Zugriffsdaten entscheidet GitHub. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzhinweise von GitHub (Englisch)</a></li>' +
+      '<li><strong>Anfragen und Frühstück:</strong> Das Formular öffnet Ihr E-Mail-Programm. Das Gästeportal selbst speichert Ihre Eingaben nicht. Erst wenn Sie die E-Mail senden, erhalten wir Ihre Angaben und nutzen sie, um Ihre Anfrage zu bearbeiten (Vertrag oder Vertragsanbahnung). Wir speichern sie nur so lange, wie es dafür nötig ist oder das Gesetz es verlangt. Eine Weitergabe an andere erfolgt nur, wenn das Gesetz sie erlaubt oder Sie eingewilligt haben.</li>' +
+      '<li><strong>Cookies und Karten:</strong> Das Gästeportal setzt keine Cookies und kein Tracking ein. Karten und Buchungsseite sind nur verlinkt. Erst nach Ihrem Klick gelten die Datenschutzregeln des jeweiligen Anbieters.</li>' +
+      '<li><strong>Ihre Rechte:</strong> Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.</li>' +
       '</ul>' +
-      '<p class="legal-note">Vollständige Datenschutzerklärung: <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    en: { title: 'Privacy', html: '<h4>Privacy policy — key points (as of April 2026)</h4>' +
-      '<p><strong>Controller:</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main · ' +
-      '<a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
+      '<h4>Widerspruchsrecht</h4><p>Sie können der Verarbeitung, die auf unserem berechtigten Interesse beruht, jederzeit aus Gründen Ihrer besonderen Situation widersprechen. Eine E-Mail an <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> genügt.</p>' +
+      '<p class="legal-redaktion"><strong>Hinweis der Redaktion:</strong> Das deutsche Gesetz zu Cookies und Endgeräten (früher TTDSG) heißt seit Mai 2024 TDDDG. Die Regeln für Cookies sind dabei inhaltlich gleich geblieben. Stand: 23.12.2026.</p>' +
+      '<p class="legal-note">Datenschutzerklärung der Hauptseite: <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
+    en: { title: 'Privacy', html: '<h4>Privacy policy for the guest portal (as of December 2026)</h4>' +
       '<ul>' +
-      '<li><strong>Data collected when visiting the website:</strong> IP address, date/time, file accessed, referrer URL, browser/operating system — legal basis Art. 6(1)(f) GDPR.</li>' +
-      '<li><strong>Contact form / enquiries:</strong> Stored for processing purposes, legal basis Art. 6(1)(b) GDPR, deleted once the purpose has been fulfilled.</li>' +
-      '<li><strong>Your rights:</strong> Access, rectification, erasure, restriction, data portability, objection (Art. 15–21 GDPR), and the right to lodge a complaint with a supervisory authority.</li>' +
+      '<li><strong>Controller:</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main, Germany, <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></li>' +
+      '<li><strong>When you visit this site:</strong> We process your IP address, date and time, the file accessed, the page visited before, and your browser and operating system. This is needed to display the site securely. The legal basis is our legitimate interest under the General Data Protection Regulation (GDPR).</li>' +
+      '<li><strong>Hosting:</strong> The guest portal is hosted on GitHub Pages (GitHub, Inc., USA). GitHub receives the access data listed above, which may be transferred to the USA. GitHub states that it is certified under the EU-US Data Privacy Framework. GitHub decides how long this access data is kept. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a></li>' +
+      '<li><strong>Enquiries and breakfast:</strong> The form opens your email program. The guest portal itself does not store what you enter. We only receive your details once you send the email, and we use them to handle your request (contract or steps before a contract). We keep them only as long as this requires or the law demands. We only pass data on to others if the law permits it or you have given your consent.</li>' +
+      '<li><strong>Cookies and maps:</strong> The guest portal uses no cookies and no tracking. Maps and the booking page are links only. The provider’s own privacy rules apply once you click.</li>' +
+      '<li><strong>Your rights:</strong> Access, rectification, erasure, restriction of processing and data portability. You may also lodge a complaint with a data protection authority, for example the Hessian Commissioner for Data Protection and Freedom of Information.</li>' +
       '</ul>' +
-      '<p class="legal-note">Full privacy policy (in German): <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    fr: { title: 'Confidentialité', html: '<h4>Politique de confidentialité — points clés (état : avril 2026)</h4>' +
-      '<p><strong>Responsable du traitement :</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main · ' +
-      '<a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
+      '<h4>Right to object</h4><p>You may object at any time, on grounds relating to your particular situation, to processing based on our legitimate interest. An email to <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> is enough.</p>' +
+      '<p class="legal-redaktion"><strong>Editor’s note:</strong> The German law on cookies and devices (formerly TTDSG) has been called TDDDG since May 2024. The rules on cookies have stayed the same in substance. As of 23 December 2026.</p>' +
+      '<p class="legal-note">Privacy policy of the main website (in German): <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
+    fr: { title: 'Confidentialité', html: '<h4>Politique de confidentialité du portail clients (décembre 2026)</h4>' +
       '<ul>' +
-      '<li><strong>Données collectées lors de la visite du site :</strong> adresse IP, date/heure, fichier consulté, URL de référence, navigateur/système d\'exploitation — base légale art. 6 § 1 f) RGPD.</li>' +
-      '<li><strong>Formulaire de contact / demandes :</strong> conservées pour le traitement, base légale art. 6 § 1 b) RGPD, supprimées une fois la finalité atteinte.</li>' +
-      '<li><strong>Vos droits :</strong> accès, rectification, effacement, limitation, portabilité des données, opposition (art. 15–21 RGPD), et droit de réclamation auprès d\'une autorité de contrôle.</li>' +
+      '<li><strong>Responsable du traitement :</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main, Allemagne, <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></li>' +
+      '<li><strong>Lors de votre visite :</strong> Nous traitons l’adresse IP, la date et l’heure, le fichier consulté, la page visitée auparavant, le navigateur et le système d’exploitation. Ces données sont nécessaires pour afficher le site en toute sécurité. La base légale est notre intérêt légitime au sens du Règlement général sur la protection des données (RGPD).</li>' +
+      '<li><strong>Hébergement :</strong> Le portail est hébergé par GitHub Pages (GitHub, Inc., États-Unis). GitHub reçoit les données d’accès citées ci-dessus, qui peuvent être transférées aux États-Unis. GitHub déclare être certifié au titre de l’EU-US Data Privacy Framework. GitHub décide de la durée de conservation de ces données. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Politique de confidentialité de GitHub (en anglais)</a></li>' +
+      '<li><strong>Demandes et petit-déjeuner :</strong> Le formulaire ouvre votre messagerie. Le portail lui-même n’enregistre pas vos saisies. Nous ne recevons vos données que lorsque vous envoyez l’e-mail et les utilisons pour traiter votre demande (contrat ou mesures précontractuelles). Nous les conservons uniquement le temps nécessaire ou exigé par la loi. Nous ne les transmettons à des tiers que si la loi le permet ou si vous y avez consenti.</li>' +
+      '<li><strong>Cookies et cartes :</strong> Le portail n’utilise ni cookies ni suivi. Les cartes et la page de réservation sont de simples liens. Les règles du fournisseur concerné s’appliquent après votre clic.</li>' +
+      '<li><strong>Vos droits :</strong> Accès, rectification, effacement, limitation du traitement et portabilité des données. Vous pouvez aussi introduire une réclamation auprès d’une autorité de protection des données, par exemple celle du Land de Hesse.</li>' +
       '</ul>' +
-      '<p class="legal-note">Politique de confidentialité complète (en allemand) : <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    es: { title: 'Privacidad', html: '<h4>Política de privacidad — puntos clave (a fecha de abril de 2026)</h4>' +
-      '<p><strong>Responsable:</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Fráncfort del Meno · ' +
-      '<a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
+      '<h4>Droit d’opposition</h4><p>Vous pouvez à tout moment, pour des raisons tenant à votre situation particulière, vous opposer au traitement fondé sur notre intérêt légitime. Un e-mail à <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> suffit.</p>' +
+      '<p class="legal-redaktion"><strong>Note de la rédaction :</strong> La loi allemande sur les cookies et les terminaux (anciennement TTDSG) s’appelle TDDDG depuis mai 2024. Les règles sur les cookies restent les mêmes sur le fond. Mise à jour : 23/12/2026.</p>' +
+      '<p class="legal-note">Politique de confidentialité du site principal (en allemand) : <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
+    es: { title: 'Privacidad', html: '<h4>Política de privacidad del portal de huéspedes (diciembre de 2026)</h4>' +
       '<ul>' +
-      '<li><strong>Datos recopilados al visitar el sitio web:</strong> dirección IP, fecha/hora, archivo consultado, URL de referencia, navegador/sistema operativo — base legal art. 6.1.f RGPD.</li>' +
-      '<li><strong>Formulario de contacto / consultas:</strong> almacenados para su tramitación, base legal art. 6.1.b RGPD, eliminados una vez cumplida la finalidad.</li>' +
-      '<li><strong>Sus derechos:</strong> acceso, rectificación, supresión, limitación, portabilidad de datos, oposición (art. 15–21 RGPD), y derecho a presentar una reclamación ante una autoridad de control.</li>' +
+      '<li><strong>Responsable:</strong> Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Fráncfort del Meno, Alemania, <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></li>' +
+      '<li><strong>Al visitar el sitio:</strong> Tratamos la dirección IP, la fecha y la hora, el archivo consultado, la página visitada antes, el navegador y el sistema operativo. Estos datos son necesarios para mostrar el sitio de forma segura. La base jurídica es nuestro interés legítimo según el Reglamento General de Protección de Datos (RGPD).</li>' +
+      '<li><strong>Alojamiento:</strong> El portal está alojado en GitHub Pages (GitHub, Inc., EE. UU.). GitHub recibe los datos de acceso mencionados, que pueden transferirse a EE. UU. GitHub declara estar certificado conforme al EU-US Data Privacy Framework. GitHub decide cuánto tiempo conserva estos datos. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Política de privacidad de GitHub (en inglés)</a></li>' +
+      '<li><strong>Consultas y desayuno:</strong> El formulario abre su programa de correo. El portal en sí no guarda lo que usted escribe. Solo recibimos sus datos cuando envía el correo y los usamos para tramitar su solicitud (contrato o medidas precontractuales). Los conservamos solo el tiempo necesario o el que exija la ley. Solo los cedemos a terceros si la ley lo permite o si usted ha dado su consentimiento.</li>' +
+      '<li><strong>Cookies y mapas:</strong> El portal no utiliza cookies ni seguimiento. Los mapas y la página de reservas son solo enlaces. Las normas de cada proveedor se aplican después de su clic.</li>' +
+      '<li><strong>Sus derechos:</strong> Acceso, rectificación, supresión, limitación del tratamiento y portabilidad de los datos. También puede presentar una reclamación ante una autoridad de protección de datos, por ejemplo la del estado de Hesse.</li>' +
       '</ul>' +
-      '<p class="legal-note">Política de privacidad completa (en alemán): <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
-    zh: { title: '隐私政策', html: '<h4>隐私政策——要点摘要（截至2026年4月）</h4>' +
-      '<p><strong>责任方：</strong> Turm Hotel GmbH，Eschersheimer Landstraße 20，60322 法兰克福 · ' +
-      '<a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></p>' +
+      '<h4>Derecho de oposición</h4><p>Puede oponerse en cualquier momento, por motivos relacionados con su situación particular, al tratamiento basado en nuestro interés legítimo. Basta con un correo a <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a>.</p>' +
+      '<p class="legal-redaktion"><strong>Nota de la redacción:</strong> La ley alemana sobre cookies y dispositivos (antes TTDSG) se llama TDDDG desde mayo de 2024. Las normas sobre cookies no han cambiado en lo esencial. Fecha: 23/12/2026.</p>' +
+      '<p class="legal-note">Política de privacidad del sitio principal (en alemán): <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' },
+    zh: { title: '隐私政策', html: '<h4>宾客门户隐私政策（2026年12月）</h4>' +
       '<ul>' +
-      '<li><strong>访问网站时收集的数据：</strong> IP地址、日期/时间、访问的文件、来源URL、浏览器/操作系统——法律依据为《通用数据保护条例》（GDPR）第6条第1款(f)项。</li>' +
-      '<li><strong>联系表单/咨询：</strong> 出于处理目的而保存，法律依据为GDPR第6条第1款(b)项，目的完成后即删除。</li>' +
-      '<li><strong>您的权利：</strong> 查阅、更正、删除、限制处理、数据可携带权、反对权（GDPR第15–21条），以及向监管机构投诉的权利。</li>' +
+      '<li><strong>责任方：</strong> Turm Hotel GmbH，Eschersheimer Landstraße 20，60322 法兰克福，德国，<a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a></li>' +
+      '<li><strong>访问本网站时：</strong> 我们处理IP地址、日期和时间、访问的文件、之前访问的页面、浏览器和操作系统。这是安全显示网站所必需的。法律依据是《通用数据保护条例》（GDPR）规定的合法利益。</li>' +
+      '<li><strong>网站托管：</strong> 本门户由 GitHub Pages（GitHub, Inc.，美国）托管。GitHub 会收到上述访问数据，这些数据可能被传输到美国。GitHub 声明已通过欧盟—美国数据隐私框架认证。这些数据的保存期限由 GitHub 决定。<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明（英文）</a></li>' +
+      '<li><strong>咨询与早餐：</strong> 表单会打开您的电子邮件程序，本门户本身不保存您输入的内容。只有在您发送邮件后，我们才会收到您的信息，并用于处理您的请求（合同或签约前的准备）。我们仅在处理所需或法律要求的期限内保存。只有在法律允许或您同意的情况下，我们才会将数据转交他人。</li>' +
+      '<li><strong>Cookie与地图：</strong> 本门户不使用Cookie，也不进行跟踪。地图和预订页面仅为链接，点击后适用相应提供商的隐私规则。</li>' +
+      '<li><strong>您的权利：</strong> 查阅、更正、删除、限制处理以及数据可携带权。您也可以向数据保护监管机构投诉，例如黑森州的数据保护机构。</li>' +
       '</ul>' +
-      '<p class="legal-note">完整隐私政策（德文）：<a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' }
+      '<h4>反对权</h4><p>对于基于我们合法利益的数据处理，您可以随时基于自身特殊情况提出反对。发送电子邮件至 <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a> 即可。</p>' +
+      '<p class="legal-redaktion"><strong>编辑说明：</strong> 德国关于Cookie和终端设备的法律（原TTDSG）自2024年5月起更名为TDDDG，有关Cookie的规定实质未变。截至2026年12月23日。</p>' +
+      '<p class="legal-note">主网站隐私政策（德文）：<a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de →</a></p>' }
   }
 };
 
@@ -848,6 +869,7 @@ function openLegal(type){
   titleEl.textContent = data.title;
   bodyEl.innerHTML = data.html;
   overlay.classList.add('open');
+  bodyEl.scrollTop = 0;
 }
 function closeLegal(){
   document.getElementById('legalOverlay').classList.remove('open');

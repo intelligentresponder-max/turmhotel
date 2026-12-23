@@ -35,6 +35,13 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Datenschutztext im Gästeportal vollständig + grüne Redaktionshinweise — 23.12.2026
+- `index.html`: Datenschutzerklärung in 5 Sprachen nach dem Aufbau der Hauptseite
+  (turmhotel-frankfurt.de, Stand April 2026), angepasst an die Technik des Gästeportals:
+  Hosting bei GitHub, Formular über das E-Mail-Programm, keine Cookies, eigener Abschnitt
+  zum Widerspruchsrecht. Keine Paragrafen.
+- Grüner „Hinweis der Redaktion“ mit Datum in Impressum und Datenschutz bei Gesetzesänderungen.
+
 ### Turmhotel digital startklar für den 1.1.2027 — 23.12.2026
 - `vorschau/`: „Vorschau“ aus Titel, Kopf und Fuß entfernt, ebenso „Team-Login folgt“.
   Der Beispiel-Vorteilscode ist ausgeblendet (`hidden`), bis es einen echten gibt.
