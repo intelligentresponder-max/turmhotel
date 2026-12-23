@@ -359,6 +359,20 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 @media(max-width:680px){.brand img{height:34px}.nav{padding:.7rem 1rem}}
 footer{background:#000}
 .raum{background:#000}
+
+/* Drei Tueren vor dem Hotel */
+.tueren-raster{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1.4rem;margin-top:1.4rem;align-items:start}
+.tueren-bild{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.tueren-liste{display:grid;gap:.8rem;margin-top:1rem}
+.tuer{display:flex;gap:1rem;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:5px;padding:1rem 1.2rem}
+.tuer h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.4rem;letter-spacing:.06em;color:var(--brass);line-height:1.2}
+.tuer p{color:var(--muted);font-size:.95rem}
+.tuer-nr{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--brass);color:#000;font:400 1.6rem/2.5rem 'Bebas Neue',sans-serif;text-align:center}
+.tueren-foto{position:relative;margin:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--white)}
+.tueren-foto img{display:block;width:100%;height:auto}
+.tueren-foto .tuer-nr{position:absolute;left:57%;top:52%;box-shadow:0 0 0 3px #000}
+.tueren-foto figcaption{padding:.65rem .9rem;font-size:.85rem;color:var(--muted)}
+@media(max-width:760px){.tueren-raster{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -475,6 +489,45 @@ footer{background:#000}
     <figure>
       <img src="img/hotel/tagungsraum.jpg" alt="Tagungsraum im Turm Hotel mit Präsentationstechnik" loading="lazy">
       <figcaption data-i18n="gallery.tagungsraum">Tagungsraum „Mailand"</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="tueren">
+  <span class="eyebrow" data-i18n="tueren.eyebrow">Ankunft</span>
+  <h2 data-i18n="tueren.h2">🚪 Drei Türen, ein Hotel</h2>
+  <p style="color:var(--muted);max-width:38rem" data-i18n="tueren.lead">Sie stehen vor dem Hotel in der Eschersheimer Landstraße 20. Vor Ihnen liegen drei Türen.</p>
+  <div class="tueren-raster">
+    <div>
+      <svg class="tueren-bild" viewBox="0 0 480 214" aria-hidden="true" focusable="false"><rect width="480" height="214" rx="5" fill="#124a31"/><path d="M0 200H480" stroke="#c3941d" stroke-width="3"/><rect x="44" y="46" width="92" height="154" rx="3" fill="#0b2a1c" stroke="#c3941d" stroke-width="3"/><rect x="54" y="57" width="72" height="143" fill="#e6eeea"/><path d="M72 108h32v14a12 12 0 0 1-12 12h-8a12 12 0 0 1-12-12zM104 112h5a6 6 0 0 1 0 13h-6M80 100v-8M90 100v-8" stroke="#124a31" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="24" r="19" fill="#d4b468"/><text x="90" y="32" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="26" fill="#000">3</text><rect x="194" y="46" width="92" height="154" rx="3" fill="#0b2a1c" stroke="#c3941d" stroke-width="3"/><rect x="204" y="57" width="72" height="143" fill="#e6eeea"/><path d="M236 88a17 17 0 1 0 20 23a14 14 0 0 1-20-23z" fill="#124a31"/><rect x="222" y="142" width="36" height="24" rx="3" stroke="#124a31" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 150h36" stroke="#124a31" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="240" cy="24" r="19" fill="#d4b468"/><text x="240" y="32" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="26" fill="#000">2</text><rect x="344" y="46" width="92" height="154" rx="3" fill="#0b2a1c" stroke="#c3941d" stroke-width="3"/><rect x="354" y="57" width="72" height="143" fill="#e6eeea"/><path d="M364 118q14-12 26 0t26 0M364 134q14-12 26 0t26 0M364 150q14-12 26 0t26 0" stroke="#124a31" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="390" cy="24" r="19" fill="#d4b468"/><text x="390" y="32" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="26" fill="#000">1</text></svg>
+      <div class="tueren-liste">
+    <div class="tuer">
+      <span class="tuer-nr" aria-hidden="true">1</span>
+      <div>
+        <h3 data-i18n="tueren.t1.h3">Rechts: Haupteingang</h3>
+        <p data-i18n="tueren.t1.p">Die Glastür unter dem grünen Schild. Täglich von 6:45 bis 22:00 Uhr geöffnet.</p>
+      </div>
+    </div>
+    <div class="tuer">
+      <span class="tuer-nr" aria-hidden="true">2</span>
+      <div>
+        <h3 data-i18n="tueren.t2.h3">Mitte: Nachteingang</h3>
+        <p data-i18n="tueren.t2.p">Die Tür mit dem Kartenleser. Hier kommen Sie nach 22:00 Uhr ins Haus, mit Ihrer Schlüsselkarte oder Ihrem persönlichen PIN.</p>
+      </div>
+    </div>
+    <div class="tuer">
+      <span class="tuer-nr" aria-hidden="true">3</span>
+      <div>
+        <h3 data-i18n="tueren.t3.h3">Links: Frühstücksraum</h3>
+        <p data-i18n="tueren.t3.p">Nur zu den Frühstückszeiten geöffnet.</p>
+      </div>
+    </div>
+      </div>
+    </div>
+    <figure class="tueren-foto">
+      <img src="img/hotel/haupteingang.jpg" width="540" height="580" alt="Haupteingang des Turm Hotels: Glastür mit drei geschwungenen Griffen unter dem grünen Schild „Turm Hotel“, davor zwei Bäumchen in grauen Kübeln" loading="lazy">
+      <span class="tuer-nr" aria-hidden="true">1</span>
+      <figcaption data-i18n="tueren.foto">Tür 1, der Haupteingang</figcaption>
     </figure>
   </div>
 </section>
