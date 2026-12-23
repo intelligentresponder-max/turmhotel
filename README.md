@@ -64,6 +64,12 @@ Damit der Betrieb nicht an einer Person hängt:
   Vorführung, dazu eine Upselling-Demo (Beispiel-Code, nicht aktiv).
   NEU-Karte zeigt die Freigabe als Vertretung aus Paket 2.
 
+### Paket 2b: Hinweis „Neu: Dein Freigabe-Recht“ — 21.12.2026
+- Kasten im Housekeeping Manager: bei bekannter Person („Meine Zimmer“) nur mit Rolle Freigabe oben, sonst im Tab Personal für alle.
+- Link „Kurzanleitung“ auf `housekeeping-anleitung.html#team-anlegen`; „Verstanden“ blendet ihn auf dem Gerät dauerhaft aus (`hk_freigabe_info_ok`).
+- Optional `#fuer=Vorname` im Link: Titel beginnt mit „Alles Gute, Vorname!“ (nur Buchstaben/Bindestrich, max. 30 Zeichen, `textContent`).
+  Solche Links nicht über Kurzlink-Dienste (z. B. bit.ly) kürzen und nicht in Gruppen-Chats posten, nur direkt an die Person schicken.
+
 ### Paket 2: Mitarbeiternamen anonymisiert — 21.12.2026
 - Keine echten Namen mehr im Repo: Personal kommt nur aus Firebase (`/staff.json`), kein Personal-Seed im Code.
 - Knopf „Team aus Dienstplan laden“ entfernt; Rolle (Freigabe/Reinigung/Aushilfe) jetzt beim Hinzufügen wählbar, Einträge ohne Rolle gelten als „Reinigung“.

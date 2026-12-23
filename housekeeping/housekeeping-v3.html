@@ -157,6 +157,18 @@ nav{
 .hausdame-banner.show{display:flex;}
 .hausdame-banner button{background:none;border:none;padding:10px 4px;min-height:44px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;}
 
+/* Paket 2b: Hinweis-Kasten „Neu: Dein Freigabe-Recht“ (hoher Kontrast, große Schrift, 44 px) */
+.freigabe-info{background:var(--paper);color:var(--ink);border-left:6px solid var(--gold);border-radius:var(--radius);
+  padding:18px 20px;margin:16px 24px;font-size:1.05rem;line-height:1.55;}
+#tab-personal .freigabe-info{margin:8px 0 20px;}
+.freigabe-info h2{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;margin:0 0 8px;color:var(--ink);}
+.freigabe-info p{margin:0 0 14px;}
+.freigabe-info .fi-aktionen{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+.freigabe-info a,.freigabe-info button{min-height:44px;display:inline-flex;align-items:center;font-size:1rem;font-weight:700;border-radius:var(--radius);padding:0 18px;}
+.freigabe-info a{color:var(--ink);border:2px solid var(--ink);text-decoration:underline;}
+.freigabe-info button{background:var(--ink);color:var(--paper);border:2px solid var(--ink);cursor:pointer;}
+.freigabe-info a:focus-visible,.freigabe-info button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;}
+
 /* ── SECTION LABELS ── */
 .building-label{
   font-family:'Spline Sans Mono',monospace;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;
@@ -494,6 +506,7 @@ nav{
 </nav>
 
 <div class="hausdame-banner" id="hausdame-banner" role="alert"><span>⚠️ Keine Freigabe (Hausdame / Vertretung) angelegt – bitte Team im Tab <button type="button" onclick="showTab('personal')">Personal</button> prüfen</span></div>
+<div id="freigabe-info-oben"></div>
 <div class="sync-offline-banner" id="sync-offline-banner">⚠️ Offline – Änderungen werden nur lokal gespeichert, nicht mit anderen Geräten abgeglichen.</div>
 
 <div class="tool-header">
@@ -805,6 +818,7 @@ nav{
 
 <!-- ══ TAB: PERSONAL ══ -->
 <div id="tab-personal" style="display:none">
+  <div id="freigabe-info-personal"></div>
   <div class="building-label" style="margin-top:4px">Mitarbeiter</div>
   <button class="btn btn-add" onclick="autoAssignStaff()" style="margin-bottom:16px">⚡ Zimmer automatisch verteilen (paritätisch)</button>
   <div class="personal-panel">
@@ -1378,6 +1392,56 @@ function updateHausdameHinweis() {
   if (b) b.classList.toggle('show', personalGeladen && !staff.some(function(s){ return rolleVon(s) === 'Hausdame'; }));
 }
 
+// Paket 2b (21.12.2026): Hinweis-Kasten „Neu: Dein Freigabe-Recht“.
+// Person bekannt („Meine Zimmer“): nur bei Rolle Freigabe, oben auf allen Tabs.
+// Person unbekannt: im Tab Personal für alle. „Verstanden“ blendet ihn auf diesem Gerät dauerhaft aus.
+// Optionaler Gruß aus #fuer=Vorname (nur im Browser, nie im Code); bereinigt, per textContent.
+function grussName() {
+  var m = /(?:^#|&)fuer=([^&]*)/.exec(location.hash || '');
+  if (!m) return '';
+  var roh = m[1];
+  try { roh = decodeURIComponent(roh.replace(/\+/g, ' ')); } catch (e) { /* ungültige Kodierung: roh weiterverwenden */ }
+  return roh.replace(/[^\p{L}-]/gu, '').slice(0, 30);
+}
+function freigabeInfoVerstanden() {
+  try { localStorage.setItem('hk_freigabe_info_ok', '1'); } catch (e) { /* privater Modus: nur für diese Sitzung */ }
+  freigabeInfoAus = true;
+  updateFreigabeInfo();
+}
+var freigabeInfoAus = false;
+function updateFreigabeInfo() {
+  var oben = document.getElementById('freigabe-info-oben');
+  var personal = document.getElementById('freigabe-info-personal');
+  if (!oben || !personal) return;
+  var aus = freigabeInfoAus;
+  try { aus = aus || localStorage.getItem('hk_freigabe_info_ok') === '1'; } catch (e) { /* ohne localStorage */ }
+  var bekannt = !!meinName() && staff.some(function(s){ return s.name === meinName(); });
+  var ziel = aus ? null : (bekannt ? (meineRolle() === 'Hausdame' ? oben : null) : personal);
+  [oben, personal].forEach(function(c){ if (c !== ziel) c.textContent = ''; });
+  if (!ziel || ziel.firstChild) return;
+  var box = document.createElement('section');
+  box.className = 'freigabe-info';
+  box.setAttribute('aria-labelledby', ziel.id + '-titel');
+  var h = document.createElement('h2');
+  h.id = ziel.id + '-titel';
+  var name = grussName();
+  h.textContent = (name ? 'Alles Gute, ' + name + '! ' : '') + 'Neu: Dein Freigabe-Recht';
+  var p = document.createElement('p');
+  p.textContent = 'Du kannst jetzt Zimmer freigeben und zurückgeben, das Team im Tab Personal anlegen und Zimmer verteilen. Vor dem Verteilen: Reinigungsteam mit Rolle Reinigung anlegen.';
+  var akt = document.createElement('div');
+  akt.className = 'fi-aktionen';
+  var a = document.createElement('a');
+  a.href = 'housekeeping-anleitung.html#team-anlegen';
+  a.textContent = 'Kurzanleitung';
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = 'Verstanden';
+  b.addEventListener('click', freigabeInfoVerstanden);
+  akt.appendChild(a); akt.appendChild(b);
+  box.appendChild(h); box.appendChild(p); box.appendChild(akt);
+  ziel.appendChild(box);
+}
+
 // Rolle der Person, die sich in „Meine Zimmer“ angemeldet hat ('' wenn unbekannt).
 function meineRolle() {
   const ich = staff.find(s => s.name === meinName());
@@ -1401,6 +1465,7 @@ function toggleFertig(id) {
 }
 
 function renderMine() {
+  updateFreigabeInfo();
   const box = document.getElementById('mine-body');
   const ich = meinName();
 
@@ -1534,6 +1599,7 @@ function toggleDa(i) {
 
 function renderPersonal() {
   updateHausdameHinweis();
+  updateFreigabeInfo();
   const list = document.getElementById('personal-list');
   list.innerHTML = '';
   if (!staff.length) {
