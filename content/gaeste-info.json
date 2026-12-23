@@ -638,9 +638,9 @@
     },
     "tueren.t3.p": {
       "de": "Sieht aus wie Tür 1, nur spiegelverkehrt. Nur zu den Frühstückszeiten geöffnet.",
-      "en": "Looks like door 1, only mirrored. Open only during breakfast hours.",
+      "en": "Looks just like door 1, but mirrored. Open only during breakfast hours.",
       "fr": "Identique à la porte 1, mais inversée comme dans un miroir. Ouverte uniquement aux heures du petit-déjeuner.",
-      "es": "Es igual que la puerta 1, pero invertida como en un espejo. Abierta solo en el horario del desayuno.",
+      "es": "Igual que la puerta 1, pero en imagen de espejo. Abierta solo en el horario del desayuno.",
       "zh": "外观与1号门相同，左右相反。仅在早餐时段开放。"
     },
     "tueren.foto": {
