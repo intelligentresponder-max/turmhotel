@@ -931,18 +931,18 @@
       "zh": "我们风格舒适的休闲区在您入住期间随时开放——无论是商务会议、笔记本电脑办公、与朋友或商业伙伴交谈，还是单纯放松身心，都非常适合。"
     },
     "gallery.lounge": {
-      "de": "Lounge",
-      "en": "Lounge",
-      "fr": "Salon",
-      "es": "Salón",
-      "zh": "休闲区"
+      "de": "Gang mit den roten Kinosesseln",
+      "en": "Hallway with the red cinema seats",
+      "fr": "Couloir aux fauteuils de cinéma rouges",
+      "es": "Pasillo con las butacas de cine rojas",
+      "zh": "有红色影院座椅的走廊"
     },
     "gallery.sitzecke": {
-      "de": "Lounge: Sitzecke",
-      "en": "Lounge: seating area",
-      "fr": "Lounge : coin salon",
-      "es": "Lounge: zona de estar",
-      "zh": "休息厅：休息区"
+      "de": "Lounge",
+      "en": "Lounge",
+      "fr": "Lounge",
+      "es": "Lounge",
+      "zh": "休息厅"
     },
     "gallery.bar": {
       "de": "Hotelbar",
@@ -952,18 +952,18 @@
       "zh": "酒店酒吧"
     },
     "gallery.tische": {
-      "de": "Lounge: Tische",
-      "en": "Lounge: tables",
-      "fr": "Lounge : tables",
-      "es": "Lounge: mesas",
-      "zh": "休息厅：餐桌"
+      "de": "Tische an der Bar",
+      "en": "Tables at the bar",
+      "fr": "Tables du bar",
+      "es": "Mesas del bar",
+      "zh": "酒吧桌位"
     },
     "gallery.blumen": {
-      "de": "Lounge: Blumen und Kunst",
-      "en": "Lounge: flowers and art",
-      "fr": "Lounge : fleurs et art",
-      "es": "Lounge: flores y arte",
-      "zh": "休息厅：鲜花与艺术"
+      "de": "Blumen und Kunst",
+      "en": "Flowers and art",
+      "fr": "Fleurs et art",
+      "es": "Flores y arte",
+      "zh": "鲜花与艺术"
     },
     "gallery.zimmer": {
       "de": "Zimmer",
