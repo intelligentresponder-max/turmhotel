@@ -40,8 +40,10 @@ Damit der Betrieb nicht an einer Person hängt:
 - Tür 1 ergänzt: rechts zum Frühstücksraum und in die Lobby, von dort auch zu den Zimmern 102–510.
 - Beide Wege beginnen am Schlüsselsafe im Vorderhaus: Treppe und Aufzug direkt daneben (11–55), ins Hinterhaus durch die Glastür
   und **links** (vorher falsch „rechts“), Gang ca. 50 m. Zimmertafel hinten um 201, 301, 401 und 501 ergänzt.
-- Zeichnungen nach Andrés Angaben: Schlüsselsafe, Aufzug, Treppe rechts davon, große Kellertreppe (WCs); Gang nach der Treppe
+- Zeichnungen nach Hausangaben: Treppenhaus (oben Zimmer, unten WCs), Schlüsselsafe, Aufzug, Glastür, Nachteingang; Gang nach der Treppe
   links; Kinosessel auf der rechten Seite des Gangs.
+- Überall „Vorderhaus“ und „Hinterhaus“ statt Haupt-/Nebengebäude, Nachteingang mit Hinweis „von innen immer offen (Notausgang)“,
+  Aufzug-Hinweis neu, Gästeportal (Late Check-in, 5 Sprachen) an den Weg angeglichen.
 
 ### Wegweiser ab Hoteleingang, 36 Sprachen, alle Ziele im Haus — 23.12.2026
 - `wegweiser.html`: beginnt jetzt vor dem Hotel (Haupt- und Nachteingang), Weg ins Hinterhaus nach Andrés
