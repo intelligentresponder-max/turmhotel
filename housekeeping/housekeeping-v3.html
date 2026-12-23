@@ -342,7 +342,7 @@ nav{
 .form-input{flex:1;min-width:110px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--paper);padding:8px 11px;border-radius:2px;font-family:'Manrope',sans-serif;font-size:.86rem;}
 .form-input:focus{outline:none;border-color:var(--gold);}
 .color-options{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap;}
-.color-opt{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.15s;}
+.color-opt{width:26px;height:26px;padding:0;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.15s;}
 .color-opt.selected{border-color:var(--paper);transform:scale(1.15);}
 .btn-add{background:var(--gold);color:var(--ink);font-weight:600;width:100%;}
 .btn-add:hover{background:var(--gold-bright);}
@@ -568,8 +568,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <!-- Filter -->
   <div class="filter-row">
     <button class="filter-btn active" type="button" aria-pressed="true" id="f-all" onclick="setFilter('all')">Alle</button>
-    <button class="filter-btn f-checkout" id="f-checkout" onclick="setFilter('checkout')">Abreise</button>
-    <button class="filter-btn f-dirty" id="f-dirty" onclick="setFilter('dirty')">Offen</button>
+    <button class="filter-btn f-checkout" type="button" aria-pressed="false" id="f-checkout" onclick="setFilter('checkout')">Abreise</button>
+    <button class="filter-btn f-dirty" type="button" aria-pressed="false" id="f-dirty" onclick="setFilter('dirty')">Offen</button>
     <button class="filter-btn" type="button" aria-pressed="false" id="f-unassigned" onclick="setFilter('unassigned')">Nicht zugewiesen</button>
   </div>
 
@@ -846,7 +846,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <option value="Aushilfe">Aushilfe</option>
       </select>
       <div class="field-label">Farbe</div>
-      <div class="color-options" id="color-options"></div>
+      <div class="color-options" id="color-options" role="group" aria-label="Farbe auswählen"></div>
       <button class="btn btn-add" onclick="addStaff()">+ Hinzufügen</button>
     </div>
   </div>
@@ -1156,6 +1156,7 @@ function freigeben(id) {
   state[id] = { ...rs, approved: { by: meinName(), at: new Date().toISOString() }, verlauf: mitVerlauf(rs, 'freigegeben') };
   saveState(state, id);
   renderRooms(); renderOverview(); renderMine();
+  fokusZimmer(id);
 }
 function zurueckAnReinigung(id) {
   const rs = getRoomState(id);
@@ -1166,6 +1167,7 @@ function zurueckAnReinigung(id) {
   state[id] = { ...rs, clean: false, approved: null, rueckgabe: grund, verlauf: mitVerlauf(rs, 'zurück an Reinigung', grund) };
   saveState(state, id);
   renderRooms(); renderOverview(); renderMine();
+  fokusZimmer(id);
 }
 function verlaufHtml(rs) {
   const v = Array.isArray(rs.verlauf) ? rs.verlauf : [];
@@ -1234,7 +1236,7 @@ function renderRooms() {
       let typeBadge = '';
       if (rs.guestType === 'checkout') typeBadge = '<span class="badge badge-checkout">Abreise</span>';
       else if (rs.guestType === 'overnight') typeBadge = '<span class="badge badge-overnight">Overnight</span>';
-      const typBdg = rs.roomType ? `<span class="badge" style="background:rgba(195,148,29,.1);color:var(--gold)">${rs.roomType}</span>` : '';
+      const typBdg = rs.roomType ? `<span class="badge" style="background:rgba(195,148,29,.1);color:var(--gold)">${escHtml(rs.roomType)}</span>` : '';
       const kinderBdg = rs.kinderbett ? `<span class="badge" style="background:rgba(91,179,232,.15);color:#5bb3e8;border:1px solid rgba(91,179,232,.4)">+Kind</span>` : '';
       const oooBdg = rs.ooo ? `<span class="badge" style="background:rgba(192,57,43,.18);color:#ff6b4a;border:1px solid rgba(192,57,43,.45)">OOO</span>` : '';
       const lateBdg = spaeteAnreisenRooms.has(r) ? `<span class="badge" style="background:rgba(99,102,241,.18);color:#a5a9f5;border:1px solid rgba(99,102,241,.45)" title="Aus der Nachtdienst-Uebergabe: Gast war bei Schichtende noch nicht da">🌙 Späte Anreise</span>` : '';
@@ -1256,7 +1258,7 @@ function renderRooms() {
           <span class="badge ${(rs.occupied || rs.guestType) ? 'badge-occupied' : 'badge-free'}">${(rs.occupied || rs.guestType) ? 'Belegt' : 'Frei'}</span>
           ${sdhBdg}${typeBadge}${typBdg}${kinderBdg}${oooBdg}${lateBdg}
         </div>
-        ${staffObj ? `<div class="room-staff"><span class="staff-chip" style="background:${staffObj.color}">${staffObj.abb}</span></div>` : ''}
+        ${staffObj ? `<div class="room-staff"><span class="staff-chip" style="background:${escHtml(staffObj.color)}">${escHtml(staffObj.abb)}</span></div>` : ''}
         ${rs.note ? `<div class="room-note">${escHtml(rs.note)}</div>` : ''}
         ${!rs.clean && rs.rueckgabe ? `<div class="room-return">↩ ${escHtml(rs.rueckgabe)}</div>` : ''}
         ${rs.clean && r !== '101' ? `<div class="approve-row">${rs.approved ? '' : `<button class="approve-btn" onclick="event.stopPropagation();freigeben('${r}')">✓ Freigeben</button>`}<button class="return-btn" onclick="event.stopPropagation();zurueckAnReinigung('${r}')">↩ Zurück</button></div>` : ''}
@@ -1320,9 +1322,14 @@ function fensterZu(id) {
   const o = document.getElementById(id);
   if (!o.classList.contains('show')) return;
   o.classList.remove('show');
-  let ziel = fensterVorher && fensterVorher.isConnected && fensterVorher !== document.body ? fensterVorher : null;
+  let ziel = fensterVorher && fensterVorher.isConnected && fensterVorher.offsetParent && fensterVorher !== document.body ? fensterVorher : null;
   if (!ziel) ziel = [...document.querySelectorAll('.room-card[data-zimmer]')].filter(k => k.dataset.zimmer === fensterZimmer && k.offsetParent).map(k => k.querySelector('.room-oeffnen'))[0];
+  if (!ziel) ziel = [...document.querySelectorAll('.mine-room')].find(b => b.offsetParent && b.querySelector('.nr').textContent === fensterZimmer) || document.querySelector('.tab.active');
   if (ziel) ziel.focus({ preventScroll: true });
+}
+function fokusZimmer(id) {
+  const k = document.querySelector('.room-card[data-zimmer="' + id + '"] .room-oeffnen');
+  if (k) k.focus({ preventScroll: true });
 }
 document.addEventListener('keydown', e => {
   const o = document.querySelector('.overlay.show');
@@ -1348,7 +1355,7 @@ function openModal(roomId) {
 
   // Guest type info
   const gi = document.getElementById('modal-guest-info');
-  const typeLabel = rs.roomType ? ` · Typ <strong style="color:var(--gold)">${rs.roomType}</strong>` : '';
+  const typeLabel = rs.roomType ? ` · Typ <strong style="color:var(--gold)">${escHtml(rs.roomType)}</strong>` : '';
   const kinderLabel = rs.kinderbett ? ` · <strong style="color:#5bb3e8">+ Kinderbett</strong>` : '';
   const oooLabel = rs.ooo ? ` · <strong style="color:#ff6b4a">⛔ OOO</strong>` : '';
   const lateLabel = spaeteAnreisenRooms.has(roomId) ? ` · <strong style="color:#a5a9f5">🌙 Späte Anreise lt. Nachtdienst-Übergabe</strong>` : '';
@@ -1544,7 +1551,7 @@ function renderMine() {
   }
 
   box.innerHTML =
-    '<div class="mine-head"><span class="mine-who">' + ich +
+    '<div class="mine-head"><span class="mine-who">' + escHtml(ich) +
     ' · <a href="#" onclick="localStorage.removeItem(\'hk_me\');renderMine();return false;" style="color:var(--muted)">wechseln</a></span>' +
     '<span class="mine-count">' + fertig + ' von ' + meine.length + ' fertig</span></div>' +
     (meine.length ? '' : '<p style="color:var(--muted);font-family:\'Spline Sans Mono\',monospace;font-size:.85rem">Heute sind dir noch keine Zimmer zugeteilt.</p>') +
@@ -1567,13 +1574,13 @@ function renderOverview() {
     row.innerHTML = `
       <div class="staff-row-header">
         <div class="staff-name-display">
-          <span class="staff-chip" style="background:${s.color}">${s.abb}</span>${s.name}
+          <span class="staff-chip" style="background:${escHtml(s.color)}">${escHtml(s.abb)}</span>${escHtml(s.name)}
         </div>
         <span style="font-family:'Spline Sans Mono',monospace;font-size:.76rem;color:var(--muted)">
-          ${done.length}/${assigned.length} · <span style="border-bottom:3px solid ${s.color}">${pct}%</span>
+          ${done.length}/${assigned.length} · <span style="border-bottom:3px solid ${escHtml(s.color)}">${pct}%</span>
         </span>
       </div>
-      <div class="staff-progress-bar"><div class="staff-progress-fill" style="width:${pct}%;background:${s.color}"></div></div>
+      <div class="staff-progress-bar"><div class="staff-progress-fill" style="width:${pct}%;background:${escHtml(s.color)}"></div></div>
       <div class="staff-rooms-list">
         ${assigned.length ? assigned.map(r => {
           const rs = getRoomState(r);
@@ -1658,11 +1665,14 @@ function renderPersonal() {
   });
   const cp = document.getElementById('color-options');
   cp.innerHTML = '';
-  COLORS.forEach(c => {
-    const d = document.createElement('div');
+  COLORS.forEach((c, i) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.setAttribute('aria-label', 'Farbe ' + (i + 1));
+    d.setAttribute('aria-pressed', c === selectedColor ? 'true' : 'false');
     d.className = 'color-opt' + (c === selectedColor ? ' selected' : '');
     d.style.background = c;
-    d.onclick = () => { selectedColor = c; renderPersonal(); };
+    d.onclick = () => { selectedColor = c; renderPersonal(); document.querySelector('.color-opt.selected').focus(); };
     cp.appendChild(d);
   });
 }
@@ -2654,10 +2664,10 @@ function scanRenderRows() {
   scanRows.forEach((r, i) => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><input type="text" value="${r.zimmer}" data-i="${i}" data-f="zimmer" placeholder="z.B. 14"></td>
-      <td><input type="text" value="${r.abreise}" data-i="${i}" data-f="abreise" placeholder="TT.MM.JJJJ"></td>
-      <td><input type="number" min="1" max="3" value="${r.betten || ''}" data-i="${i}" data-f="betten" placeholder="—" style="text-align:center"></td>
-      <td><input type="number" min="0" max="4" value="${r.kinder || ''}" data-i="${i}" data-f="kinder" placeholder="0" style="text-align:center"></td>
+      <td><input type="text" value="${escHtml(r.zimmer)}" aria-label="Zimmer, Zeile ${i + 1}" data-i="${i}" data-f="zimmer" placeholder="z.B. 14"></td>
+      <td><input type="text" value="${escHtml(r.abreise)}" aria-label="Abreise, Zeile ${i + 1}" data-i="${i}" data-f="abreise" placeholder="TT.MM.JJJJ"></td>
+      <td><input type="number" min="1" max="3" value="${r.betten || ''}" aria-label="Betten, Zeile ${i + 1}" data-i="${i}" data-f="betten" placeholder="—" style="text-align:center"></td>
+      <td><input type="number" min="0" max="4" value="${r.kinder || ''}" aria-label="Kinder, Zeile ${i + 1}" data-i="${i}" data-f="kinder" placeholder="0" style="text-align:center"></td>
       <td>${r.exOOO ? '<span class="scan-leer-tag" style="color:#ff6b4a">EX-OOO</span>' : (r.reserve ? '<span class="scan-leer-tag" style="color:var(--gold-bright)">RESERVE</span>' : (r.leer ? '<span class="scan-leer-tag">LEER</span>' : ''))}<button class="scan-row-del" data-i="${i}">✕</button></td>
     `;
     scanRowsBody.appendChild(tr);
@@ -3050,6 +3060,7 @@ function initTechSection() {
   selectedTechCat = '';
   document.getElementById('tech-nein').classList.remove('active-tech');
   document.getElementById('tech-ja').classList.remove('active-tech');
+  ['tech-nein','tech-ja'].forEach(id => document.getElementById(id).setAttribute('aria-pressed', 'false'));
   document.getElementById('tech-fields').classList.remove('show');
   document.getElementById('tech-desc').value = '';
   document.getElementById('tech-ticket-sent').style.display = 'none';
@@ -3262,10 +3273,10 @@ function printHandoverReport(historicalState, historicalLabel) {
     (verf ? (
       '<h2>Verfuegbarkeit (Stand Scan ' + esc(verf.hskTag || '') + ')</h2>' +
       '<div class="summary">' +
-        (verf.pmsAnreisen != null ? '<span><strong>' + verf.pmsAnreisen + '</strong> Anreisen lt. PMS</span>' : '') +
-        (verf.pmsTotal != null ? '<span><strong>' + verf.pmsTotal + '</strong> Zimmer lt. Anz.-Summe</span>' : '') +
-        '<span><strong>' + verf.erwGesamt + '</strong> Erwachsene</span>' +
-        '<span><strong>' + verf.kinderGesamt + '</strong> Kinder</span>' +
+        (verf.pmsAnreisen != null ? '<span><strong>' + escHtml(verf.pmsAnreisen) + '</strong> Anreisen lt. PMS</span>' : '') +
+        (verf.pmsTotal != null ? '<span><strong>' + escHtml(verf.pmsTotal) + '</strong> Zimmer lt. Anz.-Summe</span>' : '') +
+        '<span><strong>' + escHtml(verf.erwGesamt) + '</strong> Erwachsene</span>' +
+        '<span><strong>' + escHtml(verf.kinderGesamt) + '</strong> Kinder</span>' +
       '</div>'
     ) : '') +
     '<h2>Zuteilung nach Personal</h2>' +
@@ -3299,6 +3310,7 @@ async function syncFromCloud() {
     // stillschweigend als "synchron" durchgehen.
     if (cloudState && typeof cloudState === 'object' && cloudState.error) throw new Error(cloudState.error);
     if (cloudStaff && typeof cloudStaff === 'object' && !Array.isArray(cloudStaff) && cloudStaff.error) throw new Error(cloudStaff.error);
+    const vorher = JSON.stringify([state, staff]);
     if (cloudState && typeof cloudState === 'object' && Object.keys(cloudState).length) {
       state = cloudState;
       localStorage.setItem('hk_state3', JSON.stringify(state));
@@ -3307,9 +3319,14 @@ async function syncFromCloud() {
       staff = cloudStaff;
       localStorage.setItem('hk_staff3', JSON.stringify(staff));
     }
-    renderRooms(); renderPersonal(); renderOverview();
-    // „Meine Zimmer“ mitziehen, damit Zuteilung und Rückgaben der Hausdame ohne Reiterwechsel ankommen.
-    if (document.getElementById('tab-meine').style.display !== 'none') renderMine();
+    // Nur bei Änderung neu zeichnen, sonst verliert die Tastatur alle 8 Sekunden den Fokus.
+    if (JSON.stringify([state, staff]) !== vorher) {
+      const a = document.activeElement, karte = a && a.closest('.room-card[data-zimmer]');
+      renderRooms(); renderPersonal(); renderOverview();
+      if (karte) fokusZimmer(karte.dataset.zimmer);
+      // „Meine Zimmer“ mitziehen, damit Zuteilung und Rückgaben der Hausdame ohne Reiterwechsel ankommen.
+      if (document.getElementById('tab-meine').style.display !== 'none') renderMine();
+    }
     setSyncStatus(true);
     cloudPersonalOk = true;
     if (!personalGeladen) { personalGeladen = true; updateHausdameHinweis(); }

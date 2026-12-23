@@ -62,6 +62,7 @@ Helle Seiten zum Lesen und Drucken. Jede Seite hat (Stand heute) eigene Tokens:
 | `--muted` | `#6f665b` | Nebentext |
 | `--gold` | `#c8a24a` | Akzent |
 | `--kino-rot` | `#c0392b` | nur die roten Kinosessel in den Zeichnungen, nie für Text |
+| `#0b2a1c` | dunkler Innenring des Tastaturfokus auf Personalseiten, außen `#d4b468` | sichtbar auf hellem und dunklem Grund |
 
 **`onboarding-checkliste.html`**
 
