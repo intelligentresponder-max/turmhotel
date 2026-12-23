@@ -35,6 +35,14 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Vorschau wechselt die Saison von selbst + Anbieterkennzeichnung — 23.12.2026
+- `vorschau/index.html`: Begrüßung, Titel und Lounge-Tafel richten sich nach dem
+  Datum: bis 26.12. Weihnachten, 27.–31.12. guter Rutsch, 1.–6.1. frohes neues Jahr,
+  sonst neutral („Willkommen“). Baum und Schnee nur bis 6.1., Nikolausmütze nur
+  zu Weihnachten. Prüfen mit `?datum=2027-01-01`. Der Gruß `#fuer=…` geht weiter vor.
+- `index.html`: veralteter Gesetzesverweis im Impressum durch „Anbieterkennzeichnung“
+  ersetzt (DE, EN, FR, ES, ZH), ohne Paragrafen und damit unabhängig von Gesetzesänderungen.
+
 ### Vorschau Weihnachtsedition + QR-Weiche `q/gm/` — 21.12.2026
 - **Neu**: `vorschau/` zeigt die Weihnachtsedition auf einer Seite (Portal nach
   Zielgruppen, Sofort-Antwort Frühstück aus `content/gaeste-info.json`,

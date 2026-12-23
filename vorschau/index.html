@@ -4,7 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Vorschau · Turmhotel digital · Weihnachtsedition 2026</title>
+<title>Vorschau · Turmhotel digital</title>
+<script>
+// Saison nach Datum des Geraets: bis 26.12. Weihnachten, 27.–31.12. Jahreswechsel, 1.–6.1. Neujahr, sonst neutral.
+// Zum Pruefen: ?datum=JJJJ-MM-TT anhaengen. Ohne JavaScript bleibt die neutrale Fassung stehen.
+(function () {
+  var m = location.search.match(/[?&]datum=(\d{4})-(\d{2})-(\d{2})(?:&|$)/);
+  var d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
+  var monat = d.getMonth() + 1, tag = d.getDate(), jahr = d.getFullYear(), s = 'neutral';
+  if (monat === 12) { s = tag <= 26 ? 'weihnachten' : 'rutsch'; }
+  if (monat === 1 && tag <= 6) { s = 'neujahr'; }
+  var texte = {
+    weihnachten: { gruss: 'Frohe Weihnachten', edition: 'Weihnachtsedition ' + jahr, z1: 'Frohe', z2: 'Weihnachten' },
+    rutsch: { gruss: 'Einen guten Rutsch', edition: 'Ausgabe zum Jahreswechsel', z1: 'Guten', z2: 'Rutsch' },
+    neujahr: { gruss: 'Frohes neues Jahr', edition: 'Neujahrsausgabe ' + jahr, z1: 'Frohes', z2: 'neues Jahr' },
+    neutral: { gruss: 'Willkommen', edition: '', z1: 'Herzlich', z2: 'willkommen' }
+  };
+  window.SAISON = { name: s, text: texte[s] };
+  document.documentElement.setAttribute('data-saison', s);
+  if (texte[s].edition) { document.title += ' · ' + texte[s].edition; }
+})();
+</script>
 <link rel="stylesheet" href="../schriften/schriften.css">
 <style>
 :root{
@@ -42,6 +62,10 @@ h3{font-size:1.4rem}
 @keyframes fall{to{transform:translate(var(--dx,0),110vh)}}
 @keyframes funkeln{0%,100%{opacity:1}50%{opacity:.35}}
 .kugel{animation:funkeln 2.6s ease-in-out infinite}
+/* Saison: Baum und Schnee nur bis 6.1., Nikolausmuetze nur zu Weihnachten */
+.baum,.nikolausmuetze{display:none}
+html[data-saison="weihnachten"] .baum,html[data-saison="rutsch"] .baum,html[data-saison="neujahr"] .baum{display:block}
+html[data-saison="weihnachten"] .nikolausmuetze{display:inline}
 @media (prefers-reduced-motion:reduce){.flocke{display:none}.kugel{animation:none}html{scroll-behavior:auto}}
 
 section{padding:48px 0;border-bottom:1px solid var(--linie)}
@@ -114,8 +138,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
         <div><b>Turm Hotel</b><small>Frankfurt am Main</small></div>
       </div>
       <div class="ober">Turmhotel digital · Vorschau</div>
-      <h1 id="gruss">Frohe Weihnachten</h1>
-      <p class="lead">Ein erster Blick auf „Turmhotel digital“: Gäste-Infos, Team-Bereich, Schulung und Werkzeuge an einem Ort. Weihnachtsedition 2026.</p>
+      <h1 id="gruss">Willkommen</h1>
+      <p class="lead">Ein erster Blick auf „Turmhotel digital“: Gäste-Infos, Team-Bereich, Schulung und Werkzeuge an einem Ort.<span class="edition"></span></p>
       <div class="meta" style="margin-top:16px">
         <span id="lesezeit">Lesezeit wird berechnet …</span>
         <span class="chip">Gäste</span><span class="chip">Team</span><span class="chip">Leitung</span>
@@ -143,12 +167,18 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     </svg>
   </div>
 </header>
+<script>
+if (window.SAISON) {
+  document.getElementById('gruss').textContent = SAISON.text.gruss;
+  if (SAISON.text.edition) { document.querySelector('.kopf .edition').textContent = ' ' + SAISON.text.edition + '.'; }
+}
+</script>
 
 <main class="wrap" id="inhalt">
 
 <!-- Schiefertafel in der Lounge: Foto bleibt unveraendert, Tafel als SVG darueber, Gruss aus #fuer= -->
 <figure class="tafel-bild" style="position:relative;margin:24px 0;border-radius:12px;overflow:hidden;max-width:1000px">
-  <img src="../img/hotel/lounge.jpg" width="1000" height="750" alt="Lounge des Turm Hotels mit roten Sesseln und Kunstwerken an der Wand. Auf dem Teppich steht eine kleine Schiefertafel mit Nikolausmütze und einem persönlichen Gruß." style="display:block;width:100%;height:auto">
+  <img src="../img/hotel/lounge.jpg" width="1000" height="750" alt="Lounge des Turm Hotels mit roten Sesseln und Kunstwerken an der Wand. Auf dem Teppich steht eine kleine Schiefertafel mit einem Gruß." style="display:block;width:100%;height:auto">
   <svg viewBox="0 0 1000 750" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
     <g transform="translate(640,470)">
       <ellipse cx="105" cy="232" rx="118" ry="14" fill="#000" opacity=".35"/>
@@ -156,10 +186,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
       <polygon points="176,40 196,40 222,232 206,232" fill="#5a3b22"/>
       <rect x="0" y="0" width="210" height="170" rx="8" fill="#7a5230"/>
       <rect x="11" y="11" width="188" height="148" rx="4" fill="#25302b"/>
-      <text id="tafel-z1" x="105" y="66" text-anchor="middle" fill="#f4f1e8" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="27">Frohe</text>
-      <text id="tafel-z2" x="105" y="106" text-anchor="middle" fill="#f4f1e8" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="27">Weihnachten</text>
+      <text id="tafel-z1" x="105" y="66" text-anchor="middle" fill="#f4f1e8" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="27">Herzlich</text>
+      <text id="tafel-z2" x="105" y="106" text-anchor="middle" fill="#f4f1e8" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="27">willkommen</text>
       <text x="105" y="140" text-anchor="middle" fill="#d4af37" font-size="18">★ ★ ★</text>
-      <g transform="translate(150,-30) rotate(18)">
+      <g class="nikolausmuetze" transform="translate(150,-30) rotate(18)">
         <path d="M0 42 Q25 -20 62 8 Q48 22 56 42 Z" fill="#c8102e"/>
         <rect x="-6" y="36" width="70" height="15" rx="7.5" fill="#ffffff"/>
         <circle cx="63" cy="8" r="10" fill="#ffffff"/>
@@ -172,6 +202,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   var m = location.hash.match(/(?:^#|&)fuer=([^&]*)/), roh = '';
   if (m) { try { roh = decodeURIComponent(m[1]); } catch (e) { roh = ''; } }
   var name = roh.replace(/[^\p{L}\-]/gu, '').slice(0, 30);
+  if (window.SAISON) {
+    document.getElementById('tafel-z1').textContent = SAISON.text.z1;
+    document.getElementById('tafel-z2').textContent = SAISON.text.z2;
+    if (SAISON.name === 'weihnachten') {
+      var foto = document.querySelector('.tafel-bild img');
+      foto.alt = foto.alt.replace('Schiefertafel mit', 'Schiefertafel mit Nikolausmütze und');
+    }
+  }
   if (name) {
     document.getElementById('tafel-z1').textContent = 'Alles Gute,';
     document.getElementById('tafel-z2').textContent = name + '!';
@@ -321,7 +359,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </main>
 
 <footer class="wrap">
-  Vorschau · Weihnachtsedition 2026 · Digitale Werkzeuge: ASG André Schwarz Global<br>
+  Vorschau · Digitale Werkzeuge: ASG André Schwarz Global<br>
   <a href="../index.html#kontakt">Kontakt, Impressum und Datenschutz im Gästeportal</a>
 </footer>
 
@@ -401,9 +439,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     } else { kopiere(url, 'Link kopiert.'); }
   });
 
-  // Schnee (nicht bei "weniger Bewegung")
+  // Schnee nur bis 6.1. (nicht bei "weniger Bewegung")
   var reduziert = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduziert) {
+  if (!reduziert && window.SAISON && SAISON.name !== 'neutral') {
     var schnee = document.getElementById('schnee');
     for (var i = 0; i < 40; i++) {
       var f = document.createElement('span');
