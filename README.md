@@ -35,6 +35,19 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Vier neue Fotos in der Lounge-Galerie — 23.12.2026
+- Lounge (Sitzecke), Hotelbar, Tische an der Bar, Blumen und Kunst: Bildunterschriften in fünf Sprachen, Alt-Texte, Dateien unter `img/hotel/`.
+- Das bisherige Foto „Lounge“ (`lounge.jpg`) zeigt den Gang zum Hinterhaus und heißt jetzt so; es steht auch im Wegweiser.
+- Wegweiser, 36 Sprachen: Weg ins Hinterhaus in zwei Schritten mit neuem Bild. Ab dem Automaten links zu Bar und Frühstücksraum; zum Hinterhaus
+  etwa 20 Schritte bis zur Treppe, am Spiegel 5 Stufen hinunter, dann durch den 20 m langen Gang mit den Kinosesseln. Frühstücksraum: an der Lounge vorbei, bei der roten Kordel.
+- Lageplan mit Eschersheimer Landstraße, drei Türen (Zeiten), Parkplatz und Weg vom Schlüsselsafe bis zum Aufzug im Hinterhaus, Schritte nummeriert. Zum Frühstücksraum geht es durch die Bar, kein direkter
+  Zugang vom Schlüsselsafe.
+- Weg ins Hinterhaus nach Angabe des Betreibers: geradeaus 5 Stufen hinab (nicht barrierefrei), 20 m Gang, 3 Stufen hinauf, rechts am Raum Barcelona vorbei,
+  2 Stufen hinauf, Aufzug links vor der Glastür (Ausgang Querstraße, öffnet mit Zimmerkarte). Lageplan in Gehrichtung gedreht: Straße unten.
+- Schrittzahlen ab dem Schlüsselsafe (3 + 15 bis zum Snackautomaten, 20 bis zur Treppe, 34 zur Bar), Gang mit den Kinosesseln 20 m statt 50 m.
+- Vier Ziel-Knöpfe oben: Zimmer vorne, Zimmer hinten (~70 Schritte), Frühstück (~50), Toiletten.
+- Toiletten: neuer Punkt in 36 Sprachen und im Lageplan (Untergeschoss Vorderhaus, Treppe neben dem Schlüsselsafe oder Aufzugtaste −1).
+
 ### Tür 3 und Tagungsraum Barcelona genauer — 23.12.2026
 - Tür 3 (Frühstücksraum) nur von 6:40 bis 11:00 Uhr offen: Gästeportal (5 Sprachen) und Wegweiser (36 Sprachen).
 - Tagungsraum Barcelona: Hinterhaus, Erdgeschoss; vom Parkplatz über 3 Stufen oder vorne durch den Gang mit den Kinosesseln.
