@@ -767,7 +767,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           Format: <code style="color:var(--gold)">generateCleaningList</code> · Felder: <code style="color:var(--paper)">rooms_to_clean</code> (room, type) + optional <code style="color:var(--paper)">excluded_rooms</code>
         </p>
       </div>
-      <textarea id="json-input" style="width:100%;height:200px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:var(--radius);color:var(--paper);font-family:'Spline Sans Mono',monospace;font-size:.72rem;padding:12px;resize:vertical;line-height:1.5;" placeholder='{"processing_results":{"rooms_to_clean":[{"room":"011","type":"D"},...],"excluded_rooms":["024"]}}'></textarea>
+      <textarea id="json-input" style="width:100%;height:200px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:var(--radius);color:var(--paper);font-family:'Spline Sans Mono',monospace;font-size:.72rem;padding:12px;resize:vertical;line-height:1.5;" placeholder="{&quot;processing_results&quot;:{&quot;rooms_to_clean&quot;:[{&quot;room&quot;:&quot;011&quot;,&quot;type&quot;:&quot;D&quot;},...],&quot;excluded_rooms&quot;:[&quot;024&quot;]}}"></textarea>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
         <button class="btn btn-save" onclick="parseJsonInput()" style="flex:1;">⚡ JSON einlesen</button>
         <button class="btn btn-cancel" onclick="document.getElementById('json-input').value='';document.getElementById('json-preview').classList.remove('show');">✕ Leeren</button>
