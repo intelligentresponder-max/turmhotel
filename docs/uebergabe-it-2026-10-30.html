@@ -77,9 +77,15 @@
         border-left: 3px solid #c9a227;
         padding-left: 8px;
       }
+      h2,
+      h3 {
+        break-after: avoid;
+      }
+      main { zoom: 0.98; }
     </style>
   </head>
   <body>
+<main>
     <h1>Technische Übergabe Housekeeping v3 und Facility</h1>
     <p class="meta">
       Turmhotel Frankfurt · für die IT · Stand 30.10.2026 · Repo
@@ -180,7 +186,7 @@
       Abgleich: Polling alle 8 s (<code>syncFromCloud</code>). localStorage dient als Spiegel und
       Offline-Puffer.
     </p>
-    <h3>Datenmodell</h3>
+    <h3 style="break-before: page">Datenmodell</h3>
     <table>
       <tr>
         <th>Pfad</th>
@@ -372,5 +378,6 @@ git status                            # nur gewollte Dateien (F9)</pre>
     <p class="meta">
       Nachbau vom 21.12.2026 ohne Personennamen; Inhalt sonst unverändert zum Stand 30.10.2026.
     </p>
-  </body>
+  </main>
+</body>
 </html>

@@ -12,7 +12,7 @@
    Fertiges PDF: flyer-preungesheim.pdf. Für die Druckerei 3 mm Beschnitt: flyer-preungesheim-beschnitt.pdf */
 :root {
   --ink: #13212c; --ink-soft: #46576a; --paper: #f6f3ec; --card: #fff; --line: #ddd6c8;
-  --signal: #d9600f; --signal-soft: #fbe6d6; --teal: #0e6b62;
+  --signal: #b04804; --signal-soft: #fbe6d6; --teal: #0e6b62;
   --bleed: 0mm;
 }
 html.bleed { --bleed: 3mm; }
@@ -108,6 +108,7 @@ h1, h2, h3, .head { font-family: "Archivo", system-ui, sans-serif; letter-spacin
 </style>
 </head>
 <body>
+<main>
 
 <!-- ═══════════ VORDERSEITE ═══════════ -->
 <section class="page front">
@@ -155,12 +156,12 @@ h1, h2, h3, .head { font-family: "Archivo", system-ui, sans-serif; letter-spacin
     <p class="lead">Für Hausverwaltungen, Eigentümergemeinschaften, Praxen, Läden und Hotels. Was wir nicht selbst reparieren, koordinieren wir mit geprüften Fachbetrieben.</p>
 
     <div class="services">
-      <div class="svc"><div class="ico">🔧</div><h3>Kleinreparaturen</h3><p>Sanitär, Licht, Steckdosen, Türen, Fenster, Schlösser</p></div>
-      <div class="svc"><div class="ico">🏢</div><h3>Objektbetreuung</h3><p>Rundgänge mit Protokoll, Mülltonnen, Zählerstände</p></div>
-      <div class="svc"><div class="ico">❄️</div><h3>Winterdienst</h3><p>Räumen &amp; Streuen, mit Einsatzprotokoll als Nachweis</p></div>
-      <div class="svc"><div class="ico">🌿</div><h3>Grün- &amp; Außenpflege</h3><p>Hecke, Rasen, Laub, Innenhöfe und Eingänge</p></div>
-      <div class="svc"><div class="ico">🛏</div><h3>Hotel &amp; Gewerbe</h3><p>Technik-Tickets direkt aus dem Housekeeping</p></div>
-      <div class="svc"><div class="ico">✅</div><h3>Prüfungen</h3><p>Rauchmelder-Sichtprüfung, Fluchtwege, Jahresbericht</p></div>
+      <div class="svc"><div class="ico" aria-hidden="true">🔧</div><h3>Kleinreparaturen</h3><p>Sanitär, Licht, Steckdosen, Türen, Fenster, Schlösser</p></div>
+      <div class="svc"><div class="ico" aria-hidden="true">🏢</div><h3>Objektbetreuung</h3><p>Rundgänge mit Protokoll, Mülltonnen, Zählerstände</p></div>
+      <div class="svc"><div class="ico" aria-hidden="true">❄️</div><h3>Winterdienst</h3><p>Räumen &amp; Streuen, mit Einsatzprotokoll als Nachweis</p></div>
+      <div class="svc"><div class="ico" aria-hidden="true">🌿</div><h3>Grün- &amp; Außenpflege</h3><p>Hecke, Rasen, Laub, Innenhöfe und Eingänge</p></div>
+      <div class="svc"><div class="ico" aria-hidden="true">🛏</div><h3>Hotel &amp; Gewerbe</h3><p>Technik-Tickets direkt aus dem Housekeeping</p></div>
+      <div class="svc"><div class="ico" aria-hidden="true">✅</div><h3>Prüfungen</h3><p>Rauchmelder-Sichtprüfung, Fluchtwege, Jahresbericht</p></div>
     </div>
 
     <div class="promise">
@@ -190,6 +191,7 @@ h1, h2, h3, .head { font-family: "Archivo", system-ui, sans-serif; letter-spacin
   </div>
 </section>
 
+</main>
 <script>
 // ?beschnitt=1 → Druckerei-Version mit 3 mm Beschnitt rundum
 if (new URLSearchParams(location.search).get('beschnitt')) document.documentElement.classList.add('bleed');

@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Merkzettel E-Rechnung für die Rezeption in 7 Sprachen · Turm Hotel Frankfurt</title>
+    <!-- Quelle für e-rechnung/merkzettel.pdf. Nach Änderungen: node scripts/pdfs-bauen.js -->
+    <link href="../../schriften/schriften.css" rel="stylesheet" />
+    <style>
+      @font-face {
+        font-family: "Noto Sans Arabic";
+        font-weight: 100 900;
+        src: url("../../schriften/noto-sans-arabic-arabic-wght-normal.woff2") format("woff2");
+      }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Manrope", "Noto Sans Arabic", sans-serif;
+        color: #14251c;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .blatt {
+        width: 210mm;
+        height: 297mm;
+        background: #f5f5ef;
+        display: flex;
+        flex-direction: column;
+        gap: 5mm;
+        padding-bottom: 8mm;
+        break-after: page;
+        overflow: hidden;
+      }
+      .blatt:last-child {
+        break-after: auto;
+      }
+      header {
+        background: #124a31;
+        color: #fff;
+        border-bottom: 1.2mm solid #c3941d;
+        padding: 7mm 12mm 5mm;
+      }
+      header p {
+        color: #d4b468;
+        font-weight: 700;
+        font-size: 13pt;
+      }
+      h1,
+      h2.frage {
+        font-family: "Bebas Neue", "Manrope", "Noto Sans Arabic", sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+      }
+      h1 {
+        font-size: 36pt;
+        line-height: 1.12;
+        margin-top: 1mm;
+      }
+      h2.frage {
+        font-size: 23pt;
+        line-height: 1.1;
+      }
+      :lang(bg) h1,
+      :lang(ar) h1 {
+        font-size: 27pt;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: 0;
+      }
+      :lang(bg) h2.frage,
+      :lang(ar) h2.frage {
+        font-size: 17pt;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+      .innen {
+        padding: 0 12mm;
+        display: flex;
+        flex-direction: column;
+        gap: 5mm;
+        flex: 1;
+      }
+      .oben {
+        display: grid;
+        grid-template-columns: 78mm 1fr;
+        gap: 5mm;
+      }
+      .oben img {
+        width: 78mm;
+        height: 43mm;
+        object-fit: cover;
+        border-radius: 2.5mm;
+        display: block;
+      }
+      .kasten {
+        border-radius: 2.5mm;
+        padding: 4mm 5mm;
+        font-size: 12.5pt;
+        line-height: 1.4;
+      }
+      .kasten h2,
+      .kasten h3 {
+        font-size: 14.5pt;
+        font-weight: 800;
+        margin-bottom: 1.5mm;
+      }
+      .wann {
+        background: #dde7db;
+      }
+      .wann p + p {
+        margin-top: 1.5mm;
+      }
+      .zwei {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4mm;
+      }
+      .nein,
+      .ja {
+        display: flex;
+        flex-direction: column;
+        border: 0.6mm solid #124a31;
+        background: #e1ebe0;
+      }
+      .ja {
+        border-color: #b0342b;
+        background: #fbe9e8;
+      }
+      .nein h3 {
+        color: #124a31;
+      }
+      .ja h3 {
+        color: #a02d25;
+      }
+      .weg {
+        width: 100%;
+        height: 21mm;
+        margin: 1mm 0 3mm;
+      }
+      ol {
+        list-style-position: inside;
+        flex: 1;
+      }
+      ol li {
+        margin-bottom: 1.6mm;
+      }
+      ol li::marker {
+        font-weight: 800;
+      }
+      .fazit {
+        margin-top: 2mm;
+        background: #124a31;
+        color: #fff;
+        text-align: center;
+        font-weight: 800;
+        font-size: 14pt;
+        border-radius: 1.5mm;
+        padding: 2.6mm;
+      }
+      .ja .fazit {
+        background: #a02d25;
+      }
+      .unten {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 4mm;
+      }
+      .daten {
+        background: #fff;
+        border: 0.5mm solid #14251c;
+      }
+      .daten ul {
+        list-style: none;
+      }
+      .daten li {
+        display: flex;
+        gap: 2.5mm;
+        align-items: center;
+        margin-top: 1.2mm;
+      }
+      .daten li::before {
+        content: "";
+        flex: none;
+        width: 3.4mm;
+        height: 3.4mm;
+        border: 0.45mm solid #14251c;
+      }
+      .nie {
+        background: #14251c;
+        color: #fff;
+      }
+      .nie h2 {
+        color: #d4b468;
+        font-size: 19pt;
+      }
+      footer {
+        text-align: center;
+        font-size: 10pt;
+        color: #4a5a51;
+        margin-top: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="blatt" lang="de">
+        <header>
+          <p>Merkzettel für die Rezeption · gilt ab 1.1.2027</p>
+          <h1>Storniert wird nur, wenn es schon eine Rechnung gab.</h1>
+        </header>
+        <div class="innen">
+          <div class="oben">
+            <img
+              src="rezeption.jpg"
+              alt="Rezeptionistin übergibt einem Gast am Empfang Unterlagen"
+            />
+            <div class="kasten wann">
+              <h2>Wann brauche ich das?</h2>
+              <p>Firma <b>und</b> Sitz in Deutschland <b>und</b> mehr als 250 € brutto.</p>
+              <p>Dann: E‑Rechnung.</p>
+            </div>
+          </div>
+          <h2 class="frage">Hat der Gast schon eine Rechnung bekommen?</h2>
+          <div class="zwei">
+            <div class="kasten nein">
+              <h3>NEIN</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <circle cx="22" cy="14" r="9" fill="#f0c9a0" stroke="#14251c" stroke-width="2" />
+                  <path
+                    d="M8 48v-9a14 14 0 0 1 28 0v9z"
+                    fill="#1d4a36"
+                    stroke="#14251c"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M46 24h20M59 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(78 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M118 24h20M131 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(154 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Nur einen Zahlungsbeleg geben.</li>
+                <li>Darauf steht: „Rechnung folgt als E‑Rechnung“.</li>
+                <li>Daten ans Backoffice geben. Es schickt die E‑Rechnung.</li>
+              </ol>
+              <p class="fazit">Kein Storno</p>
+            </div>
+            <div class="kasten ja">
+              <h3>JA (Papier oder PDF)</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <g transform="translate(28 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M24 0l38 46M62 0L24 46"
+                    stroke="#b0342b"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M84 24h20M97 17l8 7-8 7"
+                    stroke="#b0342b"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(130 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                  <g transform="translate(168 3)">
+                    <circle cx="10" cy="10" r="10" fill="#1d4a36" />
+                    <path
+                      d="M5 10l4 4 7-8"
+                      stroke="#fff"
+                      stroke-width="2.6"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Nichts daran ändern.</li>
+                <li>In Suite 8 stornieren.</li>
+                <li>Neue E‑Rechnung vom Backoffice verweist auf Nummer und Datum der alten.</li>
+              </ol>
+              <p class="fazit">Erst Storno, dann neu</p>
+            </div>
+          </div>
+          <div class="unten">
+            <div class="kasten daten">
+              <h2>Diese Daten immer aufnehmen</h2>
+              <ul>
+                <li>Firmenname mit Rechtsform</li>
+                <li>Vollständige Anschrift</li>
+                <li>E-Mail für Rechnungen</li>
+                <li>Bestellnummer, wenn vorhanden</li>
+              </ul>
+            </div>
+            <div class="kasten nie">
+              <h2>Nie</h2>
+              <p>Zwei Rechnungen für denselben Aufenthalt. Das kann die Steuer doppelt auslösen.</p>
+            </div>
+          </div>
+          <footer>
+            Entwurf, Stand 17.12.2026 · Freigabe durch Leitung und Steuerberatung offen
+          </footer>
+        </div>
+      </section>
+      <section class="blatt" lang="hr">
+        <header>
+          <p>Podsjetnik za recepciju · vrijedi od 1.1.2027.</p>
+          <h1>Stornira se samo ako je račun već izdan.</h1>
+        </header>
+        <div class="innen">
+          <div class="oben">
+            <img src="rezeption.jpg" alt="Recepcionarka gostu predaje dokumente na recepciji" />
+            <div class="kasten wann">
+              <h2>Kada mi to treba?</h2>
+              <p>Tvrtka <b>i</b> sjedište u Njemačkoj <b>i</b> više od 250 € bruto.</p>
+              <p>Tada: e‑račun.</p>
+            </div>
+          </div>
+          <h2 class="frage">Je li gost već dobio račun?</h2>
+          <div class="zwei">
+            <div class="kasten nein">
+              <h3>NE</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <circle cx="22" cy="14" r="9" fill="#f0c9a0" stroke="#14251c" stroke-width="2" />
+                  <path
+                    d="M8 48v-9a14 14 0 0 1 28 0v9z"
+                    fill="#1d4a36"
+                    stroke="#14251c"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M46 24h20M59 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(78 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M118 24h20M131 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(154 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Dati samo potvrdu o plaćanju.</li>
+                <li>
+                  Na njoj piše: <bdi lang="de" dir="ltr">„Rechnung folgt als E‑Rechnung“</bdi>.
+                </li>
+                <li>Podatke dati backofficeu. On šalje e‑račun.</li>
+              </ol>
+              <p class="fazit">Bez storna</p>
+            </div>
+            <div class="kasten ja">
+              <h3>DA (papir ili PDF)</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <g transform="translate(28 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M24 0l38 46M62 0L24 46"
+                    stroke="#b0342b"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M84 24h20M97 17l8 7-8 7"
+                    stroke="#b0342b"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(130 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                  <g transform="translate(168 3)">
+                    <circle cx="10" cy="10" r="10" fill="#1d4a36" />
+                    <path
+                      d="M5 10l4 4 7-8"
+                      stroke="#fff"
+                      stroke-width="2.6"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Ništa na njemu ne mijenjati.</li>
+                <li>Stornirati u Suite 8.</li>
+                <li>Novi e‑račun iz backofficea poziva se na broj i datum starog računa.</li>
+              </ol>
+              <p class="fazit">Prvo storno, onda novi</p>
+            </div>
+          </div>
+          <div class="unten">
+            <div class="kasten daten">
+              <h2>Ove podatke uvijek upisati</h2>
+              <ul>
+                <li>Naziv tvrtke s pravnim oblikom</li>
+                <li>Potpuna adresa</li>
+                <li>E-pošta za račune</li>
+                <li>Broj narudžbe, ako postoji</li>
+              </ul>
+            </div>
+            <div class="kasten nie">
+              <h2>Nikada</h2>
+              <p>Dva računa za isti boravak. To može dvostruko izazvati porez.</p>
+            </div>
+          </div>
+          <footer>Nacrt, stanje 17.12.2026. · Čeka odobrenje uprave i poreznog savjetnika</footer>
+        </div>
+      </section>
+      <section class="blatt" lang="en">
+        <header>
+          <p>Memo for reception · valid from 1 January 2027</p>
+          <h1>An invoice is only cancelled if one has already been issued.</h1>
+        </header>
+        <div class="innen">
+          <div class="oben">
+            <img
+              src="rezeption.jpg"
+              alt="Receptionist handing documents to a guest at the front desk"
+            />
+            <div class="kasten wann">
+              <h2>When do I need this?</h2>
+              <p>Company <b>and</b> based in Germany <b>and</b> more than €250 gross.</p>
+              <p>Then: e-invoice.</p>
+            </div>
+          </div>
+          <h2 class="frage">Has the guest already received an invoice?</h2>
+          <div class="zwei">
+            <div class="kasten nein">
+              <h3>NO</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <circle cx="22" cy="14" r="9" fill="#f0c9a0" stroke="#14251c" stroke-width="2" />
+                  <path
+                    d="M8 48v-9a14 14 0 0 1 28 0v9z"
+                    fill="#1d4a36"
+                    stroke="#14251c"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M46 24h20M59 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(78 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M118 24h20M131 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(154 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Give only a payment receipt.</li>
+                <li>
+                  It says in German:
+                  <b><bdi lang="de" dir="ltr">„Rechnung folgt als E‑Rechnung“</bdi></b
+                  >.
+                </li>
+                <li>Pass the details to the back office. It sends the e-invoice.</li>
+              </ol>
+              <p class="fazit">No cancellation</p>
+            </div>
+            <div class="kasten ja">
+              <h3>YES (paper or PDF)</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <g transform="translate(28 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M24 0l38 46M62 0L24 46"
+                    stroke="#b0342b"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M84 24h20M97 17l8 7-8 7"
+                    stroke="#b0342b"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(130 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                  <g transform="translate(168 3)">
+                    <circle cx="10" cy="10" r="10" fill="#1d4a36" />
+                    <path
+                      d="M5 10l4 4 7-8"
+                      stroke="#fff"
+                      stroke-width="2.6"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Do not change anything on it.</li>
+                <li>Cancel the invoice in Suite 8.</li>
+                <li>
+                  The back office sends a new e-invoice that refers to the number and date of the
+                  old one.
+                </li>
+              </ol>
+              <p class="fazit">Cancel first, then new</p>
+            </div>
+          </div>
+          <div class="unten">
+            <div class="kasten daten">
+              <h2>Always record these details</h2>
+              <ul>
+                <li>Company name with legal form</li>
+                <li>Full address</li>
+                <li>Email address for invoices</li>
+                <li>Order number, if available</li>
+              </ul>
+            </div>
+            <div class="kasten nie">
+              <h2>Never</h2>
+              <p>Two invoices for the same stay. That can trigger the tax twice.</p>
+            </div>
+          </div>
+          <footer>Draft, 17 December 2026 · approval by management and tax adviser pending</footer>
+        </div>
+      </section>
+      <section class="blatt" lang="fr">
+        <header>
+          <p>Aide-mémoire pour la réception · dès le 1er janvier 2027</p>
+          <h1>On n’annule une facture que si elle a déjà été émise.</h1>
+        </header>
+        <div class="innen">
+          <div class="oben">
+            <img
+              src="rezeption.jpg"
+              alt="Réceptionniste remettant des documents à un client à l’accueil"
+            />
+            <div class="kasten wann">
+              <h2>Quand en ai-je besoin ?</h2>
+              <p>Entreprise <b>et</b> siège en Allemagne <b>et</b> plus de 250 € brut.</p>
+              <p>Alors : facture électronique.</p>
+            </div>
+          </div>
+          <h2 class="frage">Le client a-t-il déjà reçu une facture ?</h2>
+          <div class="zwei">
+            <div class="kasten nein">
+              <h3>NON</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <circle cx="22" cy="14" r="9" fill="#f0c9a0" stroke="#14251c" stroke-width="2" />
+                  <path
+                    d="M8 48v-9a14 14 0 0 1 28 0v9z"
+                    fill="#1d4a36"
+                    stroke="#14251c"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M46 24h20M59 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(78 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M118 24h20M131 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(154 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Remettre seulement un reçu de paiement.</li>
+                <li>
+                  Il y est écrit en allemand :
+                  <b><bdi lang="de" dir="ltr">„Rechnung folgt als E‑Rechnung“</bdi></b
+                  >.
+                </li>
+                <li>Donner les données au back‑office. Il envoie la facture électronique.</li>
+              </ol>
+              <p class="fazit">Pas d’annulation</p>
+            </div>
+            <div class="kasten ja">
+              <h3>OUI (papier ou PDF)</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <g transform="translate(28 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M24 0l38 46M62 0L24 46"
+                    stroke="#b0342b"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M84 24h20M97 17l8 7-8 7"
+                    stroke="#b0342b"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(130 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                  <g transform="translate(168 3)">
+                    <circle cx="10" cy="10" r="10" fill="#1d4a36" />
+                    <path
+                      d="M5 10l4 4 7-8"
+                      stroke="#fff"
+                      stroke-width="2.6"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Ne rien y modifier.</li>
+                <li>Annuler la facture dans Suite 8.</li>
+                <li>
+                  Le back‑office envoie une nouvelle facture électronique avec le numéro et la date
+                  de l’ancienne en référence.
+                </li>
+              </ol>
+              <p class="fazit">D’abord annuler, puis refaire</p>
+            </div>
+          </div>
+          <div class="unten">
+            <div class="kasten daten">
+              <h2>Toujours noter ces données</h2>
+              <ul>
+                <li>Nom et forme juridique</li>
+                <li>Adresse complète</li>
+                <li>Adresse e-mail pour les factures</li>
+                <li>Numéro de commande, si disponible</li>
+              </ul>
+            </div>
+            <div class="kasten nie">
+              <h2>Jamais</h2>
+              <p>Deux factures pour le même séjour. La taxe peut être due deux fois.</p>
+            </div>
+          </div>
+          <footer>
+            Projet, 17.12.2026 · validation par la direction et le conseil fiscal en attente
+          </footer>
+        </div>
+      </section>
+      <section class="blatt" lang="hu">
+        <header>
+          <p>Emlékeztető a recepciónak · 2027. január 1-jétől</p>
+          <h1>Csak akkor sztornózunk, ha már volt számla.</h1>
+        </header>
+        <div class="innen">
+          <div class="oben">
+            <img src="rezeption.jpg" alt="A recepciós iratokat ad át egy vendégnek a pultnál" />
+            <div class="kasten wann">
+              <h2>Mikor van erre szükségem?</h2>
+              <p>Cég <b>és</b> németországi székhely <b>és</b> bruttó 250 euró felett.</p>
+              <p>Akkor: e-számla.</p>
+            </div>
+          </div>
+          <h2 class="frage">A vendég már kapott számlát?</h2>
+          <div class="zwei">
+            <div class="kasten nein">
+              <h3>NEM</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <circle cx="22" cy="14" r="9" fill="#f0c9a0" stroke="#14251c" stroke-width="2" />
+                  <path
+                    d="M8 48v-9a14 14 0 0 1 28 0v9z"
+                    fill="#1d4a36"
+                    stroke="#14251c"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M46 24h20M59 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(78 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M118 24h20M131 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(154 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Csak fizetési bizonylatot adjon.</li>
+                <li>
+                  Ez áll rajta németül:
+                  <b><bdi lang="de" dir="ltr">„Rechnung folgt als E‑Rechnung“</bdi></b
+                  >.
+                </li>
+                <li>Adja át az adatokat a háttérirodának. Az küldi az e-számlát.</li>
+              </ol>
+              <p class="fazit">Nincs sztornó</p>
+            </div>
+            <div class="kasten ja">
+              <h3>IGEN (papír vagy PDF)</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <g transform="translate(28 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M24 0l38 46M62 0L24 46"
+                    stroke="#b0342b"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M84 24h20M97 17l8 7-8 7"
+                    stroke="#b0342b"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(130 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                  <g transform="translate(168 3)">
+                    <circle cx="10" cy="10" r="10" fill="#1d4a36" />
+                    <path
+                      d="M5 10l4 4 7-8"
+                      stroke="#fff"
+                      stroke-width="2.6"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Semmit se változtasson rajta.</li>
+                <li>Sztornózza a számlát a Suite 8-ban.</li>
+                <li>A háttériroda új e-számlát küld, hivatkozva a régi számára és dátumára.</li>
+              </ol>
+              <p class="fazit">Előbb sztornó, aztán új</p>
+            </div>
+          </div>
+          <div class="unten">
+            <div class="kasten daten">
+              <h2>Ezeket mindig rögzítse</h2>
+              <ul>
+                <li>Cégnév jogi formával</li>
+                <li>Teljes cím</li>
+                <li>E-mail cím a számlákhoz</li>
+                <li>Megrendelési szám, ha van</li>
+              </ul>
+            </div>
+            <div class="kasten nie">
+              <h2>Soha</h2>
+              <p>Két számla ugyanarra a tartózkodásra. Az adó kétszer is felmerülhet.</p>
+            </div>
+          </div>
+          <footer>Tervezet, 2026.12.17. · a vezetés és az adótanácsadó jóváhagyására vár</footer>
+        </div>
+      </section>
+      <section class="blatt" lang="bg">
+        <header>
+          <p>Памятка за рецепцията · от 1 януари 2027 г.</p>
+          <h1>Сторнираме само ако вече е имало фактура.</h1>
+        </header>
+        <div class="innen">
+          <div class="oben">
+            <img src="rezeption.jpg" alt="Рецепционистка подава документи на гост на рецепцията" />
+            <div class="kasten wann">
+              <h2>Кога ми е необходимо това?</h2>
+              <p>Фирма <b>и</b> седалище в Германия <b>и</b> над 250 евро бруто.</p>
+              <p>Тогава: електронна фактура.</p>
+            </div>
+          </div>
+          <h2 class="frage">Гостът вече ли е получил фактура?</h2>
+          <div class="zwei">
+            <div class="kasten nein">
+              <h3>НЕ</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <circle cx="22" cy="14" r="9" fill="#f0c9a0" stroke="#14251c" stroke-width="2" />
+                  <path
+                    d="M8 48v-9a14 14 0 0 1 28 0v9z"
+                    fill="#1d4a36"
+                    stroke="#14251c"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M46 24h20M59 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(78 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M118 24h20M131 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(154 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Дайте само разписка за плащане.</li>
+                <li>
+                  На нея пише на немски:
+                  <b><bdi lang="de" dir="ltr">„Rechnung folgt als E‑Rechnung“</bdi></b
+                  >.
+                </li>
+                <li>Предайте данните на бек офиса. Той изпраща електронната фактура.</li>
+              </ol>
+              <p class="fazit">Без сторно</p>
+            </div>
+            <div class="kasten ja">
+              <h3>ДА (на хартия или в PDF)</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g>
+                  <g transform="translate(28 3)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M24 0l38 46M62 0L24 46"
+                    stroke="#b0342b"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M84 24h20M97 17l8 7-8 7"
+                    stroke="#b0342b"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(130 3)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                  <g transform="translate(168 3)">
+                    <circle cx="10" cy="10" r="10" fill="#1d4a36" />
+                    <path
+                      d="M5 10l4 4 7-8"
+                      stroke="#fff"
+                      stroke-width="2.6"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>Не променяйте нищо по нея.</li>
+                <li>Сторнирайте фактурата в Suite 8.</li>
+                <li>Бек офисът изпраща нова е-фактура с номера и датата на старата.</li>
+              </ol>
+              <p class="fazit">Първо сторно, после нова</p>
+            </div>
+          </div>
+          <div class="unten">
+            <div class="kasten daten">
+              <h2>Винаги записвайте тези данни</h2>
+              <ul>
+                <li>Име на фирмата с правна форма</li>
+                <li>Пълен адрес</li>
+                <li>Имейл адрес за фактури</li>
+                <li>Номер на поръчката, ако има такъв</li>
+              </ul>
+            </div>
+            <div class="kasten nie">
+              <h2>Никога</h2>
+              <p>Две фактури за един престой. Данъкът може да стане дължим два пъти.</p>
+            </div>
+          </div>
+          <footer>
+            Проект, 17.12.2026 г. · предстои одобрение от ръководство и данъчен консултант
+          </footer>
+        </div>
+      </section>
+      <section class="blatt" lang="ar" dir="rtl">
+        <header>
+          <p>مذكرة للاستقبال · اعتبارًا من 1 يناير 2027</p>
+          <h1>لا تُلغى الفاتورة إلا إذا كانت قد صدرت بالفعل.</h1>
+        </header>
+        <div class="innen">
+          <div class="oben">
+            <img src="rezeption.jpg" alt="موظفة الاستقبال تسلّم ضيفًا مستندات" />
+            <div class="kasten wann">
+              <h2>متى أحتاج إلى هذا؟</h2>
+              <p>شركة <b>و</b>مقرها في ألمانيا <b>و</b>أكثر من 250 يورو إجمالي.</p>
+              <p>عندها: فاتورة إلكترونية.</p>
+            </div>
+          </div>
+          <h2 class="frage">هل تلقى الضيف فاتورة بالفعل؟</h2>
+          <div class="zwei">
+            <div class="kasten nein">
+              <h3>لا</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g transform="translate(200 0) scale(-1 1)">
+                  <circle cx="22" cy="14" r="9" fill="#f0c9a0" stroke="#14251c" stroke-width="2" />
+                  <path
+                    d="M8 48v-9a14 14 0 0 1 28 0v9z"
+                    fill="#1d4a36"
+                    stroke="#14251c"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M46 24h20M59 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(107 3) scale(-1 1)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M118 24h20M131 17l8 7-8 7"
+                    stroke="#1d4a36"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(186 3) scale(-1 1)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>أعطِ إيصال دفع فقط.</li>
+                <li>
+                  مكتوب عليه بالألمانية:
+                  <b><bdi lang="de" dir="ltr">„Rechnung folgt als E‑Rechnung“</bdi></b
+                  >.
+                </li>
+                <li>سلّم البيانات إلى المكتب الخلفي. هو يرسل الفاتورة الإلكترونية.</li>
+              </ol>
+              <p class="fazit">بدون إلغاء فاتورة</p>
+            </div>
+            <div class="kasten ja">
+              <h3>نعم (ورقية أو بصيغة PDF)</h3>
+              <svg class="weg" viewBox="0 0 200 50" aria-hidden="true">
+                <g transform="translate(200 0) scale(-1 1)">
+                  <g transform="translate(57 3) scale(-1 1)">
+                    <path
+                      d="M0 0h20l9 9v31H0z"
+                      fill="#fff"
+                      stroke="#14251c"
+                      stroke-width="2.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M6 16h14M6 23h17M6 30h12"
+                      stroke="#1d4a36"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <path
+                    d="M24 0l38 46M62 0L24 46"
+                    stroke="#b0342b"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M84 24h20M97 17l8 7-8 7"
+                    stroke="#b0342b"
+                    stroke-width="3.6"
+                    fill="none"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <g transform="translate(162 3) scale(-1 1)">
+                    <path d="M0 0h22l10 9v33H0z" fill="#14251c" />
+                    <path
+                      d="M11 17l-6 6 6 6M21 17l6 6-6 6M18 14l-4 18"
+                      stroke="#c3941d"
+                      stroke-width="2.2"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                  <g transform="translate(188 3) scale(-1 1)">
+                    <circle cx="10" cy="10" r="10" fill="#1d4a36" />
+                    <path
+                      d="M5 10l4 4 7-8"
+                      stroke="#fff"
+                      stroke-width="2.6"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <ol>
+                <li>لا تغيّر أي شيء فيها.</li>
+                <li>ألغِ الفاتورة في <bdi>Suite 8</bdi>.</li>
+                <li>يرسل المكتب الخلفي فاتورة جديدة تشير إلى رقم القديمة وتاريخها.</li>
+              </ol>
+              <p class="fazit">الإلغاء أولاً ثم الجديدة</p>
+            </div>
+          </div>
+          <div class="unten">
+            <div class="kasten daten">
+              <h2>سجّل هذه البيانات دائمًا</h2>
+              <ul>
+                <li>اسم الشركة مع الشكل القانوني</li>
+                <li>العنوان الكامل</li>
+                <li>عنوان البريد الإلكتروني الخاص بالفواتير</li>
+                <li>رقم الطلب، إن وجد</li>
+              </ul>
+            </div>
+            <div class="kasten nie">
+              <h2>أبدًا</h2>
+              <p>فاتورتان لنفس الإقامة. قد تُستحق الضريبة مرتين.</p>
+            </div>
+          </div>
+          <footer>مسودة، 17.12.2026 · بانتظار موافقة الإدارة والمستشار الضريبي</footer>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

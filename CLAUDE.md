@@ -36,7 +36,9 @@ Ausführlich: `README.md` (Werkzeuge + Versionsverlauf), `UEBERGABE_HSK777.md` (
 | `e-rechnung/` | Schulung E-Rechnung in 7 Sprachen (eine Datei), Merkzettel-PDF, QR-Code; `app/` = installierbare App (DE/HR, Bilder, Quiz, 89 Fragen mit Quellen, offline); `leitung/` = reine Information zum technischen Ablauf für die Leitung, Inhalt mit AES verschlüsselt (Passwort nie ins Repo). Quelle der Schulung: Repo `E-Rechnung`, `schulung/` | nein |
 | `content/*.json` + `content/*-editor.html` | Inhalte, die das Team ohne Git pflegt | — |
 | `kategorien.js` | **Gemeinsamer Technik-Katalog** für Housekeeping, Facility-Board und Hausmeister-Seite | — |
-| `scripts/` | alte Einmal-Patch-Skripte (nicht erneut ausführen) · `archiv/` alte Backups | — |
+| `audio/wege/` | Sprachdateien für den Wegweiser, Aufnahmeseite `aufnahme.html` | Dateien ja, Aufnahmeseite nein |
+| `docs/pdf-quellen/` | HTML-Quellen für Merkzettel und Gebrauchsanweisung (`node scripts/pdfs-bauen.js`) | nein |
+| `scripts/` | Prüfungen (`*-pruefung.py`), `pdfs-bauen.js`, `sprachdateien-bauen.py`; der Rest sind alte Einmal-Patch-Skripte (nicht erneut ausführen) · `archiv/` alte Backups | — |
 
 Personal-Seiten tragen `noindex` und stehen in `robots.txt`; neue Personal-Seiten dort ebenfalls eintragen.
 

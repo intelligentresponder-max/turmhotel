@@ -35,12 +35,20 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Wege zum Anhören, PDFs barrierefrei — 23.12.2026
+- Wegweiser: Knopf „Anhören“ je Abschnitt in 36 Sprachen. Spielt eine eigene Aufnahme (`audio/wege/<sprache>/<teil>.mp3`, `audio/wege/manifest.json`), sonst eine auf dem Gerät
+  installierte Stimme (nie eine Internet-Stimme). Gibt es beides nicht, bleibt der Knopf weg.
+- `audio/wege/aufnahme.html`: Aufnahmeseite mit Ablesetext, Pegel und Speichern. `scripts/sprachdateien-bauen.py ORDNER` schneidet Stille ab, gleicht die Lautstärke an und trägt alles ein.
+  Nach Textänderungen im Wegweiser die betroffene Aufnahme erneuern.
+- Alle fünf PDFs mit Struktur für Vorleseprogramme (Tags, Sprache, Titel). Quellen: `docs/pdf-quellen/`, `docs/uebergabe-it-2026-10-30.html`, `hausmeister/flyer/`; neu erzeugen mit `node scripts/pdfs-bauen.js`.
+- Onboarding-Checkliste: Rollen statt Kürzel bei der Kenntnisnahme.
+
 ### Barrierefreiheit (WCAG 2.2 AA) — 23.12.2026
 - Gästeportal und Wegweiser: Sprunglink und Hauptbereich. Gästeportal: Fenster per Tastatur bedienbar, Bildbeschreibungen in fünf Sprachen (`alt.*`, `a11y.*` in
   `content/gaeste-info.json`; bei Bildtausch dort und in `index.html` ändern). Dazu Spontanangebote: sichtbarer Fokus, gewählte Sprache wird vorgelesen.
 - Personalseiten: Hauptbereich, sichtbarer Fokus, benannte Felder und Ansichten. Housekeeping: Zimmerkarten, Checkliste und Fenster per Tastatur bedienbar
   (Esc schließt, Fokus kehrt zur Karte zurück), Zimmernotizen werden vor der Anzeige maskiert. Facility-Board zeichnet nur bei Änderungen neu. Linkliste und Checkliste passen aufs Handy.
-- E-Rechnung: Hauptbereich, benannter Fortschrittsbalken und Sprachknöpfe, größere Quellen-Links in der App (Cache `e-rechnung-app-9`). Diese Änderungen fehlen noch in der Quelle im Repo `E-Rechnung`.
+- E-Rechnung: Hauptbereich, benannter Fortschrittsbalken und Sprachknöpfe, größere Quellen-Links in der App.
 - Hausmeister-Seite: dunkleres Orange (`--signal`), Schrift auf Orange im Dunkelmodus dunkel (`--on-signal`), Bereiche benannt.
 
 ### Hinweis: Gemälde im Gang zu verkaufen — 23.12.2026

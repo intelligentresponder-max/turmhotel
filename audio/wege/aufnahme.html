@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Wege einsprechen · Turm Hotel Frankfurt</title>
+    <link href="../../schriften/schriften.css" rel="stylesheet" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Manrope", sans-serif;
+        background: #000;
+        color: #fff;
+        line-height: 1.6;
+      }
+      a {
+        color: #d4b468;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #d4b468;
+        outline-offset: 3px;
+      }
+      header {
+        border-bottom: 2px solid #c3941d;
+        padding: 1rem 1.2rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header img {
+        height: 40px;
+        width: auto;
+        display: block;
+      }
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 1.6rem 1.2rem 4rem;
+        display: grid;
+        gap: 1.2rem;
+      }
+      h1,
+      h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        line-height: 1.15;
+      }
+      h1 {
+        font-size: 2.4rem;
+      }
+      h2 {
+        font-size: 1.7rem;
+        color: #d4b468;
+      }
+      .karte {
+        background: #124a31;
+        border: 1px solid #c3941d;
+        border-radius: 5px;
+        padding: 1.2rem;
+      }
+      .tipps {
+        padding-left: 1.2rem;
+      }
+      label {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 0.3rem;
+      }
+      select {
+        font: inherit;
+        width: 100%;
+        max-width: 26rem;
+        min-height: 48px;
+        padding: 0.4rem 0.7rem;
+        border-radius: 5px;
+        border: 1px solid #c3941d;
+        background: #0b2a1c;
+        color: #fff;
+      }
+      .text {
+        font-size: 1.45rem;
+        line-height: 1.65;
+        background: #0b2a1c;
+        border-radius: 5px;
+        padding: 1.1rem 1.2rem;
+        margin: 1rem 0;
+        display: grid;
+        gap: 0.8rem;
+      }
+      .knoepfe {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        align-items: center;
+      }
+      button,
+      .laden {
+        font:
+          700 1rem "Manrope",
+          sans-serif;
+        min-height: 48px;
+        padding: 0.6rem 1.3rem;
+        border-radius: 5px;
+        border: 2px solid #c3941d;
+        background: #0b2a1c;
+        color: #fff;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      button.rec {
+        background: #d4b468;
+        color: #000;
+      }
+      button.laeuft {
+        background: #fff;
+        color: #8f1d12;
+        border-color: #fff;
+      }
+      .laden {
+        background: #d4b468;
+        color: #000;
+      }
+      audio {
+        width: 100%;
+        max-width: 420px;
+      }
+      .pegel {
+        height: 16px;
+        border-radius: 8px;
+        background: #0b2a1c;
+        border: 1px solid #c3941d;
+        overflow: hidden;
+        margin-top: 0.8rem;
+      }
+      .pegel i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: #d4b468;
+      }
+      .meldung {
+        min-height: 1.7em;
+        margin-top: 0.5rem;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img
+        src="../../img/logo/turmhotel-schriftzug.svg"
+        alt="Turm Hotel Frankfurt am Main"
+        width="307"
+        height="59"
+      />
+      <a href="../../wegweiser.html">← Zum Wegweiser</a>
+    </header>
+    <main>
+      <h1>Wege einsprechen</h1>
+      <div class="karte">
+        <ol class="tipps">
+          <li>Ruhigen Raum suchen, etwa eine Handbreit Abstand zum Mikrofon.</li>
+          <li>
+            Sprache wählen, „Aufnehmen“ drücken und den Text langsam vorlesen. Zwischen den Absätzen
+            kurz Pause machen.
+          </li>
+          <li>Anhören. Nicht gut? Einfach neu aufnehmen.</li>
+          <li>
+            „Speichern“ drücken und alle Dateien in den Claude-Chat ziehen. Claude macht sie gleich
+            laut und baut sie ein.
+          </li>
+        </ol>
+        <p style="margin-top: 0.8rem">
+          Die Aufnahme bleibt auf diesem Gerät, bis du sie selbst weitergibst. Spricht jemand
+          anderes, vorher fragen, ob die Stimme online gehen darf.
+        </p>
+      </div>
+      <div class="karte">
+        <label for="sprache">Sprache</label>
+        <select id="sprache"></select>
+      </div>
+      <div id="teile"></div>
+      <noscript>Bitte JavaScript einschalten.</noscript>
+    </main>
+    <iframe id="quelle" src="../../wegweiser.html" title="Texte aus dem Wegweiser" hidden></iframe>
+    <script>
+      const TEILE = [
+        ["start", (l) => l.startH, (l) => [l.startNote, ...l.start]],
+        ["vorderhaus", (l) => l.mainH, (l) => [l.mainNote, ...l.main, l.hint]],
+        ["hinterhaus", (l) => l.annexH, (l) => [l.annexNote, ...l.annex, l.hint]],
+        ["weiteres", (l) => l.amenH, (l) => l.amen.map((a) => a[0] + ". " + a[1])],
+      ];
+      const wahl = document.getElementById("sprache"),
+        feld = document.getElementById("teile");
+      const nurText = (s) => {
+        const d = document.createElement("div");
+        d.innerHTML = s;
+        return d.textContent;
+      };
+      let strom = null,
+        rekorder = null,
+        offen = false;
+
+      function zeige(W, code) {
+        const l = W.L[code];
+        feld.innerHTML = "";
+        TEILE.forEach(([name, titel, texte]) => {
+          const k = document.createElement("section");
+          k.className = "karte";
+          k.style.marginBottom = "1.2rem";
+          k.innerHTML =
+            '<h2></h2><div class="text"></div><div class="knoepfe"><button type="button" class="rec">● Aufnehmen</button><audio controls hidden></audio><a class="laden" hidden>⬇ Speichern</a></div>' +
+            '<div class="pegel" aria-hidden="true"><i></i></div><p class="meldung" role="status"></p>';
+          const h = k.querySelector("h2"),
+            t = k.querySelector(".text"),
+            b = k.querySelector("button");
+          h.lang = t.lang = code;
+          t.dir = l.rtl ? "rtl" : "ltr";
+          h.textContent = nurText(titel(l));
+          h.id = "h-" + name;
+          b.setAttribute("aria-describedby", h.id);
+          texte(l).forEach((s) => {
+            const p = document.createElement("p");
+            p.textContent = nurText(s);
+            t.append(p);
+          });
+          b.onclick = () => aufnehmen(k, code + "_" + name);
+          feld.append(k);
+        });
+      }
+
+      async function aufnehmen(k, name) {
+        const b = k.querySelector("button"),
+          melde = (s) => (k.querySelector(".meldung").textContent = s);
+        if (rekorder) {
+          if (rekorder.knopf === b) rekorder.stop();
+          else melde("Es läuft noch eine andere Aufnahme.");
+          return;
+        }
+        try {
+          strom = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              channelCount: 1,
+              echoCancellation: false,
+              noiseSuppression: true,
+              autoGainControl: false,
+            },
+          });
+        } catch (e) {
+          melde(
+            "Kein Zugriff aufs Mikrofon. Links neben der Adresse auf das Symbol tippen und das Mikrofon erlauben.",
+          );
+          return;
+        }
+        const art = ["audio/webm;codecs=opus", "audio/mp4", ""].find(
+          (x) => !x || MediaRecorder.isTypeSupported(x),
+        );
+        const teile = [];
+        rekorder = new MediaRecorder(
+          strom,
+          art ? { mimeType: art, audioBitsPerSecond: 192000 } : {},
+        );
+        rekorder.knopf = b;
+        // Pegelanzeige
+        const ton = new AudioContext(),
+          mess = ton.createAnalyser(),
+          werte = new Float32Array(2048),
+          balken = k.querySelector(".pegel i");
+        ton.createMediaStreamSource(strom).connect(mess);
+        let laut = 0,
+          start = Date.now(),
+          lauf;
+        (function pegel() {
+          mess.getFloatTimeDomainData(werte);
+          const m = Math.max(...werte.map(Math.abs));
+          laut = Math.max(laut, m);
+          balken.style.width = Math.min(100, m * 100) + "%";
+          lauf = requestAnimationFrame(pegel);
+        })();
+        rekorder.ondataavailable = (e) => teile.push(e.data);
+        rekorder.onstop = () => {
+          cancelAnimationFrame(lauf);
+          ton.close();
+          balken.style.width = 0;
+          strom.getTracks().forEach((s) => s.stop());
+          const typ = rekorder.mimeType || "audio/webm",
+            url = URL.createObjectURL(new Blob(teile, { type: typ }));
+          const a = k.querySelector("audio"),
+            d = k.querySelector(".laden");
+          a.src = url;
+          a.hidden = false;
+          a.setAttribute("aria-label", "Aufnahme " + name);
+          d.href = url;
+          d.download = name + (typ.includes("mp4") ? ".m4a" : ".webm");
+          d.hidden = false;
+          d.onclick = () => {
+            offen = false;
+          };
+          b.textContent = "● Neu aufnehmen";
+          b.classList.remove("laeuft");
+          rekorder = null;
+          offen = true;
+          const sek = Math.round((Date.now() - start) / 1000);
+          melde(
+            sek +
+              " Sekunden aufgenommen. " +
+              (laut > 0.98
+                ? "Zu laut: etwas mehr Abstand und noch einmal."
+                : laut < 0.08
+                  ? "Sehr leise: näher ans Mikrofon und noch einmal."
+                  : "Lautstärke ist gut."),
+          );
+        };
+        rekorder.start();
+        b.textContent = "■ Stopp";
+        b.classList.add("laeuft");
+        melde("Aufnahme läuft …");
+      }
+
+      document.getElementById("quelle").addEventListener("load", (e) => {
+        const W = e.target.contentWindow.WEGE;
+        if (!W) {
+          feld.textContent = "Die Texte konnten nicht geladen werden. Bitte die Seite neu laden.";
+          return;
+        }
+        W.order.forEach((c) => {
+          const o = document.createElement("option");
+          o.value = c;
+          o.lang = c;
+          o.textContent = W.L[c].name;
+          wahl.append(o);
+        });
+        wahl.value = "de";
+        let zuletzt = "de";
+        wahl.onchange = () => {
+          if (
+            rekorder ||
+            (offen &&
+              !confirm("Es gibt eine Aufnahme, die noch nicht gespeichert ist. Trotzdem wechseln?"))
+          ) {
+            wahl.value = zuletzt;
+            return;
+          }
+          offen = false;
+          zuletzt = wahl.value;
+          zeige(W, zuletzt);
+        };
+        zeige(W, "de");
+      });
+      addEventListener("beforeunload", (e) => {
+        if (offen || rekorder) e.preventDefault();
+      });
+    </script>
+  </body>
+</html>

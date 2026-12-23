@@ -128,7 +128,7 @@ Rein dekorativ eingebunden mit `alt=""`, sonst Alt-Text „Turm Hotel Frankfurt 
 
 Eigenes Erscheinungsbild (ASGlobal, nicht Turmhotel). Quelle der Wahrheit
 sind die Tokens in `hausmeister/assets/site.css` (`--ink #13212c`,
-`--paper #f6f3ec`, `--signal #b04804` (dunkler seit 23.12.2026 für lesbaren Kontrast; der gedruckte Flyer behält `#d9600f`), `--teal #0e6b62` …) und die Schriften
+`--paper #f6f3ec`, `--signal #b04804` (dunkler seit 23.12.2026 für lesbaren Kontrast; auch im Flyer), `--teal #0e6b62` …) und die Schriften
 Archivo / Source Sans 3 über `hausmeister/assets/schriften.css`.
 Turmhotel-Farben dort **nicht** verwenden und umgekehrt.
 
@@ -140,6 +140,7 @@ Die veröffentlichte Fassung hier ist weiter als das Repo `E-Rechnung`; Änderun
 ## 🖨️ 5c. Druckseiten (`docs/`)
 
 Interne Druckvorlagen, aus denen PDFs erzeugt werden (z. B. `docs/uebergabe-it-2026-10-30.html`).
+Ausnahme: `docs/pdf-quellen/` (Team-Merkblätter) folgt Abschnitt 0, Arabisch in Noto Sans Arabic (lokal).
 Systemschrift Helvetica/Arial (Drucker-sicher, wie der Druckbericht im Housekeeping), kein Webfont.
 
 | Token | Wert | Verwendung |
