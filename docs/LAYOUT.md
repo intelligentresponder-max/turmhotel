@@ -151,6 +151,13 @@ Systemschrift Helvetica/Arial (Drucker-sicher, wie der Druckbericht im Housekeep
 | Fläche | `#f4efe4` | Tabellenkopf, Code-Blöcke |
 | Akzent | `#c9a227` (= `--gold`) | Linien unter Überschriften |
 
+## 📖 5d. Lobby-Magazin (`magazin/`)
+
+Druckheft A5, Marke aus Abschnitt 0. Zusätzlich erlaubt: Text `#16241d`, Nebentext `#4a5a52`,
+Linien `#b9c9bf` / `#dde6e0` / `#2c6a4c`, Fläche `#e6eee9`, eigene Farben in Zeichnungen und Aquarellen.
+Ausnahme zu Abschnitt 6: Deutsch und Englisch stehen gleichzeitig auf der Seite (Druckheft ohne Sprachwahl),
+Englisch darf farblich abgesetzt sein.
+
 ## ♿ 6. Regeln für alle Seiten
 
 - Text-Kontrast mindestens 4,5 : 1 (WCAG AA), Touch-Ziele mindestens 44 px.
