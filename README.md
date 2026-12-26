@@ -35,6 +35,13 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Saison-Gestaltung in Gästemappe und Schwarzem Brett — 26.12.2026
+- Saison-Logik der Vorschau liegt jetzt gemeinsam in `js/saison.js` und `css/saison.css`: bis 26.12. Weihnachten, 27.–31.12. Jahreswechsel, 1.–6.1. Neujahr,
+  sonst ist nichts sichtbar. Zum Prüfen `?datum=JJJJ-MM-TT` an die Adresse hängen. `vorschau/` sieht aus wie vorher.
+- Gästemappe (`index.html`) und Schwarzes Brett: Schnee mit Pause-Knopf, Tannenbaum und Gruß. Bei „weniger Bewegung“ kein Schnee.
+  Texte der Gästemappe in fünf Sprachen: `saison.*` in `content/gaeste-info.json`.
+- `hausmeister/impressum.html`: Überschriften ohne Paragrafen.
+
 ### Wege zum Anhören, PDFs barrierefrei — 23.12.2026
 - Wegweiser: Knopf „Anhören“ je Abschnitt in 36 Sprachen. Spielt eine eigene Aufnahme (`audio/wege/<sprache>/<teil>.mp3`, `audio/wege/manifest.json`), sonst eine auf dem Gerät
   installierte Stimme (nie eine Internet-Stimme). Gibt es beides nicht, bleibt der Knopf weg.

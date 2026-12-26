@@ -124,6 +124,19 @@ Statusfarben haben immer zusätzlich Text oder Symbol (nie nur Farbe).
 Siehe Abschnitt 0. Das frühere, selbst gezeichnete Turm-Symbol (`viewBox 0 0 100 150`) wird nicht mehr verwendet.
 Rein dekorativ eingebunden mit `alt=""`, sonst Alt-Text „Turm Hotel Frankfurt am Main“.
 
+## 🎄 4b. Saison (`css/saison.css`, `js/saison.js`)
+
+Nur vom 1.12. bis 6.1. sichtbar, Größe und Platz bestimmt die Seite.
+
+| Wert | Verwendung |
+|---|---|
+| `#1f7a4a` / `#196b40` / `#145c36` | Tannenbaum, drei Stufen |
+| `#c3941d` / `#e8c77a` / `#d9b85c` / `#f2d27e` | Kugeln, Girlande, Stern |
+| `#6b4a2b` / `#e9efea` | Stamm, Schneefläche |
+| `#ffffff` | Schneeflocken, immer hinter Text und Knöpfen |
+
+Gruß in Bebas Neue, Gold `#d4b468` auf dunklem Grund. Schnee nie ohne Pause-Knopf.
+
 ## 🧰 5. Hausmeister-Seite (`hausmeister/`)
 
 Eigenes Erscheinungsbild (ASGlobal, nicht Turmhotel). Quelle der Wahrheit
