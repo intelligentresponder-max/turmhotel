@@ -58,6 +58,8 @@
 </script>
 
 <link href="schriften/schriften.css" rel="stylesheet">
+<link href="css/saison.css" rel="stylesheet">
+<script src="js/saison.js"></script>
 
 <style>
 /* Farb- und Schriftsprache angelehnt an turmhotel-frankfurt.de:
@@ -177,6 +179,14 @@ header{
   transition:background .15s ease,border-color .15s ease;
 }
 .btn-cta:hover{background:linear-gradient(90deg,#000,#5c0000);border-color:var(--brass);text-decoration:none}
+
+/* ---- Saison (css/saison.css, js/saison.js): Schnee nur hinter der Karte, Karte dann dichter für lesbaren Text ---- */
+.hero{position:relative;overflow:hidden;--fall:max(110vh,1200px)}
+.hero-card{position:relative;z-index:2}
+html[data-saison]:not([data-saison="neutral"]) .hero-card{background:rgba(15,32,26,.88)}
+.hero .baum{width:96px;height:120px;margin:0 auto .6rem}
+.saison-gruss{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.2;color:var(--brass);margin-bottom:1.4rem}
+.hero .saison-knopf{margin-top:1.2rem}
 
 /* ---- RAUM signature strip ---- */
 .raum{
@@ -405,7 +415,12 @@ footer{background:#000}
 
 <main id="inhalt" tabindex="-1">
 <div class="hero">
+  <div class="schnee" id="schnee" aria-hidden="true"></div>
   <div class="hero-card">
+    <svg class="baum" viewBox="0 0 240 300" aria-hidden="true"></svg>
+    <p class="saison-gruss" data-nur-saison="weihnachten" data-i18n="saison.weihnachten">Frohe Weihnachten</p>
+    <p class="saison-gruss" data-nur-saison="rutsch" data-i18n="saison.rutsch">Einen guten Rutsch</p>
+    <p class="saison-gruss" data-nur-saison="neujahr" data-i18n="saison.neujahr">Frohes neues Jahr</p>
     <img class="hero-tower-icon" src="img/logo/turm.svg" alt="" width="74" height="114">
     <span class="eyebrow" data-i18n="hero.eyebrow">Willkommen im</span>
     <h1>Turm Hotel<span class="accent">… Creative Moments</span></h1>
@@ -414,6 +429,7 @@ footer{background:#000}
     <button type="button" class="btn-cta" data-i18n="hero.cta" onclick="document.getElementById('guestFab').click()">
       💬 Häufige Fragen? Chat öffnen
     </button>
+    <div><button type="button" class="saison-knopf" id="schnee-knopf" hidden><span class="wenn-laeuft"><span aria-hidden="true">⏸</span> <span data-i18n="saison.anhalten">Schnee anhalten</span></span><span class="wenn-pause"><span aria-hidden="true">▶</span> <span data-i18n="saison.weiter">Schnee weiter</span></span></button></div>
   </div>
 </div>
 

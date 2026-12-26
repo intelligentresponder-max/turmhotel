@@ -1,0 +1,84 @@
+/* Gemeinsame Saison-Gestaltung zu js/saison.js. Vor den Stilen der Seite einbinden.
+   Größe und Platz des Baums legt die Seite fest. */
+
+/* Schnee: Die Seite setzt den Behälter auf position:relative und overflow:hidden,
+   ihr Inhalt liegt mit z-index:2 darüber. --fall = Fallhöhe */
+.schnee {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.flocke {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to {
+    transform: translate(var(--dx, 0), var(--fall, 110vh));
+  }
+}
+@keyframes funkeln {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.kugel {
+  animation: funkeln 2.6s ease-in-out infinite;
+}
+
+/* Pause-Knopf */
+.anhalten .flocke,
+.anhalten .kugel {
+  animation-play-state: paused;
+}
+html:not(.anhalten) .wenn-pause,
+html.anhalten .wenn-laeuft {
+  display: none;
+}
+.saison-knopf {
+  font: inherit;
+  font-size: 0.85rem;
+  min-height: 44px;
+  padding: 2px 16px;
+  border: 1px solid #c3941d;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Sichtbar nur in der Saison: Baum bis 6.1., Nikolausmütze nur zu Weihnachten, Gruß je Abschnitt */
+.baum,
+.nikolausmuetze,
+[data-nur-saison] {
+  display: none;
+}
+html[data-saison="weihnachten"] .baum,
+html[data-saison="rutsch"] .baum,
+html[data-saison="neujahr"] .baum,
+html[data-saison="weihnachten"] [data-nur-saison="weihnachten"],
+html[data-saison="rutsch"] [data-nur-saison="rutsch"],
+html[data-saison="neujahr"] [data-nur-saison="neujahr"] {
+  display: block;
+}
+html[data-saison="weihnachten"] .nikolausmuetze {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flocke,
+  #schnee-knopf {
+    display: none;
+  }
+  .kugel {
+    animation: none;
+  }
+}

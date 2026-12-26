@@ -1022,6 +1022,41 @@
       "es": "Entrada principal del Turm Hotel: puerta de cristal con tres tiradores curvos bajo el letrero verde «Turm Hotel», con dos arbolitos en macetas grises",
       "zh": "Turm Hotel 正门：绿色“Turm Hotel”招牌下的玻璃门，有三个弧形把手，门前有两棵灰盆小树"
     },
+    "saison.weihnachten": {
+      "de": "Frohe Weihnachten",
+      "en": "Merry Christmas",
+      "fr": "Joyeux Noël",
+      "es": "Feliz Navidad",
+      "zh": "圣诞快乐"
+    },
+    "saison.rutsch": {
+      "de": "Einen guten Rutsch",
+      "en": "Best wishes for the New Year",
+      "fr": "Bonne fin d’année",
+      "es": "Feliz fin de año",
+      "zh": "预祝新年快乐"
+    },
+    "saison.neujahr": {
+      "de": "Frohes neues Jahr",
+      "en": "Happy New Year",
+      "fr": "Bonne année",
+      "es": "Feliz Año Nuevo",
+      "zh": "新年快乐"
+    },
+    "saison.anhalten": {
+      "de": "Schnee anhalten",
+      "en": "Pause snow",
+      "fr": "Arrêter la neige",
+      "es": "Detener la nieve",
+      "zh": "暂停飘雪"
+    },
+    "saison.weiter": {
+      "de": "Schnee weiter",
+      "en": "Resume snow",
+      "fr": "Relancer la neige",
+      "es": "Reanudar la nieve",
+      "zh": "继续飘雪"
+    },
     "a11y.inhalt": {
       "de": "Zum Inhalt springen",
       "en": "Skip to content",
