@@ -46,6 +46,9 @@ Gilt fuer Repo, Commits, Tests, Beispiele, Screenshots und den KI-Kontext.
 - Firebase: beim Laden nur lesen/ergaenzen (PATCH), nie Bestaende
   ueberschreiben. Cloud-Daten vor der Anzeige escapen (`escHtml`).
   Keine Abfrage der Live-Datenbank durch Agenten.
+- Fotonachweis im Housekeeping: nur das Zimmer, keine Personen, keine Gastsachen,
+  keine Listen, keine PINs. Fotos nie ins Repo. Dateiname nur Tag, Zimmer und Motiv.
+  Keine Auswertung oder Rangliste nach Personen.
 - Die oeffentliche Hausmeister-Seite (`hausmeister/`) schreibt nie in die
   Hotel-Firebase und verlinkt nicht auf interne Tools.
 - Passwoerter (z. B. fuer `e-rechnung/leitung/`, spaeter das Team-Konto)

@@ -36,6 +36,7 @@ Ausführlich: `README.md` (Werkzeuge + Versionsverlauf), `UEBERGABE_HSK777.md` (
 | `e-rechnung/` | Schulung E-Rechnung in 7 Sprachen (eine Datei), Merkzettel-PDF, QR-Code; `app/` = installierbare App (DE/HR, Bilder, Quiz, 89 Fragen mit Quellen, offline); `leitung/` = reine Information zum technischen Ablauf für die Leitung, Inhalt mit AES verschlüsselt (Passwort nie ins Repo). Quelle der Schulung ist dieser Ordner; im Repo `E-Rechnung` liegt unter `schulung/` nur eine Linkseite | nein |
 | `content/*.json` + `content/*-editor.html` | Inhalte, die das Team ohne Git pflegt | — |
 | `kategorien.js` | **Gemeinsamer Technik-Katalog** für Housekeeping, Facility-Board und Hausmeister-Seite | — |
+| `foto.js` | **Gemeinsame Foto-Funktion** (verkleinern, puffern, hochladen), bisher im Housekeeping; Cloud aus, solange `FOTO_BUCKET` leer ist | — |
 | `js/saison.js` + `css/saison.css` | **Gemeinsame Saison-Logik** (Schnee, Baum, Gruß, 1.12. bis 6.1.) für Gästemappe, Schwarzes Brett und `vorschau/`; Prüfen mit `?datum=JJJJ-MM-TT` | — |
 | `audio/wege/` | Sprachdateien für den Wegweiser, Aufnahmeseite `aufnahme.html` | Dateien ja, Aufnahmeseite nein |
 | `docs/pdf-quellen/` | HTML-Quellen für Merkzettel und Gebrauchsanweisung (`node scripts/pdfs-bauen.js`) | nein |

@@ -1,7 +1,7 @@
 # TURMHOTEL HOUSEKEEPING — ÜBERGABE (Trigger: HSK777)
 
-Stand: **26.12.2026** · Basis: `b15ef39` (Merge PR #70) · Branch `saison-gestaltung`: Saison-Gestaltung in Gästemappe und Schwarzem Brett, Housekeeping unverändert
-(Davor Barrierefreiheit, Cloud-Daten maskiert. Davor neues Design nach turmhotel-frankfurt.de: nur Farben, Schriften, Logo; Logik und Statusfarben unverändert. Davor Phase 1, Paket 2b: Hinweis-Kasten „Neu: Dein Freigabe-Recht“ im Housekeeping Manager — oben für Personen
+Stand: **01.01.2027** · Basis: `42b4934` (Merge PR #71) · Branch `foto-nachweis-housekeeping`: Checkliste mit Pflichtfotos, 10 Minuten Lüften, Rote Karte bis 14:00, Wasser bei Anreise, Heizkörper im Winter. Fotos bleiben bis zur Storage-Freigabe auf dem Gerät (`FOTO_BUCKET` in `foto.js`)
+(Davor Saison-Gestaltung in Gästemappe und Schwarzem Brett. Davor Barrierefreiheit, Cloud-Daten maskiert. Davor neues Design nach turmhotel-frankfurt.de: nur Farben, Schriften, Logo; Logik und Statusfarben unverändert. Davor Phase 1, Paket 2b: Hinweis-Kasten „Neu: Dein Freigabe-Recht“ im Housekeeping Manager — oben für Personen
 mit Rolle Freigabe, sonst im Tab Personal; „Verstanden“ blendet ihn per localStorage auf dem Gerät aus;
 optionaler Gruß aus `#fuer=` nur im Browser. Davor Paket 2: Mitarbeiter- und Leitungsnamen durch Rollen ersetzt; HSK startet ohne
 Personal-Seed und lädt das Personal nur aus der Cloud, „Team aus Dienstplan laden“ entfernt,
