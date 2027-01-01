@@ -31,7 +31,7 @@ Direkt hinter `<meta charset="utf-8">` einfügen:
 
 `'unsafe-inline'` bei `script-src` ist vorerst nötig, weil fast alle Seiten Skripte direkt im HTML haben. Später auf eigene `.js`-Dateien umstellen, zuerst bei den Seiten mit den meisten Skript-Blöcken: `vorschau/index.html`, `hausmeister/index.html`, `hausmeister/helfer.html`, `housekeeping/housekeeping-v3.html`, `nachtdienst.html`, `facility.html`, `index.html`, `e-rechnung/index.html`.
 
-Bekannte Grenzen (1.1.2027): Den Link `zimmer.html?z=…` kann jeder öffnen, falsche Meldungen sind also möglich. Abreise und „keine Reinigung“ zählen deshalb erst nach Bestätigung der Rezeption; Zeit und Wünsche gelten sofort. Die App übernimmt nur bekannte Werte (`gastWunschLesen`). Der Probe-Ausweis vor der Einrichtung des Google-Skripts ist nicht fälschungssicher. Echte Ausweise prüft das Skript (HMAC), sie schützen Fotos und Push, nicht die Firebase-Daten (Paket 4).
+Bekannte Grenzen (1.1.2027): Den Link `zimmer.html?z=…` kann jeder öffnen, falsche Meldungen sind also möglich. Abreise und „keine Reinigung“ zählen deshalb erst nach Bestätigung der Rezeption; Zeit und Wünsche gelten sofort, Defekte werden sofort zu Tickets (höchstens eines je Zimmer und Defekt, solange es offen ist). Die App übernimmt nur bekannte Werte (`gastWunschLesen`). Der Probe-Ausweis vor der Einrichtung des Google-Skripts ist nicht fälschungssicher. Echte Ausweise prüft das Skript (HMAC), sie schützen Fotos und Push, nicht die Firebase-Daten (Paket 4).
 
 Hinweis: `frame-ancestors` (Schutz vor Einbetten in fremde Seiten) geht nur als Server-Header, nicht als `<meta>`. Auf GitHub Pages nicht möglich.
 

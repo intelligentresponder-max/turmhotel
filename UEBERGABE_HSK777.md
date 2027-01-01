@@ -142,7 +142,7 @@ Neue Importwege müssen beide Felder setzen.
 
 ### Offen nach der Runde vom 30.10.2026
 1. **C1 Fotofunktion, QR-Ausweis, Push** — wartet auf das Google-Konto des Hotels (`google-skript/README.md`). Firebase Storage wird nicht mehr gebraucht.
-   Vor dem Einsatz prüfen: Firebase-Regeln müssen `/gastCheckout` und `/gastWunsch` zulassen (nicht geprüft), Datenschutztext für Gäste um die QR-Seite im Zimmer ergänzen, Push und Kamera am echten Handy.
+   Vor dem Einsatz prüfen: Firebase-Regeln müssen `/gastCheckout`, `/gastWunsch`, `/gastDauer` und `/gastDefekt` zulassen (nicht geprüft), Datenschutztext für Gäste um die QR-Seite im Zimmer ergänzen, Push und Kamera am echten Handy.
 2. **Abnahme am Handy** (Abschnitt 3 in `UEBERGABE_OPTIMIERUNG.md`): alles nur mit simulierter Cloud im Browser getestet, nicht mit echten Handys und echter Firebase.
 3. **`nachtdienst.html` hat einen leeren `FIREBASE_API_KEY`** (Zeile 248). Mit Regeln `auth != null` dürfte die Übergabe „Späte Anreisen“ daher abgelehnt werden. Am Handy prüfen; wenn ja, Schlüssel wie in `housekeeping-v3.html` eintragen (öffentlicher Schlüssel, nicht geheim — F21).
 4. **Facility:** Statusänderungen, die offline gemacht werden, gehen beim nächsten Abgleich verloren (Cloud gewinnt); nur neu angelegte Aufgaben werden nachgesendet. Erledigte/abgelehnte Aufgaben werden nicht mehr gelöscht — Liste wächst, später Ausblenden nach X Tagen.

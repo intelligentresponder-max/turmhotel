@@ -286,6 +286,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 <script src="kategorien.js"></script>
+<script src="js/zimmerservice.js"></script>
 <script>
 // ══ CLOUD-SYNC (B2, 30.10.2026) ══
 // Gleiche Datenbank und anonyme Anmeldung wie housekeeping-v3.html (Code von
@@ -367,7 +368,17 @@ function mitVerlauf(t, status, grund) {
   return v;
 }
 
+// Defekte, die Gäste per QR-Code melden, werden hier zu Aufgaben (js/zimmerservice.js).
+// Gestern zählt mit, damit eine Meldung kurz vor Mitternacht nicht verloren geht.
+async function gastDefekteHolen() {
+  const tag = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const gestern = new Date();
+  gestern.setDate(gestern.getDate() - 1);
+  try { await gastDefekteWeiterleiten([tag(gestern), tag(new Date())], dbUrl, checkFirebaseResponse); }
+  catch (e) { console.warn('Gastmeldungen nicht geladen', e); }
+}
 async function syncFromCloud() {
+  await gastDefekteHolen();
   try {
     const res = checkFirebaseResponse(await fetch(await dbUrl('/facility/tasks.json')));
     const cloud = await res.json();

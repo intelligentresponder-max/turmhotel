@@ -6,6 +6,8 @@
 //                    gastNein: { at }  (Gast will heute keine Reinigung, von der Rezeption bestätigt)
 // Vom Gast (js/zimmer.js): /gastCheckout/<Zimmer> = { at }
 //                          /gastWunsch/<Tag>/<Zimmer> = { at, zeit, wunsch, abreise, ok }
+//                          /gastDauer/<Zimmer> = { duftfrei: true }, gilt bis zur Abreise
+//                          /gastDefekt/<Tag>/<Zimmer> = { tv: { at, ticket } } → Facility-Board
 // Reinigungszeit und Wünsche gelten sofort. Abreise und „keine Reinigung“ bestätigt die Rezeption.
 
 // Spalten und Reihenfolge wie auf dem Papier.
@@ -15,6 +17,7 @@ const ZETTEL_SPALTEN = [1, 2, 3, 4, 5].map((e) => ({
 }));
 let gastMeldungen = {}; // { zimmer: { at } } von der Gästeseite, nur auf dem Gerät der Rezeption
 let gastWuensche = {}; // { zimmer: gastWunschLesen(…) } für heute
+let gastDefekte = {}; // { zimmer: [{ id, name, at }] }, schon ans Facility-Board gegeben
 let zettelZimmer = null;
 let zettelHtmlStand = '';
 
@@ -67,7 +70,7 @@ function termin(r) {
 }
 // Was die Rezeption bestätigen muss. Ändert der Gast etwas davon, fragt die App neu.
 function wunschSignatur(w) {
-  return (w.zeit === 'nein' ? 'nein' : '') + (w.abreise ? ' ab ' + w.abreise : '');
+  return (w.zeit === 'nein' ? 'nein' : '') + (w.abreise ? ' ab ' + w.abreise : '') + (w.wuensche.some((x) => x.rezeption) ? ' sonder' : '');
 }
 function wunschOffen(r) {
   const rs = getRoomState(r),
@@ -78,7 +81,13 @@ function wunschZeile(r) {
   const w = wunschVon(r),
     teile = w.wuensche.map((x) => x.team);
   if (w.abreise && !abgereist(getRoomState(r))) teile.unshift('Gast reist um ' + w.abreise + ' Uhr ab');
-  return teile.length && !getRoomState(r).clean ? '<p class="zettel-wunsch"><strong>Gast:</strong> ' + teile.join(' · ') + '</p>' : '';
+  // Die Notiz der Rezeption gehört zum Sonderwunsch, damit niemand danach suchen muss.
+  if (hatWunsch(r, 'sonder') && getRoomState(r).note) teile.push('Notiz: ' + escHtml(getRoomState(r).note));
+  const defekt = (gastDefekte[r] || []).map((d) => d.name);
+  return (
+    (teile.length && !getRoomState(r).clean ? '<p class="zettel-wunsch"><strong>Gast:</strong> ' + teile.join(' · ') + '</p>' : '') +
+    (defekt.length ? '<p class="zettel-wunsch"><strong>🔧 Defekt gemeldet:</strong> ' + defekt.join(' · ') + '. Liegt beim Hausmeister.</p>' : '')
+  );
 }
 let wunschSchreibt = 0; // laufende Schreibvorgänge
 let wunschGeschrieben = 0; // abgeschlossene, damit ein älterer Abruf nichts zurückdreht
@@ -106,16 +115,18 @@ function wunschBestaetigen(r, annehmen) {
   if (Object.keys(felder).length) raumAendern(r, { ...felder, verlauf: mitVerlauf(rs, 'Gästewunsch bestätigt: ' + wunschText(w)) });
   wunschSchreiben(r, { ok: wunschSignatur(w) });
   zettelNachAktion();
+  if (annehmen && hatWunsch(r, 'sonder')) openModal(r); // dort steht das Feld „Notiz“
 }
 function wunschText(w) {
-  return [w.abreise && 'reist heute um ' + w.abreise + ' Uhr ab', w.zeit === 'nein' && 'möchte heute keine Reinigung'].filter(Boolean).join(', ');
+  return [w.abreise && 'reist heute um ' + w.abreise + ' Uhr ab', w.zeit === 'nein' && 'möchte heute keine Reinigung', w.wuensche.some((x) => x.rezeption) && 'hat einen Sonderwunsch (Heizung, Fenster o. Ä.), bitte nachfragen und als Notiz eintragen'].filter(Boolean).join(', ');
 }
 // Die Rezeption trägt eine Zeit ein, die der Gast am Tresen oder Telefon nennt.
 function terminSetzen(r, zeit) {
   const nein = zeit === 'nein',
     w = wunschVon(r);
-  const abreiseOffen = w.abreise && !w.ok.includes(w.abreise); // bleibt als eigene Frage stehen
-  wunschSchreiben(r, { at: new Date().toISOString(), zeit: zeit, ok: abreiseOffen ? w.ok : wunschSignatur({ ...w, zeit: zeit }) });
+  const rest = wunschSignatur({ ...w, zeit: '' });
+  const restOffen = rest && w.ok.replace('nein', '') !== rest; // Abreise oder Sonderwunsch bleibt als Frage stehen
+  wunschSchreiben(r, { at: new Date().toISOString(), zeit: zeit, ok: restOffen ? w.ok : wunschSignatur({ ...w, zeit: zeit }) });
   raumAendern(r, { gastNein: nein ? { at: new Date().toISOString() } : null });
   pushSenden(kuerzelVon(getRoomState(r).staff), 'wunsch', r);
   zettelNachAktion();
@@ -228,6 +239,10 @@ function gastMeldungLoeschen(r) {
 }
 function wuenscheLoeschen(r) {
   delete gastWuensche[r];
+  dbUrl('/gastDauer/' + r + '.json')
+    .then((url) => fetch(url, { method: 'DELETE' }))
+    .then(checkFirebaseResponse)
+    .catch((e) => console.warn('Gästewunsch nicht gelöscht', e));
   const morgen = new Date();
   morgen.setDate(morgen.getDate() + 1);
   [tagIso(), tagIso(morgen)].forEach((tag) => {
@@ -256,8 +271,8 @@ function zettelFeld(r) {
   const name = tagung ? r.replace('Tagungsraum ', '') : r;
   return (
     '<button type="button" class="zettel-feld' + farbe + (mein ? ' mein' : '') + (tagung ? ' tagung' : '') + '" data-zettel="' + r + '" onclick="zettelAuf(\'' + r + '\')" aria-label="' +
-    (tagung ? r : 'Zimmer ' + r + ', ' + wort) + (text ? ', ' + text : '') + (rs.vip ? ', VIP' : '') + (wuensche.length ? ', Gästewunsch: ' + wuensche.map((w) => w.team).join(', ') : '') + (ruf ? ', wartet auf Antwort' : '') + (mein ? ', mein Zimmer' : '') + '">' +
-    '<span class="z-nr">' + name + (rs.vip ? '<b>★</b>' : '') + (wuensche.length ? '<b>✎</b>' : '') + '</span>' +
+    (tagung ? r : 'Zimmer ' + r + ', ' + wort) + (text ? ', ' + text : '') + (rs.vip ? ', VIP' : '') + (wuensche.length ? ', Gästewunsch: ' + wuensche.map((w) => w.team).join(', ') : '') + (gastDefekte[r] ? ', Defekt gemeldet' : '') + (ruf ? ', wartet auf Antwort' : '') + (mein ? ', mein Zimmer' : '') + '">' +
+    '<span class="z-nr">' + name + (rs.vip ? '<b>★</b>' : '') + (wuensche.length ? '<b>✎</b>' : '') + (gastDefekte[r] ? '<b>🔧</b>' : '') + '</span>' +
     '<span class="z-stand ' + art + '">' + (ruf ? '❓ ' : '') + text + '</span>' +
     (kraft ? '<span class="z-kraft">' + escHtml(kraft.abb) + '</span>' : '') +
     '</button>'
@@ -293,7 +308,7 @@ function zettelHtml() {
     '<div class="zettel-plan">' +
     ZETTEL_SPALTEN.map((s, i) => '<div class="zettel-spalte" role="group" aria-label="Etage ' + (i + 1) + '">' + s.hinten.map(zettelFeld).join('') + '<div class="zettel-luecke"></div>' + s.vorn.map(zettelFeld).join('') + '</div>').join('') +
     '</div>' +
-    '<p class="zettel-legende"><span class="rot">Abreise</span><span class="gruen">Bleiber</span> ★ VIP · ✎ Gästewunsch · Goldrahmen: mein Zimmer · ❓ wartet auf die Rezeption</p>' +
+    '<p class="zettel-legende"><span class="rot">Abreise</span><span class="gruen">Bleiber</span> ★ VIP · ✎ Gästewunsch · 🔧 Defekt, liegt beim Hausmeister · Goldrahmen: mein Zimmer · ❓ wartet auf die Rezeption</p>' +
     (istRezeption() ? '<p><a class="zettel-link" href="qr-codes.html">QR-Ausweise und Zimmer-Codes drucken</a></p>' : '')
   );
 }
@@ -368,6 +383,9 @@ function neuigkeiten() {
       f = heutigeFrage(rs);
     if (istRezeption()) {
       if (frageOffen(rs)) liste['frage-' + r + f.at] = ['frage-' + r, 'Zimmer ' + r + ': Ist der Gast noch da?'];
+      (gastDefekte[r] || []).forEach((d) => {
+        liste['defekt-' + r + d.id + d.at] = ['defekt-' + r + d.id, 'Zimmer ' + r + ': Gast meldet „' + d.name + '“. Liegt im Facility-Board.'];
+      });
       if (wunschOffen(r)) liste['offen-' + r + wunschSignatur(wunschVon(r))] = ['offen-' + r, 'Zimmer ' + r + ': Gast ' + wunschText(wunschVon(r)) + '. Bitte bestätigen.'];
       if (gastGemeldet(r)) liste['gast-' + r + gastMeldungen[r].at] = ['gast-' + r, 'Zimmer ' + r + ': Gast meldet Abreise. Bitte bestätigen.'];
       if (rs.clean && rs.approved && heutigeZeit(rs.approved.at)) liste['fertig-' + r + rs.approved.at] = ['fertig-' + r, 'Zimmer ' + r + ' ist bezugsfertig.'];
@@ -568,13 +586,13 @@ async function wuenscheLaden() {
   const tag = tagIso(),
     vorher = wunschGeschrieben;
   const daten = (await checkFirebaseResponse(await fetch(await dbUrl('/gastWunsch/' + tag + '.json'))).json()) || {};
+  const dauer = (await checkFirebaseResponse(await fetch(await dbUrl('/gastDauer.json'))).json()) || {};
   if (wunschSchreibt || vorher !== wunschGeschrieben) return;
   const alt = gastWuensche,
     erster = wuenscheTag !== tag;
   gastWuensche = {};
   ALL_ROOMS.filter(istGaestezimmer).forEach((r) => {
-    const w = gastWunschLesen(daten[r]);
-    if (w) gastWuensche[r] = w;
+    if (daten[r] || dauer[r]) gastWuensche[r] = gastWunschLesen(daten[r], dauer[r]);
   });
   wuenscheTag = tag;
   if (!istRezeption()) return;
@@ -593,17 +611,29 @@ async function wuenscheLaden() {
   });
   if (erster) alteWuenscheLoeschen();
 }
-// Einmal am Tag: Gästewünsche der letzten sieben Tage löschen, sie werden nicht mehr gebraucht.
+// Gemeldete Defekte ans Facility-Board geben und für den Zettel merken.
+async function defekteLaden() {
+  const gestern = new Date();
+  gestern.setDate(gestern.getDate() - 1);
+  // Gestern zählt mit, damit eine Meldung kurz vor Mitternacht nicht verloren geht.
+  gastDefekte = await gastDefekteWeiterleiten([tagIso(gestern), tagIso()], dbUrl, checkFirebaseResponse);
+  Object.keys(gastDefekte).forEach((r) => {
+    if (gastDefekte[r].some((d) => d.neu)) ['HM', 'REZ'].forEach((an) => pushSenden(an, 'defekt', r));
+  });
+}
+// Einmal am Tag: Gästewünsche und Defektmeldungen der Vortage löschen. Die Tickets bleiben im Board.
 function alteWuenscheLoeschen() {
   if (localStorage.getItem('hk_wunsch_geraeumt') === tagIso()) return;
   localStorage.setItem('hk_wunsch_geraeumt', tagIso());
   for (let i = 1; i <= 7; i++) {
     const d = new Date();
     d.setDate(d.getDate() - i);
-    dbUrl('/gastWunsch/' + tagIso(d) + '.json')
-      .then((url) => fetch(url, { method: 'DELETE' }))
-      .then(checkFirebaseResponse)
-      .catch((e) => console.warn('Alte Gästewünsche nicht gelöscht', e));
+    (i > 1 ? ['/gastWunsch/', '/gastDefekt/'] : ['/gastWunsch/']).forEach((ordner) => {
+      dbUrl(ordner + tagIso(d) + '.json')
+        .then((url) => fetch(url, { method: 'DELETE' }))
+        .then(checkFirebaseResponse)
+        .catch((e) => console.warn('Alte Gästemeldungen nicht gelöscht', e));
+    });
   }
 }
 async function zettelSync() {
@@ -612,6 +642,11 @@ async function zettelSync() {
     await wuenscheLaden();
   } catch (e) {
     console.warn('Gästewünsche nicht geladen', e);
+  }
+  try {
+    await defekteLaden();
+  } catch (e) {
+    console.warn('Gemeldete Defekte nicht geladen', e);
   }
   if (istRezeption()) {
     try {
@@ -625,7 +660,7 @@ async function zettelSync() {
       console.warn('Gastmeldungen nicht geladen', e);
     }
   }
-  const stand = JSON.stringify(gastWuensche) + new Date().getHours();
+  const stand = JSON.stringify([gastWuensche, gastDefekte]) + new Date().getHours();
   if (stand !== wunschStand) {
     wunschStand = stand; // nur bei Änderung neu zeichnen, sonst verliert die Tastatur den Fokus
     renderMine();

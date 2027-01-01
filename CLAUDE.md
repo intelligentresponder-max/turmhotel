@@ -38,9 +38,9 @@ Ausführlich: `README.md` (Werkzeuge + Versionsverlauf), `UEBERGABE_HSK777.md` (
 | `kategorien.js` | **Gemeinsamer Technik-Katalog** für Housekeeping, Facility-Board und Hausmeister-Seite | — |
 | `foto.js` | **Gemeinsame Foto-Funktion** (verkleinern, puffern, hochladen), bisher im Housekeeping | — |
 | `dienst.js` + `google-skript/` | Google-Skript des Hotels: Fotos in Drive, QR-Ausweise, Push. Aus, solange in `dienst.js` die Platzhalter-Adresse steht | — |
-| `js/zimmerservice.js` | **Gemeinsame Reinigungszeiten und Wünsche** für `zimmer.html` und Housekeeping | — |
+| `js/zimmerservice.js` | **Gemeinsame Reinigungszeiten, Wünsche und Defekte** für `zimmer.html`, Housekeeping und Facility-Board; macht aus Gastmeldungen Tickets | — |
 | `housekeeping/zettel.js`, `zettel.css`, `sw.js`, `qr-codes.html` | Lebender Zettel, Push-Empfang, Druckseite für QR-Codes | nein |
-| `zimmer.html` + `js/zimmer.js`, `css/zimmer.css` | Gästeseite zum QR-Code im Zimmer: Reinigungszeit, Wünsche, Abreise. Schreibt nur nach `/gastWunsch` und `/gastCheckout` | ja, `noindex` |
+| `zimmer.html` + `js/zimmer.js`, `css/zimmer.css` | Gästeseite zum QR-Code im Zimmer: Reinigungszeit, Wünsche, Defekte, Abreise. Schreibt nur nach `/gastWunsch`, `/gastDauer`, `/gastDefekt` und `/gastCheckout` | ja, `noindex` |
 | `js/saison.js` + `css/saison.css` | **Gemeinsame Saison-Logik** (Schnee, Baum, Gruß, 1.12. bis 6.1.) für Gästemappe, Schwarzes Brett und `vorschau/`; Prüfen mit `?datum=JJJJ-MM-TT` | — |
 | `audio/wege/` | Sprachdateien für den Wegweiser, Aufnahmeseite `aufnahme.html` | Dateien ja, Aufnahmeseite nein |
 | `docs/pdf-quellen/` | HTML-Quellen für Merkzettel und Gebrauchsanweisung (`node scripts/pdfs-bauen.js`) | nein |

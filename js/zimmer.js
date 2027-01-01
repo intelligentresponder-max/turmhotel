@@ -2,6 +2,8 @@
 // Der Gast wählt Reinigungszeit und kleine Wünsche oder meldet seine Abreise.
 // Gespeichert werden nur Zimmer, Auswahl und Uhrzeit, nie ein Name und kein freier Text:
 //   /gastWunsch/<Tag>/<Zimmer> = { at, zeit, wunsch: { papier: true }, abreise }
+//   /gastDauer/<Zimmer>        = { duftfrei: true }   gilt bis zur Abreise
+//   /gastDefekt/<Tag>/<Zimmer> = { tv: { at } }       geht als Ticket ans Facility-Board
 //   /gastCheckout/<Zimmer>     = { at }
 (function () {
   const DB = "https://turmhotel-hsk-default-rtdb.europe-west1.firebasedatabase.app";
@@ -18,7 +20,17 @@
       egal: "Jederzeit",
       uhr: (z) => z.von + " bis " + z.bis + " Uhr",
       nein: "Bitte nicht reinigen",
-      wunsch: "Kleiner Wunsch? (freiwillig)",
+      wunsch: "Haben Sie Wünsche? (freiwillig)",
+      defekt: "Etwas ist defekt oder Sie haben eine Frage?",
+      defektWer:
+        "Defekte behebt unser Hausmeister (Facility Management). Das Reinigungsteam kann das nicht immer erledigen. Ihre Meldung wird umgehend an ihn weitergeleitet.",
+      dringend: "Wasserschaden, Stromausfall oder Gefahr? Bitte sofort die Rezeption anrufen.",
+      defektSenden: "An den Hausmeister melden",
+      defektWaehlen: "Bitte wählen Sie mindestens einen Punkt aus.",
+      defektDanke: "Ihre Meldung wird an unseren Hausmeister weitergeleitet:",
+      defektWeiter:
+        "Je nach Aufwand und Tageszeit kann es etwas dauern. Fragen beantwortet die Rezeption.",
+      zurueck: "Zurück zur Auswahl",
       senden: "Absenden",
       abreise: "Abreise melden",
       frueher: "Ich reise an diesem Tag ab um",
@@ -48,7 +60,17 @@
       egal: "Any time",
       uhr: (z) => z.von + ":00 to " + z.bis + ":00",
       nein: "No cleaning, please",
-      wunsch: "A small request? (optional)",
+      wunsch: "Any requests? (optional)",
+      defekt: "Something broken, or a question?",
+      defektWer:
+        "Repairs are handled by our caretaker (facility management). The cleaning team cannot always fix them. Your report is passed on to the caretaker promptly.",
+      dringend: "Water damage, power failure or danger? Please call reception immediately.",
+      defektSenden: "Report to the caretaker",
+      defektWaehlen: "Please choose at least one item.",
+      defektDanke: "Your report is being passed on to our caretaker:",
+      defektWeiter:
+        "Depending on the repair and the time of day, this may take a while. Reception is happy to help with questions.",
+      zurueck: "Back to the form",
       senden: "Send",
       abreise: "Checking out",
       frueher: "On this day I am leaving at",
@@ -71,10 +93,8 @@
     },
   };
 
-  // Gästezimmer: 11, 12, 14, 15, 21–25 … 51–55 und 102–110, 201–210 … 501–510
   const zimmer = new URLSearchParams(location.search).get("z") || "";
-  const gueltig =
-    /^([1-5](0[1-9]|10)|[1-5][1-5])$/.test(zimmer) && zimmer !== "101" && zimmer !== "13";
+  const gueltig = istGastzimmer(zimmer);
   const inhalt = document.getElementById("inhalt");
 
   // Es zählt die Uhr in Frankfurt, auch wenn das Handy noch auf Heimatzeit steht.
@@ -106,7 +126,7 @@
   }
 
   let sprache = /^de/i.test(navigator.language) ? "de" : "en";
-  const wahl = { morgen: false, zeit: "", wunsch: {}, abreise: "" };
+  const wahl = { morgen: false, zeit: "", wunsch: {}, dauer: {}, abreise: "", defekt: {} };
   wahl.morgen = !offeneZeiten(false).length;
   let ansicht = formular;
 
@@ -186,13 +206,26 @@
       el("legend", {}, t.wunsch),
       ...ZIMMERSERVICE.wuensche.map((w) =>
         auswahl("checkbox", w.id, w[sprache], !!wahl.wunsch[w.id], (e) => {
-          if (e.target.checked) wahl.wunsch[w.id] = true;
-          else delete wahl.wunsch[w.id];
+          wahl.wunsch[w.id] = e.target.checked;
+          if (w.dauer) wahl.dauer[w.id] = e.target.checked; // nur senden, was hier angetippt wurde
         }),
       ),
     );
     const senden = el("button", { type: "button", className: "senden" }, t.senden);
-    senden.onclick = () => absenden(senden, { zeit: wahl.zeit, wunsch: wahl.wunsch }, dankeWunsch);
+    senden.onclick = () => {
+      const heute = {};
+      ZIMMERSERVICE.wuensche.forEach((w) => {
+        if (wahl.wunsch[w.id] && !w.dauer) heute[w.id] = true;
+      });
+      const auftraege = [
+        [
+          tagesPfad("/gastWunsch/", wahl.morgen),
+          { zeit: wahl.zeit, wunsch: heute, at: jetztIso() },
+        ],
+      ];
+      if (Object.keys(wahl.dauer).length) auftraege.unshift(["/gastDauer/" + zimmer, wahl.dauer]);
+      absenden(senden, auftraege, dankeWunsch);
+    };
 
     const jetzt = frankfurt(new Date()).uhrzeit;
     const zeiten = ZIMMERSERVICE.abreisen.filter((u) => wahl.morgen || u > jetzt);
@@ -208,7 +241,11 @@
       knopf.onclick = () => {
         if (!liste.value) return liste.focus();
         wahl.abreise = liste.value;
-        absenden(knopf, { abreise: liste.value }, dankeAbreise);
+        absenden(
+          knopf,
+          [[tagesPfad("/gastWunsch/", wahl.morgen), { abreise: liste.value, at: jetztIso() }]],
+          dankeAbreise,
+        );
       };
       abreise.append(
         el(
@@ -221,9 +258,58 @@
       );
     }
     const weg = el("button", { type: "button", id: "weg" }, t.weg);
-    weg.onclick = () => confirm(t.wegFrage) && absenden(weg, null, dankeWeg);
+    weg.onclick = () =>
+      confirm(t.wegFrage) &&
+      absenden(weg, [["/gastCheckout/" + zimmer, { at: jetztIso() }]], dankeWeg);
     abreise.append(weg, el("p", {}, t.rechnung));
-    return [tage, wann, wunsch, senden, abreise, el("p", { className: "klein" }, t.daten)];
+    return [
+      tage,
+      wann,
+      wunsch,
+      senden,
+      defektTeil(t),
+      abreise,
+      el("p", { className: "klein" }, t.daten),
+    ];
+  }
+  function defektTeil(t) {
+    const knopf = el("button", { type: "button", id: "defekt" }, t.defektSenden);
+    knopf.onclick = () => {
+      const gewaehlt = ZIMMERSERVICE.defekte.filter((d) => wahl.defekt[d.id]);
+      if (!gewaehlt.length) return fehlerZeigen(knopf, t.defektWaehlen);
+      const daten = {};
+      gewaehlt.forEach((d) => (daten[d.id] = { at: jetztIso() }));
+      absenden(knopf, [[tagesPfad("/gastDefekt/", false), daten]], dankeDefekt);
+    };
+    return el(
+      "details",
+      {},
+      el("summary", {}, t.defekt),
+      el("p", {}, t.defektWer),
+      el("p", { className: "dringend" }, t.dringend),
+      ...ZIMMERSERVICE.defekte.map((d) =>
+        auswahl("checkbox", "defekt-" + d.id, d[sprache], !!wahl.defekt[d.id], (e) => {
+          wahl.defekt[d.id] = e.target.checked;
+          inhalt.querySelectorAll(".fehler").forEach((f) => f.remove());
+        }),
+      ),
+      knopf,
+    );
+  }
+  function dankeDefekt(t) {
+    const gemeldet = ZIMMERSERVICE.defekte.filter((d) => wahl.defekt[d.id]);
+    const zurueck = () => {
+      wahl.defekt = {};
+      wechseln(formular);
+    };
+    return danke(
+      t,
+      el("p", {}, t.defektDanke),
+      el("ul", {}, ...gemeldet.map((d) => el("li", {}, d[sprache]))),
+      el("p", {}, t.defektWeiter),
+      el("p", { className: "dringend" }, t.dringend),
+      el("button", { type: "button", className: "senden", onclick: zurueck }, t.zurueck),
+    );
   }
   function danke(t, ...kinder) {
     return [el("h2", {}, t.danke), ...kinder];
@@ -280,31 +366,34 @@
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   }
-  // felder: Auswahl für /gastWunsch, null = „Ich bin jetzt abgereist“
-  async function absenden(knopf, felder, danach) {
-    knopf.disabled = true;
+  function jetztIso() {
+    return new Date().toISOString();
+  }
+  function tagesPfad(ordner, morgen) {
+    return ordner + datum(morgen) + "/" + zimmer;
+  }
+  function fehlerZeigen(knopf, text) {
     inhalt.querySelectorAll(".fehler").forEach((f) => f.remove());
+    const f = el("p", { className: "fehler" }, text);
+    f.setAttribute("role", "alert");
+    knopf.after(f);
+  }
+  // auftraege: Liste aus [Pfad, Daten]. Vorhandenes wird ergänzt, nicht ersetzt.
+  async function absenden(knopf, auftraege, danach) {
+    knopf.disabled = true;
     try {
       token =
         token ||
         (await anfrage(ANMELDEN + FIREBASE_API_KEY, "POST", { returnSecureToken: true })).idToken;
       if (!token) throw new Error("keine Anmeldung");
-      const pfad = felder
-        ? "/gastWunsch/" + datum(wahl.morgen) + "/" + zimmer
-        : "/gastCheckout/" + zimmer;
-      await anfrage(
-        DB + pfad + ".json?auth=" + encodeURIComponent(token),
-        felder ? "PATCH" : "PUT",
-        { ...felder, at: new Date().toISOString() },
-      );
+      for (const [pfad, daten] of auftraege)
+        await anfrage(DB + pfad + ".json?auth=" + encodeURIComponent(token), "PATCH", daten);
       wechseln(danach);
     } catch (e) {
       console.warn("Nicht gesendet", e);
       token = null;
       knopf.disabled = false;
-      const f = el("p", { className: "fehler" }, TEXTE[sprache].fehler);
-      f.setAttribute("role", "alert");
-      knopf.after(f);
+      fehlerZeigen(knopf, TEXTE[sprache].fehler);
     }
   }
 

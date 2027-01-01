@@ -52,7 +52,8 @@ Gilt fuer Repo, Commits, Tests, Beispiele, Screenshots und den KI-Kontext.
   Nachsehen nur die Leitung und nur bei Beschwerden. Keine Auswertung oder Rangliste nach Personen.
 - QR-Ausweise, Geheimnisse und Kuerzel-Liste des Google-Skripts nie ins Repo.
 - Gästeseite (`zimmer.html`): nur Zimmer, feste Auswahl und Uhrzeit, nie ein Name,
-  kein Freitextfeld. Wünsche werden nach der Abreise bzw. nach einem Tag gelöscht.
+  kein Freitextfeld. Eine Allergie wird nie als Gesundheitsangabe gespeichert, nur die
+  Anweisung „ohne Duftstoffe reinigen“. Wünsche werden nach der Abreise bzw. nach einem Tag gelöscht.
 - Die oeffentliche Hausmeister-Seite (`hausmeister/`) schreibt nie in die
   Hotel-Firebase und verlinkt nicht auf interne Tools.
 - Passwoerter (z. B. fuer `e-rechnung/leitung/`, spaeter das Team-Konto)

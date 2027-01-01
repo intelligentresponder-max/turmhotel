@@ -138,6 +138,12 @@ details button {
   width: 100%;
   margin: 8px 0 18px;
 }
+.dringend {
+  margin: 10px 0 14px;
+  padding-left: 12px;
+  border-left: 4px solid #d4b468;
+  font-weight: 700;
+}
 .fehler {
   margin-top: 12px;
   font-weight: 700;

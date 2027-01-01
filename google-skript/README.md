@@ -8,7 +8,7 @@ Solange das so ist, sendet die App nichts an Google Drive und verschickt keine P
 2. `Code.gs` und `Vapid.gs` einfügen. In den Projekteinstellungen „appsscript.json anzeigen“ einschalten und den Inhalt übernehmen.
 3. In `Code.gs` bei `KONTAKT` die echte Adresse eintragen.
 4. Projekteinstellungen → Skript-Eigenschaften:
-   - `KUERZEL`: alle gültigen Kürzel, zum Beispiel `REZ,HD1,RA,RB` (`REZ` = Rezeption). Die Kürzel müssen denen im Tab „Personal“ entsprechen.
+   - `KUERZEL`: alle gültigen Kürzel, zum Beispiel `REZ,HD1,RA,RB` (`REZ` = Rezeption, `HM` = Hausmeister, bekommt Push bei Defekten; beide Kürzel nicht anders vergeben, `HM` auch im Tab „Personal“ anlegen). Die Kürzel müssen denen im Tab „Personal“ entsprechen.
    - `LEITUNG`: Kürzel, die alle Fotos sehen dürfen, zum Beispiel `HD1`
 5. Funktion `einrichten` einmal starten und die Berechtigungen bestätigen. Sie legt Geheimnis, Push-Schlüssel, Foto-Ordner und die nächtliche Löschung an.
 6. Bereitstellen → Neue Bereitstellung → Web-App, Ausführen als „Ich“, Zugriff „Jeder“. Die Adresse in `dienst.js` bei `DIENST_URL` eintragen.

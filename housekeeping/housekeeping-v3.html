@@ -3176,7 +3176,7 @@ function checklistPunkte(id, rs) {
     { id: 'dusche', foto: true, text: 'Dusche: Seifenspender gefüllt' },
   ];
   if (istAnreise(rs)) liste.push({ id: 'wasser', foto: true, text: 'Anreise: 2 Flaschen Wasser stehen bereit' });
-  if (WINTER_MONATE.includes(new Date().getMonth() + 1)) liste.push({ id: 'heizung', foto: true, text: hatWunsch(id, 'heizung') ? 'Gästewunsch: Heizkörper auf 5 lassen' : 'Winter: Heizkörper steht auf 3' });
+  if (WINTER_MONATE.includes(new Date().getMonth() + 1)) liste.push({ id: 'heizung', foto: true, text: 'Winter: Heizkörper steht auf 3' + (hatWunsch(id, 'sonder') ? '. Achtung, Sonderwunsch des Gastes: erst Notiz lesen oder Rezeption fragen' : '') });
   return liste.concat(wunschPunkte(id), [
     { id: 'bad', text: 'Bad gereinigt (WC, Dusche, Spiegel)' },
     { id: 'staub', text: 'Staubgesaugt & Oberflächen abgewischt' },

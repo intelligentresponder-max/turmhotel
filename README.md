@@ -39,7 +39,9 @@ Damit der Betrieb nicht an einer Person hängt:
 - Reiter „Zettel“: die Papierliste als Live-Plan (Rot Abreise, Grün Bleiber, VIP). Die Rezeption trägt Check-outs ein, das Housekeeping bekommt Hinweis und Ton, fragt per Knopf statt am Tresen und sieht freie Zimmer zuerst.
 - `zimmer.html?z=204`: ein QR-Code je Zimmer für den ganzen Aufenthalt (Deutsch/Englisch). Der Gast wählt für heute oder morgen die Reinigungszeit (9–11, 11–13, 13–15 Uhr, jederzeit, keine), kleine Wünsche zum Ankreuzen, eine Abreisezeit oder „Ich bin jetzt abgereist“.
 - Bleibezimmer zeigen jetzt die gewünschte Zeit statt nur „bleibt“, Hinweis zum Beginn der Zeit, Wünsche stehen auch in der Checkliste. Abreise und „keine Reinigung“ gelten erst, wenn die Rezeption sie übernimmt.
-- Zeiten und Wünsche stehen an einer Stelle: `js/zimmerservice.js`.
+- Wünsche: Handtücher nicht tauschen, Verbrauchsmaterial nachfüllen, ohne Duftstoffe reinigen (gilt bis zur Abreise), Sonderwunsch (Heizung, Fenster o. Ä.), den die Rezeption mit dem Gast klärt und als Notiz einträgt.
+- „Etwas ist defekt“: TV, Kosmetikspiegel, Abfluss, Strom, Heizung, WLAN, anderes. Wird automatisch zum Ticket im Facility-Board; dem Gast wird gesagt, dass das der Hausmeister übernimmt, nicht das Reinigungsteam.
+- Zeiten, Wünsche und Defekte stehen an einer Stelle: `js/zimmerservice.js`. Die Liste ist beliebig erweiterbar.
 - QR-Ausweis je Kürzel, Druckseite `housekeeping/qr-codes.html` (Ausweise und 73 Zimmer-Codes).
 - Fotos gehen künftig über `google-skript/` nach Google Drive statt in Firebase Storage. Das Kürzel steht nur im Dateinamen in Drive.
 - Push auch bei geschlossener App (`housekeeping/sw.js`), iPhone nur als App auf dem Home-Bildschirm.
