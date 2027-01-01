@@ -3,7 +3,10 @@
 //
 // Felder je Zimmer:  abgereist: { at, von: 'Rezeption'|'Gast' }   vip: true
 //                    frage: { at, antwort?: 'nochda', um? }
-// Meldung des Gastes: /gastCheckout/<Zimmer> = { at }, zählt erst nach Bestätigung der Rezeption.
+//                    gastNein: { at }  (Gast will heute keine Reinigung, von der Rezeption bestätigt)
+// Vom Gast (js/zimmer.js): /gastCheckout/<Zimmer> = { at }
+//                          /gastWunsch/<Tag>/<Zimmer> = { at, zeit, wunsch, abreise, ok }
+// Reinigungszeit und Wünsche gelten sofort. Abreise und „keine Reinigung“ bestätigt die Rezeption.
 
 // Spalten und Reihenfolge wie auf dem Papier.
 const ZETTEL_SPALTEN = [1, 2, 3, 4, 5].map((e) => ({
@@ -11,6 +14,7 @@ const ZETTEL_SPALTEN = [1, 2, 3, 4, 5].map((e) => ({
   vorn: [1, 2, 3, 4, 5].map((n) => (e === 1 && n === 3 ? 'Tagungsraum Mailand' : String(e * 10 + n))),
 }));
 let gastMeldungen = {}; // { zimmer: { at } } von der Gästeseite, nur auf dem Gerät der Rezeption
+let gastWuensche = {}; // { zimmer: gastWunschLesen(…) } für heute
 let zettelZimmer = null;
 let zettelHtmlStand = '';
 
@@ -38,16 +42,101 @@ function gastGemeldet(r) {
   return !!g && !!heutigeZeit(g.at) && !abgereist(getRoomState(r));
 }
 
+
+// ── Gästewünsche ──
+function wunschVon(r) {
+  return gastWuensche[r] || gastWunschLesen({});
+}
+function hatWunsch(r, id) {
+  return wunschVon(r).wuensche.some((w) => w.id === id);
+}
+function wunschPunkte(r) {
+  return wunschVon(r)
+    .wuensche.filter((w) => w.punkt)
+    .map((w) => ({ id: 'wunsch_' + w.id, text: 'Gästewunsch: ' + w.team }));
+}
+function gastOhneReinigung(rs, tag) {
+  return !!(rs.gastNein && heutigeZeit(rs.gastNein.at, tag)) && rs.guestType !== 'checkout';
+}
+// Reinigungszeit eines Bleibezimmers: null = offen, sonst lage 'bald' | 'jetzt' | 'vorbei'
+function termin(r) {
+  const z = ZIMMERSERVICE.zeiten.find((x) => x.id === wunschVon(r).zeit);
+  if (!z) return null;
+  const h = new Date().getHours();
+  return { von: z.von, bis: z.bis, lage: h < z.von ? 'bald' : h < z.bis ? 'jetzt' : 'vorbei' };
+}
+// Was die Rezeption bestätigen muss. Ändert der Gast etwas davon, fragt die App neu.
+function wunschSignatur(w) {
+  return (w.zeit === 'nein' ? 'nein' : '') + (w.abreise ? ' ab ' + w.abreise : '');
+}
+function wunschOffen(r) {
+  const rs = getRoomState(r),
+    w = wunschVon(r);
+  return !rs.clean && !abgereist(rs) && !!wunschSignatur(w) && w.ok !== wunschSignatur(w) && rs.guestType !== 'checkout';
+}
+function wunschZeile(r) {
+  const w = wunschVon(r),
+    teile = w.wuensche.map((x) => x.team);
+  if (w.abreise && !abgereist(getRoomState(r))) teile.unshift('Gast reist um ' + w.abreise + ' Uhr ab');
+  return teile.length && !getRoomState(r).clean ? '<p class="zettel-wunsch"><strong>Gast:</strong> ' + teile.join(' · ') + '</p>' : '';
+}
+let wunschSchreibt = 0; // laufende Schreibvorgänge
+let wunschGeschrieben = 0; // abgeschlossene, damit ein älterer Abruf nichts zurückdreht
+function wunschSchreiben(r, felder) {
+  wunschSchreibt++;
+  gastWuensche[r] = { ...wunschVon(r), ...felder };
+  dbUrl('/gastWunsch/' + tagIso() + '/' + r + '.json')
+    .then((url) => fetch(url, { method: 'PATCH', body: JSON.stringify(felder) }))
+    .then(checkFirebaseResponse)
+    .catch((e) => {
+      console.warn('Gästewunsch nicht gespeichert', e);
+      alert('Zimmer ' + r + ': nicht gespeichert, bitte noch einmal versuchen.');
+    })
+    .finally(() => {
+      wunschSchreibt--;
+      wunschGeschrieben++;
+    });
+}
+function wunschBestaetigen(r, annehmen) {
+  const rs = getRoomState(r),
+    w = wunschVon(r),
+    felder = {};
+  if (annehmen && w.abreise && rs.guestType !== 'checkout') felder.guestType = 'checkout';
+  if (annehmen && w.zeit === 'nein') felder.gastNein = { at: new Date().toISOString() };
+  if (Object.keys(felder).length) raumAendern(r, { ...felder, verlauf: mitVerlauf(rs, 'Gästewunsch bestätigt: ' + wunschText(w)) });
+  wunschSchreiben(r, { ok: wunschSignatur(w) });
+  zettelNachAktion();
+}
+function wunschText(w) {
+  return [w.abreise && 'reist heute um ' + w.abreise + ' Uhr ab', w.zeit === 'nein' && 'möchte heute keine Reinigung'].filter(Boolean).join(', ');
+}
+// Die Rezeption trägt eine Zeit ein, die der Gast am Tresen oder Telefon nennt.
+function terminSetzen(r, zeit) {
+  const nein = zeit === 'nein',
+    w = wunschVon(r);
+  const abreiseOffen = w.abreise && !w.ok.includes(w.abreise); // bleibt als eigene Frage stehen
+  wunschSchreiben(r, { at: new Date().toISOString(), zeit: zeit, ok: abreiseOffen ? w.ok : wunschSignatur({ ...w, zeit: zeit }) });
+  raumAendern(r, { gastNein: nein ? { at: new Date().toISOString() } : null });
+  pushSenden(kuerzelVon(getRoomState(r).staff), 'wunsch', r);
+  zettelNachAktion();
+}
+
 // Kurzer Stand für das Feld: [Text, CSS-Klasse]
 function zettelStand(r, rs) {
   if (rs.ooo) return ['außer Betrieb', 'aus'];
   if (rs.clean && rs.approved) return ['✓ bezugsfertig', 'fertig'];
   if (rs.clean) return ['gereinigt', 'sauber'];
+  if (gastOhneReinigung(rs)) return ['keine Reinigung', 'aus'];
   if (keinServiceErledigt(rs)) return ['kein Service', 'aus'];
   if (roteKarteOffen(rs)) return ['Rote Karte', 'aus'];
   if (heutigeZeit(rs.lueften)) return ['in Arbeit', 'arbeit'];
-  if (rs.guestType === 'checkout') return abgereist(rs) ? ['frei ' + uhr(rs.abgereist.at), 'frei'] : ['Gast da', 'warten'];
-  if (rs.guestType === 'overnight') return istAnreise(rs) ? ['Anreise', 'frei'] : ['bleibt', 'warten'];
+  if (rs.guestType === 'checkout') return abgereist(rs) ? ['frei ' + uhr(rs.abgereist.at), 'frei'] : [wunschVon(r).abreise ? 'geht ' + wunschVon(r).abreise : 'Gast da', 'warten'];
+  if (rs.guestType === 'overnight') {
+    if (istAnreise(rs)) return ['Anreise', 'frei'];
+    const t = termin(r);
+    if (!t) return ['Zeit offen', 'warten'];
+    return t.lage === 'jetzt' ? ['jetzt bis ' + t.bis, 'frei'] : t.lage === 'bald' ? [t.von + ' bis ' + t.bis, 'warten'] : ['seit ' + t.bis + ' fällig', 'frei'];
+  }
   return ['', ''];
 }
 
@@ -59,7 +148,23 @@ function zettelReihenfolge(a, b) {
   };
   return rang(a) - rang(b) || parseInt(a, 10) - parseInt(b, 10);
 }
+// Bleiber: überfällige und laufende Zeiten zuerst, dann offene, dann spätere.
+function bleiberReihenfolge(a, b) {
+  const rang = (r) => {
+    const rs = getRoomState(r),
+      t = termin(r);
+    if (rs.clean || keinServiceErledigt(rs)) return 99;
+    return !t ? 3 : t.lage === 'vorbei' ? 1 : t.lage === 'jetzt' ? 2 : t.von;
+  };
+  return rang(a) - rang(b) || parseInt(a, 10) - parseInt(b, 10);
+}
 function zettelText(r, rs) {
+  if (rs.guestType === 'overnight' && !istAnreise(rs) && !heutigeZeit(rs.lueften)) {
+    const t = termin(r);
+    if (wunschVon(r).zeit === 'nein') return 'Gast möchte keine Reinigung, Rezeption prüft';
+    if (!t) return 'Zeit offen → anklopfen';
+    return t.lage === 'jetzt' ? 'jetzt reinigen, bis ' + t.bis + ' Uhr' : t.lage === 'bald' ? 'erst ab ' + t.von + ' Uhr' : 'seit ' + t.bis + ' Uhr fällig';
+  }
   if (rs.guestType !== 'checkout' || heutigeZeit(rs.lueften)) return '';
   if (abgereist(rs)) return 'frei seit ' + uhr(rs.abgereist.at) + ' → beginnen';
   const f = heutigeFrage(rs);
@@ -91,6 +196,7 @@ function checkoutEintragen(r, von) {
     verlauf: mitVerlauf(rs, von === 'Gast' ? 'Gast abgereist (QR, von Rezeption bestätigt)' : 'Gast abgereist (Rezeption)'),
   });
   gastMeldungLoeschen(r);
+  wuenscheLoeschen(r); // gelten nicht für den nächsten Gast
   pushSenden(kuerzelVon(rs.staff), 'frei', r);
   zettelNachAktion();
 }
@@ -120,6 +226,17 @@ function gastMeldungLoeschen(r) {
     .then(checkFirebaseResponse)
     .catch((e) => console.warn('Gastmeldung nicht gelöscht', e));
 }
+function wuenscheLoeschen(r) {
+  delete gastWuensche[r];
+  const morgen = new Date();
+  morgen.setDate(morgen.getDate() + 1);
+  [tagIso(), tagIso(morgen)].forEach((tag) => {
+    dbUrl('/gastWunsch/' + tag + '/' + r + '.json')
+      .then((url) => fetch(url, { method: 'DELETE' }))
+      .then(checkFirebaseResponse)
+      .catch((e) => console.warn('Gästewunsch nicht gelöscht', e));
+  });
+}
 function gastMeldungAblehnen(r) {
   gastMeldungLoeschen(r);
   zettelNachAktion();
@@ -132,14 +249,15 @@ function zettelFeld(r) {
     [text, art] = zettelStand(r, rs);
   const farbe = rs.guestType === 'checkout' ? ' rot' : rs.guestType === 'overnight' ? ' gruen' : '';
   const wort = rs.guestType === 'checkout' ? 'Abreise' : rs.guestType === 'overnight' ? 'Bleiber' : 'nicht markiert';
-  const ruf = frageOffen(rs) || gastGemeldet(r);
+  const wuensche = wunschVon(r).wuensche;
+  const ruf = frageOffen(rs) || gastGemeldet(r) || wunschOffen(r);
   const kraft = staff.find((s) => s.name === rs.staff);
   const mein = rs.staff && rs.staff === meinName() && !istRezeption();
   const name = tagung ? r.replace('Tagungsraum ', '') : r;
   return (
     '<button type="button" class="zettel-feld' + farbe + (mein ? ' mein' : '') + (tagung ? ' tagung' : '') + '" data-zettel="' + r + '" onclick="zettelAuf(\'' + r + '\')" aria-label="' +
-    (tagung ? r : 'Zimmer ' + r + ', ' + wort) + (text ? ', ' + text : '') + (rs.vip ? ', VIP' : '') + (ruf ? ', wartet auf Antwort' : '') + (mein ? ', mein Zimmer' : '') + '">' +
-    '<span class="z-nr">' + name + (rs.vip ? '<b>★</b>' : '') + '</span>' +
+    (tagung ? r : 'Zimmer ' + r + ', ' + wort) + (text ? ', ' + text : '') + (rs.vip ? ', VIP' : '') + (wuensche.length ? ', Gästewunsch: ' + wuensche.map((w) => w.team).join(', ') : '') + (ruf ? ', wartet auf Antwort' : '') + (mein ? ', mein Zimmer' : '') + '">' +
+    '<span class="z-nr">' + name + (rs.vip ? '<b>★</b>' : '') + (wuensche.length ? '<b>✎</b>' : '') + '</span>' +
     '<span class="z-stand ' + art + '">' + (ruf ? '❓ ' : '') + text + '</span>' +
     (kraft ? '<span class="z-kraft">' + escHtml(kraft.abb) + '</span>' : '') +
     '</button>'
@@ -156,7 +274,11 @@ function zettelAufgaben() {
     zeile(r, 'Ist der Gast noch da? (gefragt ' + uhr(getRoomState(r).frage.at) + ')',
       '<button type="button" id="za-weg-' + r + '" onclick="checkoutEintragen(\'' + r + '\',\'Rezeption\')">✓ Abgereist</button><button type="button" id="za-da-' + r + '" onclick="gastNochDa(\'' + r + '\')">Noch da</button>')
   );
-  return gast.length + fragen.length ? '<section class="zettel-aufgaben" aria-label="Wartet auf die Rezeption">' + gast.concat(fragen).join('') + '</section>' : '';
+  const wuensche = ALL_ROOMS.filter((r) => wunschOffen(r) && !gastGemeldet(r)).map((r) =>
+    zeile(r, 'Gast ' + wunschText(wunschVon(r)) + (getRoomState(r).guestType === 'overnight' && wunschVon(r).abreise ? ' (war Bleiber)' : ''),
+      '<button type="button" id="za-ok-' + r + '" onclick="wunschBestaetigen(\'' + r + '\',true)">✓ Übernehmen</button><button type="button" id="za-nok-' + r + '" onclick="wunschBestaetigen(\'' + r + '\',false)">Stimmt nicht</button>')
+  );
+  return gast.length + fragen.length + wuensche.length ? '<section class="zettel-aufgaben" aria-label="Wartet auf die Rezeption">' + gast.concat(fragen, wuensche).join('') + '</section>' : '';
 }
 function zettelHtml() {
   const gaeste = ALL_ROOMS.filter(istGaestezimmer).map(getRoomState);
@@ -171,7 +293,7 @@ function zettelHtml() {
     '<div class="zettel-plan">' +
     ZETTEL_SPALTEN.map((s, i) => '<div class="zettel-spalte" role="group" aria-label="Etage ' + (i + 1) + '">' + s.hinten.map(zettelFeld).join('') + '<div class="zettel-luecke"></div>' + s.vorn.map(zettelFeld).join('') + '</div>').join('') +
     '</div>' +
-    '<p class="zettel-legende"><span class="rot">Abreise</span><span class="gruen">Bleiber</span> ★ VIP · Goldrahmen: mein Zimmer · ❓ wartet auf die Rezeption</p>' +
+    '<p class="zettel-legende"><span class="rot">Abreise</span><span class="gruen">Bleiber</span> ★ VIP · ✎ Gästewunsch · Goldrahmen: mein Zimmer · ❓ wartet auf die Rezeption</p>' +
     (istRezeption() ? '<p><a class="zettel-link" href="qr-codes.html">QR-Ausweise und Zimmer-Codes drucken</a></p>' : '')
   );
 }
@@ -216,11 +338,16 @@ function zettelFenster() {
     '<button type="button" class="zettel-knopf ' + klasse + '" aria-pressed="' + ((rs.guestType || '') === typ) + '" onclick="zettelMarkieren(\'' + r + "','" + typ + '\')">' + text + '</button>';
   document.getElementById('zettel-titel').textContent = (gast ? 'Zimmer ' + r : r) + (rs.vip ? ' ★ VIP' : '');
   let h = '<p class="zettel-zeile">' + (escHtml(zettelStand(r, rs)[0]) || 'Noch nicht markiert') + (rs.staff ? ' · ' + escHtml(rs.staff) : '') + '</p>';
+  h += wunschZeile(r);
   if (gast && istRezeption()) {
     h += weg
       ? '<p class="zettel-zeile">Abgereist ' + uhr(weg.at) + ' Uhr (' + escHtml(weg.von) + ')</p>' + knopf("checkoutZurueck('" + r + "')", 'Irrtum: Abreise zurücknehmen')
       : knopf("checkoutEintragen('" + r + "','Rezeption')", '✓ Gast ist abgereist', 'haupt') + (frageOffen(rs) ? knopf("gastNochDa('" + r + "')", 'Gast ist noch da') : '');
     h += '<div class="zettel-wahl" role="group" aria-label="Markierung">' + wahl('checkout', 'Abreise', 'rot') + wahl('overnight', 'Bleibt', 'gruen') + wahl('', 'Leer', '') + '</div>';
+    if (rs.guestType === 'overnight' && !rs.clean) {
+      const zeit = (id, t) => '<button type="button" class="zettel-knopf" aria-pressed="' + (wunschVon(r).zeit === id) + '" onclick="terminSetzen(\'' + r + "','" + id + '\')">' + t + '</button>';
+      h += '<p class="zettel-zeile">Reinigung gewünscht:</p><div class="zettel-wahl zeiten" role="group" aria-label="Reinigungszeit">' + zeit('', 'offen') + ZIMMERSERVICE.zeiten.map((z) => zeit(z.id, z.von + '–' + z.bis)).join('') + zeit('nein', 'keine') + '</div>';
+    }
     h += '<button type="button" class="zettel-knopf" aria-pressed="' + !!rs.vip + '" onclick="zettelVip(\'' + r + '\')">★ VIP</button>';
   } else if (gast) {
     const text = zettelText(r, rs);
@@ -241,10 +368,15 @@ function neuigkeiten() {
       f = heutigeFrage(rs);
     if (istRezeption()) {
       if (frageOffen(rs)) liste['frage-' + r + f.at] = ['frage-' + r, 'Zimmer ' + r + ': Ist der Gast noch da?'];
+      if (wunschOffen(r)) liste['offen-' + r + wunschSignatur(wunschVon(r))] = ['offen-' + r, 'Zimmer ' + r + ': Gast ' + wunschText(wunschVon(r)) + '. Bitte bestätigen.'];
       if (gastGemeldet(r)) liste['gast-' + r + gastMeldungen[r].at] = ['gast-' + r, 'Zimmer ' + r + ': Gast meldet Abreise. Bitte bestätigen.'];
       if (rs.clean && rs.approved && heutigeZeit(rs.approved.at)) liste['fertig-' + r + rs.approved.at] = ['fertig-' + r, 'Zimmer ' + r + ' ist bezugsfertig.'];
     }
     if (rs.staff && rs.staff === meinName()) {
+      const t = termin(r),
+        offen = !rs.clean && !weg && !heutigeZeit(rs.lueften);
+      if (offen && rs.guestType === 'overnight' && t && t.lage === 'jetzt') liste['termin-' + r + t.von] = ['termin-' + r, 'Zimmer ' + r + ': Der Gast möchte jetzt die Reinigung, bis ' + t.bis + ' Uhr.'];
+      if (offen && wunschVon(r).wuensche.length) liste['wunsch-' + r + wunschVon(r).at] = ['wunsch-' + r, 'Zimmer ' + r + ': ' + wunschVon(r).wuensche.map((w) => w.team).join(', ') + '.'];
       if (weg && !rs.clean) liste['frei-' + r + weg.at] = ['frei-' + r, 'Zimmer ' + r + ' ist frei.' + (rs.vip ? ' VIP.' : '')];
       if (f && f.antwort && !weg) liste['nochda-' + r + f.um] = ['nochda-' + r, 'Zimmer ' + r + ': Der Gast ist noch da.'];
     }
@@ -428,8 +560,59 @@ function zettelStart() {
     navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Dienst für Mitteilungen nicht gestartet', e));
   }
 }
+// Wünsche von heute laden. Das Gerät der Rezeption gibt Neues als Push weiter.
+let wuenscheTag = '';
+let terminLief = {};
+let wunschStand = '';
+async function wuenscheLaden() {
+  const tag = tagIso(),
+    vorher = wunschGeschrieben;
+  const daten = (await checkFirebaseResponse(await fetch(await dbUrl('/gastWunsch/' + tag + '.json'))).json()) || {};
+  if (wunschSchreibt || vorher !== wunschGeschrieben) return;
+  const alt = gastWuensche,
+    erster = wuenscheTag !== tag;
+  gastWuensche = {};
+  ALL_ROOMS.filter(istGaestezimmer).forEach((r) => {
+    const w = gastWunschLesen(daten[r]);
+    if (w) gastWuensche[r] = w;
+  });
+  wuenscheTag = tag;
+  if (!istRezeption()) return;
+  const lief = terminLief;
+  terminLief = {};
+  Object.keys(gastWuensche).forEach((r) => {
+    const w = gastWuensche[r],
+      rs = getRoomState(r),
+      t = termin(r);
+    if (rs.gastNein && w.zeit !== 'nein') raumAendern(r, { gastNein: null }); // Gast hat es sich anders überlegt
+    if (t && t.lage === 'jetzt') terminLief[r] = true;
+    if (erster || rs.clean) return;
+    const an = kuerzelVon(rs.staff);
+    if (rs.guestType === 'overnight' && terminLief[r] && !lief[r]) pushSenden(an, 'termin', r);
+    else if (w.at !== (alt[r] || {}).at) pushSenden(an, 'wunsch', r);
+  });
+  if (erster) alteWuenscheLoeschen();
+}
+// Einmal am Tag: Gästewünsche der letzten sieben Tage löschen, sie werden nicht mehr gebraucht.
+function alteWuenscheLoeschen() {
+  if (localStorage.getItem('hk_wunsch_geraeumt') === tagIso()) return;
+  localStorage.setItem('hk_wunsch_geraeumt', tagIso());
+  for (let i = 1; i <= 7; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    dbUrl('/gastWunsch/' + tagIso(d) + '.json')
+      .then((url) => fetch(url, { method: 'DELETE' }))
+      .then(checkFirebaseResponse)
+      .catch((e) => console.warn('Alte Gästewünsche nicht gelöscht', e));
+  }
+}
 async function zettelSync() {
   ausweisAnwenden();
+  try {
+    await wuenscheLaden();
+  } catch (e) {
+    console.warn('Gästewünsche nicht geladen', e);
+  }
   if (istRezeption()) {
     try {
       const res = checkFirebaseResponse(await fetch(await dbUrl('/gastCheckout.json')));
@@ -441,6 +624,13 @@ async function zettelSync() {
     } catch (e) {
       console.warn('Gastmeldungen nicht geladen', e);
     }
+  }
+  const stand = JSON.stringify(gastWuensche) + new Date().getHours();
+  if (stand !== wunschStand) {
+    wunschStand = stand; // nur bei Änderung neu zeichnen, sonst verliert die Tastatur den Fokus
+    renderMine();
+    if (checklistRoom) renderChecklist();
+    if (zettelZimmer) zettelFenster();
   }
   if (personalGeladen) meldungenPruefen();
   renderZettel();

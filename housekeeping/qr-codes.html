@@ -107,8 +107,8 @@
       <label for="liste">Ein Eintrag je Zeile (REZ = Rezeption)</label>
       <textarea id="liste" spellcheck="false" autocomplete="off"></textarea>
       <button type="button" id="ausweise">Ausweise erzeugen</button>
-      <h2>Check-out-Codes für die Zimmer</h2>
-      <p>73 Karten, eine je Gästezimmer. Der Gast meldet damit seine Abreise, die Rezeption bestätigt.</p>
+      <h2>Codes für die Gästezimmer</h2>
+      <p>73 Karten, eine je Gästezimmer. Der Gast wählt damit Reinigungszeit und kleine Wünsche oder meldet seine Abreise.</p>
       <button type="button" id="zimmer">Zimmer-Codes erzeugen</button>
       <button type="button" id="drucken" hidden>Drucken</button>
       <p id="meldung" role="status"></p>
@@ -175,7 +175,7 @@
         const liste = [];
         for (let e = 1; e <= 5; e++) for (let n = 1; n <= 5; n++) if (e * 10 + n !== 13) liste.push(e * 10 + n);
         for (let e = 1; e <= 5; e++) for (let n = 1; n <= 10; n++) if (e * 100 + n !== 101) liste.push(e * 100 + n);
-        liste.forEach((z) => karte(ziel, 'Zimmer ' + z, WURZEL + 'checkout.html?z=' + z, ['Abreise? Bitte scannen.', 'Leaving? Please scan.']));
+        liste.forEach((z) => karte(ziel, 'Zimmer ' + z, WURZEL + 'zimmer.html?z=' + z, ['Reinigungszeit · Wünsche · Abreise', 'Cleaning time · requests · check-out']));
         fertig(liste.length, []);
       };
       el('drucken').onclick = () => window.print();

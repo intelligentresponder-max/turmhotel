@@ -51,7 +51,8 @@ Gilt fuer Repo, Commits, Tests, Beispiele, Screenshots und den KI-Kontext.
   Das Kuerzel der Person steht nur im Dateinamen in Google Drive, nicht in der Datenbank.
   Nachsehen nur die Leitung und nur bei Beschwerden. Keine Auswertung oder Rangliste nach Personen.
 - QR-Ausweise, Geheimnisse und Kuerzel-Liste des Google-Skripts nie ins Repo.
-- Gast-Check-out (`checkout.html`): nur Zimmer und Uhrzeit, nie ein Name.
+- Gästeseite (`zimmer.html`): nur Zimmer, feste Auswahl und Uhrzeit, nie ein Name,
+  kein Freitextfeld. Wünsche werden nach der Abreise bzw. nach einem Tag gelöscht.
 - Die oeffentliche Hausmeister-Seite (`hausmeister/`) schreibt nie in die
   Hotel-Firebase und verlinkt nicht auf interne Tools.
 - Passwoerter (z. B. fuer `e-rechnung/leitung/`, spaeter das Team-Konto)

@@ -10,6 +10,7 @@
 <script src="../kategorien.js"></script>
 <script src="../dienst.js"></script>
 <script src="../foto.js"></script>
+<script src="../js/zimmerservice.js"></script>
 <script src="zettel.js"></script>
 <link href="zettel.css" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1680,7 +1681,7 @@ function renderMine() {
   const meine     = ALL_ROOMS.filter(r => getRoomState(r).staff === ich);
   const abreise   = meine.filter(r => getRoomState(r).guestType === 'checkout').sort(zettelReihenfolge);
   const anreise   = meine.filter(r => getRoomState(r).guestType !== 'checkout' && istAnreise(getRoomState(r)));
-  const bleiber   = meine.filter(r => getRoomState(r).guestType !== 'checkout' && !istAnreise(getRoomState(r)));
+  const bleiber   = meine.filter(r => getRoomState(r).guestType !== 'checkout' && !istAnreise(getRoomState(r))).sort(bleiberReihenfolge);
   const fertig    = meine.filter(r => getRoomState(r).clean || keinServiceErledigt(getRoomState(r))).length;
 
   function block(titel, unter, liste) {
@@ -1689,12 +1690,12 @@ function renderMine() {
       liste.map(function(r){
         const rs = getRoomState(r);
         const st = rs.approved ? '✓ freigegeben' : rs.clean ? '✓ fertig' : rs.rueckgabe ? '↩ zurück: ' + escHtml(rs.rueckgabe) :
-          keinServiceErledigt(rs) ? 'kein Service, nochmals geprüft' : roteKarteOffen(rs) ? '🔴 bis 14:00 nochmals schauen' :
+          gastOhneReinigung(rs) ? 'Gast möchte heute keine Reinigung' : keinServiceErledigt(rs) ? 'kein Service, nochmals geprüft' : roteKarteOffen(rs) ? '🔴 bis 14:00 nochmals schauen' :
           zettelText(r, rs) ? zettelText(r, rs) :
           istGaestezimmer(r) && !heutigeZeit(rs.lueften) ? 'antippen → lüften, beginnen' : 'begonnen → Checkliste';
         return '<button class="mine-room' + (rs.clean || keinServiceErledigt(rs) ? ' done' : '') + '" onclick="toggleFertig(\'' + r + '\')">' +
                '<span class="nr">' + r + '</span>' +
-               '<span class="st">' + (rs.vip ? '★ VIP · ' : '') + st + '</span></button>' + zettelFrageKnopf(r, rs);
+               '<span class="st">' + (rs.vip ? '★ VIP · ' : '') + st + '</span></button>' + wunschZeile(r) + zettelFrageKnopf(r, rs);
       }).join('') + '</div>';
   }
 
@@ -1705,7 +1706,7 @@ function renderMine() {
     (meine.length ? '' : '<p style="color:var(--muted);font-family:\'Spline Sans Mono\',monospace;font-size:.85rem">Heute sind dir noch keine Zimmer zugeteilt.</p>') +
     block('Abreisen', 'Vollreinigung — hier kommt heute ein neuer Gast', abreise) +
     block('Anreise, Zimmer stand leer', 'Lüften, prüfen und für den neuen Gast herrichten', anreise) +
-    block('Bleiber', 'Gast bleibt — nur auffrischen', bleiber) + ausweisHtml();
+    block('Bleiber', 'Gast bleibt — nur auffrischen. Gewünschte Zeiten zuerst, sonst anklopfen', bleiber) + ausweisHtml();
 }
 
 function renderOverview() {
@@ -3059,7 +3060,7 @@ function applyJsonImport() {
 // ══ RESET ══
 function resetDay() {
   if (!confirm('Reinigungsstatus aller Zimmer zurücksetzen?')) return;
-  ALL_ROOMS.forEach(r => { if (state[r]) state[r] = { ...state[r], clean: false, approved: null, fotos: null, haken: null, lueften: null, roteKarte: null, abgereist: null, frage: null, vip: null }; });
+  ALL_ROOMS.forEach(r => { if (state[r]) state[r] = { ...state[r], clean: false, approved: null, fotos: null, haken: null, lueften: null, roteKarte: null, abgereist: null, frage: null, vip: null, gastNein: null }; });
   saveState(state); renderRooms();
 }
 function resetAll() {
@@ -3155,7 +3156,7 @@ function uhr(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTi
 function istAnreise(rs) { return typeof rs.anreise === 'boolean' ? rs.anreise : rs.guestType === 'checkout'; }
 function heutigeKarte(rs, tag) { return rs.roteKarte && heutigeZeit(rs.roteKarte.um, tag) ? rs.roteKarte : null; }
 function roteKarteOffen(rs) { const k = heutigeKarte(rs); return !rs.clean && !!k && !k.nochmal && !k.weg; }
-function keinServiceErledigt(rs, tag) { const k = heutigeKarte(rs, tag); return !rs.clean && !!k && !!k.nochmal && !k.weg; }
+function keinServiceErledigt(rs, tag) { const k = heutigeKarte(rs, tag); return !rs.clean && ((!!k && !!k.nochmal && !k.weg) || gastOhneReinigung(rs, tag)); }
 function heutigeFotos(rs) {
   const aus = {};
   Object.keys(rs.fotos || {}).forEach(m => { const f = rs.fotos[m]; if (f && MOTIVE[m] && heutigeZeit(f.at)) aus[m] = f; });
@@ -3170,13 +3171,13 @@ function checklistPunkte(id, rs) {
   const neuBezogen = rs.guestType === 'checkout' || istAnreise(rs);
   const liste = [
     { id: 'bett', foto: true, text: (neuBezogen ? 'Bett frisch bezogen' : 'Bett gemacht') + ', glatt und ordentlich gerichtet' },
-    { id: 'tuecher', foto: true, text: 'Handtücher und Fußmatte vollständig (2 groß, 2 klein, 1 Matte)' },
+    { id: 'tuecher', foto: true, text: hatWunsch(id, 'handtuecher') ? 'Gästewunsch: Handtücher nicht tauschen, nur ordentlich aufhängen' : 'Handtücher und Fußmatte vollständig (2 groß, 2 klein, 1 Matte)' },
     { id: 'waschbecken', foto: true, text: 'Waschbecken: Seifenspender gefüllt, genug Kosmetiktücher' },
     { id: 'dusche', foto: true, text: 'Dusche: Seifenspender gefüllt' },
   ];
   if (istAnreise(rs)) liste.push({ id: 'wasser', foto: true, text: 'Anreise: 2 Flaschen Wasser stehen bereit' });
-  if (WINTER_MONATE.includes(new Date().getMonth() + 1)) liste.push({ id: 'heizung', foto: true, text: 'Winter: Heizkörper steht auf 3' });
-  return liste.concat([
+  if (WINTER_MONATE.includes(new Date().getMonth() + 1)) liste.push({ id: 'heizung', foto: true, text: hatWunsch(id, 'heizung') ? 'Gästewunsch: Heizkörper auf 5 lassen' : 'Winter: Heizkörper steht auf 3' });
+  return liste.concat(wunschPunkte(id), [
     { id: 'bad', text: 'Bad gereinigt (WC, Dusche, Spiegel)' },
     { id: 'staub', text: 'Staubgesaugt & Oberflächen abgewischt' },
     { id: 'zu', text: 'Fenster und Zimmertür geschlossen' },

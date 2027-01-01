@@ -14,6 +14,8 @@ const TEXTE = {
   frei: 'Zimmer # ist frei, der Gast ist abgereist.',
   nochda: 'Zimmer #: Der Gast ist noch da.',
   frage: 'Frage vom Housekeeping: Ist der Gast in Zimmer # noch da?',
+  wunsch: 'Zimmer #: Der Gast hat Reinigungszeit oder Wünsche angegeben.',
+  termin: 'Zimmer #: Der Gast möchte jetzt die Reinigung.',
   fertig: 'Zimmer # ist freigegeben und bezugsfertig.',
 };
 

@@ -283,7 +283,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="section" id="fertig">
     <div class="sec-num">04</div>
     <h2 data-key="s4_h2">Zimmer reinigen und fertig melden</h2>
-    <p data-key="s4_p">Die Checkliste gleich beim Betreten des Zimmers öffnen. Häkchen und Fotos bleiben gespeichert, auch wenn du sie zwischendurch schließt. Ob ein Zimmer schon frei ist, steht live im Reiter „Zettel" und bei „Meine Zimmer": Die Rezeption trägt den Check-out ein, du bekommst eine Meldung und musst nicht mehr nachfragen kommen.</p>
+    <p data-key="s4_p">Die Checkliste gleich beim Betreten des Zimmers öffnen. Häkchen und Fotos bleiben gespeichert, auch wenn du sie zwischendurch schließt. Ob ein Zimmer schon frei ist, steht live im Reiter „Zettel" und bei „Meine Zimmer": Die Rezeption trägt den Check-out ein, du bekommst eine Meldung und musst nicht mehr nachfragen kommen. Bei Bleibezimmern siehst du die Reinigungszeit und Wünsche, die der Gast per QR-Code gewählt hat.</p>
 
     <div class="steps">
       <div class="step">
@@ -470,7 +470,7 @@ const T = {
     bdg_sts:'Superior Triple Straßenseite',bdg_sth:'Superior Triple Hofseite',
     bdg_lgh:'Little Gym Hofseite · Klimaanlage · Zimmer 15',
     s4_h2:'Zimmer reinigen und fertig melden',
-    s4_p:'Die Checkliste gleich beim Betreten des Zimmers öffnen. Häkchen und Fotos bleiben gespeichert, auch wenn du sie zwischendurch schließt. Ob ein Zimmer schon frei ist, steht live im Reiter „Zettel" und bei „Meine Zimmer": Die Rezeption trägt den Check-out ein, du bekommst eine Meldung und musst nicht mehr nachfragen kommen.',
+    s4_p:'Die Checkliste gleich beim Betreten des Zimmers öffnen. Häkchen und Fotos bleiben gespeichert, auch wenn du sie zwischendurch schließt. Ob ein Zimmer schon frei ist, steht live im Reiter „Zettel" und bei „Meine Zimmer": Die Rezeption trägt den Check-out ein, du bekommst eine Meldung und musst nicht mehr nachfragen kommen. Bei Bleibezimmern siehst du die Reinigungszeit und Wünsche, die der Gast per QR-Code gewählt hat.',
     s4_s1_t:'„▶ Zimmer beginnen": Fenster auf',s4_s1_d:'Fenster öffnen und „Lüften" antippen. Die App zählt <strong>10 Minuten</strong>. Hängt die <strong>Rote Karte</strong> draußen: Tür von außen fotografieren und bis spätestens <strong>14:00 Uhr</strong> nochmals schauen.',
     s4_s2_t:'Fotos machen und abhaken',s4_s2_d:'Fotos: <strong>Bett · Handtücher und Fußmatte · Waschbecken (Seife, Kosmetiktücher) · Dusche (Seife)</strong>, bei Anreise <strong>2 Flaschen Wasser</strong>, im Winter <strong>Heizkörper auf 3</strong>. Keine Personen, Gastsachen, Listen oder PINs aufs Bild. Geht etwas nicht: Grund angeben. Danach Bad, Staub, Fenster und Tür abhaken.',
     s4_s3_t:'Bestätigen',s4_s3_d:'<strong>„✓ Fertig melden"</strong> wird aktiv → antippen → Zimmer ist grün.',
@@ -535,7 +535,7 @@ const T = {
     bdg_sts:'Superior Tripla Utcai oldal',bdg_sth:'Superior Tripla Udvari oldal',
     bdg_lgh:'Little Gym Udvari oldal · Légkondicionáló · 15-ös szoba',
     s4_h2:'Szoba takarítása és készre jelentése',
-    s4_p:'Nyisd meg az ellenőrzőlistát, amint belépsz a szobába. A pipák és a fotók mentve maradnak. A „Zettel" fülön élőben látod, hogy a szoba szabad-e már: a recepció rögzíti a kijelentkezést, te pedig értesítést kapsz.',
+    s4_p:'Nyisd meg az ellenőrzőlistát, amint belépsz a szobába. A pipák és a fotók mentve maradnak. A „Zettel" fülön élőben látod, hogy a szoba szabad-e már: a recepció rögzíti a kijelentkezést, te pedig értesítést kapsz. A maradó vendégeknél látod a kért takarítási időt és a kívánságokat.',
     s4_s1_t:'„▶ Zimmer beginnen": ablakot kinyitni',s4_s1_d:'Nyisd ki az ablakot, és érintsd meg a „Lüften" (szellőztetés) pontot. Az app <strong>10 percet</strong> számol. Ha <strong>piros kártya</strong> (Rote Karte) lóg kint: fotózd le az ajtót kívülről, és legkésőbb <strong>14:00-ig</strong> nézd meg újra.',
     s4_s2_t:'Fotózás és kipipálás',s4_s2_d:'Fotók: <strong>ágy · törölközők és fürdőszobaszőnyeg · mosdó (szappan, kozmetikai kendő) · zuhany (szappan)</strong>, érkezéskor <strong>2 palack víz</strong>, télen <strong>fűtőtest 3-as fokozaton</strong>. Ne legyen a képen személy, a vendég holmija, lista vagy PIN-kód. Ha valami nem megy: add meg az okát. Utána pipáld ki: fürdőszoba, porszívózás, ablak és ajtó.',
     s4_s3_t:'Megerősítés',s4_s3_d:'A <strong>„✓ Kész"</strong> gomb aktívvá válik → megérintés → szoba zöld.',
@@ -600,7 +600,7 @@ const T = {
     bdg_sts:'Superior Triple Streetside',bdg_sth:'Superior Triple Courtyard',
     bdg_lgh:'Little Gym Courtyard · A/C · Room 15',
     s4_h2:'Clean a room and mark it as done',
-    s4_p:'Open the checklist as soon as you enter the room. Ticks and photos are saved even if you close it in between. The "Zettel" tab shows live whether a room is free: reception enters the check-out and you get a notice, so there is no need to go and ask.',
+    s4_p:'Open the checklist as soon as you enter the room. Ticks and photos are saved even if you close it in between. The "Zettel" tab shows live whether a room is free: reception enters the check-out and you get a notice, so there is no need to go and ask. For guests who are staying you see the cleaning time and requests they chose by QR code.',
     s4_s1_t:'"▶ Zimmer beginnen": open the window',s4_s1_d:'Open the window and tap "Lüften" (airing). The app counts <strong>10 minutes</strong>. If the <strong>red card</strong> (Rote Karte) is on the door: photograph the door from outside and check again by <strong>14:00</strong> at the latest.',
     s4_s2_t:'Take photos and tick off',s4_s2_d:'Photos: <strong>bed · towels and bath mat · washbasin (soap, tissues) · shower (soap)</strong>, for arrivals <strong>2 bottles of water</strong>, in winter <strong>radiator on 3</strong>. No people, guest belongings, lists or PINs in the picture. If something is not possible, give a reason. Then tick off bathroom, vacuuming, windows and door.',
     s4_s3_t:'Confirm',s4_s3_d:'<strong>"✓ Mark as done"</strong> becomes active → tap → room turns green.',

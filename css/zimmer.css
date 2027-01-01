@@ -1,0 +1,153 @@
+/* zimmer.css: Gästeseite „Mein Zimmer“ (QR-Code im Zimmer) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  background: #000;
+  color: #fff;
+  font:
+    1.05rem/1.5 "Manrope",
+    sans-serif;
+  padding: 20px 14px 32px;
+}
+header,
+main {
+  max-width: 460px;
+  margin: 0 auto 18px;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header img {
+  width: 170px;
+  height: auto;
+}
+main {
+  background: #124a31;
+  border: 1px solid #c3941d;
+  border-radius: 5px;
+  padding: 22px 18px;
+}
+main:focus {
+  outline: none;
+}
+h1,
+h2 {
+  font:
+    400 2.1rem/1.1 "Bebas Neue",
+    sans-serif;
+  color: #d4b468;
+  margin-bottom: 14px;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 22px;
+}
+legend {
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 8px;
+}
+button,
+select,
+.wahl {
+  min-height: 48px;
+  border: 1px solid #c3941d;
+  border-radius: 3px;
+  background: #0a2116;
+  color: #fff;
+  font: inherit;
+}
+button {
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.sprache {
+  display: flex;
+  gap: 6px;
+}
+button[aria-pressed="true"] {
+  background: #d4b468;
+  color: #0a2116;
+  font-weight: 700;
+}
+.tage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.wahl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.wahl input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: #d4b468;
+}
+.wahl:has(:checked) {
+  border: 2px solid #d4b468;
+  padding: 7px 13px;
+  font-weight: 700;
+}
+.senden {
+  width: 100%;
+  min-height: 56px;
+  border: 2px solid #c3941d;
+  background: linear-gradient(#000, #3e0000);
+  font-weight: 700;
+}
+button:disabled {
+  opacity: 0.6;
+}
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+details {
+  margin-top: 22px;
+  border-top: 1px solid #c3941d;
+}
+summary {
+  min-height: 48px;
+  padding: 12px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+details label {
+  display: block;
+  margin-bottom: 6px;
+}
+select {
+  width: 100%;
+  padding: 8px 12px;
+}
+details button {
+  width: 100%;
+  margin: 8px 0 18px;
+}
+.fehler {
+  margin-top: 12px;
+  font-weight: 700;
+  color: #ffd9d9;
+}
+.klein {
+  margin-top: 16px;
+  font-size: 0.86rem;
+}
+ul {
+  margin: 12px 0 20px;
+  padding-left: 22px;
+}

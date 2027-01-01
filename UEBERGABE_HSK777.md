@@ -1,6 +1,6 @@
 # TURMHOTEL HOUSEKEEPING — ÜBERGABE (Trigger: HSK777)
 
-Stand: **01.01.2027** · Basis: `42b4934` (Merge PR #71) · Branch `foto-nachweis-housekeeping`: Checkliste mit Pflichtfotos, 10 Minuten Lüften, Rote Karte bis 14:00, Wasser bei Anreise, Heizkörper im Winter. darauf aufbauend Branch `lebender-zettel`: Zettel mit Check-out, QR-Ausweis, Gast-Check-out. Fotos bleiben bis zur Einrichtung des Google-Skripts auf dem Gerät (Platzhalter in `dienst.js`)
+Stand: **01.01.2027** · Basis: `42b4934` (Merge PR #71) · Branch `foto-nachweis-housekeeping`: Checkliste mit Pflichtfotos, 10 Minuten Lüften, Rote Karte bis 14:00, Wasser bei Anreise, Heizkörper im Winter. darauf aufbauend Branch `lebender-zettel`: Zettel mit Check-out, QR-Ausweis, Gästeseite mit Reinigungszeit, Wünschen und Abreise. Fotos bleiben bis zur Einrichtung des Google-Skripts auf dem Gerät (Platzhalter in `dienst.js`)
 (Davor Saison-Gestaltung in Gästemappe und Schwarzem Brett. Davor Barrierefreiheit, Cloud-Daten maskiert. Davor neues Design nach turmhotel-frankfurt.de: nur Farben, Schriften, Logo; Logik und Statusfarben unverändert. Davor Phase 1, Paket 2b: Hinweis-Kasten „Neu: Dein Freigabe-Recht“ im Housekeeping Manager — oben für Personen
 mit Rolle Freigabe, sonst im Tab Personal; „Verstanden“ blendet ihn per localStorage auf dem Gerät aus;
 optionaler Gruß aus `#fuer=` nur im Browser. Davor Paket 2: Mitarbeiter- und Leitungsnamen durch Rollen ersetzt; HSK startet ohne
@@ -142,7 +142,7 @@ Neue Importwege müssen beide Felder setzen.
 
 ### Offen nach der Runde vom 30.10.2026
 1. **C1 Fotofunktion, QR-Ausweis, Push** — wartet auf das Google-Konto des Hotels (`google-skript/README.md`). Firebase Storage wird nicht mehr gebraucht.
-   Vor dem Einsatz prüfen: Firebase-Regeln müssen `/gastCheckout` zulassen (nicht geprüft), Datenschutztext für Gäste um den QR-Check-out ergänzen, Push und Kamera am echten Handy.
+   Vor dem Einsatz prüfen: Firebase-Regeln müssen `/gastCheckout` und `/gastWunsch` zulassen (nicht geprüft), Datenschutztext für Gäste um die QR-Seite im Zimmer ergänzen, Push und Kamera am echten Handy.
 2. **Abnahme am Handy** (Abschnitt 3 in `UEBERGABE_OPTIMIERUNG.md`): alles nur mit simulierter Cloud im Browser getestet, nicht mit echten Handys und echter Firebase.
 3. **`nachtdienst.html` hat einen leeren `FIREBASE_API_KEY`** (Zeile 248). Mit Regeln `auth != null` dürfte die Übergabe „Späte Anreisen“ daher abgelehnt werden. Am Handy prüfen; wenn ja, Schlüssel wie in `housekeeping-v3.html` eintragen (öffentlicher Schlüssel, nicht geheim — F21).
 4. **Facility:** Statusänderungen, die offline gemacht werden, gehen beim nächsten Abgleich verloren (Cloud gewinnt); nur neu angelegte Aufgaben werden nachgesendet. Erledigte/abgelehnte Aufgaben werden nicht mehr gelöscht — Liste wächst, später Ausblenden nach X Tagen.

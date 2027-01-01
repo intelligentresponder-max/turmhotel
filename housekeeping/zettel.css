@@ -193,9 +193,11 @@
   outline: 3px solid var(--gold-bright);
   outline-offset: 2px;
 }
-.zettel-knopf.rot,
+.zettel-knopf.rot {
+  background: var(--occupied);
+}
 .zettel-knopf.gruen {
-  color: #fff;
+  background: var(--clean);
 }
 .zettel-wahl {
   display: flex;
@@ -212,6 +214,20 @@
 }
 .mine-room .st {
   text-align: right;
+}
+.zettel-wahl.zeiten {
+  gap: 6px;
+}
+.zettel-wahl.zeiten .zettel-knopf {
+  padding: 8px 2px;
+  font-size: 0.9rem;
+}
+.zettel-wunsch {
+  margin: -4px 0 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  font-size: 0.92rem;
 }
 .zettel-zeile {
   margin: 0 0 12px;
