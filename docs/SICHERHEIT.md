@@ -24,11 +24,14 @@ Direkt hinter `<meta charset="utf-8">` einfügen:
 |---|---|---|
 | `housekeeping/housekeeping-v3.html`, `nachtdienst.html`, `facility.html` | `connect-src` Firebase-Datenbank, `securetoken.googleapis.com`, `identitytoolkit.googleapis.com` | Cloud-Sync (Adressen aus dem Code abgelesen) |
 | `housekeeping/housekeeping-v3.html`, `nachtdienst.html` | `script-src`/`worker-src` `cdnjs.cloudflare.com`, `cdn.jsdelivr.net`, `'wasm-unsafe-eval'`; `connect-src` zusätzlich `tessdata.projectnaptha.com` | Texterkennung (Tesseract), PDF- und Bildumwandlung. Getestet: Texterkennung erkennt „Zimmer 205“, pdf.js, heic2any und jsPDF laden ohne CSP-Fehler |
-| `housekeeping/housekeeping-v3.html` | `connect-src` `firebasestorage.googleapis.com` | Fotonachweis (`foto.js`). Erst aktiv, wenn `FOTO_BUCKET` gesetzt ist; bis dahin geht keine Anfrage dorthin |
+| `housekeeping/housekeeping-v3.html` | `connect-src` `script.google.com`, `script.googleusercontent.com` | Fotos und Push über das Google-Skript (`dienst.js`). Erst aktiv, wenn dort keine Platzhalter-Adresse mehr steht |
+| `checkout.html` | `connect-src` Firebase-Datenbank, `identitytoolkit.googleapis.com` | Abreise-Meldung des Gastes |
 | `content/*-editor.html` | `connect-src` `api.github.com` | Editoren speichern über die GitHub-API |
 | `e-rechnung/leitung/index.html` | `script-src` `'unsafe-eval'` | Der entschlüsselte Inhalt wird mit `new Function` gestartet. Nur diese Seite |
 
 `'unsafe-inline'` bei `script-src` ist vorerst nötig, weil fast alle Seiten Skripte direkt im HTML haben. Später auf eigene `.js`-Dateien umstellen, zuerst bei den Seiten mit den meisten Skript-Blöcken: `vorschau/index.html`, `hausmeister/index.html`, `hausmeister/helfer.html`, `housekeeping/housekeeping-v3.html`, `nachtdienst.html`, `facility.html`, `index.html`, `e-rechnung/index.html`.
+
+Bekannte Grenzen (1.1.2027): Den Link `checkout.html?z=…` kann jeder öffnen, falsche Meldungen sind also möglich; deshalb zählt erst die Bestätigung der Rezeption. Der Probe-Ausweis vor der Einrichtung des Google-Skripts ist nicht fälschungssicher. Echte Ausweise prüft das Skript (HMAC), sie schützen Fotos und Push, nicht die Firebase-Daten (Paket 4).
 
 Hinweis: `frame-ancestors` (Schutz vor Einbetten in fremde Seiten) geht nur als Server-Header, nicht als `<meta>`. Auf GitHub Pages nicht möglich.
 

@@ -35,13 +35,21 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Housekeeping: Lebender Zettel, QR-Ausweis, Gast-Check-out — 1.1.2027
+- Reiter „Zettel“: die Papierliste als Live-Plan (Rot Abreise, Grün Bleiber, VIP). Die Rezeption trägt Check-outs ein, das Housekeeping bekommt Hinweis und Ton, fragt per Knopf statt am Tresen und sieht freie Zimmer zuerst.
+- `checkout.html?z=204`: Der Gast meldet seine Abreise per QR-Code (Deutsch/Englisch). Gespeichert werden nur Zimmer und Uhrzeit, erst die Bestätigung der Rezeption macht das Zimmer frei.
+- QR-Ausweis je Kürzel, Druckseite `housekeeping/qr-codes.html` (Ausweise und 73 Zimmer-Codes).
+- Fotos gehen künftig über `google-skript/` nach Google Drive statt in Firebase Storage. Das Kürzel steht nur im Dateinamen in Drive.
+- Push auch bei geschlossener App (`housekeeping/sw.js`), iPhone nur als App auf dem Home-Bildschirm.
+- **Drive und Push noch aus:** In `dienst.js` steht eine Platzhalter-Adresse. Einrichtung siehe `google-skript/README.md`.
+
 ### Housekeeping: Fotonachweis, Lüften, Rote Karte — 1.1.2027
 - Checkliste ab Betreten des Zimmers: 10 Minuten lüften, Pflichtfotos von Bett, Handtüchern und Fußmatte, Waschbecken (Seife, Kosmetiktücher) und Dusche (Seife);
   bei Anreise 2 Flaschen Wasser, November bis März Heizkörper auf 3. „Nicht möglich“ nur mit Grund. Häkchen und Fotos bleiben beim Schließen erhalten.
 - „Gereinigt“ im Zimmerfenster führt bei Gästezimmern für alle zur Checkliste.
 - Rote Karte: Türfoto, Erinnerung bis 14:00 Uhr, zweites Türfoto oder „Karte ist weg“. Im Übergabebericht stehen Rote Karten und Punkte ohne Foto.
 - Anreisezimmer: alle Abreisen und der beim Scan markierte Leerstand; im Zimmerfenster umstellbar.
-- `foto.js`: Fotos verkleinert (unter 200 KB, ohne Ortsdaten), auf dem Gerät gepuffert und beim nächsten Öffnen der App nach 7 Tagen gelöscht; ein ersetztes Foto sofort. **Cloud-Speicher noch aus** (`FOTO_BUCKET` leer): Bilder sind nur auf dem aufnehmenden Handy zu sehen.
+- `foto.js`: Fotos verkleinert (unter 200 KB, ohne Ortsdaten), auf dem Gerät gepuffert und beim nächsten Öffnen der App nach 7 Tagen gelöscht; ein ersetztes Foto sofort. **Cloud-Speicher noch aus** (Platzhalter in `dienst.js`): Bilder sind nur auf dem aufnehmenden Handy zu sehen.
 - Einzelne Zimmer werden feldweise gespeichert und nach einem Funkloch oder Neuladen nachgesendet; fremde Änderungen an anderen Feldern bleiben.
 
 ### Saison-Gestaltung in Gästemappe und Schwarzem Brett — 26.12.2026

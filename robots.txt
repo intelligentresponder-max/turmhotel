@@ -5,6 +5,7 @@ Disallow: /content/spontan-editor.html
 Disallow: /content/brett-editor.html
 Disallow: /schwarzes-brett.html
 Disallow: /housekeeping/
+Disallow: /checkout.html
 Disallow: /nachtdienst.html
 Disallow: /manager.html
 Disallow: /facility.html

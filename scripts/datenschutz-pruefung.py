@@ -16,7 +16,7 @@ ERLAUBT = [
     ('https://turmhotel-hsk-default-rtdb.europe-west1.firebasedatabase.app', 'Datenbank der Personal-Werkzeuge'),
     ('https://identitytoolkit.googleapis.com', 'Anmeldung an der Datenbank'),
     ('https://securetoken.googleapis.com', 'Anmeldung an der Datenbank'),
-    ('https://firebasestorage.googleapis.com', 'Foto-Speicher der Personal-Werkzeuge (erst aktiv, wenn FOTO_BUCKET in foto.js gesetzt ist)'),
+    ('https://script.google.com/macros/', 'Google-Skript des Hotels für Fotos und Push (erst aktiv, wenn dienst.js keine Platzhalter-Adresse mehr hat)'),
     ('https://api.github.com', 'Editoren für das Team'),
 ]
 # Bekannt, aber noch nicht gelöst: nur Hinweis
