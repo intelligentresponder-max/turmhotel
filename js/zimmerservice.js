@@ -7,81 +7,37 @@ const ZIMMERSERVICE = {
     { id: "11-13", von: 11, bis: 13 },
     { id: "13-15", von: 13, bis: 15 },
   ],
-  // team:      Text für das Housekeeping
+  // Die Texte für Gäste stehen in zimmer-texte.js (w_<id>, d_<id>, h_<id>).
+  // team:      Text für das Housekeeping, übersetzt in housekeeping/sprachen.js
   // punkt:     wird in der Checkliste zusätzlich abgehakt
   // dauer:     gilt bis zur Abreise, nicht nur für einen Tag
   // rezeption: die Rezeption klärt den Wunsch mit dem Gast
   wuensche: [
-    {
-      id: "handtuecher",
-      de: "Handtücher müssen nicht getauscht werden",
-      en: "No need to change the towels",
-      team: "Handtücher nicht tauschen",
-    },
+    { id: "handtuecher", team: "Handtücher nicht tauschen" },
     {
       id: "verbrauch",
-      de: "Verbrauchsmaterial nachfüllen, zum Beispiel Toilettenpapier, Seife, Kosmetiktücher",
-      en: "Please refill supplies such as toilet paper, soap, tissues",
       team: "Verbrauchsmaterial nachfüllen (Toilettenpapier, Seife, Kosmetiktücher)",
       punkt: true,
     },
-    {
-      id: "duftfrei",
-      de: "Bitte ohne Duftstoffe reinigen, zum Beispiel bei einer Allergie (gilt für den ganzen Aufenthalt)",
-      en: "Please clean without fragrances, for example because of an allergy (applies to your whole stay)",
-      team: "⚠ Ohne Duftstoffe reinigen",
-      punkt: true,
-      dauer: true,
-    },
-    {
-      id: "sonder",
-      de: "Sonderwunsch, zum Beispiel zu Heizung oder Fenster. Die Rezeption spricht Sie an.",
-      en: "Special request, for example about heating or windows. Reception will contact you.",
-      team: "Sonderwunsch, siehe Notiz der Rezeption",
-      rezeption: true,
-    },
+    { id: "duftfrei", team: "⚠ Ohne Duftstoffe reinigen", punkt: true, dauer: true },
+    { id: "sonder", team: "Sonderwunsch, siehe Notiz der Rezeption", rezeption: true },
   ],
   // cat: Kategorie aus kategorien.js. Wird als Ticket ans Facility-Board gegeben.
-  // hinweis: erscheint beim Gast, sobald er den Punkt antippt, also vor dem Absenden.
+  // Gibt es zu einem Defekt einen Text h_<id>, erscheint er beim Gast vor dem Absenden.
   defekte: [
-    {
-      id: "tv",
-      de: "TV oder Fernbedienung",
-      en: "TV or remote control",
-      cat: "TV / Fernbedienung",
-    },
-    {
-      id: "spiegel",
-      de: "Kosmetikspiegel: Licht geht nicht an",
-      en: "Cosmetic mirror: light does not switch on",
-      cat: "Beleuchtung",
-      team: "Kosmetikspiegel, vermutlich Batterie leer",
-    },
+    { id: "tv", cat: "TV / Fernbedienung", team: "TV oder Fernbedienung" },
+    { id: "spiegel", cat: "Beleuchtung", team: "Kosmetikspiegel, vermutlich Batterie leer" },
     {
       id: "minibar",
-      de: "Minibar kühlt nicht",
-      en: "Minibar is not cooling",
       cat: "Elektro",
       team: "Minibar kühlt laut Gast auch nach etwa 2 Stunden nicht",
-      hinweis: {
-        de: "Die Minibar kann außen warm werden und wirken, als wäre sie aus. Die Kühlung setzt oft erst nach einiger Zeit ein, manchmal nach Stunden. Bitte lassen Sie die Tür geschlossen. Ist nach etwa 2 Stunden noch nichts kühl, senden Sie bitte die Meldung ab.",
-        en: "The minibar may feel warm on the outside and seem to be off. Cooling often starts only after a while, sometimes after several hours. Please keep the door closed. If nothing is cool after about 2 hours, please send the report.",
-      },
     },
-    {
-      id: "abfluss",
-      de: "Wasser läuft schlecht ab",
-      en: "Water drains slowly",
-      cat: "Sanitär",
-      team: "Abfluss läuft schlecht ab",
-    },
-    { id: "strom", de: "Licht oder Steckdose", en: "Light or power socket", cat: "Elektro" },
-    { id: "heizung", de: "Heizung", en: "Heating", cat: "Klima / Heizung" },
-    { id: "wlan", de: "WLAN", en: "Wi-Fi", cat: "WLAN" },
+    { id: "abfluss", cat: "Sanitär", team: "Abfluss läuft schlecht ab" },
+    { id: "strom", cat: "Elektro", team: "Licht oder Steckdose" },
+    { id: "heizung", cat: "Klima / Heizung", team: "Heizung" },
+    { id: "wlan", cat: "WLAN", team: "WLAN" },
     {
       id: "anderes",
-      de: "Etwas anderes oder eine Frage",
-      en: "Something else or a question",
       cat: "Sonstiges",
       team: "Anderes Problem oder Frage, bitte beim Gast nachfragen",
     },
@@ -94,8 +50,28 @@ function istGastzimmer(z) {
   return /^([1-5](0[1-9]|10)|[1-5][1-5])$/.test(z) && z !== "101" && z !== "13";
 }
 
-// Daten aus der Cloud auf bekannte Werte beschränken: Die Gästeseite ist öffentlich,
-// deshalb gelangt nie freier Text von dort in die App.
+// Nachricht des Gastes: höchstens 300 Zeichen, ohne Steuerzeichen. Beim Anzeigen immer escapen,
+// denn die Gästeseite ist öffentlich.
+const NACHRICHT_MAX = 300;
+function gastNachricht(roh) {
+  return typeof roh === "string"
+    ? roh
+        .replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g, " ")
+        .trim()
+        .slice(0, NACHRICHT_MAX)
+    : "";
+}
+// Öffnet Google Übersetzer. Gesendet wird erst, wenn jemand den Link antippt.
+function uebersetzerLink(text, ziel) {
+  return (
+    "https://translate.google.com/?sl=auto&op=translate&tl=" +
+    ziel +
+    "&text=" +
+    encodeURIComponent(text)
+  );
+}
+
+// Daten aus der Cloud auf bekannte Werte beschränken. Freier Text ist nur die Nachricht.
 // dauerhaft: Inhalt von /gastDauer/<Zimmer>, zum Beispiel { duftfrei: true }
 function gastWunschLesen(roh, dauerhaft) {
   const r = roh && typeof roh === "object" ? roh : {};
@@ -106,6 +82,7 @@ function gastWunschLesen(roh, dauerhaft) {
     zeit: r.zeit === "nein" || ZIMMERSERVICE.zeiten.some((z) => z.id === r.zeit) ? r.zeit : "",
     wuensche: ZIMMERSERVICE.wuensche.filter((w) => (w.dauer ? immer : heute)[w.id] === true),
     abreise: ZIMMERSERVICE.abreisen.includes(r.abreise) ? r.abreise : "",
+    nachricht: gastNachricht(r.text),
     ok: typeof r.ok === "string" ? r.ok : "",
   };
 }
@@ -113,7 +90,7 @@ function gastWunschLesen(roh, dauerhaft) {
 // Defekte, die Gäste gemeldet haben, als Tickets ans Facility-Board geben.
 // Läuft im Housekeeping und im Facility-Board. Die Ticket-Nummer ergibt sich aus Tag, Zimmer
 // und Defekt, deshalb entsteht auch bei mehreren Geräten nur ein Ticket.
-//   /gastDefekt/<Tag>/<Zimmer>/<Defekt> = { at, ticket }
+//   /gastDefekt/<Tag>/<Zimmer>/<Defekt> = { at, text, ticket }
 // Liefert { zimmer: [{ id, name, at, ticket, neu }] } für alle genannten Tage.
 async function gastDefekteWeiterleiten(tage, dbUrl, pruefen) {
   const holen = async (pfad) => pruefen(await fetch(await dbUrl(pfad + ".json"))).json();
@@ -133,6 +110,8 @@ async function gastDefekteWeiterleiten(tage, dbUrl, pruefen) {
         const e = (daten[zimmer] || {})[d.id];
         if (!e || typeof e.at !== "string" || isNaN(new Date(e.at))) continue;
         const fertig = typeof e.ticket === "string";
+        const text = gastNachricht(e.text);
+        const schreibt = text ? "\nGast schreibt: " + text : "";
         let id = "gast_" + tag.replace(/-/g, "") + "_" + zimmer + "_" + d.id;
         if (!fertig) {
           const alt = await holen("/facility/tasks/" + id);
@@ -141,22 +120,28 @@ async function gastDefekteWeiterleiten(tage, dbUrl, pruefen) {
           if (!offen) {
             await schreiben("/facility/tasks/" + id, {
               id: id,
-              title: "Zimmer " + zimmer + " — " + (d.team || d.de),
+              title: "Zimmer " + zimmer + " — " + d.team,
               cat: d.cat,
               prio: (techKategorie(d.cat) || {}).prio || "mittel",
               location: "Zimmer " + zimmer,
-              desc: "Vom Gast per QR-Code gemeldet.",
+              desc: "Vom Gast per QR-Code gemeldet." + schreibt,
+              ...(text ? { freitext: text } : {}), // Facility-Board bietet dafür „Übersetzen“ an
               status: "offen",
               created: new Date(e.at).toLocaleString("de-DE"),
               von: "Gast (QR)",
             });
+          } else if (text && !String(alt.desc || "").includes(text)) {
+            // Ticket ist noch offen: neue Nachricht ergänzen
+            await schreiben("/facility/tasks/" + id + "/desc", (alt.desc || "") + schreibt);
+            await schreiben("/facility/tasks/" + id + "/freitext", text);
           }
           await schreiben("/gastDefekt/" + tag + "/" + zimmer + "/" + d.id + "/ticket", id);
         }
         (ergebnis[zimmer] = ergebnis[zimmer] || []).push({
           id: d.id,
-          name: d.team || d.de,
+          name: d.team,
           at: e.at,
+          text: text,
           neu: !fertig,
         });
       }

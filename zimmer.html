@@ -16,14 +16,15 @@
   <body>
     <header>
       <img src="img/logo/turmhotel-schriftzug.svg" alt="Turmhotel Frankfurt" width="200" />
-      <div class="sprache" role="group" aria-label="Sprache / Language">
-        <button type="button" data-sprache="de" lang="de">Deutsch</button>
-        <button type="button" data-sprache="en" lang="en">English</button>
-      </div>
+      <label class="sprache"
+        ><span aria-hidden="true">🌐</span>
+        <select id="sprache" aria-label="Language / Sprache"></select
+      ></label>
     </header>
     <main id="inhalt" tabindex="-1"></main>
     <noscript>Bitte rufen Sie die Rezeption an. / Please call reception.</noscript>
     <script src="js/zimmerservice.js"></script>
+    <script src="js/zimmer-texte.js"></script>
     <script src="js/zimmer.js"></script>
   </body>
 </html>

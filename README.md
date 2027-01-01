@@ -37,11 +37,15 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ### Housekeeping: Lebender Zettel, QR-Ausweis, Gästewünsche — 1.1.2027
 - Reiter „Zettel“: die Papierliste als Live-Plan (Rot Abreise, Grün Bleiber, VIP). Die Rezeption trägt Check-outs ein, das Housekeeping bekommt Hinweis und Ton, fragt per Knopf statt am Tresen und sieht freie Zimmer zuerst.
-- `zimmer.html?z=204`: ein QR-Code je Zimmer für den ganzen Aufenthalt (Deutsch/Englisch). Der Gast wählt für heute oder morgen die Reinigungszeit (9–11, 11–13, 13–15 Uhr, jederzeit, keine), kleine Wünsche zum Ankreuzen, eine Abreisezeit oder „Ich bin jetzt abgereist“.
+- `zimmer.html?z=204`: ein QR-Code je Zimmer für den ganzen Aufenthalt (36 Sprachen wie im Wegweiser, das Handy bestimmt die erste). Der Gast wählt für heute oder morgen die Reinigungszeit (9–11, 11–13, 13–15 Uhr, jederzeit, keine), kleine Wünsche zum Ankreuzen, eine Abreisezeit oder „Ich bin jetzt abgereist“.
 - Bleibezimmer zeigen jetzt die gewünschte Zeit statt nur „bleibt“, Hinweis zum Beginn der Zeit, Wünsche stehen auch in der Checkliste. Abreise und „keine Reinigung“ gelten erst, wenn die Rezeption sie übernimmt.
 - Wünsche: Handtücher nicht tauschen, Verbrauchsmaterial nachfüllen, ohne Duftstoffe reinigen (gilt bis zur Abreise), Sonderwunsch (Heizung, Fenster o. Ä.), den die Rezeption mit dem Gast klärt und als Notiz einträgt.
 - „Etwas ist defekt“: TV, Kosmetikspiegel, Minibar (mit Hinweis, dass die Kühlung verzögert einsetzt, Meldung nach etwa 2 Stunden), Abfluss, Strom, Heizung, WLAN, anderes. Wird automatisch zum Ticket im Facility-Board; dem Gast wird gesagt, dass das der Hausmeister übernimmt, nicht das Reinigungsteam.
-- Zeiten, Wünsche und Defekte stehen an einer Stelle: `js/zimmerservice.js`. Die Liste ist beliebig erweiterbar.
+- Der Gast kann in seiner Sprache eine Nachricht schreiben (höchstens 300 Zeichen). Housekeeping und Facility-Board bieten „Übersetzen“ an (Google Übersetzer); mit eingerichtetem Google-Skript übersetzt das Housekeeping von selbst.
+- Housekeeping-App per Landesflagge in 13 Sprachen: Zimmerliste, Checkliste, Zettel und Meldungen (`housekeeping/sprachen.js`). Verwaltung (Personal, Übersicht, Gästeliste, Zimmerfenster) bleibt deutsch.
+- Checkliste bei Abreise und Anreise: Minibar öffnen, ob etwas vom vorigen Gast darin liegt. Die Minibar ist immer eingeschaltet.
+- Vollständigkeit der Sprachen prüfen: `node scripts/sprachen-pruefung.js`. Offen: Muttersprachler gegenlesen lassen.
+- Zeiten, Wünsche und Defekte stehen an einer Stelle: `js/zimmerservice.js`, die Gästetexte dazu in `js/zimmer-texte.js`. Die Liste ist beliebig erweiterbar.
 - QR-Ausweis je Kürzel, Druckseite `housekeeping/qr-codes.html` (Ausweise und 73 Zimmer-Codes).
 - Fotos gehen künftig über `google-skript/` nach Google Drive statt in Firebase Storage. Das Kürzel steht nur im Dateinamen in Drive.
 - Push auch bei geschlossener App (`housekeeping/sw.js`), iPhone nur als App auf dem Home-Bildschirm.

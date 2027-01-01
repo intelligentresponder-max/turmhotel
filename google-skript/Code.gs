@@ -5,6 +5,8 @@
 
 const KONTAKT = 'hotel-konto@example.com'; // PLATZHALTER: Adresse des Hotel-Kontos
 const LOESCHEN_NACH_TAGEN = 30;
+const MAX_ZEICHEN = 300; // Nachricht eines Gastes
+const SPRACHEN = ['de', 'en', 'hu', 'pl', 'ro', 'bg', 'hr', 'uk', 'ru', 'tr', 'es', 'pt', 'ar']; // wie housekeeping/sprachen.js
 const MAX_BYTES = 1024 * 1024;
 const FOTO_ID = /^(\d{4}-\d{2}-\d{2})\/(\d{2,3}-[a-z0-9]{2,20}-\d{13})$/;
 const ZIMMER = /^\d{2,3}$/;
@@ -54,6 +56,8 @@ function doPost(anfrage) {
         return antwort_(bild_(wer, d));
       case 'loeschen':
         return antwort_(loeschen_(wer, d));
+      case 'uebersetzen':
+        return antwort_(uebersetzen_(d));
       case 'schluessel':
         return antwort_({ ok: true, schluessel: eigenschaft_('VAPID_OEFFENTLICH') });
       case 'abo':
@@ -108,6 +112,13 @@ function ausweis_(kuerzel) {
 function pruefeAusweis_(ausweis) {
   const kuerzel = String(ausweis || '').split('.')[0];
   return liste_('KUERZEL').includes(kuerzel) && ausweis === ausweis_(kuerzel) ? kuerzel : '';
+}
+
+// ── Nachrichten übersetzen ──
+// Die Ausgangssprache erkennt Google selbst. Der Text wird hier nicht gespeichert.
+function uebersetzen_(d) {
+  if (typeof d.text !== 'string' || !d.text || d.text.length > MAX_ZEICHEN || !SPRACHEN.includes(d.ziel)) return { ok: false, fehler: 'Text ungültig' };
+  return { ok: true, text: LanguageApp.translate(d.text, '', d.ziel) };
 }
 
 // ── Fotos ──

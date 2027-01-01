@@ -1,5 +1,6 @@
 // sw.js: empfängt Push-Nachrichten, auch wenn die App geschlossen ist.
 // Speichert keine Seiten zwischen, die App kommt immer frisch aus dem Netz.
+importScripts('sprachen.js'); // hkUebersetzen
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
@@ -15,17 +16,20 @@ async function nachrichten() {
   });
   return (await res.json()).nachrichten || [];
 }
+async function gewaehlteSprache() {
+  const ablage = await (await caches.open('hk-sprache')).match('sprache');
+  return ablage ? ablage.text() : 'de';
+}
 self.addEventListener('push', (e) => {
   e.waitUntil(
-    nachrichten()
-      .catch(() => [])
-      .then((liste) => {
+    Promise.all([nachrichten().catch(() => []), gewaehlteSprache().catch(() => 'de')])
+      .then(([liste, sprache]) => {
         const n = liste[liste.length - 1];
         return self.registration.showNotification('Housekeeping', {
-          body: n ? n.text : 'Es gibt Neues im Zimmerplan. Bitte öffnen.',
+          body: hkUebersetzen(n ? n.text : 'Es gibt Neues im Zimmerplan. Bitte öffnen.', sprache),
           tag: n ? n.art + '-' + n.zimmer : 'neu',
           icon: '../e-rechnung/app/icon-192.png',
-          lang: 'de',
+          lang: sprache,
         });
       })
   );

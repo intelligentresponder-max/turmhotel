@@ -140,11 +140,26 @@ details button {
 }
 .dringend {
   margin: 10px 0 14px;
-  padding-left: 12px;
-  border-left: 4px solid #d4b468;
+  padding-inline-start: 12px;
+  border-inline-start: 4px solid #d4b468;
   font-weight: 700;
 }
+.nachricht {
+  margin: 14px 0;
+}
+.nachricht textarea {
+  display: block;
+  width: 100%;
+  margin: 8px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid #c3941d;
+  border-radius: 3px;
+  background: #0a2116;
+  color: #fff;
+  font: inherit;
+}
 .hinweis:not(:empty) {
+  overflow-wrap: anywhere;
   margin: 0 0 14px;
   padding: 10px 14px;
   border: 1px solid #d4b468;
@@ -162,5 +177,5 @@ details button {
 }
 ul {
   margin: 12px 0 20px;
-  padding-left: 22px;
+  padding-inline-start: 22px;
 }

@@ -5,9 +5,9 @@
 //                    frage: { at, antwort?: 'nochda', um? }
 //                    gastNein: { at }  (Gast will heute keine Reinigung, von der Rezeption bestätigt)
 // Vom Gast (js/zimmer.js): /gastCheckout/<Zimmer> = { at }
-//                          /gastWunsch/<Tag>/<Zimmer> = { at, zeit, wunsch, abreise, ok }
+//                          /gastWunsch/<Tag>/<Zimmer> = { at, zeit, wunsch, abreise, text, sprache, ok }
 //                          /gastDauer/<Zimmer> = { duftfrei: true }, gilt bis zur Abreise
-//                          /gastDefekt/<Tag>/<Zimmer> = { tv: { at, ticket } } → Facility-Board
+//                          /gastDefekt/<Tag>/<Zimmer> = { tv: { at, text, ticket } } → Facility-Board
 // Reinigungszeit und Wünsche gelten sofort. Abreise und „keine Reinigung“ bestätigt die Rezeption.
 
 // Spalten und Reihenfolge wie auf dem Papier.
@@ -70,23 +70,57 @@ function termin(r) {
 }
 // Was die Rezeption bestätigen muss. Ändert der Gast etwas davon, fragt die App neu.
 function wunschSignatur(w) {
-  return (w.zeit === 'nein' ? 'nein' : '') + (w.abreise ? ' ab ' + w.abreise : '') + (w.wuensche.some((x) => x.rezeption) ? ' sonder' : '');
+  // Von der Nachricht nur eine Prüfzahl, damit ihr Text nicht doppelt gespeichert wird.
+  const zahl = [...w.nachricht].reduce((n, z) => (n * 31 + z.codePointAt(0)) % 1000003, 7);
+  return (w.zeit === 'nein' ? 'nein' : '') + (w.abreise ? ' ab ' + w.abreise : '') + (w.wuensche.some((x) => x.rezeption) ? ' sonder' : '') + (w.nachricht ? ' text' + zahl : '');
 }
 function wunschOffen(r) {
   const rs = getRoomState(r),
     w = wunschVon(r);
   return !rs.clean && !abgereist(rs) && !!wunschSignatur(w) && w.ok !== wunschSignatur(w) && rs.guestType !== 'checkout';
 }
+// ── Nachrichten übersetzen ──
+// Mit Google-Dienst und QR-Ausweis von selbst, sonst über den Link zu Google Übersetzer.
+const uebersetzungen = {}; // 'de|Text' → Übersetzung, '' = läuft oder nicht gelungen
+function uebersetzungVon(text) {
+  const ziel = hkSprache(),
+    key = ziel + '|' + text;
+  if (key in uebersetzungen || !DIENST_AN || !meinAusweis()) return uebersetzungen[key] || '';
+  uebersetzungen[key] = '';
+  dienst('uebersetzen', { text: text, ziel: ziel })
+    .then((a) => {
+      uebersetzungen[key] = String(a.text || '');
+      renderMine();
+      renderZettel();
+      if (zettelZimmer) zettelFenster();
+    })
+    .catch((e) => console.warn('Nicht übersetzt', e));
+  return '';
+}
+function freitextHtml(titel, text) {
+  if (!text) return '';
+  const fertig = uebersetzungVon(text);
+  return (
+    '<p class="zettel-wunsch"><strong>' + titel + '</strong> <span dir="auto" translate="no">' + escHtml(text) + '</span><br>' +
+    (fertig && fertig !== text
+      ? '<strong>Übersetzung:</strong> <span dir="auto" translate="no">' + escHtml(fertig) + '</span>'
+      : '<a class="zettel-link" target="_blank" rel="noopener noreferrer" href="' + escHtml(uebersetzerLink(text, hkSprache())) + '">🌐 Übersetzen</a>') +
+    '</p>'
+  );
+}
 function wunschZeile(r) {
   const w = wunschVon(r),
     teile = w.wuensche.map((x) => x.team);
   if (w.abreise && !abgereist(getRoomState(r))) teile.unshift('Gast reist um ' + w.abreise + ' Uhr ab');
   // Die Notiz der Rezeption gehört zum Sonderwunsch, damit niemand danach suchen muss.
-  if (hatWunsch(r, 'sonder') && getRoomState(r).note) teile.push('Notiz: ' + escHtml(getRoomState(r).note));
-  const defekt = (gastDefekte[r] || []).map((d) => d.name);
+  const notiz = hatWunsch(r, 'sonder') ? getRoomState(r).note : '',
+    offen = !getRoomState(r).clean;
+  const defekte = gastDefekte[r] || [];
   return (
-    (teile.length && !getRoomState(r).clean ? '<p class="zettel-wunsch"><strong>Gast:</strong> ' + teile.join(' · ') + '</p>' : '') +
-    (defekt.length ? '<p class="zettel-wunsch"><strong>🔧 Defekt gemeldet:</strong> ' + defekt.join(' · ') + '. Liegt beim Hausmeister.</p>' : '')
+    (teile.length && offen ? '<p class="zettel-wunsch"><strong>Gast:</strong> ' + teile.join(' · ') + '</p>' : '') +
+    (offen ? freitextHtml('Notiz der Rezeption:', notiz) + freitextHtml('Gast schreibt:', w.nachricht) : '') +
+    (defekte.length ? '<p class="zettel-wunsch"><strong>🔧 Defekt gemeldet:</strong> ' + defekte.map((d) => d.name).join(' · ') + '<br><span>Liegt beim Hausmeister.</span></p>' : '') +
+    defekte.map((d) => freitextHtml('Gast schreibt:', d.text)).join('')
   );
 }
 let wunschSchreibt = 0; // laufende Schreibvorgänge
@@ -118,7 +152,7 @@ function wunschBestaetigen(r, annehmen) {
   if (annehmen && hatWunsch(r, 'sonder')) openModal(r); // dort steht das Feld „Notiz“
 }
 function wunschText(w) {
-  return [w.abreise && 'reist heute um ' + w.abreise + ' Uhr ab', w.zeit === 'nein' && 'möchte heute keine Reinigung', w.wuensche.some((x) => x.rezeption) && 'hat einen Sonderwunsch (Heizung, Fenster o. Ä.), bitte nachfragen und als Notiz eintragen'].filter(Boolean).join(', ');
+  return [w.abreise && 'reist heute um ' + w.abreise + ' Uhr ab', w.zeit === 'nein' && 'möchte heute keine Reinigung', w.wuensche.some((x) => x.rezeption) && 'hat einen Sonderwunsch (Heizung, Fenster o. Ä.), bitte nachfragen und als Notiz eintragen', w.nachricht && 'hat eine Nachricht geschrieben'].filter(Boolean).join(', ');
 }
 // Die Rezeption trägt eine Zeit ein, die der Gast am Tresen oder Telefon nennt.
 function terminSetzen(r, zeit) {
@@ -271,8 +305,8 @@ function zettelFeld(r) {
   const name = tagung ? r.replace('Tagungsraum ', '') : r;
   return (
     '<button type="button" class="zettel-feld' + farbe + (mein ? ' mein' : '') + (tagung ? ' tagung' : '') + '" data-zettel="' + r + '" onclick="zettelAuf(\'' + r + '\')" aria-label="' +
-    (tagung ? r : 'Zimmer ' + r + ', ' + wort) + (text ? ', ' + text : '') + (rs.vip ? ', VIP' : '') + (wuensche.length ? ', Gästewunsch: ' + wuensche.map((w) => w.team).join(', ') : '') + (gastDefekte[r] ? ', Defekt gemeldet' : '') + (ruf ? ', wartet auf Antwort' : '') + (mein ? ', mein Zimmer' : '') + '">' +
-    '<span class="z-nr">' + name + (rs.vip ? '<b>★</b>' : '') + (wuensche.length ? '<b>✎</b>' : '') + (gastDefekte[r] ? '<b>🔧</b>' : '') + '</span>' +
+    (tagung ? r : 'Zimmer ' + r + ', ' + wort) + (text ? ', ' + text : '') + (rs.vip ? ', VIP' : '') + (wuensche.length ? ', Gästewunsch: ' + wuensche.map((w) => w.team).join(', ') : '') + (wunschVon(r).nachricht ? ', Gast hat geschrieben' : '') + (gastDefekte[r] ? ', Defekt gemeldet' : '') + (ruf ? ', wartet auf Antwort' : '') + (mein ? ', mein Zimmer' : '') + '">' +
+    '<span class="z-nr">' + name + (rs.vip ? '<b>★</b>' : '') + (wuensche.length || wunschVon(r).nachricht ? '<b>✎</b>' : '') + (gastDefekte[r] ? '<b>🔧</b>' : '') + '</span>' +
     '<span class="z-stand ' + art + '">' + (ruf ? '❓ ' : '') + text + '</span>' +
     (kraft ? '<span class="z-kraft">' + escHtml(kraft.abb) + '</span>' : '') +
     '</button>'
@@ -290,7 +324,7 @@ function zettelAufgaben() {
       '<button type="button" id="za-weg-' + r + '" onclick="checkoutEintragen(\'' + r + '\',\'Rezeption\')">✓ Abgereist</button><button type="button" id="za-da-' + r + '" onclick="gastNochDa(\'' + r + '\')">Noch da</button>')
   );
   const wuensche = ALL_ROOMS.filter((r) => wunschOffen(r) && !gastGemeldet(r)).map((r) =>
-    zeile(r, 'Gast ' + wunschText(wunschVon(r)) + (getRoomState(r).guestType === 'overnight' && wunschVon(r).abreise ? ' (war Bleiber)' : ''),
+    zeile(r, 'Gast ' + wunschText(wunschVon(r)) + (getRoomState(r).guestType === 'overnight' && wunschVon(r).abreise ? ' (war Bleiber)' : '') + freitextHtml('Gast schreibt:', wunschVon(r).nachricht),
       '<button type="button" id="za-ok-' + r + '" onclick="wunschBestaetigen(\'' + r + '\',true)">✓ Übernehmen</button><button type="button" id="za-nok-' + r + '" onclick="wunschBestaetigen(\'' + r + '\',false)">Stimmt nicht</button>')
   );
   return gast.length + fragen.length + wuensche.length ? '<section class="zettel-aufgaben" aria-label="Wartet auf die Rezeption">' + gast.concat(fragen, wuensche).join('') + '</section>' : '';
@@ -394,7 +428,8 @@ function neuigkeiten() {
       const t = termin(r),
         offen = !rs.clean && !weg && !heutigeZeit(rs.lueften);
       if (offen && rs.guestType === 'overnight' && t && t.lage === 'jetzt') liste['termin-' + r + t.von] = ['termin-' + r, 'Zimmer ' + r + ': Der Gast möchte jetzt die Reinigung, bis ' + t.bis + ' Uhr.'];
-      if (offen && wunschVon(r).wuensche.length) liste['wunsch-' + r + wunschVon(r).at] = ['wunsch-' + r, 'Zimmer ' + r + ': ' + wunschVon(r).wuensche.map((w) => w.team).join(', ') + '.'];
+      const neues = wunschVon(r).wuensche.map((w) => w.team).concat(wunschVon(r).nachricht ? 'Der Gast hat eine Nachricht geschrieben' : []);
+      if (offen && neues.length) liste['wunsch-' + r + wunschVon(r).at] = ['wunsch-' + r, 'Zimmer ' + r + ': ' + neues.join(' · ')];
       if (weg && !rs.clean) liste['frei-' + r + weg.at] = ['frei-' + r, 'Zimmer ' + r + ' ist frei.' + (rs.vip ? ' VIP.' : '')];
       if (f && f.antwort && !weg) liste['nochda-' + r + f.um] = ['nochda-' + r, 'Zimmer ' + r + ': Der Gast ist noch da.'];
     }
@@ -447,7 +482,7 @@ function melden(tag, text) {
   box.append(m);
   while (box.children.length > 4) box.firstChild.remove();
   if (document.hidden && 'Notification' in window && Notification.permission === 'granted' && navigator.serviceWorker) {
-    navigator.serviceWorker.ready.then((sw) => sw.showNotification('Housekeeping', { body: text, tag: tag, icon: '../e-rechnung/app/icon-192.png' })).catch((e) => console.warn('Mitteilung nicht gezeigt', e));
+    navigator.serviceWorker.ready.then((sw) => sw.showNotification('Housekeeping', { body: hkUebersetzen(text, hkSprache()), tag: tag, icon: '../e-rechnung/app/icon-192.png' })).catch((e) => console.warn('Mitteilung nicht gezeigt', e));
   }
 }
 // Browser erlauben Ton erst nach der ersten Berührung.

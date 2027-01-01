@@ -510,7 +510,8 @@ function buildCard(t) {
     </div>
     <div class="task-title">${escHtml(t.title)}</div>
     <div class="task-location">📍 ${escHtml(t.location || '—')}</div>
-    ${t.desc ? `<div class="task-desc">${escHtml(t.desc)}</div>` : ''}
+    ${t.desc ? `<div class="task-desc" style="white-space:pre-line">${escHtml(t.desc)}</div>` : ''}
+    ${typeof t.freitext === 'string' && t.freitext ? `<a href="${escHtml(uebersetzerLink(t.freitext, 'de'))}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:inherit;font-weight:700">🌐 Auf Deutsch übersetzen</a>` : ''}
     ${t.status === 'abgelehnt' ? `<div class="task-rejected">✕ abgelehnt${t.grund ? ': ' + escHtml(t.grund) : ''}</div>` : ''}
     <div class="task-meta">
       <span class="task-date">${escHtml(t.created)}</span>

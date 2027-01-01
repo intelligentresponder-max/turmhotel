@@ -11,6 +11,7 @@
 <script src="../dienst.js"></script>
 <script src="../foto.js"></script>
 <script src="../js/zimmerservice.js"></script>
+<script src="sprachen.js"></script>
 <script src="zettel.js"></script>
 <link href="zettel.css" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
@@ -546,7 +547,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </head>
 <body>
 
-<nav>
+<nav lang="de">
   <a class="nav-brand" href="../manager.html">Turmhotel Frankfurt</a>
   <div class="nav-right">
     <a href="../facility.html" style="font-family:'Spline Sans Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:5px 12px;border-radius:3px;transition:.15s;" onmouseover="this.style.color='var(--gold)';this.style.borderColor='var(--gold)'" onmouseout="this.style.color='var(--muted)';this.style.borderColor='var(--line)'">🔧 Facility</a>
@@ -558,7 +559,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div id="freigabe-info-oben"></div>
 <div class="sync-offline-banner" id="sync-offline-banner" role="status">⚠️ Offline – Änderungen werden nur lokal gespeichert, nicht mit anderen Geräten abgeglichen.</div>
 
-<header class="tool-header">
+<header class="tool-header" lang="de">
   <p class="eyebrow" id="lbl-eyebrow">Digitalisierungsprojekt · Turmhotel Frankfurt</p>
   <h1 class="tool-title"><img src="../img/logo/turm.svg" alt="" width="74" height="114" style="width:auto;height:1.5em;vertical-align:middle;margin-right:.35em">Housekeeping <em>Manager</em> <span style="font-family:'Spline Sans Mono',monospace;font-size:.55em;color:var(--muted);font-weight:400;font-style:normal;">v3</span></h1>
   <p class="tool-meta" id="lbl-meta">Entwickelt von <span>André Schwarz — ASGlobal</span> · Daten werden über die Cloud mit allen Geräten abgeglichen</p>
@@ -586,6 +587,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 <div class="rk-banner" id="rk-banner" role="status"></div>
+
+<!-- SPRACHE: Flaggen für das Team (sprachen.js) -->
+<details class="sprachwahl" id="sprachwahl" translate="no"><summary>🇩🇪 Deutsch</summary><div role="group" aria-label="Sprache · Language"></div></details>
 
 <!-- TABS -->
 <div class="tabs" role="navigation" aria-label="Ansichten">
@@ -3177,6 +3181,8 @@ function checklistPunkte(id, rs) {
   ];
   if (istAnreise(rs)) liste.push({ id: 'wasser', foto: true, text: 'Anreise: 2 Flaschen Wasser stehen bereit' });
   if (WINTER_MONATE.includes(new Date().getMonth() + 1)) liste.push({ id: 'heizung', foto: true, text: 'Winter: Heizkörper steht auf 3' + (hatWunsch(id, 'sonder') ? '. Achtung, Sonderwunsch des Gastes: erst Notiz lesen oder Rezeption fragen' : '') });
+  // Die Minibar ist immer an. Geprüft wird, ob etwas vom vorigen Gast darin liegt.
+  if (neuBezogen) liste.push({ id: 'minibar', text: 'Minibar geöffnet: nichts vom vorigen Gast darin. Fundsachen zur Rezeption' });
   return liste.concat(wunschPunkte(id), [
     { id: 'bad', text: 'Bad gereinigt (WC, Dusche, Spiegel)' },
     { id: 'staub', text: 'Staubgesaugt & Oberflächen abgewischt' },
@@ -3488,6 +3494,7 @@ function createTechTicket(roomId) {
     status: 'offen',
     created: new Date().toLocaleString('de-DE'),
     von: meinName() || '',
+    ...(desc && hkSprache() !== 'de' ? { freitext: desc } : {}), // Facility-Board bietet dafür „Übersetzen“ an
   };
   fTasks.push(ticket);
   localStorage.setItem('facility_tasks', JSON.stringify(fTasks));

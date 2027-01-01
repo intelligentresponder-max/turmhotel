@@ -16,6 +16,9 @@ Solange das so ist, sendet die App nichts an Google Drive und verschickt keine P
 
 Codes und Geheimnis **nie** ins Repo, in Mails oder in den Chat.
 
+## Übersetzen
+Nachrichten von Gästen übersetzt das Skript mit `LanguageApp` in die Sprache, die in der Housekeeping-App gewählt ist. Nur mit gültigem QR-Ausweis, höchstens 300 Zeichen, nichts wird gespeichert. Ohne Skript zeigt die App einen Link zu Google Übersetzer.
+
 ## Regeln
 - Dateiname in Drive: `Zimmer-Motiv-Zeit-KÜRZEL.jpg`. Das Kürzel steht nur dort, nicht in der Datenbank. Nachsehen nur die Leitung und nur bei Beschwerden, keine Rangliste.
 - Fotos werden nach 30 Tagen endgültig gelöscht (`LOESCHEN_NACH_TAGEN`).
