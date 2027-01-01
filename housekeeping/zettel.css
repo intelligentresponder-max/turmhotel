@@ -1,0 +1,282 @@
+/* zettel.css: lebender Zettel. Farben aus dem :root von housekeeping-v3.html. */
+.zettel-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.zettel-kopf h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--gold-bright);
+}
+.zettel-rez {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.zettel-rez input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--gold);
+}
+.zettel-zahlen,
+.zettel-legende {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin: 10px 0;
+  line-height: 1.7;
+}
+.zettel-legende span {
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+.rot {
+  background: var(--occupied);
+}
+.gruen {
+  background: var(--clean);
+}
+.zettel-aufgaben {
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 4px 14px;
+  margin: 8px 0;
+}
+.zettel-aufgabe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+.zettel-aufgabe + .zettel-aufgabe {
+  border-top: 1px solid var(--line);
+}
+.zettel-knoepfe {
+  display: flex;
+  gap: 8px;
+}
+.zettel-aufgabe button,
+.zettel-knopf,
+.zettel-frage,
+.zettel-ausweis button,
+.zettel-meldung button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+.zettel-aufgabe button:first-child,
+.zettel-knopf.haupt,
+.zettel-meldung button {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Plan wie auf dem Papier: fünf Spalten, unten das Vorderhaus */
+.zettel-plan {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 2px solid var(--gold);
+  border-radius: 2px;
+}
+.zettel-spalte + .zettel-spalte {
+  border-left: 2px solid var(--gold);
+}
+.zettel-luecke {
+  height: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.zettel-feld {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.zettel-feld.rot,
+.zettel-feld.gruen {
+  background: none;
+}
+.z-nr {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 74px;
+  font-family: 'Spline Sans Mono', monospace;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.z-nr b {
+  color: var(--gold-bright);
+  margin-left: 2px;
+}
+.zettel-feld.rot .z-nr {
+  background: var(--occupied);
+}
+.zettel-feld.gruen .z-nr {
+  background: var(--clean);
+}
+.zettel-feld.rot .z-nr b,
+.zettel-feld.gruen .z-nr b {
+  color: #fff;
+}
+.zettel-feld.tagung .z-nr {
+  font-size: 0.8rem;
+  font-family: 'Manrope', sans-serif;
+}
+.zettel-feld.mein {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: -3px;
+  z-index: 1;
+}
+.zettel-feld:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+  z-index: 2;
+}
+.z-stand {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 8px;
+  font-size: 0.84rem;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.z-stand.frei {
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+.z-stand.fertig {
+  color: #4ecb82;
+  font-weight: 700;
+}
+.z-stand.sauber,
+.z-stand.arbeit {
+  color: var(--paper);
+}
+.z-kraft {
+  padding-right: 8px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.zettel-knopf {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.zettel-knopf[aria-pressed='true'] {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+.zettel-knopf.rot,
+.zettel-knopf.gruen {
+  color: #fff;
+}
+.zettel-wahl {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 6px;
+}
+.zettel-link {
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--gold-bright);
+}
+.mine-room {
+  gap: 14px;
+}
+.mine-room .st {
+  text-align: right;
+}
+.zettel-zeile {
+  margin: 0 0 12px;
+}
+.zettel-frage {
+  display: block;
+  width: 100%;
+  margin: -4px 0 14px;
+  font-size: 0.88rem;
+}
+.zettel-ausweis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.zettel-meldungen {
+  position: fixed;
+  z-index: 400;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 8px;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.zettel-meldung {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  background: var(--ink-2);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .zettel-feld {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    min-height: 54px;
+  }
+  .z-nr {
+    flex: 0 0 28px;
+    font-size: 1rem;
+  }
+  .zettel-feld.tagung .z-nr {
+    font-size: 0.68rem;
+  }
+  .z-stand {
+    padding: 3px 2px;
+    font-size: 0.68rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .z-kraft {
+    display: none;
+  }
+}

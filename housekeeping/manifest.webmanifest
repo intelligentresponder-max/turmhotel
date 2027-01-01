@@ -1,0 +1,15 @@
+{
+  "id": "housekeeping",
+  "name": "Housekeeping Turmhotel",
+  "short_name": "Housekeeping",
+  "lang": "de",
+  "start_url": "housekeeping-v3.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a2116",
+  "theme_color": "#0a2116",
+  "icons": [
+    { "src": "../e-rechnung/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../e-rechnung/app/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

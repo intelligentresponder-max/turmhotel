@@ -72,11 +72,13 @@ Weicht ein Wert ab: **stoppen**, Stand lesen, Anker anpassen. Nicht blind patche
 - **Datenschutz:** Hinweis am Button „Keine Personen, keine Gastsachen, keine Listen/PINs“ (F16). Automatische Löschung nach 30 Tagen.
 - **Fehler:** HTTP-Status prüfen, Fehler sichtbar anzeigen (F12).
 - [ ] Storage freigeschaltet · [ ] Umgesetzt · [ ] Test am Handy mit schlechtem Netz
-- **Stand 1.1.2027:** In der Checkliste und bei der Roten Karte umgesetzt, auf Andrés Wunsch als Pflicht (Ausnahme nur mit Grund). Offen: Storage, danach Bucket-Namen in `foto.js` eintragen; Fotos bei Freigabe/Rückgabe und Technik-Tickets; Test am echten Handy.
+- **Stand 1.1.2027:** In der Checkliste und bei der Roten Karte umgesetzt, auf Andrés Wunsch als Pflicht (Ausnahme nur mit Grund). Offen: Google-Skript einrichten, danach Adresse in `dienst.js` eintragen; Fotos bei Freigabe/Rückgabe und Technik-Tickets; Test am echten Handy.
   **Vor dem Merge** klären: Information des Teams, ggf. Betriebsrat, Löschfrist auch für `/history`. Denn auch ohne Fotos in der Cloud stehen Lüftungsbeginn, Zeit je Häkchen und Gründe sofort in der Datenbank, zusammen mit dem Namen im Verlauf.
   Vor der Storage-Freischaltung klären: wer die Bilder sehen darf (bisher reicht der Link mit anonymer Anmeldung), Löschfrist der Bilder.
 
-**Umsetzungsplan C1 (30.10.2026, wartet auf Freigabe Storage durch André):**
+**Geändert am 1.1.2027:** Auf Andrés Wunsch Google Drive statt Firebase Storage, siehe `google-skript/README.md`. Punkt 1 und der Upload in Punkt 2 sind damit überholt.
+
+**Umsetzungsplan C1 (30.10.2026):**
 1. *André, Firebase-Konsole:* Storage aktivieren (Tarif prüfen), Budgetwarnung z. B. 5 €/Monat, Bucket-Namen notieren (vermutlich `turmhotel-hsk.firebasestorage.app` — **ungeprüft**). Regeln: Lesen/Schreiben nur `request.auth != null`, nur `image/.*`, `< 1 MB`, nur unter `fotos/`. Löschregel 30 Tage (Lebenszyklus in der Google-Cloud-Konsole).
 2. *Code:* neue gemeinsame Datei `foto.js` (wie `kategorien.js`) für HSK und Facility: Aufnahme (`capture="environment"`), Verkleinern (lange Kante ≤ 1280 px, nie hochskalieren, JPEG 0,7, notfalls Qualität senken bis < 200 KB), Upload per Storage-REST mit dem Token aus `fbEnsureAuth()`, `res.ok` prüfen, Fehler sichtbar (F12). In der DB nur der Pfad.
 3. *Offline:* Foto in IndexedDB puffern, im 8-s-Sync nachsenden. Fertigmeldung/Ticket speichern sofort, Foto-Feld zunächst `{wartet:true}` — nie am Upload scheitern.

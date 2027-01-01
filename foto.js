@@ -1,11 +1,9 @@
 // foto.js: gemeinsame Foto-Funktion (Plan C1 in UEBERGABE_OPTIMIERUNG.md).
-// Verkleinert Fotos im Browser, puffert sie auf dem Gerät (IndexedDB) und lädt sie in den
-// Firebase-Speicher, sobald er freigeschaltet ist. In der Datenbank steht nur die Foto-Kennung.
+// Verkleinert Fotos im Browser, puffert sie auf dem Gerät (IndexedDB) und schickt sie über
+// dienst.js an das Google-Skript des Hotels, das sie in Google Drive ablegt.
+// In der Datenbank steht nur die Foto-Kennung, das Kürzel der Person steht nur in Drive.
 //
-// FOTO_BUCKET leer = Cloud-Speicher aus: Fotos bleiben auf dem aufnehmenden Gerät.
-// Nach Freischaltung durch André (Speicher, Regeln, Löschfrist) hier den Bucket-Namen eintragen.
-const FOTO_BUCKET = '';
-
+// Solange in dienst.js die Platzhalter-Adresse steht, bleiben Fotos auf dem aufnehmenden Gerät.
 const Foto = (function () {
   const KANTE = 1280; // lange Kante in Pixel, nie hochskalieren
   const ZIEL_BYTES = 200 * 1024;
@@ -81,17 +79,26 @@ const Foto = (function () {
     const blob = await verkleinern(datei);
     const id = tag + '/' + zimmer + '-' + motiv + '-' + Date.now();
     await speicher('readwrite', function (s) {
-      return s.put({ id: id, zimmer: zimmer, motiv: motiv, zeit: Date.now(), cloud: false, blob: blob });
+      return s.put({ id: id, zimmer: zimmer, motiv: motiv, zeit: Date.now(), cloud: false, ausweis: meinAusweis(), blob: blob });
     });
     return id;
   }
 
-  function cloudUrl(id) {
-    return 'https://firebasestorage.googleapis.com/v0/b/' + FOTO_BUCKET + '/o/' + encodeURIComponent('fotos/' + id + '.jpg');
+  function alsBase64(blob) {
+    return new Promise(function (ok, fehler) {
+      const r = new FileReader();
+      r.onload = function () {
+        ok(String(r.result).split(',')[1]);
+      };
+      r.onerror = function () {
+        fehler(r.error);
+      };
+      r.readAsDataURL(blob);
+    });
   }
 
-  // Erst auf dem Gerät suchen, dann in der Cloud. null = hier nicht vorhanden.
-  async function holen(id, holeToken) {
+  // Erst auf dem Gerät suchen, dann in Google Drive (eigene Fotos, Leitung: alle). null = hier nicht vorhanden.
+  async function holen(id) {
     if (!ID_OK.test(String(id))) return null;
     try {
       const e = await speicher('readonly', function (s) {
@@ -101,28 +108,24 @@ const Foto = (function () {
     } catch (fehler) {
       console.warn('Foto-Puffer nicht lesbar', fehler);
     }
-    if (!FOTO_BUCKET) return null;
-    const token = await holeToken();
-    const res = await fetch(cloudUrl(id) + '?alt=media', { headers: token ? { Authorization: 'Firebase ' + token } : {} });
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error('Foto HTTP ' + res.status);
-    return res.blob();
+    if (!DIENST_AN || !meinAusweis()) return null;
+    const bild = (await dienst('bild', { id: id })).bild;
+    if (!bild) return null;
+    const roh = atob(bild);
+    return new Blob([Uint8Array.from(roh, (z) => z.charCodeAt(0))], { type: 'image/jpeg' });
   }
 
-  // Löscht auf dem Gerät und, falls eingeschaltet, in der Cloud (404 = war noch nicht dort).
-  async function loeschen(id, holeToken) {
+  // Löscht auf dem Gerät und, falls eingeschaltet, in Google Drive.
+  async function loeschen(id) {
     if (!ID_OK.test(String(id))) return;
     await speicher('readwrite', function (s) {
       return s.delete(id);
     });
-    if (!FOTO_BUCKET) return;
-    const token = await holeToken();
-    const res = await fetch(cloudUrl(id), { method: 'DELETE', headers: token ? { Authorization: 'Firebase ' + token } : {} });
-    if (!res.ok && res.status !== 404) throw new Error('Foto HTTP ' + res.status);
+    if (DIENST_AN && meinAusweis()) await dienst('loeschen', { id: id });
   }
 
   // Wartende Fotos senden und alten Puffer löschen. hochgeladen(eintrag) je Erfolg.
-  async function nachsenden(holeToken, hochgeladen) {
+  async function nachsenden(hochgeladen) {
     if (sendetGerade) return;
     sendetGerade = true;
     try {
@@ -136,21 +139,23 @@ const Foto = (function () {
           });
           continue;
         }
-        if (!FOTO_BUCKET || e.cloud) continue;
-        const token = await holeToken();
-        if (!token) throw new Error('keine Anmeldung');
-        const res = await fetch(
-          'https://firebasestorage.googleapis.com/v0/b/' + FOTO_BUCKET + '/o?uploadType=media&name=' + encodeURIComponent('fotos/' + e.id + '.jpg'),
-          { method: 'POST', headers: { 'Content-Type': 'image/jpeg', Authorization: 'Firebase ' + token }, body: e.blob }
-        );
-        if (!res.ok) throw new Error('Foto HTTP ' + res.status);
+        // Nur mit dem Ausweis vom Aufnehmen senden, sonst stünde in Drive das falsche Kürzel.
+        if (!DIENST_AN || e.cloud || !e.ausweis) continue;
+        const neuerCode = ausweisKuerzel(e.ausweis) === ausweisKuerzel(meinAusweis());
+        try {
+          await dienst('foto', { id: e.id, bild: await alsBase64(e.blob) }, neuerCode ? meinAusweis() : e.ausweis);
+        } catch (fehler) {
+          if (!String(fehler.message).startsWith('Dienst: ')) throw fehler; // kein Netz: später alle
+          console.warn('Foto abgelehnt', e.id, fehler);
+          continue;
+        }
         e.cloud = true;
-        // Während des Sendens ersetzt oder gelöscht? Dann auch aus der Cloud nehmen.
+        // Während des Sendens ersetzt oder gelöscht? Dann auch aus Drive nehmen.
         const nochDa = await speicher('readonly', function (s) {
           return s.get(e.id);
         });
         if (!nochDa) {
-          await loeschen(e.id, holeToken);
+          await loeschen(e.id);
           continue;
         }
         await speicher('readwrite', function (s) {
@@ -163,5 +168,5 @@ const Foto = (function () {
     }
   }
 
-  return { aufnehmen: aufnehmen, holen: holen, loeschen: loeschen, nachsenden: nachsenden, cloudAn: !!FOTO_BUCKET };
+  return { aufnehmen: aufnehmen, holen: holen, loeschen: loeschen, nachsenden: nachsenden };
 })();

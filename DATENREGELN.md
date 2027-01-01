@@ -47,8 +47,11 @@ Gilt fuer Repo, Commits, Tests, Beispiele, Screenshots und den KI-Kontext.
   ueberschreiben. Cloud-Daten vor der Anzeige escapen (`escHtml`).
   Keine Abfrage der Live-Datenbank durch Agenten.
 - Fotonachweis im Housekeeping: nur das Zimmer, keine Personen, keine Gastsachen,
-  keine Listen, keine PINs. Fotos nie ins Repo. Dateiname nur Tag, Zimmer und Motiv.
-  Keine Auswertung oder Rangliste nach Personen.
+  keine Listen, keine PINs. Fotos nie ins Repo. Kennung nur Tag, Zimmer und Motiv.
+  Das Kuerzel der Person steht nur im Dateinamen in Google Drive, nicht in der Datenbank.
+  Nachsehen nur die Leitung und nur bei Beschwerden. Keine Auswertung oder Rangliste nach Personen.
+- QR-Ausweise, Geheimnisse und Kuerzel-Liste des Google-Skripts nie ins Repo.
+- Gast-Check-out (`checkout.html`): nur Zimmer und Uhrzeit, nie ein Name.
 - Die oeffentliche Hausmeister-Seite (`hausmeister/`) schreibt nie in die
   Hotel-Firebase und verlinkt nicht auf interne Tools.
 - Passwoerter (z. B. fuer `e-rechnung/leitung/`, spaeter das Team-Konto)

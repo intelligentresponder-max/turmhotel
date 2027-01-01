@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src https://turmhotel-hsk-default-rtdb.europe-west1.firebasedatabase.app https://identitytoolkit.googleapis.com"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Check-out · Turmhotel Frankfurt</title>
+    <link href="schriften/schriften.css" rel="stylesheet" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: #000;
+        color: #fff;
+        font:
+          1.05rem/1.55 "Manrope",
+          sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 28px 16px;
+      }
+      img {
+        width: 210px;
+        height: auto;
+        margin-bottom: 28px;
+      }
+      main {
+        width: 100%;
+        max-width: 440px;
+        background: #124a31;
+        border: 1px solid #c3941d;
+        border-radius: 5px;
+        padding: 26px 22px;
+        text-align: center;
+      }
+      h1 {
+        font:
+          400 2.1rem/1.1 "Bebas Neue",
+          sans-serif;
+        color: #d4b468;
+        margin-bottom: 14px;
+      }
+      p {
+        margin-bottom: 14px;
+      }
+      [lang="en"] {
+        color: #d4b468;
+      }
+      button {
+        width: 100%;
+        min-height: 60px;
+        margin: 8px 0 18px;
+        padding: 10px;
+        border: 2px solid #c3941d;
+        background: linear-gradient(#000, #3e0000);
+        color: #fff;
+        font:
+          700 1.1rem/1.35 "Manrope",
+          sans-serif;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      small {
+        display: block;
+        font-size: 0.86rem;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="img/logo/turmhotel-schriftzug.svg" alt="Turmhotel Frankfurt" />
+    <main id="inhalt" aria-live="polite">
+      <h1>Check-out</h1>
+      <div id="bereit" hidden>
+        <p>
+          Zimmer <strong id="zimmer"></strong><br />Haben Sie das Zimmer verlassen? Mit einem Tipp
+          geben Sie der Rezeption Bescheid.
+        </p>
+        <p lang="en">Have you left the room? One tap lets reception know.</p>
+        <button type="button" id="melden">
+          Ich bin abgereist<br /><span lang="en">I have left the room</span>
+        </button>
+        <small>Offene Rechnungen klären Sie bitte weiterhin an der Rezeption.</small>
+        <small lang="en">Please settle any open bills at reception as usual.</small>
+        <br />
+        <small
+          >Gespeichert werden nur Zimmernummer und Uhrzeit, kein Name. Dafür wird eine Datenbank von
+          Google in Belgien genutzt. Google verarbeitet dabei Ihre IP-Adresse.</small
+        >
+        <small lang="en"
+          >We only store the room number and time, no name. This uses a Google database in Belgium;
+          Google processes your IP address.</small
+        >
+      </div>
+      <p id="meldung" role="status"></p>
+    </main>
+    <script>
+      const DB = "https://turmhotel-hsk-default-rtdb.europe-west1.firebasedatabase.app";
+      const SCHLUESSEL = "AIzaSyBnk18bvLn8r9It0uMhCah9l23b1Hzr8vM"; // öffentlicher Web-Schlüssel, kein Geheimnis
+      const z = new URLSearchParams(location.search).get("z") || "";
+      // Gästezimmer: 11, 12, 14, 15, 21–25 … 51–55 und 102–110, 201–210 … 501–510
+      const gueltig = /^([1-5](0[1-9]|10)|[1-5][1-5])$/.test(z) && !["101", "13"].includes(z);
+      const meldung = document.getElementById("meldung");
+      const bereit = document.getElementById("bereit");
+      if (gueltig) {
+        document.getElementById("zimmer").textContent = z;
+        bereit.hidden = false;
+      } else {
+        meldung.textContent =
+          "Bitte den QR-Code im Zimmer scannen. / Please scan the QR code in your room.";
+      }
+      document.getElementById("melden").addEventListener("click", async function () {
+        this.disabled = true;
+        try {
+          const a = await fetch(
+            "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=" + SCHLUESSEL,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: '{"returnSecureToken":true}',
+            },
+          );
+          const token = (await a.json()).idToken;
+          if (!token) throw new Error("keine Anmeldung");
+          const r = await fetch(
+            DB + "/gastCheckout/" + z + ".json?auth=" + encodeURIComponent(token),
+            {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ at: new Date().toISOString() }),
+            },
+          );
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          bereit.hidden = true;
+          meldung.textContent =
+            "Vielen Dank, die Rezeption weiß Bescheid. Gute Reise! / Thank you, reception has been informed. Have a safe trip!";
+        } catch (e) {
+          console.warn("Meldung nicht gesendet", e);
+          this.disabled = false;
+          meldung.textContent =
+            "Das hat nicht geklappt. Bitte geben Sie der Rezeption kurz Bescheid. / That did not work. Please let reception know.";
+        }
+      });
+    </script>
+  </body>
+</html>

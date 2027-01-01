@@ -1,0 +1,447 @@
+// zettel.js: der „lebende Zettel“ (Papierliste „Reinigungsarbeiten Turm Hotel“ als Live-Plan).
+// Wird von housekeeping-v3.html geladen und nutzt deren Zimmerstand (state, saveState, raumAendern).
+//
+// Felder je Zimmer:  abgereist: { at, von: 'Rezeption'|'Gast' }   vip: true
+//                    frage: { at, antwort?: 'nochda', um? }
+// Meldung des Gastes: /gastCheckout/<Zimmer> = { at }, zählt erst nach Bestätigung der Rezeption.
+
+// Spalten und Reihenfolge wie auf dem Papier.
+const ZETTEL_SPALTEN = [1, 2, 3, 4, 5].map((e) => ({
+  hinten: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (e === 1 && n === 1 ? 'Tagungsraum Barcelona' : String(e * 100 + n))),
+  vorn: [1, 2, 3, 4, 5].map((n) => (e === 1 && n === 3 ? 'Tagungsraum Mailand' : String(e * 10 + n))),
+}));
+let gastMeldungen = {}; // { zimmer: { at } } von der Gästeseite, nur auf dem Gerät der Rezeption
+let zettelZimmer = null;
+let zettelHtmlStand = '';
+
+function istRezeption() {
+  return localStorage.getItem('hk_rezeption') === '1';
+}
+function setRezeption(an) {
+  localStorage.setItem('hk_rezeption', an ? '1' : '');
+  meldungenMerken();
+  renderZettel();
+  zettelSync();
+}
+function abgereist(rs) {
+  return rs.abgereist && heutigeZeit(rs.abgereist.at) ? rs.abgereist : null;
+}
+function heutigeFrage(rs) {
+  return rs.frage && heutigeZeit(rs.frage.at) ? rs.frage : null;
+}
+function frageOffen(rs) {
+  const f = heutigeFrage(rs);
+  return !!f && !f.antwort && !abgereist(rs);
+}
+function gastGemeldet(r) {
+  const g = gastMeldungen[r];
+  return !!g && !!heutigeZeit(g.at) && !abgereist(getRoomState(r));
+}
+
+// Kurzer Stand für das Feld: [Text, CSS-Klasse]
+function zettelStand(r, rs) {
+  if (rs.ooo) return ['außer Betrieb', 'aus'];
+  if (rs.clean && rs.approved) return ['✓ bezugsfertig', 'fertig'];
+  if (rs.clean) return ['gereinigt', 'sauber'];
+  if (keinServiceErledigt(rs)) return ['kein Service', 'aus'];
+  if (roteKarteOffen(rs)) return ['Rote Karte', 'aus'];
+  if (heutigeZeit(rs.lueften)) return ['in Arbeit', 'arbeit'];
+  if (rs.guestType === 'checkout') return abgereist(rs) ? ['frei ' + uhr(rs.abgereist.at), 'frei'] : ['Gast da', 'warten'];
+  if (rs.guestType === 'overnight') return istAnreise(rs) ? ['Anreise', 'frei'] : ['bleibt', 'warten'];
+  return ['', ''];
+}
+
+// ── „Meine Zimmer“: freie Abreisen zuerst, darin VIP und Anreise zuerst, Erledigtes ans Ende ──
+function zettelReihenfolge(a, b) {
+  const rang = (r) => {
+    const rs = getRoomState(r);
+    return (rs.clean ? 8 : 0) + (abgereist(rs) ? 0 : 4) + (rs.vip ? 0 : 2) + (istAnreise(rs) ? 0 : 1);
+  };
+  return rang(a) - rang(b) || parseInt(a, 10) - parseInt(b, 10);
+}
+function zettelText(r, rs) {
+  if (rs.guestType !== 'checkout' || heutigeZeit(rs.lueften)) return '';
+  if (abgereist(rs)) return 'frei seit ' + uhr(rs.abgereist.at) + ' → beginnen';
+  const f = heutigeFrage(rs);
+  return f && f.antwort ? 'Gast noch da (' + uhr(f.um) + ')' : f ? 'Rezeption gefragt ' + uhr(f.at) : 'Gast noch nicht ausgecheckt';
+}
+function zettelFrageKnopf(r, rs) {
+  return rs.guestType === 'checkout' && !rs.clean && !abgereist(rs) && !frageOffen(rs) && !heutigeZeit(rs.lueften)
+    ? '<button type="button" class="zettel-frage" onclick="gastFragen(\'' + r + '\')">Ist der Gast in ' + r + ' noch da? Rezeption fragen</button>'
+    : '';
+}
+
+// ── Aktionen ──
+function gastFragen(r) {
+  raumAendern(r, { frage: { at: new Date().toISOString() } });
+  pushSenden('REZ', 'frage', r);
+  zettelNachAktion();
+}
+function gastNochDa(r) {
+  const rs = getRoomState(r);
+  raumAendern(r, { frage: { ...rs.frage, antwort: 'nochda', um: new Date().toISOString() } });
+  pushSenden(kuerzelVon(rs.staff), 'nochda', r);
+  zettelNachAktion();
+}
+function checkoutEintragen(r, von) {
+  const rs = getRoomState(r);
+  raumAendern(r, {
+    guestType: 'checkout',
+    abgereist: { at: new Date().toISOString(), von: von },
+    verlauf: mitVerlauf(rs, von === 'Gast' ? 'Gast abgereist (QR, von Rezeption bestätigt)' : 'Gast abgereist (Rezeption)'),
+  });
+  gastMeldungLoeschen(r);
+  pushSenden(kuerzelVon(rs.staff), 'frei', r);
+  zettelNachAktion();
+}
+function checkoutZurueck(r) {
+  const rs = getRoomState(r);
+  raumAendern(r, { abgereist: null, verlauf: mitVerlauf(rs, 'Abreise zurückgenommen') });
+  zettelNachAktion();
+}
+function zettelMarkieren(r, typ) {
+  raumAendern(r, { guestType: typ, occupied: !!typ });
+  zettelNachAktion();
+}
+function zettelVip(r) {
+  raumAendern(r, { vip: getRoomState(r).vip ? null : true });
+  zettelNachAktion();
+}
+function zettelNachAktion() {
+  meldungenMerken(); // eigene Aktionen nicht als Neuigkeit melden
+  renderZettel();
+  if (zettelZimmer) zettelFenster();
+}
+function gastMeldungLoeschen(r) {
+  if (!gastMeldungen[r]) return;
+  delete gastMeldungen[r];
+  dbUrl('/gastCheckout/' + r + '.json')
+    .then((url) => fetch(url, { method: 'DELETE' }))
+    .then(checkFirebaseResponse)
+    .catch((e) => console.warn('Gastmeldung nicht gelöscht', e));
+}
+function gastMeldungAblehnen(r) {
+  gastMeldungLoeschen(r);
+  zettelNachAktion();
+}
+
+// ── Plan zeichnen ──
+function zettelFeld(r) {
+  const rs = getRoomState(r),
+    tagung = !istGaestezimmer(r),
+    [text, art] = zettelStand(r, rs);
+  const farbe = rs.guestType === 'checkout' ? ' rot' : rs.guestType === 'overnight' ? ' gruen' : '';
+  const wort = rs.guestType === 'checkout' ? 'Abreise' : rs.guestType === 'overnight' ? 'Bleiber' : 'nicht markiert';
+  const ruf = frageOffen(rs) || gastGemeldet(r);
+  const kraft = staff.find((s) => s.name === rs.staff);
+  const mein = rs.staff && rs.staff === meinName() && !istRezeption();
+  const name = tagung ? r.replace('Tagungsraum ', '') : r;
+  return (
+    '<button type="button" class="zettel-feld' + farbe + (mein ? ' mein' : '') + (tagung ? ' tagung' : '') + '" data-zettel="' + r + '" onclick="zettelAuf(\'' + r + '\')" aria-label="' +
+    (tagung ? r : 'Zimmer ' + r + ', ' + wort) + (text ? ', ' + text : '') + (rs.vip ? ', VIP' : '') + (ruf ? ', wartet auf Antwort' : '') + (mein ? ', mein Zimmer' : '') + '">' +
+    '<span class="z-nr">' + name + (rs.vip ? '<b>★</b>' : '') + '</span>' +
+    '<span class="z-stand ' + art + '">' + (ruf ? '❓ ' : '') + text + '</span>' +
+    (kraft ? '<span class="z-kraft">' + escHtml(kraft.abb) + '</span>' : '') +
+    '</button>'
+  );
+}
+function zettelAufgaben() {
+  if (!istRezeption()) return '';
+  const zeile = (r, text, knoepfe) => '<div class="zettel-aufgabe"><span><strong>' + r + '</strong> ' + text + '</span><span class="zettel-knoepfe">' + knoepfe + '</span></div>';
+  const gast = ALL_ROOMS.filter(gastGemeldet).map((r) =>
+    zeile(r, 'Gast meldet per QR: abgereist (' + uhr(gastMeldungen[r].at) + ')',
+      '<button type="button" id="za-gast-' + r + '" onclick="checkoutEintragen(\'' + r + '\',\'Gast\')">✓ Bestätigen</button><button type="button" id="za-nein-' + r + '" onclick="gastMeldungAblehnen(\'' + r + '\')">Stimmt nicht</button>')
+  );
+  const fragen = ALL_ROOMS.filter((r) => frageOffen(getRoomState(r)) && !gastGemeldet(r)).map((r) =>
+    zeile(r, 'Ist der Gast noch da? (gefragt ' + uhr(getRoomState(r).frage.at) + ')',
+      '<button type="button" id="za-weg-' + r + '" onclick="checkoutEintragen(\'' + r + '\',\'Rezeption\')">✓ Abgereist</button><button type="button" id="za-da-' + r + '" onclick="gastNochDa(\'' + r + '\')">Noch da</button>')
+  );
+  return gast.length + fragen.length ? '<section class="zettel-aufgaben" aria-label="Wartet auf die Rezeption">' + gast.concat(fragen).join('') + '</section>' : '';
+}
+function zettelHtml() {
+  const gaeste = ALL_ROOMS.filter(istGaestezimmer).map(getRoomState);
+  const zahl = (f) => gaeste.filter(f).length;
+  const abr = zahl((rs) => rs.guestType === 'checkout'),
+    weg = zahl((rs) => rs.guestType === 'checkout' && abgereist(rs));
+  return (
+    '<div class="zettel-kopf"><h2>Reinigungsarbeiten Turm Hotel</h2><span>' + todayStr() + '</span></div>' +
+    '<label class="zettel-rez"><input type="checkbox" id="zettel-rez" onchange="setRezeption(this.checked)"' + (istRezeption() ? ' checked' : '') + '> Dieses Gerät steht an der Rezeption</label>' +
+    zettelAufgaben() +
+    '<p class="zettel-zahlen">' + weg + ' von ' + abr + ' Abreisen ausgecheckt · ' + zahl((rs) => rs.clean && !rs.approved) + ' gereinigt · ' + zahl((rs) => rs.clean && rs.approved) + ' bezugsfertig</p>' +
+    '<div class="zettel-plan">' +
+    ZETTEL_SPALTEN.map((s, i) => '<div class="zettel-spalte" role="group" aria-label="Etage ' + (i + 1) + '">' + s.hinten.map(zettelFeld).join('') + '<div class="zettel-luecke"></div>' + s.vorn.map(zettelFeld).join('') + '</div>').join('') +
+    '</div>' +
+    '<p class="zettel-legende"><span class="rot">Abreise</span><span class="gruen">Bleiber</span> ★ VIP · Goldrahmen: mein Zimmer · ❓ wartet auf die Rezeption</p>' +
+    (istRezeption() ? '<p><a class="zettel-link" href="qr-codes.html">QR-Ausweise und Zimmer-Codes drucken</a></p>' : '')
+  );
+}
+// Nur neu zeichnen, wenn sich etwas geändert hat; Fokus bleibt auf demselben Feld.
+function renderZettel() {
+  const box = document.getElementById('tab-zettel');
+  if (box.style.display === 'none') {
+    zettelHtmlStand = '';
+    return;
+  }
+  const neu = zettelHtml();
+  if (neu === zettelHtmlStand) return;
+  zettelHtmlStand = neu;
+  const a = box.contains(document.activeElement) ? document.activeElement : null;
+  const ziel = a && (a.id ? '#' + a.id : '[data-zettel="' + a.dataset.zettel + '"]');
+  box.innerHTML = neu;
+  if (ziel) (box.querySelector(ziel) || box.querySelector('#zettel-rez')).focus({ preventScroll: true });
+}
+
+// ── Fenster zu einem Zimmer ──
+function zettelAuf(r) {
+  zettelZimmer = r;
+  zettelFenster();
+  fensterAuf('zettel-overlay', r);
+}
+function zettelZu() {
+  const r = zettelZimmer;
+  fensterZu('zettel-overlay');
+  zettelZimmer = null;
+  const feld = document.querySelector('[data-zettel="' + r + '"]');
+  if (feld && feld.offsetParent) feld.focus({ preventScroll: true });
+}
+function zettelFenster() {
+  const r = zettelZimmer,
+    rs = getRoomState(r),
+    gast = istGaestezimmer(r),
+    weg = abgereist(rs);
+  const inhalt = document.getElementById('zettel-inhalt');
+  const fokus = inhalt.contains(document.activeElement);
+  const knopf = (aktion, text, klasse) => '<button type="button" class="zettel-knopf ' + (klasse || '') + '" onclick="' + aktion + '">' + text + '</button>';
+  const wahl = (typ, text, klasse) =>
+    '<button type="button" class="zettel-knopf ' + klasse + '" aria-pressed="' + ((rs.guestType || '') === typ) + '" onclick="zettelMarkieren(\'' + r + "','" + typ + '\')">' + text + '</button>';
+  document.getElementById('zettel-titel').textContent = (gast ? 'Zimmer ' + r : r) + (rs.vip ? ' ★ VIP' : '');
+  let h = '<p class="zettel-zeile">' + (escHtml(zettelStand(r, rs)[0]) || 'Noch nicht markiert') + (rs.staff ? ' · ' + escHtml(rs.staff) : '') + '</p>';
+  if (gast && istRezeption()) {
+    h += weg
+      ? '<p class="zettel-zeile">Abgereist ' + uhr(weg.at) + ' Uhr (' + escHtml(weg.von) + ')</p>' + knopf("checkoutZurueck('" + r + "')", 'Irrtum: Abreise zurücknehmen')
+      : knopf("checkoutEintragen('" + r + "','Rezeption')", '✓ Gast ist abgereist', 'haupt') + (frageOffen(rs) ? knopf("gastNochDa('" + r + "')", 'Gast ist noch da') : '');
+    h += '<div class="zettel-wahl" role="group" aria-label="Markierung">' + wahl('checkout', 'Abreise', 'rot') + wahl('overnight', 'Bleibt', 'gruen') + wahl('', 'Leer', '') + '</div>';
+    h += '<button type="button" class="zettel-knopf" aria-pressed="' + !!rs.vip + '" onclick="zettelVip(\'' + r + '\')">★ VIP</button>';
+  } else if (gast) {
+    const text = zettelText(r, rs);
+    if (text) h += '<p class="zettel-zeile">' + text + '</p>';
+    if (zettelFrageKnopf(r, rs)) h += knopf("gastFragen('" + r + "')", 'Ist der Gast noch da? Rezeption fragen');
+    if (!rs.clean) h += knopf("zettelZu();openChecklist('" + r + "')", 'Checkliste öffnen', 'haupt');
+  }
+  inhalt.innerHTML = h + knopf("zettelZu();openModal('" + r + "')", 'Alle Angaben zum Zimmer');
+  if (fokus) document.querySelector('#zettel-overlay .modal').focus({ preventScroll: true });
+}
+
+// ── Neuigkeiten: Ton und Meldung in der geöffneten App ──
+function neuigkeiten() {
+  const liste = {};
+  ALL_ROOMS.filter(istGaestezimmer).forEach((r) => {
+    const rs = getRoomState(r),
+      weg = abgereist(rs),
+      f = heutigeFrage(rs);
+    if (istRezeption()) {
+      if (frageOffen(rs)) liste['frage-' + r + f.at] = ['frage-' + r, 'Zimmer ' + r + ': Ist der Gast noch da?'];
+      if (gastGemeldet(r)) liste['gast-' + r + gastMeldungen[r].at] = ['gast-' + r, 'Zimmer ' + r + ': Gast meldet Abreise. Bitte bestätigen.'];
+      if (rs.clean && rs.approved && heutigeZeit(rs.approved.at)) liste['fertig-' + r + rs.approved.at] = ['fertig-' + r, 'Zimmer ' + r + ' ist bezugsfertig.'];
+    }
+    if (rs.staff && rs.staff === meinName()) {
+      if (weg && !rs.clean) liste['frei-' + r + weg.at] = ['frei-' + r, 'Zimmer ' + r + ' ist frei.' + (rs.vip ? ' VIP.' : '')];
+      if (f && f.antwort && !weg) liste['nochda-' + r + f.um] = ['nochda-' + r, 'Zimmer ' + r + ': Der Gast ist noch da.'];
+    }
+  });
+  return liste;
+}
+// Gemerkt wird je Gerät und Tag, was schon gemeldet wurde.
+function gemeldet() {
+  try {
+    const g = JSON.parse(localStorage.getItem('hk_gemeldet') || 'null');
+    return g && g.tag === tagIso() && g.wer === meinName() ? g.liste : null;
+  } catch (e) {
+    return null;
+  }
+}
+// Hinweise entfernen, die nicht mehr stimmen (Frage beantwortet, Gast inzwischen abgereist).
+function meldungenAufraeumen(neu) {
+  const gueltig = Object.values(neu).map((n) => n[0]);
+  [...document.getElementById('zettel-meldungen').children].forEach((m) => {
+    if (!gueltig.includes(m.dataset.tag)) m.remove();
+  });
+}
+function meldungenMerken() {
+  meldungenAufraeumen(neuigkeiten());
+  localStorage.setItem('hk_gemeldet', JSON.stringify({ tag: tagIso(), wer: meinName(), liste: Object.keys(neuigkeiten()) }));
+}
+function meldungenPruefen() {
+  const alt = gemeldet(),
+    neu = neuigkeiten();
+  meldungenAufraeumen(neu);
+  const frisch = alt ? Object.keys(neu).filter((k) => !alt.includes(k)) : []; // erster Aufruf des Tages: nur merken
+  if (!alt || frisch.length || alt.length !== Object.keys(neu).length) meldungenMerken();
+  if (!frisch.length) return;
+  ton();
+  frisch.forEach((k) => melden(neu[k][0], neu[k][1]));
+}
+function melden(tag, text) {
+  const box = document.getElementById('zettel-meldungen');
+  const m = document.createElement('div');
+  m.className = 'zettel-meldung';
+  m.dataset.tag = tag;
+  const t = document.createElement('span');
+  t.textContent = text;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = 'OK';
+  b.setAttribute('aria-label', 'OK: ' + text);
+  b.onclick = () => m.remove();
+  m.append(t, b);
+  box.append(m);
+  while (box.children.length > 4) box.firstChild.remove();
+  if (document.hidden && 'Notification' in window && Notification.permission === 'granted' && navigator.serviceWorker) {
+    navigator.serviceWorker.ready.then((sw) => sw.showNotification('Housekeeping', { body: text, tag: tag, icon: '../e-rechnung/app/icon-192.png' })).catch((e) => console.warn('Mitteilung nicht gezeigt', e));
+  }
+}
+// Browser erlauben Ton erst nach der ersten Berührung.
+let tonGeraet = null;
+document.addEventListener(
+  'pointerdown',
+  () => {
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (A && !tonGeraet) tonGeraet = new A();
+  },
+  { once: true }
+);
+function ton() {
+  if (!tonGeraet) return;
+  [660, 880].forEach((hz, i) => {
+    const o = tonGeraet.createOscillator(),
+      g = tonGeraet.createGain(),
+      t = tonGeraet.currentTime + i * 0.18;
+    o.frequency.value = hz;
+    g.gain.setValueAtTime(0.25, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+    o.connect(g).connect(tonGeraet.destination);
+    o.start(t);
+    o.stop(t + 0.17);
+  });
+}
+
+// ── QR-Ausweis und Push ──
+function kuerzelVon(name) {
+  const s = staff.find((x) => x.name === name);
+  return s ? String(s.abb || '').toUpperCase() : '';
+}
+function ausweisSetzen(ausweis) {
+  if (!AUSWEIS_OK.test(ausweis)) return false;
+  localStorage.setItem('hk_ausweis', ausweis);
+  localStorage.setItem('hk_ausweis_neu', '1');
+  ausweisAnwenden();
+  return true;
+}
+// Wählt jemand von Hand einen anderen Namen, gilt der gespeicherte Ausweis nicht mehr:
+// Sonst landeten Fotos unter dem Kürzel der vorigen Person.
+function ausweisAbgleichen(name) {
+  if (!name || !meinAusweis() || kuerzelVon(name) === ausweisKuerzel(meinAusweis())) return;
+  localStorage.removeItem('hk_ausweis');
+  if ('caches' in window) caches.delete('hk-push').catch((e) => console.warn('Push-Zugang nicht gelöscht', e));
+}
+// Nach dem Scannen einmal anmelden, sobald das Personal geladen ist. REZ = Rezeption.
+function ausweisAnwenden() {
+  if (!localStorage.getItem('hk_ausweis_neu') || !meinAusweis()) return;
+  const k = ausweisKuerzel(meinAusweis());
+  const person = staff.find((s) => String(s.abb || '').toUpperCase() === k);
+  if (k !== 'REZ' && !person) return; // Personal noch nicht geladen oder Kürzel unbekannt
+  localStorage.removeItem('hk_ausweis_neu');
+  if (k === 'REZ') {
+    localStorage.removeItem('hk_me');
+    setRezeption(true);
+    showTab('zettel');
+  } else {
+    localStorage.setItem('hk_rezeption', '');
+    setMeinName(person.name);
+    showTab('meine');
+  }
+  pushZugangAblegen().catch((e) => console.warn('Push-Zugang nicht abgelegt', e));
+}
+function ausweisAusAdresse() {
+  const m = /(?:^#|&)ausweis=([^&]*)/.exec(location.hash || '');
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search); // Code nicht in der Adresse stehen lassen
+  if (!ausweisSetzen(m[1])) alert('Dieser QR-Ausweis ist nicht lesbar. Bitte einen neuen Ausweis holen.');
+}
+function ausweisEingeben() {
+  const code = (prompt('Code unter dem QR-Ausweis eingeben:') || '').trim();
+  if (code && !ausweisSetzen(code)) alert('Der Code passt nicht. Er sieht so aus: RA.abc123…');
+  renderMine();
+}
+function ausweisHtml() {
+  const a = meinAusweis();
+  const push = 'Notification' in window && 'serviceWorker' in navigator;
+  return (
+    '<div class="zettel-ausweis"><span>' + (a ? 'QR-Ausweis: ' + escHtml(ausweisKuerzel(a)) : 'Kein QR-Ausweis hinterlegt. Fotos bleiben auf diesem Gerät.') + '</span>' +
+    '<button type="button" onclick="ausweisEingeben()">Ausweis-Code eingeben</button>' +
+    (push && Notification.permission !== 'granted' ? '<button type="button" onclick="mitteilungenEin()">Mitteilungen einschalten</button>' : '') +
+    (!push ? '<span>iPhone: für Mitteilungen erst „Zum Home-Bildschirm“ hinzufügen.</span>' : '') +
+    '</div>'
+  );
+}
+async function pushZugangAblegen() {
+  if (!DIENST_AN || !meinAusweis() || !('caches' in window)) return;
+  await (await caches.open('hk-push')).put('zugang', new Response(JSON.stringify({ url: DIENST_URL, ausweis: meinAusweis() })));
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const sw = await navigator.serviceWorker.ready;
+  if (!sw.pushManager) return;
+  const roh = (await dienst('schluessel', {})).schluessel.replace(/-/g, '+').replace(/_/g, '/');
+  const abo =
+    (await sw.pushManager.getSubscription()) ||
+    (await sw.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(roh), (z) => z.charCodeAt(0)) }));
+  await dienst('abo', { endpunkt: abo.endpoint });
+}
+async function mitteilungenEin() {
+  try {
+    if ((await Notification.requestPermission()) !== 'granted') {
+      alert('Mitteilungen sind nicht erlaubt. Das lässt sich in den Einstellungen des Browsers ändern.');
+      return;
+    }
+    await pushZugangAblegen();
+    alert(
+      !DIENST_AN ? 'Mitteilungen kommen, solange die App im Hintergrund geöffnet ist. Push bei geschlossener App folgt, sobald das Google-Konto des Hotels eingerichtet ist.'
+        : meinAusweis() ? 'Mitteilungen sind eingeschaltet, auch bei geschlossener App.'
+        : 'Mitteilungen sind erlaubt. Für Push bei geschlossener App bitte noch den QR-Ausweis scannen.'
+    );
+  } catch (e) {
+    console.warn('Push nicht eingerichtet', e);
+    alert('Push ließ sich nicht einrichten. Bitte später noch einmal versuchen.');
+  }
+  renderMine();
+}
+function pushSenden(an, art, zimmer) {
+  if (!DIENST_AN || !an || !meinAusweis() || !istGaestezimmer(zimmer)) return;
+  dienst('push', { an: an, art: art, zimmer: zimmer }).catch((e) => console.warn('Push nicht gesendet', e));
+}
+
+// ── Start und Abgleich (alle 8 Sekunden aus syncFromCloud) ──
+function zettelStart() {
+  ausweisAusAdresse();
+  window.addEventListener('hashchange', ausweisAusAdresse);
+  if (istRezeption()) showTab('zettel');
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Dienst für Mitteilungen nicht gestartet', e));
+  }
+}
+async function zettelSync() {
+  ausweisAnwenden();
+  if (istRezeption()) {
+    try {
+      const res = checkFirebaseResponse(await fetch(await dbUrl('/gastCheckout.json')));
+      const daten = (await res.json()) || {};
+      gastMeldungen = {};
+      ALL_ROOMS.filter(istGaestezimmer).forEach((r) => {
+        if (daten[r] && typeof daten[r].at === 'string') gastMeldungen[r] = { at: daten[r].at };
+      });
+    } catch (e) {
+      console.warn('Gastmeldungen nicht geladen', e);
+    }
+  }
+  if (personalGeladen) meldungenPruefen();
+  renderZettel();
+}
