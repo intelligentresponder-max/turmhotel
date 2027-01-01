@@ -73,7 +73,8 @@ Weicht ein Wert ab: **stoppen**, Stand lesen, Anker anpassen. Nicht blind patche
 - **Fehler:** HTTP-Status prüfen, Fehler sichtbar anzeigen (F12).
 - [ ] Storage freigeschaltet · [ ] Umgesetzt · [ ] Test am Handy mit schlechtem Netz
 - **Stand 1.1.2027:** In der Checkliste und bei der Roten Karte umgesetzt, auf Andrés Wunsch als Pflicht (Ausnahme nur mit Grund). Offen: Storage, danach Bucket-Namen in `foto.js` eintragen; Fotos bei Freigabe/Rückgabe und Technik-Tickets; Test am echten Handy.
-  Vor Freischaltung klären: wer die Bilder sehen darf (bisher reicht der Link mit anonymer Anmeldung), Löschfrist, Information des Teams und ggf. Betriebsrat.
+  **Vor dem Merge** klären: Information des Teams, ggf. Betriebsrat, Löschfrist auch für `/history`. Denn auch ohne Fotos in der Cloud stehen Lüftungsbeginn, Zeit je Häkchen und Gründe sofort in der Datenbank, zusammen mit dem Namen im Verlauf.
+  Vor der Storage-Freischaltung klären: wer die Bilder sehen darf (bisher reicht der Link mit anonymer Anmeldung), Löschfrist der Bilder.
 
 **Umsetzungsplan C1 (30.10.2026, wartet auf Freigabe Storage durch André):**
 1. *André, Firebase-Konsole:* Storage aktivieren (Tarif prüfen), Budgetwarnung z. B. 5 €/Monat, Bucket-Namen notieren (vermutlich `turmhotel-hsk.firebasestorage.app` — **ungeprüft**). Regeln: Lesen/Schreiben nur `request.auth != null`, nur `image/.*`, `< 1 MB`, nur unter `fotos/`. Löschregel 30 Tage (Lebenszyklus in der Google-Cloud-Konsole).

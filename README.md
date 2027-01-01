@@ -41,8 +41,8 @@ Damit der Betrieb nicht an einer Person hängt:
 - „Gereinigt“ im Zimmerfenster führt bei Gästezimmern für alle zur Checkliste.
 - Rote Karte: Türfoto, Erinnerung bis 14:00 Uhr, zweites Türfoto oder „Karte ist weg“. Im Übergabebericht stehen Rote Karten und Punkte ohne Foto.
 - Anreisezimmer: alle Abreisen und der beim Scan markierte Leerstand; im Zimmerfenster umstellbar.
-- `foto.js`: Fotos verkleinert (unter 200 KB, ohne Ortsdaten), 7 Tage auf dem Gerät gepuffert. **Cloud-Speicher noch aus** (`FOTO_BUCKET` leer): Bilder sind nur auf dem aufnehmenden Handy zu sehen.
-- Einzelne Zimmer werden nach einem Funkloch nachgesendet, ohne den Status anderer zu überschreiben.
+- `foto.js`: Fotos verkleinert (unter 200 KB, ohne Ortsdaten), auf dem Gerät gepuffert und beim nächsten Öffnen der App nach 7 Tagen gelöscht; ein ersetztes Foto sofort. **Cloud-Speicher noch aus** (`FOTO_BUCKET` leer): Bilder sind nur auf dem aufnehmenden Handy zu sehen.
+- Einzelne Zimmer werden feldweise gespeichert und nach einem Funkloch oder Neuladen nachgesendet; fremde Änderungen an anderen Feldern bleiben.
 
 ### Saison-Gestaltung in Gästemappe und Schwarzem Brett — 26.12.2026
 - Saison-Logik der Vorschau liegt jetzt gemeinsam in `js/saison.js` und `css/saison.css`: bis 26.12. Weihnachten, 27.–31.12. Jahreswechsel, 1.–6.1. Neujahr,

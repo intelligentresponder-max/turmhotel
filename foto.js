@@ -109,6 +109,18 @@ const Foto = (function () {
     return res.blob();
   }
 
+  // Löscht auf dem Gerät und, falls eingeschaltet, in der Cloud (404 = war noch nicht dort).
+  async function loeschen(id, holeToken) {
+    if (!ID_OK.test(String(id))) return;
+    await speicher('readwrite', function (s) {
+      return s.delete(id);
+    });
+    if (!FOTO_BUCKET) return;
+    const token = await holeToken();
+    const res = await fetch(cloudUrl(id), { method: 'DELETE', headers: token ? { Authorization: 'Firebase ' + token } : {} });
+    if (!res.ok && res.status !== 404) throw new Error('Foto HTTP ' + res.status);
+  }
+
   // Wartende Fotos senden und alten Puffer löschen. hochgeladen(eintrag) je Erfolg.
   async function nachsenden(holeToken, hochgeladen) {
     if (sendetGerade) return;
@@ -133,6 +145,14 @@ const Foto = (function () {
         );
         if (!res.ok) throw new Error('Foto HTTP ' + res.status);
         e.cloud = true;
+        // Während des Sendens ersetzt oder gelöscht? Dann auch aus der Cloud nehmen.
+        const nochDa = await speicher('readonly', function (s) {
+          return s.get(e.id);
+        });
+        if (!nochDa) {
+          await loeschen(e.id, holeToken);
+          continue;
+        }
         await speicher('readwrite', function (s) {
           return s.put(e);
         });
@@ -143,5 +163,5 @@ const Foto = (function () {
     }
   }
 
-  return { aufnehmen: aufnehmen, holen: holen, nachsenden: nachsenden, cloudAn: !!FOTO_BUCKET };
+  return { aufnehmen: aufnehmen, holen: holen, loeschen: loeschen, nachsenden: nachsenden, cloudAn: !!FOTO_BUCKET };
 })();
