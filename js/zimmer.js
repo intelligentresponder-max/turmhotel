@@ -287,12 +287,26 @@
       el("summary", {}, t.defekt),
       el("p", {}, t.defektWer),
       el("p", { className: "dringend" }, t.dringend),
-      ...ZIMMERSERVICE.defekte.map((d) =>
-        auswahl("checkbox", "defekt-" + d.id, d[sprache], !!wahl.defekt[d.id], (e) => {
-          wahl.defekt[d.id] = e.target.checked;
-          inhalt.querySelectorAll(".fehler").forEach((f) => f.remove());
-        }),
-      ),
+      ...ZIMMERSERVICE.defekte.flatMap((d) => {
+        const hinweis = el("p", { className: "hinweis" });
+        hinweis.setAttribute("role", "status"); // wird beim Erscheinen vorgelesen
+        const zeigen = () => {
+          hinweis.textContent = d.hinweis && wahl.defekt[d.id] ? d.hinweis[sprache] : "";
+        };
+        zeigen();
+        const punkt = auswahl(
+          "checkbox",
+          "defekt-" + d.id,
+          d[sprache],
+          !!wahl.defekt[d.id],
+          (e) => {
+            wahl.defekt[d.id] = e.target.checked;
+            inhalt.querySelectorAll(".fehler").forEach((f) => f.remove());
+            zeigen();
+          },
+        );
+        return d.hinweis ? [punkt, hinweis] : [punkt];
+      }),
       knopf,
     );
   }

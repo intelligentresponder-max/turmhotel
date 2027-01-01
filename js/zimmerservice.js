@@ -42,6 +42,7 @@ const ZIMMERSERVICE = {
     },
   ],
   // cat: Kategorie aus kategorien.js. Wird als Ticket ans Facility-Board gegeben.
+  // hinweis: erscheint beim Gast, sobald er den Punkt antippt, also vor dem Absenden.
   defekte: [
     {
       id: "tv",
@@ -55,6 +56,17 @@ const ZIMMERSERVICE = {
       en: "Cosmetic mirror: light does not switch on",
       cat: "Beleuchtung",
       team: "Kosmetikspiegel, vermutlich Batterie leer",
+    },
+    {
+      id: "minibar",
+      de: "Minibar kühlt nicht",
+      en: "Minibar is not cooling",
+      cat: "Elektro",
+      team: "Minibar kühlt laut Gast auch nach etwa 2 Stunden nicht",
+      hinweis: {
+        de: "Die Minibar kann außen warm werden und wirken, als wäre sie aus. Die Kühlung setzt oft erst nach einiger Zeit ein, manchmal nach Stunden. Bitte lassen Sie die Tür geschlossen. Ist nach etwa 2 Stunden noch nichts kühl, senden Sie bitte die Meldung ab.",
+        en: "The minibar may feel warm on the outside and seem to be off. Cooling often starts only after a while, sometimes after several hours. Please keep the door closed. If nothing is cool after about 2 hours, please send the report.",
+      },
     },
     {
       id: "abfluss",
