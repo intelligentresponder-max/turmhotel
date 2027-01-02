@@ -40,7 +40,7 @@ export function start(turm) {
   const knopf = turm.el("button", { type: "button", id: "anzeige-knopf" });
   const feld = turm.el("div", { id: "anzeige", popover: "auto", role: "dialog" });
   knopf.popoverTargetElement = feld;
-  turm.$("sprachen").after(knopf, feld);
+  turm.$("fussknoepfe").after(knopf, feld);
   const setze = () => {
     ["auto", "light", "dark"].forEach((n, i) => i === w.farbe && (wurzel.dataset.theme = n));
     wurzel.style.fontSize = [100, 115, 130][w.schrift] + "%";

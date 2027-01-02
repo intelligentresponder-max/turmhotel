@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'"
+      content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -165,11 +165,18 @@
         ><img
           src="../img/logo/turmhotel-schriftzug.svg"
           alt="Turm Hotel Frankfurt am Main"
-          width="190"
-          height="46"
+          width="210"
+          height="40"
       /></a>
-      <button id="menue" type="button" aria-expanded="false" aria-controls="nav" data-t="menue">
-        Menü
+      <button
+        id="menue"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav"
+        data-aria="menue"
+        aria-label="Menü"
+      >
+        <i></i><i></i><i></i>
       </button>
       <nav id="nav" data-aria="menue" aria-label="Menü">
         <a href="#hotel" data-t="nHotel">Hotel</a>
@@ -177,85 +184,129 @@
         <a href="#fruehstueck" data-t="nFrueh">Frühstück</a>
         <a href="#business" data-t="nBusiness">Business</a>
         <a href="#lounge" data-t="nLounge">Lounge</a>
-        <a href="#anreise" data-t="nLage">Anreise</a>
-        <a href="#umgebung" data-t="nUm">Umgebung</a>
-        <a href="#fragen" data-t="nFragen">Fragen</a>
+        <a href="#anreise" data-t="nLageK">Lage</a>
+        <a href="#umgebung" data-t="nEnt">Entfernungen</a>
+        <a href="#willkommen" data-t="nWill">Willkommensbuch</a>
         <a href="#kontakt" data-t="nKontakt">Kontakt</a>
       </nav>
-      <div id="sprachen" role="group" data-aria="sprache" aria-label="Sprache">
-        <button type="button" data-l="de" aria-label="DE, Deutsch" lang="de">DE</button>
-        <button type="button" data-l="en" aria-label="EN, English" lang="en">EN</button>
-        <button type="button" data-l="fr" aria-label="FR, Français" lang="fr">FR</button>
-        <button type="button" data-l="es" aria-label="ES, Español" lang="es">ES</button>
-      </div>
     </header>
 
     <main id="inhalt">
-      <section id="start">
-        <picture>
+      <section id="start" class="buehne">
+        <picture class="foto">
           <source
             type="image/avif"
             srcset="img/front-700.avif 700w, img/front.avif 1400w"
             sizes="100vw"
           />
-          <source
-            type="image/webp"
-            srcset="img/front-700.webp 700w, img/front.webp 1400w"
-            sizes="100vw"
-          />
-          <img src="img/front.jpg" alt="" width="1400" height="1668" fetchpriority="high" />
+          <img src="img/front.webp" alt="" width="1400" height="1668" fetchpriority="high" />
         </picture>
-        <div class="karte">
-          <p data-t="willkommen">Willkommen im</p>
-          <h1>Turm Hotel Frankfurt</h1>
-          <p class="claim" lang="en">… Creative Moments</p>
-          <p id="willkommen">
-            Das Team in unserem privat geführten Boutique Hotel begrüßt Sie herzlich im Zentrum
-            Frankfurts.
-          </p>
-          <p class="knoepfe">
-            <a
-              class="knopf buchen"
-              href="https://www.secure-hotel-booking.com/smart/Turm-Hotel/21PC/de/"
-              data-t="buchen"
-              >Zimmer reservieren</a
+        <div class="karte kopfkarte">
+          <img class="turm" src="../img/logo/turm.svg" alt="" width="74" height="114" />
+          <div>
+            <p class="ober" data-t="willkommen">Willkommen im</p>
+            <h1>Turm Hotel Frankfurt</h1>
+            <p class="claim" lang="en">… Creative Moments</p>
+            <hr />
+            <div
+              class="sprachen"
+              id="sprachen"
+              role="group"
+              data-aria="sprache"
+              aria-label="Sprache"
             >
-            <a class="knopf hell" href="tel:+4969154050"
-              ><span data-t="hotline">Reservierung</span> +49 (0)69 15 40 50</a
-            >
-          </p>
+              <button type="button" data-l="de" aria-label="Deutsch" lang="de">
+                <img src="img/flaggen/de.svg" alt="" width="30" height="20" /></button
+              ><button type="button" data-l="en" aria-label="English" lang="en">
+                <img src="img/flaggen/en.svg" alt="" width="30" height="20" /></button
+              ><button type="button" data-l="fr" aria-label="Français" lang="fr">
+                <img src="img/flaggen/fr.svg" alt="" width="30" height="20" /></button
+              ><button type="button" data-l="es" aria-label="Español" lang="es">
+                <img src="img/flaggen/es.svg" alt="" width="30" height="20" />
+              </button>
+            </div>
+            <hr />
+          </div>
+          <div>
+            <p class="ober">
+              <span data-t="hotline">Reservierung</span>:
+              <a href="tel:+4969154050">+49 (0)69 15 40 50</a>
+            </p>
+            <hr />
+            <p id="willkommenText">
+              Das Team in unserem privat geführten Boutique Hotel begrüßt Sie herzlich im Zentrum
+              Frankfurts.
+            </p>
+            <hr />
+            <p class="stapel">
+              <button class="knopf" type="button" id="o-raum" data-t="mehrLesen">Mehr lesen</button>
+              <a
+                class="knopf buchen"
+                href="https://www.secure-hotel-booking.com/smart/Turm-Hotel/21PC/de/"
+                data-t="buchen"
+                >Zimmer reservieren</a
+              >
+              <a class="knopf" href="#hotel" data-t="kennen">Lernen Sie uns kennen</a>
+              <a class="knopf gold" href="#willkommen" data-t="schonDa"
+                >Sie sind schon Gast? Zum Willkommensbuch</a
+              >
+            </p>
+          </div>
         </div>
       </section>
-
-      <section id="jetzt" aria-labelledby="jetzt-t">
-        <h2 id="jetzt-t" data-t="jetzt">Jetzt im Hotel</h2>
+      <section id="jetzt" data-aria="jetzt" aria-label="Jetzt im Hotel">
         <ul id="status"></ul>
       </section>
 
-      <section id="hotel">
-        <h2 data-t="nHotel">Hotel</h2>
-        <div class="zwei">
-          <div>
-            <h3 data-t="aufEinen">Auf einen Blick</h3>
+      <div class="band" id="hotel">
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+        <h2>
+          <span data-t="nUnser">Unser Hotel</span
+          ><small lang="de">Turm Hotel ▪ Frankfurt am Main</small>
+        </h2>
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+      </div>
+      <section class="buehne" aria-labelledby="hotel">
+        <picture class="foto">
+          <source
+            type="image/avif"
+            srcset="img/haus-700.avif 700w, img/haus.avif 1600w"
+            sizes="100vw"
+          />
+          <img src="img/haus.webp" alt="" width="1600" height="1200" loading="lazy" />
+        </picture>
+        <div class="raster zwei-eins">
+          <div class="rahmen gruen">
+            <div id="galerie" data-aria="bilder" role="group" aria-label="Einblicke"></div>
+          </div>
+          <div class="papier lesen">
+            <h3>Turm Hotel Frankfurt</h3>
             <ul id="fakten" class="punkte"></ul>
+            <h4 id="wunschTitel">Auf Wunsch gerne erhältlich</h4>
+            <ul id="wunsch" class="punkte"></ul>
             <div id="fussnoten" class="klein"></div>
           </div>
-          <div class="gruen">
-            <h3 id="wunschTitel">Auf Wunsch gerne erhältlich</h3>
-            <ul id="wunsch" class="punkte"></ul>
-          </div>
         </div>
-        <details>
-          <summary data-t="mehr">Mehr über unser Haus</summary>
-          <div id="raum"></div>
-        </details>
-        <h3 data-t="bilder">Einblicke</h3>
-        <div id="galerie"></div>
       </section>
 
-      <section id="zimmer">
-        <h2 data-t="nZimmer">Zimmer</h2>
-        <form id="finder">
+      <div class="band" id="zimmer">
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+        <h2>
+          <span data-t="nZimmer">Zimmer</span
+          ><small lang="de">Turm Hotel ▪ Frankfurt am Main</small>
+        </h2>
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+      </div>
+      <section class="buehne" aria-labelledby="zimmer">
+        <picture class="foto">
+          <source
+            type="image/avif"
+            srcset="img/zimmer-700.avif 700w, img/zimmer.avif 1600w"
+            sizes="100vw"
+          />
+          <img src="img/zimmer.webp" alt="" width="1600" height="1066" loading="lazy" />
+        </picture>
+        <form id="finder" class="papier">
           <h3 data-t="finder">Welches Zimmer passt?</h3>
           <label
             ><span data-t="gaeste">Gäste</span>
@@ -280,139 +331,180 @@
         <div id="karten"></div>
       </section>
 
-      <section id="fruehstueck">
-        <h2 data-t="nFrueh">Frühstück</h2>
-        <div class="zwei">
-          <div>
+      <div class="band" id="fruehstueck">
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+        <h2>
+          <span data-t="nFrueh">Frühstück</span
+          ><small lang="de">Turm Hotel ▪ Frankfurt am Main</small>
+        </h2>
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+      </div>
+      <section class="buehne" aria-labelledby="fruehstueck">
+        <picture class="foto">
+          <source
+            type="image/avif"
+            srcset="img/buffet-480.avif 480w, img/buffet.avif 1000w"
+            sizes="100vw"
+          />
+          <img src="img/buffet.webp" alt="" width="1000" height="750" loading="lazy" />
+        </picture>
+        <div class="raster eins-eins">
+          <form id="rechner" class="papier">
+            <h3 data-t="rechner">Was kostet das Frühstück?</h3>
+            <label
+              ><span data-t="erw">Erwachsene</span
+              ><input id="r-e" type="number" min="0" max="50" value="2" inputmode="numeric"
+            /></label>
+            <label
+              ><span data-t="kind">Kinder bis 8 Jahre</span
+              ><input id="r-k" type="number" min="0" max="50" value="0" inputmode="numeric"
+            /></label>
+            <label
+              ><span data-t="tage">Tage</span
+              ><input id="r-t" type="number" min="1" max="60" value="1" inputmode="numeric"
+            /></label>
+            <p id="r-summe" aria-live="polite"></p>
+          </form>
+          <div class="karte lesen">
+            <p class="ober">Das Turm Hotel</p>
+            <h3 class="gross" data-t="nBuffet">Frühstücks Buffet</h3>
+            <hr />
             <p id="fruehText"></p>
             <p><strong data-t="zeiten">Mo–Fr 6:30–10:00 Uhr</strong></p>
             <ul id="buffet" class="punkte"></ul>
-            <div id="fruehHinweis" class="klein"></div>
-          </div>
-          <div>
-            <picture>
-              <source
-                type="image/avif"
-                srcset="img/buffet-480.avif 480w, img/buffet.avif 1000w"
-                sizes="(max-width: 820px) 92vw, 560px"
-              />
-              <source
-                type="image/webp"
-                srcset="img/buffet-480.webp 480w, img/buffet.webp 1000w"
-                sizes="(max-width: 820px) 92vw, 560px"
-              />
-              <img src="img/buffet.jpg" alt="" width="1000" height="750" loading="lazy" />
-            </picture>
-            <form id="rechner" class="gruen">
-              <h3 data-t="rechner">Was kostet das Frühstück?</h3>
-              <label
-                ><span data-t="erw">Erwachsene</span
-                ><input id="r-e" type="number" min="0" max="50" value="2" inputmode="numeric"
-              /></label>
-              <label
-                ><span data-t="kind">Kinder bis 8 Jahre</span
-                ><input id="r-k" type="number" min="0" max="50" value="0" inputmode="numeric"
-              /></label>
-              <label
-                ><span data-t="tage">Tage</span
-                ><input id="r-t" type="number" min="1" max="60" value="1" inputmode="numeric"
-              /></label>
-              <p id="r-summe" aria-live="polite"></p>
-            </form>
+            <div id="fruehHinweis"></div>
+            <hr />
           </div>
         </div>
       </section>
 
-      <section id="business">
-        <h2 data-t="nBusiness">Business</h2>
-        <div class="zwei">
-          <p id="businessText"></p>
-          <form id="raumfinder" class="gruen">
+      <div class="band" id="business">
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+        <h2>
+          <span data-t="nBusiness">Business</span
+          ><small lang="de">Turm Hotel ▪ Frankfurt am Main</small>
+        </h2>
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+      </div>
+      <section class="buehne" aria-labelledby="business">
+        <picture class="foto">
+          <source
+            type="image/avif"
+            srcset="img/tagung-480.avif 480w, img/tagung.avif 1000w"
+            sizes="100vw"
+          />
+          <img src="img/tagung.webp" alt="" width="1000" height="667" loading="lazy" />
+        </picture>
+        <div class="raster eins-eins">
+          <div class="karte lesen">
+            <p class="ober">Meetings &amp;</p>
+            <h3 class="gross" data-t="nBusiness">Business</h3>
+            <hr />
+            <p id="businessText"></p>
+            <hr />
+          </div>
+          <form id="raumfinder" class="papier">
             <label
               ><span data-t="raumfinder">Wie viele Personen kommen?</span
               ><input id="b-p" type="number" min="1" max="200" value="8" inputmode="numeric"
             /></label>
             <p id="b-ergebnis" aria-live="polite"></p>
-            <a class="knopf hell" id="b-anfrage" href="#kontakt" data-t="tagung"
-              >Tagungsraum anfragen</a
-            >
+            <p>
+              <a class="knopf" id="b-anfrage" href="#kontakt" data-t="tagung"
+                >Tagungsraum anfragen</a
+              >
+            </p>
           </form>
         </div>
       </section>
 
-      <section id="lounge">
-        <picture>
+      <div class="band" id="lounge">
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+        <h2>
+          <span data-t="nTurmLounge">Turm Lounge</span
+          ><small lang="de">Turm Hotel ▪ Frankfurt am Main</small>
+        </h2>
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+      </div>
+      <section class="buehne" aria-labelledby="lounge">
+        <picture class="foto">
           <source
             type="image/avif"
             srcset="img/lounge-480.avif 480w, img/lounge.avif 1400w"
             sizes="100vw"
           />
-          <source
-            type="image/webp"
-            srcset="img/lounge-480.webp 480w, img/lounge.webp 1400w"
-            sizes="100vw"
-          />
-          <img src="img/lounge.jpg" alt="" width="1400" height="984" loading="lazy" />
+          <img src="img/lounge.webp" alt="" width="1400" height="984" loading="lazy" />
         </picture>
-        <div class="karte">
-          <h2 data-t="nLounge">Lounge</h2>
+        <div class="karte lesen schmal">
+          <p class="ober">Die Turm Hotel</p>
+          <h3 class="gross" data-t="nLounge">Lounge</h3>
+          <hr />
           <p id="loungeText"></p>
           <p data-t="bar">Unsere Bar macht zurzeit Pause.</p>
+          <hr />
         </div>
       </section>
 
-      <section id="anreise">
-        <h2 data-t="nLage">Anreise</h2>
-        <h3 data-t="woher">Woher kommen Sie?</h3>
-        <div id="woher" class="wahl"></div>
-        <div id="weg" aria-live="polite"></div>
-        <p>
-          <span data-t="spaet">Sie kommen nach 22:00 Uhr an?</span>
-          <a id="nachtlink" href="../index.html#nacht" data-t="nacht"
-            >So kommen Sie nachts ins Haus</a
-          >
-        </p>
-        <p class="knoepfe">
-          <a
-            class="knopf"
-            href="https://www.openstreetmap.org/?mlat=50.119942&amp;mlon=8.677814#map=17/50.119942/8.677814"
-            data-t="karte"
-            >Karte öffnen</a
-          >
-          <a class="knopf" href="https://www.rmv.de/" data-t="rmv">Fahrplan beim RMV</a>
-          <button class="knopf" id="adresse" type="button" data-t="adrKopie">
-            Adresse kopieren
-          </button>
-        </p>
-        <p id="a-meldung" aria-live="polite"></p>
+      <div class="band" id="anreise">
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+        <h2>
+          <span data-t="nLageK">Lage</span><small lang="de">Turm Hotel ▪ Frankfurt am Main</small>
+        </h2>
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+      </div>
+      <section class="buehne nacht" aria-labelledby="anreise">
+        <div id="wege" class="raster drei lesen"></div>
       </section>
 
-      <section id="umgebung">
-        <h2 data-t="nUm">Umgebung</h2>
-        <div id="gruppen" class="wahl"></div>
-        <ul id="ziele"></ul>
-        <p class="klein" data-t="gerechnet">Gehzeit gerechnet mit 5 km pro Stunde.</p>
+      <div class="band" id="umgebung">
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+        <h2>
+          <span data-t="nEnt">Entfernungen</span
+          ><small lang="de">Turm Hotel ▪ Frankfurt am Main</small>
+        </h2>
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+      </div>
+      <section class="buehne nacht" aria-labelledby="umgebung">
+        <div id="ziele" class="raster drei"></div>
+        <p class="klein hell" data-t="gerechnet">Gehzeit gerechnet mit 5 km pro Stunde.</p>
       </section>
 
-      <section id="fragen">
-        <h2 data-t="fragenT">Häufige Fragen</h2>
-        <input id="suche" type="search" data-aria="suche" data-ph="suche" aria-label="Stichwort" />
-        <div id="antworten"></div>
-        <p id="nichts" role="status"></p>
-        <p>
-          <a id="alleFragen" href="../info/de/" data-t="alleFragen">Alle Fragen auf einer Seite</a>
-        </p>
+      <div class="band" id="willkommen">
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+        <h2>
+          <span data-t="nWill">Willkommensbuch</span
+          ><small lang="de">Turm Hotel ▪ Frankfurt am Main</small>
+        </h2>
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+      </div>
+      <section class="buehne verlauf" aria-labelledby="willkommen">
+        <div id="buch"></div>
+        <div class="papier" id="fragen">
+          <h3 data-t="fragenT">Häufige Fragen</h3>
+          <input
+            id="suche"
+            type="search"
+            data-aria="suche"
+            data-ph="suche"
+            aria-label="Stichwort"
+          />
+          <div id="antworten"></div>
+          <p id="nichts" role="status"></p>
+        </div>
       </section>
 
-      <section id="stay">
-        <h2 data-t="fuerGaeste">Für Ihren Aufenthalt</h2>
-        <div id="werkzeuge"></div>
-      </section>
-
-      <section id="kontakt">
-        <h2 data-t="nKontakt">Kontakt</h2>
-        <div class="zwei">
-          <form id="formular" novalidate>
+      <div class="band" id="kontakt">
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+        <h2>
+          <span data-t="nKontakt">Kontakt</span
+          ><small lang="de">Turm Hotel ▪ Frankfurt am Main</small>
+        </h2>
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+      </div>
+      <section class="buehne verlauf" aria-labelledby="kontakt">
+        <div class="raster zwei-eins">
+          <form id="formular" class="papier" novalidate>
+            <h3 data-t="nKontakt">Kontakt</h3>
             <label
               ><span data-t="anliegen">Was ist Ihr Anliegen?</span
               ><select id="k-thema"></select
@@ -425,41 +517,99 @@
               Ihr E-Mail-Programm öffnet sich mit dem fertigen Text.
             </p>
             <p class="knoepfe">
-              <button class="knopf buchen" type="submit" data-t="senden">E-Mail vorbereiten</button>
+              <button class="knopf" type="submit" data-t="senden">E-Mail vorbereiten</button>
               <button class="knopf" type="button" id="k-kopie" data-t="kopie">Text kopieren</button>
             </p>
             <p id="k-meldung" role="alert"></p>
           </form>
-          <address class="gruen">
-            <strong>Turm Hotel Frankfurt</strong><br />Eschersheimer Landstraße 20<br />60322
-            Frankfurt am Main<br /><br />
-            <a href="tel:+4969154050">+49 (0)69 15 40 50</a><br />
-            <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a><br />
-            <a href="https://www.facebook.com/turmhotelfrankfurt/">Facebook</a>
+          <address class="papier">
+            <h3 data-t="anschrift">Anschrift</h3>
+            <p>
+              <strong>Turm Hotel Frankfurt</strong><br />Eschersheimer Landstraße 20<br />60322
+              Frankfurt am Main
+            </p>
+            <p>
+              <a href="tel:+4969154050">+49 (0)69 15 40 50</a><br /><a
+                href="mailto:rooms@turmhotel-frankfurt.de"
+                >rooms@turmhotel-frankfurt.de</a
+              >
+            </p>
+            <p class="stapel">
+              <button class="knopf" id="adresse" type="button" data-t="adrKopie">
+                Adresse kopieren
+              </button>
+              <a
+                class="knopf buchen"
+                href="https://www.secure-hotel-booking.com/smart/Turm-Hotel/21PC/de/"
+                data-t="buchen"
+                >Zimmer reservieren</a
+              >
+            </p>
+            <p id="a-meldung" aria-live="polite"></p>
           </address>
         </div>
       </section>
     </main>
 
     <footer>
-      <img src="../img/logo/turm.svg" alt="" width="60" height="90" />
+      <picture class="foto">
+        <source
+          type="image/avif"
+          srcset="img/bar-480.avif 480w, img/bar.avif 1000w"
+          sizes="100vw"
+        />
+        <img src="img/bar.webp" alt="" width="1000" height="563" loading="lazy" />
+      </picture>
+      <img class="logo" src="../img/logo/turmhotel-schriftzug.svg" alt="" width="260" height="50" />
+      <p class="claim">Raum für Möglichkeiten</p>
+      <nav data-aria="nKontakt" aria-label="Kontakt" class="fussnav">
+        <a href="#hotel" data-t="nHotel">Hotel</a>
+        <a href="#zimmer" data-t="nZimmer">Zimmer</a>
+        <a href="#fruehstueck" data-t="nFrueh">Frühstück</a>
+        <a href="#business" data-t="nBusiness">Business</a>
+        <a href="#lounge" data-t="nLounge">Lounge</a>
+        <a href="#anreise" data-t="nLageK">Lage</a>
+        <a href="#umgebung" data-t="nEnt">Entfernungen</a>
+        <a href="#willkommen" data-t="nWill">Willkommensbuch</a>
+        <a href="#kontakt" data-t="nKontakt">Kontakt</a>
+      </nav>
       <p>
+        <a class="fb" href="https://www.facebook.com/turmhotelfrankfurt/" aria-label="Facebook"
+          >f</a
+        >
+      </p>
+      <p id="fussknoepfe">
         <button type="button" id="o-imp" data-t="imp">Impressum</button>
         <button type="button" id="o-ds" data-t="ds">Datenschutz</button>
         <button type="button" id="o-bf" data-t="bf">Barrierefreiheit</button>
       </p>
-      <p>Turm Hotel GmbH, Frankfurt am Main</p>
+      <p class="klein">© 2027 ▪ Turm Hotel ▪ Frankfurt am Main</p>
+      <div class="sprachen" role="group" data-aria="sprache" aria-label="Sprache">
+        <button type="button" data-l="de" aria-label="Deutsch" lang="de">
+          <img src="img/flaggen/de.svg" alt="" width="30" height="20" /></button
+        ><button type="button" data-l="en" aria-label="English" lang="en">
+          <img src="img/flaggen/en.svg" alt="" width="30" height="20" /></button
+        ><button type="button" data-l="fr" aria-label="Français" lang="fr">
+          <img src="img/flaggen/fr.svg" alt="" width="30" height="20" /></button
+        ><button type="button" data-l="es" aria-label="Español" lang="es">
+          <img src="img/flaggen/es.svg" alt="" width="30" height="20" />
+        </button>
+      </div>
     </footer>
-    <nav id="leiste" data-aria="nKontakt" aria-label="Kontakt">
-      <a href="tel:+4969154050" data-t="anruf">Anrufen</a>
-      <a
-        class="buchen"
-        href="https://www.secure-hotel-booking.com/smart/Turm-Hotel/21PC/de/"
-        data-t="resKurz"
-        >Reservieren</a
-      >
-    </nav>
+    <aside data-aria="hotline" aria-label="Reservierung">
+      <a class="hoerer" href="tel:+4969154050" data-aria="anruf" aria-label="Anrufen"
+        ><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+          <path
+            d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"
+          /></svg
+      ></a>
+    </aside>
 
+    <dialog id="d-raum" aria-labelledby="raum-t">
+      <button type="button" class="zu" data-aria="zu" aria-label="Schließen">×</button>
+      <h2 id="raum-t" data-t="mehr">Mehr über unser Haus</h2>
+      <div id="raum"></div>
+    </dialog>
     <dialog id="bild" aria-label="Bild">
       <button type="button" class="zu" data-aria="zu" aria-label="Schließen">×</button>
       <img alt="" src="img/fassade.webp" />

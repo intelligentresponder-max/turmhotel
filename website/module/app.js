@@ -10,7 +10,7 @@ export function start(turm) {
     frage = null;
   const k = turm.el("button", { type: "button", id: "installieren", hidden: true });
   const netz = turm.el("p", { id: "netz", role: "status" });
-  document.querySelector("footer p").append(k);
+  turm.$("fussknoepfe").append(k);
   document.querySelector("header").after(netz);
   const zeige = () => {
     netz.textContent = navigator.onLine ? "" : t[1];

@@ -14,6 +14,12 @@ Nachbau von turmhotel-frankfurt.de mit unseren Funktionen. **Entwurf:** `noindex
 | `sw.js`, `manifest.webmanifest`, `icons/` | App-Installation und Öffnen ohne Internet                                               |
 | `img/`                                    | Hotelfotos in AVIF, WebP und JPG, ohne Metadaten                                        |
 
+Aufbau und Gestaltung folgen dem Original: schwarze Balken mit Krone, große Fotos, schwebende Karten.
+
+**Eine Website, eine App:** Das Willkommensbuch und die häufigen Fragen stehen direkt auf der Seite. Wegweiser, Magazin und Team-Werkzeuge öffnen innerhalb der Seite, nicht in einem neuen Fenster. Welche das sind, steht in `einstellungen.js` unter `WERKZEUGE`.
+
+**QR-Codes fürs Team:** Druckseite `qr-team.html`. Die Codes zeigen auf `q/team/<name>/`, diese Adressen bleiben gleich. Der Code öffnet nur das Werkzeug, er ersetzt keinen Zugangsschutz. Die Gästeseite verlinkt die Team-Übersicht (`#team`) nicht.
+
 Die häufigen Fragen kommen aus `content/gaeste-info.json`, also aus derselben Quelle wie die Gästemappe.
 
 ## Neue Funktion einbauen
@@ -26,6 +32,8 @@ Geht ein Modul kaputt oder fehlt es, läuft der Rest der Seite weiter. Entfernen
 
 | Modul          | Stand                                                                                                                                             |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `willkommen`   | Willkommensbuch: Zeiten, drei Türen, Nachteingang, Frühstück anmelden, heute noch frei                                                            |
+| `werkzeuge`    | Öffnet Wegweiser, Magazin und Team-Werkzeuge innerhalb der Seite                                                                                  |
 | `aktuelles`    | Hinweis-Streifen, läuft von selbst ab                                                                                                             |
 | `darstellung`  | Hell, Dunkel, Schriftgröße, starker Kontrast                                                                                                      |
 | `vorlesen`     | Nur Stimmen auf dem Gerät, sonst kein Knopf                                                                                                       |
@@ -34,7 +42,7 @@ Geht ein Modul kaputt oder fehlt es, läuft der Rest der Seite weiter. Entfernen
 | `app`          | Startbildschirm und offline                                                                                                                       |
 | `ki-werkzeuge` | **Versuch:** WebMCP für KI-Assistenten im Browser. Nur Chrome und Edge, braucht einen Testschlüssel (`kiSchluessel`). Nur Auskunft, keine Buchung |
 
-Nach größeren Änderungen die Nummer in `sw.js` (`turm-website-1`) erhöhen, damit alte Kopien verschwinden.
+Nach größeren Änderungen die Nummer in `sw.js` (`turm-website-2`) erhöhen, damit alte Kopien verschwinden.
 
 ## Bewusste Abweichungen vom Original (Stand 02.01.2027)
 

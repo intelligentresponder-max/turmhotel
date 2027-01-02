@@ -55,11 +55,14 @@ const SPR = ["de", "en", "fr", "es"];
       t("Abreise vor Ankunft", (await p.evaluate(() => turm.auskunft.nachricht())) === null);
       await p.fill("#k-ab", "2030-05-07"); const m = await p.evaluate(() => turm.auskunft.nachricht()); t("Nachricht", m && m.text.includes("07.05.2030") && m.betreff.startsWith("Verfügbarkeit"), m);
       await p.fill("#suche", "xyzq"); t("Suche leer", (await p.textContent("#nichts")).length > 5); await p.fill("#suche", "");
-      for (const i of [1, 2, 3, 4]) { await p.click(`#woher button:nth-child(${i})`); t("Weg " + i, (await p.$$("#weg li")).length === 3); }
+      t("Lage und Entfernungen", (await p.$$("#wege .papier")).length === 4 && (await p.$$("#ziele .papier")).length === 3);
+      t("Willkommensbuch", (await p.$$("#buch .papier")).length === 7 && (await p.$$("#antworten details")).length === 21, [(await p.$$("#buch .papier")).length, (await p.$$("#antworten details")).length]);
+      t("Infos bleiben in der App", await p.evaluate(() => [...document.querySelectorAll("#antworten a, #buch a")].every((a) => !a.target && !/\/info\/|wegweiser\.html|google/.test(a.href))));
+      t("Gästeseite nennt keine Team-Werkzeuge", !(await p.evaluate(() => /#(team|housekeeping|facility|callcenter|handbuch)/.test(document.body.innerHTML))));
       await p.click("#galerie button"); await p.click("#bi-v"); t("Großbild", await p.evaluate(() => document.querySelector("#bild").open && document.querySelector("#bild img").src.includes("eingang"))); await p.keyboard.press("Escape");
       for (const k of ["imp", "ds", "bf"]) { await p.click("#o-" + k); t("Fenster " + k, (await p.innerText("#d-" + k)).length > 200); await p.click(`#d-${k} .zu`); }
       await p.evaluate(() => scrollTo(0, 0)); await p.click("#anzeige-knopf"); await p.click("#anzeige fieldset:first-child label:nth-of-type(3)"); await p.click("#anzeige fieldset:nth-child(2) label:nth-of-type(3)");
-      t("Dunkel", await p.evaluate(() => getComputedStyle(document.body).backgroundColor === "rgb(7, 21, 14)")); t("große Schrift quer", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      t("Dunkel", await p.evaluate(() => getComputedStyle(document.body).backgroundColor === "rgb(0, 0, 0)" && getComputedStyle(document.querySelector(".papier")).backgroundColor === "rgb(13, 33, 23)")); t("große Schrift quer", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await p.reload(); await p.waitForFunction(() => globalThis.turm?.module); t("Einstellung bleibt", await p.evaluate(() => document.documentElement.dataset.theme === "dark"));
       await p.click(`#sprachen [data-l=${l === "de" ? "en" : "de"}]`); await p.waitForFunction((x) => document.documentElement.lang !== x, l); t("Sprachwechsel", true);
       await p.evaluate(() => { for (const x of ["en", "fr", "es", "fr"]) document.querySelector(`#sprachen [data-l=${x}]`).click(); }); await p.waitForTimeout(700); t("schneller Wechsel", (await p.evaluate(() => document.documentElement.lang)) === "fr");
@@ -73,16 +76,31 @@ const SPR = ["de", "en", "fr", "es"];
     const p = await oeffne(1366, "?lang=de");
     const links = await p.evaluate(() => [...new Set([...document.querySelectorAll("a[href]")].map((a) => a.href.split("#")[0]))].filter((h) => h.startsWith(location.origin)));
     for (const h of links) t("Link " + h, (await p.request.get(h)).ok());
-    t("Bilder", await p.evaluate(async () => { for (const i of document.images) i.loading = "eager"; await new Promise((r) => setTimeout(r, 1500)); return [...document.images].every((i) => i.naturalWidth && /avif|svg|fassade/.test(i.currentSrc)); }));
+    t("Bilder", await p.evaluate(async () => { for (const i of document.images) i.loading = "eager"; await new Promise((r) => setTimeout(r, 1500)); return [...document.images].every((i) => i.naturalWidth && /avif|svg|fassade|haupteingang/.test(i.currentSrc)); }));
     const m = await (await p.request.get(U + "manifest.webmanifest")).json(); for (const i of m.icons) t("Symbol " + i.src, (await p.request.get(U + i.src)).ok());
     await p.context().close();
     for (const d of fs.readdirSync(path.join(W, "website/module")).filter((x) => x !== "VORLAGE.js")) {
       kaputt = "module/" + d; const q = await oeffne(375, "?lang=de"); t("ohne " + d, (await q.$$("#karten article")).length === 3 && (await q.evaluate(() => Object.values(turm.module).filter((x) => !x).length)) === 1); await q.context().close(); kaputt = "";
     }
+    // Werkzeuge in der App. Alles außerhalb dieses Rechners ist gesperrt, die Hotel-Datenbank wird nie berührt.
+    const sperre = (p) => p.context().route(/^(?!http:\/\/localhost|data:|blob:)/, (r) => r.abort());
+    for (const [name, text] of [["wegweiser", "Wegweiser"], ["magazin", "Turm"], ["callcenter", "Call"], ["handbuch-housekeeping", "Handbuch"], ["facility", "Facility"], ["housekeeping", "Housekeeping"]]) {
+      const w = await oeffne(375, "?lang=de#" + name, {}, sperre);
+      await w.waitForSelector("#app iframe"); await w.waitForTimeout(900);
+      const f = await (await w.$("#app iframe")).contentFrame(), titel = await f.title();
+      t("Werkzeug " + name, titel.toLowerCase().includes(text.toLowerCase()) && (await f.evaluate(() => document.body.innerText.length)) > 50, titel);
+      await w.click(".appkopf a"); await w.waitForTimeout(200);
+      if (await w.$("#app .kachel")) { t("Team-Übersicht " + name, (await w.$$("#app .kachel")).length === 5); await w.click(".appkopf a"); await w.waitForTimeout(200); }
+      t("zurück von " + name, !(await w.$("#app[open]")) && !(await w.$("#app iframe"))); await w.context().close();
+    }
+    for (const q of fs.readdirSync(path.join(W, "q/team"))) {
+      const w = await oeffne(375, "?lang=de", {}, sperre); await w.goto(U.replace("website/", `q/team/${q}/`));
+      t("QR " + q, await w.waitForSelector("#app[open]", { timeout: 15000 }).then(() => true, () => false), w.url()); await w.context().close();
+    }
     const o = await oeffne(375, "?lang=en", { sw: true }); await o.evaluate(() => navigator.serviceWorker.ready); await o.waitForTimeout(600); await o.reload(); await o.waitForFunction(() => globalThis.turm?.module); await o.waitForTimeout(800);
     await o.context().setOffline(true); await o.reload(); await o.waitForFunction(() => globalThis.turm?.module); t("ohne Internet", (await o.$$("#karten article")).length === 3 && (await o.textContent("#netz")).length > 10 && (await o.$$("#antworten details")).length > 5); await o.context().close();
     const k = await oeffne(375, "?lang=de", {}, (p) => p.addInitScript(() => { const w = (globalThis.werk = {}); Object.defineProperty(document, "modelContext", { value: { registerTool: async (x) => { w[x.name] = x; } } }); }));
-    t("KI-Werkzeuge", await k.evaluate(async () => { const f = async (n, e) => JSON.parse((await werk[n].execute(e)).content[0].text); return (await f("breakfast_price", { adults: 2, children: 1, days: 3 })).euro === 135 && (await f("find_room", { guests: 3 })).length === 1 && (await f("hotel_info")).phone.includes("15 40 50"); })); await k.context().close();
+    t("KI-Werkzeuge", await k.evaluate(async () => { const f = async (n, e) => JSON.parse((await werk[n].execute(e)).content[0].text); return (await f("breakfast_price", { adults: 2, children: 1, days: 3 })).euro === 135 && (await f("find_room", { guests: 3 })).length === 1 && (await f("hotel_questions", { keyword: "Park" })).length > 0 && (await f("hotel_info")).phone.includes("15 40 50"); })); await k.context().close();
     const a = await oeffne(375, "?lang=de", {}, (p) => p.route("**/aktuelles.json", (r) => r.fulfill({ json: { hinweise: [{ von: "2020-01-01", bis: "2099-01-01", text: { de: "Test <b>eins</b>" } }, { von: "2020-01-01", bis: "2020-01-02", text: { de: "abgelaufen" } }] } })));
     t("Aktuelles", (await a.textContent("#aktuelles")) === "Test <b>eins</b>"); await a.context().close();
     if (process.env.AXE) for (const farbe of ["light", "dark"]) for (const l of SPR) for (const w of [375, 1366]) {

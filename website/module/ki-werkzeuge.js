@@ -18,6 +18,12 @@ export async function start(turm) {
       tun: () => turm.auskunft.hotel(),
     },
     {
+      name: "hotel_questions",
+      description: "Search the official guest questions of Turm Hotel Frankfurt by keyword",
+      felder: { keyword: { type: "string", description: "One word in the page language" } },
+      tun: (e) => turm.auskunft.fragen(String(e.keyword || "")),
+    },
+    {
       name: "find_room",
       description:
         "Room types of Turm Hotel Frankfurt that fit the number of guests. Does not check availability.",

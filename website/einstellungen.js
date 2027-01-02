@@ -20,8 +20,47 @@ export const SPRACHEN = {
   es: () => import("./texte/es.js"),
 };
 
+// Werkzeuge, die innerhalb der Seite öffnen. Aufruf über #name, zum Beispiel aus einem QR-Code.
+// team: true = erscheint nur unter #team und nirgends auf der Gästeseite. Den Zugang schützt das Werkzeug selbst.
+export const WERKZEUGE = {
+  wegweiser: { datei: "../wegweiser.html", text: "wegOeffnen" },
+  magazin: { datei: "../magazin/", text: "magazin" },
+  housekeeping: {
+    team: true,
+    datei: "../housekeeping/housekeeping-v3.html",
+    name: "Housekeeping",
+    zweck: "Zimmer, Status, Zettel",
+  },
+  facility: {
+    team: true,
+    datei: "../facility.html",
+    name: "Facility",
+    zweck: "Technik-Tickets und Defekte",
+  },
+  callcenter: {
+    team: true,
+    datei: "../info/callcenter/",
+    name: "Callcenter-Briefing",
+    zweck: "Auskunftsblatt für Anrufe",
+  },
+  "handbuch-housekeeping": {
+    team: true,
+    datei: "../handbuch.html",
+    name: "Handbuch Housekeeping",
+    zweck: "So funktioniert der Manager",
+  },
+  "handbuch-rezeption": {
+    team: true,
+    datei: "",
+    name: "Rezeptionshandbuch",
+    zweck: "In Vorbereitung",
+  },
+};
+
 // Neue Funktion: module/VORLAGE.js kopieren, hier eine Zeile. Ausschalten: Zeile mit // davor.
 export const MODULE = {
+  willkommen: () => import("./module/willkommen.js"),
+  werkzeuge: () => import("./module/werkzeuge.js"),
   aktuelles: () => import("./module/aktuelles.js"),
   darstellung: () => import("./module/darstellung.js"),
   vorlesen: () => import("./module/vorlesen.js"),

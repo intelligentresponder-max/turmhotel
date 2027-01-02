@@ -11,7 +11,7 @@ export function start(turm) {
   const teile = ["hotel", "fruehstueck", "business", "lounge", "anreise"];
   const knoepfe = teile.map((id) => {
     const k = turm.el("button", { type: "button", className: "vorlesen", hidden: true });
-    document.querySelector(`#${id} h2`).after(k);
+    document.querySelector(`[aria-labelledby=${id}] .lesen`).prepend(k);
     return k;
   });
   let l = "de",
@@ -32,7 +32,11 @@ export function start(turm) {
       (k.onclick = () => {
         if (an === i) return stopp();
         stopp();
-        const worte = [...document.querySelectorAll(`#${teile[i]} :is(h2, h3, p, li)`)]
+        const worte = [
+          ...document.querySelectorAll(
+            `[aria-labelledby=${teile[i]}] .lesen :is(h3, h4, p, li, .linie)`,
+          ),
+        ]
           .filter((e) => e.offsetParent)
           .map((e) => e.textContent.trim());
         const u = new SpeechSynthesisUtterance(worte.join(". "));

@@ -1,5 +1,5 @@
 // Offline-Kopie. Seiten und Texte kommen zuerst aus dem Netz, Bilder und Schriften zuerst aus dem Speicher.
-const LAGER = "turm-website-1";
+const LAGER = "turm-website-2";
 const START = [
   "./",
   "website.css",
@@ -9,7 +9,10 @@ const START = [
   "texte/en.js",
   "texte/fr.js",
   "texte/es.js",
+  "module/willkommen.js",
+  "module/werkzeuge.js",
   "../content/gaeste-info.json",
+  "../content/spontanangebote.json",
 ];
 self.addEventListener("install", (e) =>
   e.waitUntil(

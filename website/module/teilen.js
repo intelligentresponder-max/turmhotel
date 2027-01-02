@@ -8,7 +8,7 @@ const TEXT = {
 export function start(turm) {
   let t = TEXT.de;
   const k = turm.el("button", { type: "button", id: "teilen" });
-  document.querySelector("footer p").append(k);
+  turm.$("fussknoepfe").append(k);
   turm.bei("sprache", (l) => (k.textContent = (t = TEXT[l] || TEXT.en)[0]));
   k.onclick = async () => {
     const url = location.href.split("#")[0];

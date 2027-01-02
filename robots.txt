@@ -20,6 +20,7 @@ Disallow: /links.html
 Disallow: /vorfuehrung.html
 Disallow: /kuehlschrank/
 Disallow: /website/
+Disallow: /q/team/
 Disallow: /e-rechnung/
 Disallow: /archiv/
 Disallow: /hausmeister/flyer/

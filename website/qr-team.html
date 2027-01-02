@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>QR-Codes fürs Team · Turm Hotel Frankfurt</title>
+    <link rel="stylesheet" href="../schriften/schriften.css" />
+    <style>
+      body {
+        margin: 0 auto;
+        max-width: 900px;
+        padding: 20px;
+        background: #fff;
+        color: #1b1b1b;
+        font:
+          1rem/1.5 Manrope,
+          sans-serif;
+      }
+      h1,
+      h2 {
+        margin: 0 0 6px;
+        font-family: "Bebas Neue", sans-serif;
+        font-weight: 400;
+        color: #124a31;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      section {
+        padding: 16px;
+        border: 2px solid #124a31;
+        border-radius: 5px;
+        text-align: center;
+        break-inside: avoid;
+      }
+      img {
+        width: 230px;
+        height: auto;
+        margin: 0 auto;
+      }
+      @media print {
+        .hinweis {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>QR-Codes fürs Team</h1>
+    <p class="hinweis">
+      Nur in Personalräumen aufhängen, nicht im Zimmer oder in der Lobby. Der Code öffnet das
+      Werkzeug, er ersetzt kein Passwort. Er funktioniert erst, wenn die Website online ist.
+    </p>
+    <main>
+      <section>
+        <img src="qr/housekeeping.svg" alt="QR-Code: Housekeeping" width="230" height="230" />
+        <h2>Housekeeping</h2>
+        <p>Zimmer, Status, Zettel</p>
+      </section>
+      <section>
+        <img src="qr/facility.svg" alt="QR-Code: Facility" width="230" height="230" />
+        <h2>Facility</h2>
+        <p>Technik-Tickets und Defekte</p>
+      </section>
+      <section>
+        <img src="qr/callcenter.svg" alt="QR-Code: Callcenter-Briefing" width="230" height="230" />
+        <h2>Callcenter-Briefing</h2>
+        <p>Auskunftsblatt für Anrufe</p>
+      </section>
+      <section>
+        <img src="qr/handbuch.svg" alt="QR-Code: Handbuch Housekeeping" width="230" height="230" />
+        <h2>Handbuch Housekeeping</h2>
+        <p>So funktioniert der Manager</p>
+      </section>
+      <section>
+        <img src="qr/rezeption.svg" alt="QR-Code: Rezeptionshandbuch" width="230" height="230" />
+        <h2>Rezeptionshandbuch</h2>
+        <p>In Vorbereitung</p>
+      </section>
+    </main>
+  </body>
+</html>

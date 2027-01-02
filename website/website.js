@@ -22,8 +22,6 @@ let gefragt = "",
   l = "de",
   T,
   U,
-  weg = "aFlug",
-  gruppe = -1,
   fragen = [],
   bildNr = 0;
 
@@ -51,7 +49,9 @@ function bild(name, alt, groessen, eigen = {}) {
     el("img", { src: `img/${name}.jpg`, alt, loading: "lazy", decoding: "async", ...eigen }),
   );
 }
-const daten = (pfad) => {
+const geladen = {};
+const daten = (pfad) => (geladen[pfad] ||= hole(pfad));
+const hole = (pfad) => {
   const v = globalThis.VORSCHAU?.[pfad];
   return v
     ? Promise.resolve(v)
@@ -161,15 +161,17 @@ function zimmer() {
           el("button", { type: "button", "aria-label": U.zurueck, onclick: blaettern(-1) }, "‹"),
           el("button", { type: "button", "aria-label": U.vor, onclick: blaettern(1) }, "›"),
         ),
-        el("h3", {}, z.name),
         el(
-          "p",
-          { className: ok ? "klein" : "hinweis" },
-          ok ? `${fuelle(U.bis, z.max)}, ${t.flaeche}` : U.passtNicht,
+          "div",
+          { className: "text" },
+          el("h3", {}, z.name),
+          el("h4", {}, fuelle(U.bis, z.max)),
+          ok ? "" : el("p", { className: "hinweis" }, U.passtNicht),
+          el("p", {}, t.text),
+          el("p", {}, t.flaeche),
+          el("ul", { "aria-label": U.ausst }, ...t.ausstattung.map((a) => el("li", {}, a))),
+          el("a", { className: "knopf", href: buchung() }, U.preise),
         ),
-        el("p", {}, t.text),
-        el("ul", { "aria-label": U.ausst }, ...t.ausstattung.map((a) => el("li", {}, a))),
-        el("a", { className: "knopf buchen", href: buchung() }, U.preise),
       );
     }),
   );
@@ -191,80 +193,108 @@ function raum() {
     p <= 8 ? U.mailand : p <= 24 ? U.barcelona : p <= 35 ? U.beide : U.zuviel;
 }
 
-// ---- Anreise und Umgebung ----
-function knoepfe(id, werte, aktiv, klick) {
-  $(id).replaceChildren(
-    ...werte.map(([w, t]) =>
+// ---- Lage und Entfernungen, aufgebaut wie im Original ----
+function anreise() {
+  const zeile = (t) => {
+    const art = /^S-Bahn/.test(t)
+      ? ["S", "s"]
+      : /^(U-Bahn|Subway|Métro|Metro)/.test(t)
+        ? ["U", ""]
+        : /290 m/.test(t)
+          ? ["›", "f"]
+          : null;
+    return el(
+      "div",
+      { className: "linie" },
+      ...(art ? [el("b", { className: art[1], ariaHidden: "true" }, art[0])] : []),
+      el("span", {}, t),
+    );
+  };
+  const karte = (titel, zeilen, taxi) =>
+    el(
+      "div",
+      { className: "papier" },
+      el("h3", {}, titel),
+      ...zeilen.map(zeile),
+      ...(taxi
+        ? [
+            el(
+              "p",
+              {},
+              U.taxi
+                .replace("{x}", taxi[0])
+                .replace("{y}", l === "en" ? taxi[1].replace(",", ".") : taxi[1]),
+            ),
+          ]
+        : []),
+    );
+  const auto = karte(U.auto, U.aAuto);
+  auto.append(
+    el(
+      "p",
+      { className: "stapel" },
       el(
-        "button",
+        "a",
         {
-          type: "button",
-          "aria-pressed": String(w === aktiv),
-          "data-w": w,
-          onclick: () => {
-            klick(w);
-            $(id).querySelector(`[data-w="${w}"]`).focus();
-          },
+          className: "knopf",
+          href: "https://www.openstreetmap.org/?mlat=50.119942&mlon=8.677814#map=17/50.119942/8.677814",
         },
-        t,
+        U.karte,
+      ),
+    ),
+  );
+  const nah = karte(U.nah, U.aNah);
+  nah.append(
+    el(
+      "p",
+      { className: "stapel" },
+      el("a", { className: "knopf", href: "https://www.rmv.de/" }, U.rmv),
+    ),
+  );
+  $("wege").replaceChildren(
+    auto,
+    karte(U.flug, U.aFlug, ["30–50", "13,5"]),
+    karte(U.bhf, U.aBhf, ["10–15", "2"]),
+    nah,
+  );
+}
+function umgebung() {
+  $("ziele").replaceChildren(
+    ...T.entfernungen.map(([titel, orte]) =>
+      el(
+        "div",
+        { className: "papier" },
+        el("h3", {}, titel),
+        el(
+          "ul",
+          {},
+          ...orte.map(([n, km]) =>
+            el(
+              "li",
+              {},
+              el("span", {}, n),
+              el("span", {}, km.toLocaleString(l) + " km"),
+              ...(km <= 2.5 ? [el("small", {}, fuelle(U.fuss, Math.round(km * 12)))] : []),
+            ),
+          ),
+        ),
       ),
     ),
   );
 }
-function anreise() {
-  knoepfe(
-    "woher",
-    [
-      ["aFlug", U.flug],
-      ["aBhf", U.bhf],
-      ["aAuto", U.auto],
-      ["aNah", U.nah],
-    ],
-    weg,
-    (w) => {
-      weg = w;
-      anreise();
-    },
-  );
-  const extra = { aFlug: ["30–50", "13,5"], aBhf: ["10–15", "2"] }[weg];
-  $("weg").replaceChildren(el("ol", {}, ...U[weg].map((s) => el("li", {}, s))));
-  if (extra)
-    $("weg").append(
-      el(
-        "p",
-        {},
-        U.taxi
-          .replace("{x}", extra[0])
-          .replace("{y}", l === "en" ? extra[1].replace(",", ".") : extra[1]),
-      ),
-    );
-}
-function umgebung() {
-  const G = T.entfernungen;
-  knoepfe("gruppen", [[-1, U.alle], ...G.map((g, i) => [i, g[0]])], gruppe, (w) => {
-    gruppe = w;
-    umgebung();
-  });
-  const ziele = (gruppe < 0 ? G.flatMap((g) => g[1]) : G[gruppe][1])
-    .slice()
-    .sort((a, b) => a[1] - b[1]);
-  $("ziele").replaceChildren(
-    ...ziele.map(([n, km]) => {
-      const nah = km <= 2.5,
-        balken = el("i");
-      balken.style.width = Math.round((km / 2.5) * 100) + "%";
-      return el(
-        "li",
-        {},
-        el("span", {}, n),
-        el("span", {}, km.toLocaleString(l) + " km"),
-        ...(nah ? [balken, el("small", {}, fuelle(U.fuss, Math.round(km * 12)))] : []),
-      );
-    }),
-  );
-}
 
 // ---- Fragen ----
+// Was es in dieser App gibt, öffnet auch hier und nicht in einem neuen Fenster.
+function innen(h) {
+  const ziel = [
+    [/^wegweiser\.html/, "#wegweiser"],
+    [/^spontanangebote\.html/, "#frei"],
+    [/^#fruehstueck/, "#anmelden"],
+    [/^#nacht/, "#nacht"],
+    [/(maps|earth)\.google|google\.[a-z]+\/maps/, "#anreise"],
+  ].find(([m]) => m.test(h));
+  return ziel ? ziel[1] : h.startsWith("#") || /^(https?:|tel:|mailto:)/.test(h) ? h : "../" + h;
+}
 function zeigeFragen() {
   const s = $("suche").value.trim().toLowerCase(),
     ohne = (h) => h.replace(/<[^>]+>/g, " ");
@@ -277,11 +307,7 @@ function zeigeFragen() {
       // Eigene Datei aus content/. Neue Browser säubern den Text zusätzlich (setHTML).
       if (d.setHTML) d.setHTML(f.a[l]);
       else d.innerHTML = f.a[l];
-      d.querySelectorAll("a").forEach((a) => {
-        const h = a.getAttribute("href");
-        if (h.startsWith("#")) a.href = "../index.html" + h;
-        else if (!/^(https?:|tel:|mailto:)/.test(h)) a.href = "../" + h;
-      });
+      d.querySelectorAll("a").forEach((a) => (a.href = innen(a.getAttribute("href"))));
       return el("details", {}, el("summary", {}, f.q[l]), d);
     }),
   );
@@ -378,9 +404,9 @@ function zeige(neu) {
   document.querySelectorAll("[data-ph]").forEach((e) => (e.placeholder = U[e.dataset.ph]));
   document.querySelectorAll("a.buchen").forEach((a) => (a.href = buchung()));
   document
-    .querySelectorAll("#sprachen button")
+    .querySelectorAll(".sprachen button")
     .forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
-  $("willkommen").textContent = T.willkommen;
+  $("willkommenText").textContent = T.willkommen;
   liste("fakten", T.fakten);
   liste("wunsch", T.wunsch);
   liste("buffet", T.fruehstueck);
@@ -402,19 +428,9 @@ function zeige(neu) {
       ),
     ),
   );
-  $("alleFragen").href = `../info/${l}/`;
-  $("nachtlink").href = "../index.html#nacht";
   const nr = Math.max(0, $("k-thema").selectedIndex);
   $("k-thema").replaceChildren(...U.themen.map((t) => el("option", {}, t)));
   $("k-thema").selectedIndex = nr;
-  $("werkzeuge").replaceChildren(
-    ...[
-      ["gm", "../index.html"],
-      ["ww", "../wegweiser.html"],
-      ["mag", "../magazin/"],
-      ["spontan", "../spontanangebote.html"],
-    ].map(([k, h]) => el("a", { href: h }, el("b", {}, U[k]), U[k + "T"])),
-  );
   $("k-meldung").textContent = "";
   $("a-meldung").textContent = "";
   status();
@@ -448,6 +464,8 @@ const turm = {
   daten,
   merke,
   frankfurt,
+  texte: () => U,
+  fuelle,
   wechsel: (tun) => tun(),
   bei(was, tun) {
     (hoerer[was] ||= []).push(tun);
@@ -468,6 +486,19 @@ const turm = {
         booking: buchung(),
       };
     },
+    fragen: (wort) => {
+      const w = wort.toLowerCase();
+      return fragen
+        .filter((f) => (f.q[l] + f.a[l]).toLowerCase().includes(w))
+        .slice(0, 5)
+        .map((f) => ({
+          question: f.q[l],
+          answer: f.a[l]
+            .replace(/<[^>]+>/g, " ")
+            .replace(/\s+/g, " ")
+            .trim(),
+        }));
+    },
     zimmer: (gaeste, wuensche = []) =>
       ZIMMER.filter((z) => z.max >= gaeste && wuensche.every((k) => z[k])).map((z) => ({
         name: z.name,
@@ -482,7 +513,7 @@ const turm = {
 };
 
 document
-  .querySelectorAll("#sprachen button")
+  .querySelectorAll(".sprachen button")
   .forEach((b) => (b.onclick = () => sprache(b.dataset.l)));
 const menue = (auf) => {
   $("nav").classList.toggle("offen", auf);
@@ -517,7 +548,7 @@ $("k-kopie").onclick = () => {
   const n = nachricht();
   if (n) kopiere(n.betreff + "\n\n" + n.text, "k-meldung");
 };
-for (const k of ["imp", "ds", "bf"]) $("o-" + k).onclick = () => $("d-" + k).showModal();
+for (const k of ["imp", "ds", "bf", "raum"]) $("o-" + k).onclick = () => $("d-" + k).showModal();
 document
   .querySelectorAll("dialog .zu")
   .forEach((b) => (b.onclick = () => b.closest("dialog").close()));
