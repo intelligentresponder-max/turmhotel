@@ -7,6 +7,31 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://intelligentresponder-max.github.io/turmhotel/info/de/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://intelligentresponder-max.github.io/turmhotel/info/en/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://intelligentresponder-max.github.io/turmhotel/info/fr/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://intelligentresponder-max.github.io/turmhotel/info/es/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://intelligentresponder-max.github.io/turmhotel/info/zh/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://intelligentresponder-max.github.io/turmhotel/spontanangebote.html</loc>
     <lastmod>2026-09-29</lastmod>
     <changefreq>daily</changefreq>

@@ -1,0 +1,260 @@
+/* Fertige Seiten unter info/, erzeugt von js/info-seiten.js. Farben: docs/LAYOUT.md, Abschnitt 0. */
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: #1b1b1b;
+  font:
+    1.05rem/1.6 Manrope,
+    "Noto Sans SC",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  overflow-wrap: break-word;
+}
+a {
+  color: #124a31;
+}
+a:focus-visible {
+  outline: 3px solid #124a31;
+  outline-offset: 2px;
+}
+.kopf {
+  background: #000;
+  border-bottom: 2px solid #c3941d;
+  padding: 0.9rem 1rem;
+}
+.kopf img {
+  display: block;
+  width: auto;
+  height: 40px;
+  max-width: 100%;
+}
+.kopf a:focus-visible,
+footer a:focus-visible {
+  outline-color: #fff;
+}
+.sprachen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.6rem 1rem 0;
+  max-width: 50rem;
+  margin: 0 auto;
+}
+.sprachen a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  text-decoration: none;
+  border-radius: 5px;
+}
+.sprachen a[aria-current] {
+  background: #124a31;
+  color: #fff;
+}
+main {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+h1,
+h2 {
+  font-family: "Bebas Neue", Manrope, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  color: #124a31;
+}
+h1 {
+  font-size: clamp(2.1rem, 7vw, 3rem);
+  margin: 0.6rem 0;
+}
+h2 {
+  font-size: 1.55rem;
+  margin: 0 0 0.3rem;
+}
+.fakten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: #e6eee9;
+  border-radius: 5px;
+}
+dt {
+  font-weight: 700;
+}
+dd {
+  margin: 0;
+}
+section {
+  border-top: 1px solid #c3941d;
+  padding: 1.1rem 0;
+  scroll-margin-top: 1rem;
+}
+section p {
+  margin: 0.4rem 0;
+}
+footer {
+  background: #000;
+  padding: 0.6rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  justify-content: center;
+}
+footer a {
+  color: #d4b468;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.blatt {
+  max-width: 75rem;
+}
+.blatt table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.blatt th,
+.blatt td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem;
+  border-bottom: 1px solid #c3941d;
+}
+.blatt thead th {
+  background: #124a31;
+  color: #fff;
+}
+.blatt tbody th {
+  width: 22%;
+  color: #124a31;
+}
+.blatt tr {
+  scroll-margin-top: 1rem;
+}
+.klein {
+  font-weight: 400;
+  font-size: 0.92em;
+}
+.notfall {
+  border: 2px solid #124a31;
+  border-radius: 5px;
+  padding: 0.9rem 1rem;
+  margin: 1rem 0;
+}
+.notfall p {
+  margin: 0.3rem 0;
+}
+.nummer {
+  font-weight: 700;
+}
+.linie {
+  display: none;
+}
+.tipp {
+  font-size: 0.95rem;
+}
+@media (max-width: 700px) {
+  .blatt thead {
+    display: none;
+  }
+  .blatt tr,
+  .blatt tbody th,
+  .blatt td {
+    display: block;
+    width: auto;
+  }
+  .blatt tr {
+    border-bottom: 2px solid #c3941d;
+    padding: 0.5rem 0;
+  }
+  .blatt td::before {
+    content: attr(data-sprache);
+    display: block;
+    font-size: 0.85em;
+    font-weight: 700;
+    color: #7d5c0e;
+  }
+  .blatt tbody th,
+  .blatt td {
+    border: 0;
+    padding: 0.3rem 0;
+  }
+}
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  @page quer {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+  body:has(.blatt) {
+    page: quer;
+  }
+  .blatt table {
+    font-size: 8.5pt;
+  }
+  .blatt th,
+  .blatt td {
+    padding: 1.2mm 2mm;
+  }
+  body {
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+  .nur-online,
+  .sprachen,
+  .tipp,
+  footer {
+    display: none;
+  }
+  .kopf {
+    padding: 2mm 4mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .kopf img {
+    height: 30px;
+  }
+  .notfall {
+    padding: 2mm 4mm;
+    break-inside: avoid;
+  }
+  .linie {
+    display: inline-block;
+    width: 70mm;
+    height: 7mm;
+    border-bottom: 1px solid #000;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  section {
+    break-inside: avoid;
+  }
+  section {
+    padding: 0.5rem 0;
+  }
+  .fakten {
+    background: none;
+    border: 1px solid #124a31;
+  }
+  .blatt thead th {
+    color: #124a31;
+    background: none;
+    border-bottom: 2px solid #124a31;
+  }
+}

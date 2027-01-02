@@ -217,8 +217,20 @@
       <div id="teile"></div>
       <noscript>Bitte JavaScript einschalten.</noscript>
     </main>
-    <iframe id="quelle" src="../../wegweiser.html" title="Texte aus dem Wegweiser" hidden></iframe>
+    <iframe id="quelle" title="Texte zum Ablesen" hidden></iframe>
     <script>
+      // Welche Texte? Ohne Angabe die Wege, sonst ein Magazin-Heft: ?heft=hoeren oder ?heft=kuehlschraenke
+      const HEFTE = { hoeren: "Turm Magazin einsprechen", kuehlschraenke: "Sonderausgabe einsprechen" };
+      const gefragt = new URLSearchParams(location.search).get("heft");
+      const heft = Object.hasOwn(HEFTE, gefragt) ? gefragt : null;
+      if (heft) {
+        document.title = HEFTE[heft] + " · Turm Hotel Frankfurt";
+        document.querySelector("h1").textContent = HEFTE[heft];
+        document.querySelector(".marker").hidden = true;
+        const zurueck = document.querySelector("header a");
+        zurueck.href = "../../magazin/" + heft + "/";
+        zurueck.textContent = "← Zum Heft";
+      }
       const TEILE = [
         ["start", (l) => l.startH, (l) => [l.startNote, ...l.start]],
         ["vorderhaus", (l) => l.mainH, (l) => [l.mainNote, ...l.main, l.hint]],
@@ -239,7 +251,10 @@
       function zeige(W, code) {
         const l = W.L[code];
         feld.innerHTML = "";
-        TEILE.forEach(([name, titel, texte]) => {
+        const teile = W.teile
+          ? W.teile[code]
+          : TEILE.map(([name, titel, texte]) => [name, titel(l), texte(l)]);
+        teile.forEach(([name, titel, texte]) => {
           const k = document.createElement("section");
           k.className = "karte";
           k.style.marginBottom = "1.2rem";
@@ -251,10 +266,10 @@
             b = k.querySelector("button");
           h.lang = t.lang = code;
           t.dir = l.rtl ? "rtl" : "ltr";
-          h.textContent = nurText(titel(l));
+          h.textContent = nurText(titel);
           h.id = "h-" + name;
           b.setAttribute("aria-describedby", h.id);
-          texte(l).forEach((s) => {
+          texte.forEach((s) => {
             const p = document.createElement("p");
             p.textContent = nurText(s);
             t.append(p);
@@ -352,7 +367,9 @@
         melde("Aufnahme läuft …");
       }
 
-      document.getElementById("quelle").addEventListener("load", (e) => {
+      const quelle = document.getElementById("quelle");
+      quelle.addEventListener("load", (e) => {
+        if (e.target.contentWindow.location.href === "about:blank") return;
         const W = e.target.contentWindow.WEGE;
         if (!W) {
           feld.textContent = "Die Texte konnten nicht geladen werden. Bitte die Seite neu laden.";
@@ -382,6 +399,7 @@
         };
         zeige(W, "de");
       });
+      quelle.src = heft ? "../../magazin/" + heft + "/index.html" : "../../wegweiser.html";
       addEventListener("beforeunload", (e) => {
         if (offen || rekorder) e.preventDefault();
       });

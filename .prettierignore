@@ -13,3 +13,5 @@ guestportal/
 schriften/
 hausmeister/assets/schriften.css
 js/qrcode.js
+# erzeugt von js/info-seiten.js, vom Editor Zeichen für Zeichen gleich geschrieben
+info/
