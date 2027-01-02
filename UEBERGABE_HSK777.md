@@ -136,6 +136,7 @@ Neue Importwege müssen beide Felder setzen.
 ## 3. Offene Punkte (Reihenfolge = Priorität)
 
 ### Offen nach Paket 2 (21.12.2026)
+- 02.01.2027: „Übersetzen“ öffnet DeepL statt Google. Die Sprache des Gastes geht mit (`sprache` am Ticket und am Zettel), weil DeepL den Text sonst nicht übernimmt. Automatisch nur mit `DEEPL_SCHLUESSEL` im Google-Skript. Am echten Handy noch nicht geprüft.
 0. **Nach dem Merge, vor dem nächsten Verteilen:** Die Live-Liste `/staff` hat 4 alte Einträge ohne Rolle (gelten als „Reinigung“, keine Hausdame → Hinweisbalken, niemand darf freigeben). Hausdame legt das Team einmal mit Rollen an (Anleitung ★ in `housekeeping/housekeeping-anleitung.html`): Alt-Einträge mit × entfernen, neu anlegen. Entfernen löscht die Zimmerzuteilung der Person.
    HSK: „heute da“ und „×“ schreiben die Personalliste weiter per PUT auch vor dem ersten Cloud-Abruf (Altbestand; Sperre gibt es bisher nur beim Hinzufügen).
    Offen außerhalb von Paket 2: Impressum in `index.html` nennt noch einen Paragrafen (veraltet), Brett-Editor ohne Hinweis „öffentlich“, `links.html` bei 375 px zu breit.

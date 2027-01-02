@@ -3514,7 +3514,7 @@ function createTechTicket(roomId) {
     status: 'offen',
     created: new Date().toLocaleString('de-DE'),
     von: meinName() || '',
-    ...(desc && hkSprache() !== 'de' ? { freitext: desc } : {}), // Facility-Board bietet dafür „Übersetzen“ an
+    ...(desc && hkSprache() !== 'de' ? { freitext: desc, sprache: hkSprache() } : {}), // Facility-Board bietet dafür „Übersetzen“ an
   };
   fTasks.push(ticket);
   localStorage.setItem('facility_tasks', JSON.stringify(fTasks));

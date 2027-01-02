@@ -75,13 +75,24 @@ function gastNachricht(roh) {
       )
     : "";
 }
-// Öffnet Google Übersetzer. Gesendet wird erst, wenn jemand den Link antippt.
-function uebersetzerLink(text, ziel) {
+// Sprache, in der der Gast geschrieben hat. Aus der Cloud kommt nur ein kurzes Kürzel durch.
+function gastSprache(roh) {
+  return typeof roh === "string" && /^[a-z]{2}(-[A-Z]{2})?$/.test(roh) ? roh : "";
+}
+// Öffnet DeepL. Gesendet wird erst, wenn jemand den Link antippt.
+// DeepL übernimmt den Text nur, wenn die Ausgangssprache dabeisteht. Ist sie unbekannt, gilt Englisch,
+// in DeepL lässt sie sich umstellen. Liefert "", wenn es nichts zu übersetzen gibt.
+function uebersetzerLink(text, ziel, von) {
+  const kurz = (l) => ({ "nl-BE": "nl", no: "nb" })[l] || l;
+  const aus = kurz(von || (ziel === "en" ? "de" : "en"));
+  if (aus === kurz(ziel)) return "";
   return (
-    "https://translate.google.com/?sl=auto&op=translate&tl=" +
-    ziel +
-    "&text=" +
-    encodeURIComponent(ohneHalbeZeichen(text))
+    "https://www.deepl.com/de/translator#" +
+    aus +
+    "/" +
+    ({ en: "en-us", pt: "pt-pt" }[ziel] || ziel) +
+    "/" +
+    encodeURIComponent(ohneHalbeZeichen(text).replace(/[\\/|]/g, "\\$&"))
   );
 }
 
@@ -97,6 +108,7 @@ function gastWunschLesen(roh, dauerhaft) {
     wuensche: ZIMMERSERVICE.wuensche.filter((w) => (w.dauer ? immer : heute)[w.id] === true),
     abreise: ZIMMERSERVICE.abreisen.includes(r.abreise) ? r.abreise : "",
     nachricht: gastNachricht(r.text),
+    sprache: gastSprache(r.sprache),
     ok: typeof r.ok === "string" ? r.ok : "",
   };
 }
@@ -110,6 +122,7 @@ function gastFeedbackLesen(roh) {
       at: f.at,
       note: ZIMMERSERVICE.noten.find((n) => n.id === f.note) || null,
       text: gastNachricht(f.text),
+      sprache: gastSprache(f.sprache),
       gesehen: f.gesehen === true,
     }))
     .filter((f) => f.note || f.text)
@@ -143,6 +156,7 @@ async function gastDefekteWeiterleiten(tage, dbUrl, pruefen) {
         if (!e || typeof e.at !== "string" || isNaN(new Date(e.at))) continue;
         const fertig = typeof e.ticket === "string" && /^gast_\w+$/.test(e.ticket);
         const text = gastNachricht(e.text);
+        const sprache = gastSprache(e.sprache);
         const schreibt = text ? "\nGast schreibt: " + text : "";
         if (fertig) {
           const status = await holen("/facility/tasks/" + e.ticket + "/status");
@@ -168,7 +182,7 @@ async function gastDefekteWeiterleiten(tage, dbUrl, pruefen) {
               prio: (techKategorie(d.cat) || {}).prio || "mittel",
               location: "Zimmer " + zimmer,
               desc: "Vom Gast per QR-Code gemeldet." + schreibt,
-              ...(text ? { freitext: text } : {}), // Facility-Board bietet dafür „Übersetzen“ an
+              ...(text ? { freitext: text, sprache: sprache } : {}), // Facility-Board bietet dafür „Übersetzen“ an
               status: "offen",
               created: new Date(e.at).toLocaleString("de-DE"),
               von: "Gast (QR)",
@@ -179,6 +193,7 @@ async function gastDefekteWeiterleiten(tage, dbUrl, pruefen) {
             // Ticket ist noch offen: neue Nachricht ergänzen
             await schreiben("/facility/tasks/" + id + "/desc", (alt.desc || "") + schreibt);
             await schreiben("/facility/tasks/" + id + "/freitext", text);
+            await schreiben("/facility/tasks/" + id + "/sprache", sprache);
           }
           await schreiben("/gastDefekt/" + tag + "/" + zimmer + "/" + d.id + "/ticket", id);
         }
@@ -187,6 +202,7 @@ async function gastDefekteWeiterleiten(tage, dbUrl, pruefen) {
           name: d.team,
           at: e.at,
           text: text,
+          sprache: sprache,
           neu: !fertig,
         });
       }

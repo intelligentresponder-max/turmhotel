@@ -115,10 +115,21 @@ function pruefeAusweis_(ausweis) {
 }
 
 // ── Nachrichten übersetzen ──
-// Die Ausgangssprache erkennt Google selbst. Der Text wird hier nicht gespeichert.
+// Über DeepL, die Ausgangssprache erkennt DeepL selbst. Der Text wird hier nicht gespeichert.
+// Ohne DEEPL_SCHLUESSEL in den Skript-Eigenschaften zeigt die App nur den Link zu DeepL.
 function uebersetzen_(d) {
   if (typeof d.text !== 'string' || !d.text || d.text.length > MAX_ZEICHEN || !SPRACHEN.includes(d.ziel)) return { ok: false, fehler: 'Text ungültig' };
-  return { ok: true, text: LanguageApp.translate(d.text, '', d.ziel) };
+  const schluessel = eigenschaft_('DEEPL_SCHLUESSEL');
+  if (!schluessel) return { ok: false, fehler: 'Übersetzung nicht eingerichtet' };
+  const r = UrlFetchApp.fetch('https://api' + (schluessel.endsWith(':fx') ? '-free' : '') + '.deepl.com/v2/translate', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'DeepL-Auth-Key ' + schluessel },
+    payload: JSON.stringify({ text: [d.text], target_lang: { en: 'EN-GB', pt: 'PT-PT' }[d.ziel] || d.ziel.toUpperCase() }),
+    muteHttpExceptions: true,
+  });
+  if (r.getResponseCode() !== 200) return { ok: false, fehler: 'Übersetzung nicht möglich' };
+  return { ok: true, text: JSON.parse(r.getContentText()).translations[0].text };
 }
 
 // ── Fotos ──
