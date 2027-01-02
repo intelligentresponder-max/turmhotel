@@ -1127,6 +1127,27 @@
       "es": "Bar del hotel",
       "zh": "酒店酒吧"
     },
+    "gallery.bar.pause": {
+      "de": "Unsere Bar macht noch Pause. Nach Corona und den langen Einschränkungen in der Gastronomie haben wir bisher niemanden für die Theke gefunden. Wir vermissen sie auch! Heißgetränke gibt es gleich nebenan im Frühstücksraum. Fragen Sie gern an der Rezeption.",
+      "en": "Our bar is still taking a break. Since Covid and the long restrictions on restaurants and bars, we have not yet found anyone to run it. We miss it too! Hot drinks are available next door in the breakfast room. Please ask at reception.",
+      "fr": "Notre bar est encore en pause. Depuis le Covid et les longues restrictions dans la restauration, nous n'avons encore trouvé personne pour le tenir. Il nous manque aussi ! Des boissons chaudes vous attendent juste à côté, dans la salle du petit-déjeuner. Renseignez-vous à la réception.",
+      "es": "Nuestro bar sigue en pausa. Desde la pandemia y las largas restricciones en la hostelería, aún no hemos encontrado a nadie para llevarlo. ¡Nosotros también lo echamos de menos! Hay bebidas calientes justo al lado, en la sala de desayunos. Pregunte en recepción.",
+      "zh": "我们的酒吧目前仍暂停营业。自新冠疫情及餐饮业长期限制以来，我们一直未能找到合适的调酒师。我们也很想念它！隔壁的早餐厅提供热饮，欢迎咨询前台。"
+    },
+    "gallery.stelle.titel": {
+      "de": "Diese Theke sucht dich!",
+      "en": "This bar is looking for you!",
+      "fr": "Ce bar vous attend !",
+      "es": "¡Esta barra te busca!",
+      "zh": "这个吧台正在等你！"
+    },
+    "gallery.stelle.text": {
+      "de": "Barkeeper (m/w/d) für unsere Hotelbar gesucht, mitten in Frankfurt am Eschenheimer Turm. Du bist gern Gastgeber und bringst die Bar wieder zum Leuchten? Dann melde dich bei uns.",
+      "en": "Bartender (all genders) wanted for our hotel bar, in the heart of Frankfurt at the Eschenheimer Turm. Do you love hosting and want to make the bar shine again? Get in touch with us.",
+      "fr": "Nous recherchons un barman ou une barmaid (h/f/x) pour le bar de notre hôtel, au cœur de Francfort, près de l'Eschenheimer Turm. Vous aimez recevoir et voulez redonner vie au bar ? Contactez-nous.",
+      "es": "Buscamos barman o bartender (m/f/x) para el bar de nuestro hotel, en pleno centro de Fráncfort, junto a la Eschenheimer Turm. ¿Te gusta recibir a la gente y quieres que el bar vuelva a brillar? Ponte en contacto con nosotros.",
+      "zh": "诚聘酒店酒吧调酒师（性别不限），工作地点位于法兰克福市中心，毗邻埃申海姆塔。如果您热情好客，愿意让酒吧重新焕发光彩，欢迎与我们联系。"
+    },
     "gallery.tische": {
       "de": "Tische an der Bar",
       "en": "Tables at the bar",
