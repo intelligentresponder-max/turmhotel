@@ -182,7 +182,13 @@ ${fuss(daten, s)}
     return `${kopf("de", "Auskunftsblatt fürs Callcenter · Turm Hotel Frankfurt", extra)}
 <main class="blatt">
 <h1>Auskunftsblatt fürs Callcenter</h1>
-<p class="vorspann">Die Antworten von der Gäste-Seite des Hotels. Steht etwas nicht hier: bitte nicht raten, sondern an die Rezeption weitergeben, täglich ${l("card.reception.dailyHours", "de")}. Außerhalb dieser Zeit: wie mit dem Hotel vereinbart. Notfall: 112.</p>
+<p class="vorspann">Die Antworten von der Gäste-Seite des Hotels. Steht etwas nicht hier: bitte nicht raten, sondern an die Rezeption weitergeben, täglich ${l("card.reception.dailyHours", "de")}.</p>
+<div class="notfall">
+<h2>Notfallnummer des Hotels</h2>
+<p>Durchwahl zum Ansprechpartner des Hotels. Nur für Dringendes, das nicht bis zur nächsten Rezeptionszeit warten kann.</p>
+<p class="nummer">Durchwahl: <span class="linie"></span><span class="nur-online">bekommt ihr vom Hotel</span></p>
+<p class="klein">Die Nummer steht absichtlich nicht im Internet. Das Hotel teilt sie dem Callcenter direkt mit. Auf dem Ausdruck hier eintragen.</p>
+</div>
 <p class="tipp">Schnell finden: am Computer Strg und F drücken, am Handy im Browser-Menü „Auf Seite suchen“. Andere Sprachen: ${sprachlinks("")}</p>
 <table>
 <thead><tr><th scope="col">Thema</th><th scope="col">Deutsch</th><th scope="col">English</th></tr></thead>
