@@ -8,6 +8,7 @@
 //                          /gastWunsch/<Tag>/<Zimmer> = { at, zeit, wunsch, abreise, text, sprache, ok }
 //                          /gastDauer/<Zimmer> = { duftfrei: true, at }, gilt bis zur Abreise
 //                          /gastDefekt/<Tag>/<Zimmer> = { tv: { at, text, ticket } } → Facility-Board
+//                          /gastFeedback/<Tag>/<Zimmer>/<Kennung> = { at, note, text, gesehen }, nur für die Rezeption
 // Reinigungszeit und Wünsche gelten sofort. Abreise und „keine Reinigung“ bestätigt die Rezeption.
 
 // Spalten und Reihenfolge wie auf dem Papier.
@@ -20,6 +21,9 @@ let gastWuensche = {}; // { zimmer: gastWunschLesen(…) } für heute
 let gastMorgen = {}; // wie gastWuensche, aber für morgen: Nachrichten und Sonderwünsche sieht die Rezeption sofort
 let gastLadefehler = false;
 let gastDefekte = {}; // { zimmer: [{ id, name, at }] }, schon ans Facility-Board gegeben
+let gastFeedback = {}; // { zimmer: [{ id, tag, at, note, text, gesehen }] } von gestern und heute, nur an der Rezeption
+let feedbackSchreibt = 0; // laufende Schreibvorgänge
+let feedbackGeschrieben = 0; // abgeschlossene, damit ein älterer Abruf nichts zurückholt
 let zettelZimmer = null;
 let zettelHtmlStand = '';
 
@@ -136,6 +140,52 @@ function wunschZeile(r) {
     (defekte.length ? '<p class="zettel-wunsch"><strong>🔧 Defekt gemeldet:</strong> ' + defekte.map((d) => d.name).join(' · ') + '<br><span>Liegt beim Hausmeister.</span></p>' : '') +
     defekte.filter((d) => !weg || d.at > weg.at).map((d) => freitextHtml('Gast schreibt:', d.text)).join('')
   );
+}
+// ── Rückmeldungen der Gäste: sieht nur das Gerät der Rezeption, nicht das Reinigungsteam ──
+function feedbackOffen(r) {
+  return (gastFeedback[r] || []).filter((f) => !f.gesehen);
+}
+function feedbackText(f) {
+  return (
+    '<strong>Rückmeldung vom Gast:</strong> ' +
+    (f.note ? '<span aria-hidden="true">' + f.note.bild + '</span> <span>' + f.note.team + '</span>' : '') +
+    ' (' + (f.tag === tagIso() ? '' : 'gestern, ') + uhr(f.at) + ')' +
+    freitextHtml('Gast schreibt:', f.text)
+  );
+}
+async function feedbackLaden() {
+  const gestern = new Date(),
+    vorher = feedbackGeschrieben;
+  gestern.setDate(gestern.getDate() - 1);
+  const neu = {};
+  for (const tag of [tagIso(), tagIso(gestern)]) {
+    const daten = (await checkFirebaseResponse(await fetch(await dbUrl('/gastFeedback/' + tag + '.json'))).json()) || {};
+    ALL_ROOMS.filter(istGaestezimmer).forEach((r) => {
+      const liste = gastFeedbackLesen(daten[r]).map((f) => ({ ...f, tag: tag }));
+      if (liste.length) neu[r] = (neu[r] || []).concat(liste);
+    });
+  }
+  if (!feedbackSchreibt && vorher === feedbackGeschrieben) gastFeedback = neu;
+}
+function feedbackGesehen(r, id) {
+  const f = (gastFeedback[r] || []).find((x) => x.id === id);
+  if (!f) return;
+  f.gesehen = true;
+  feedbackSchreibt++;
+  renderZettel();
+  dbUrl('/gastFeedback/' + f.tag + '/' + r + '/' + id + '.json')
+    .then((url) => fetch(url, { method: 'PATCH', body: JSON.stringify({ gesehen: true }) }))
+    .then(checkFirebaseResponse)
+    .catch((e) => {
+      console.warn('Rückmeldung nicht gespeichert', e);
+      f.gesehen = false;
+      renderZettel();
+      alert('Zimmer ' + r + ': nicht gespeichert, bitte noch einmal versuchen.');
+    })
+    .finally(() => {
+      feedbackSchreibt--;
+      feedbackGeschrieben++;
+    });
 }
 let wunschSchreibt = 0; // laufende Schreibvorgänge
 let wunschGeschrieben = 0; // abgeschlossene, damit ein älterer Abruf nichts zurückdreht
@@ -382,8 +432,13 @@ function zettelAufgaben() {
   };
   const wuensche = ALL_ROOMS.filter((r) => wunschOffen(r) && !gastGemeldet(r)).map(wunsch(false));
   const spaeter = ALL_ROOMS.filter((r) => wunschOffen(r, true)).map(wunsch(true));
+  const rueck = ALL_ROOMS.flatMap((r) => feedbackOffen(r).map((f) => ({ ...f, r: r })))
+    .sort((a, b) => !!(b.note && b.note.id === 'schlecht') - !!(a.note && a.note.id === 'schlecht')) // wer Hilfe braucht, zuerst
+    .map((f) =>
+      zeile(f.r, feedbackText(f), '<button type="button" id="za-fb-' + f.r + '-' + f.id + '" onclick="feedbackGesehen(\'' + f.r + "','" + f.id + '\')">✓ Gesehen</button>')
+    );
   const fehler = gastLadefehler ? ['<div class="zettel-aufgabe"><span><strong>⚠</strong> Gästemeldungen konnten nicht geladen werden. Internet prüfen, sonst bitte der Leitung melden.</span></div>'] : [];
-  const alle = fehler.concat(gast, fragen, wuensche, spaeter);
+  const alle = fehler.concat(gast, fragen, rueck, wuensche, spaeter);
   return alle.length ? '<section class="zettel-aufgaben" aria-label="Wartet auf die Rezeption">' + alle.join('') + '</section>' : '';
 }
 function zettelHtml() {
@@ -481,6 +536,9 @@ function neuigkeiten() {
         const teile = wunschFragen(r, morgen),
           id = 'offen-' + (morgen ? 'm-' : '') + r;
         if (teile.length) liste[id + teile.join(' ')] = [id, 'Zimmer ' + r + (morgen ? ', für morgen' : '') + ': Gast ' + wunschText(wunschVon(r, morgen), teile) + '. Bitte bestätigen.'];
+      });
+      feedbackOffen(r).forEach((f) => {
+        liste['rueck-' + r + f.id] = ['rueck-' + r + f.id, 'Zimmer ' + r + ': Neue Rückmeldung vom Gast.'];
       });
       if (gastGemeldet(r)) liste['gast-' + r + gastMeldungen[r].at] = ['gast-' + r, 'Zimmer ' + r + ': Gast meldet Abreise. Bitte bestätigen.'];
       if (rs.clean && rs.approved && heutigeZeit(rs.approved.at)) liste['fertig-' + r + rs.approved.at] = ['fertig-' + r, 'Zimmer ' + r + ' ist bezugsfertig.'];
@@ -744,7 +802,7 @@ async function alteWuenscheLoeschen() {
   const gestern = new Date();
   gestern.setDate(gestern.getDate() - 1);
   try {
-    for (const [ordner, ab] of [['/gastWunsch', tagIso()], ['/gastDefekt', tagIso(gestern)]]) {
+    for (const [ordner, ab] of [['/gastWunsch', tagIso()], ['/gastDefekt', tagIso(gestern)], ['/gastFeedback', tagIso(gestern)]]) {
       const tage = (await checkFirebaseResponse(await fetch(await dbUrl(ordner + '.json?shallow=true'))).json()) || {};
       await Promise.all(Object.keys(tage).filter((t) => /^\d{4}-\d\d-\d\d$/.test(t) && t < ab).map((t) => loeschen(ordner + '/' + t)));
     }
@@ -768,6 +826,12 @@ async function zettelSync() {
     console.warn('Gemeldete Defekte nicht geladen', e);
   }
   if (istRezeption()) {
+    try {
+      await feedbackLaden();
+    } catch (e) {
+      gastLadefehler = true;
+      console.warn('Rückmeldungen nicht geladen', e);
+    }
     try {
       const res = checkFirebaseResponse(await fetch(await dbUrl('/gastCheckout.json')));
       const daten = (await res.json()) || {};

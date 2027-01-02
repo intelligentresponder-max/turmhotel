@@ -10,6 +10,8 @@ Disallow: /nachtdienst.html
 Disallow: /manager.html
 Disallow: /facility.html
 Disallow: /handbuch.html
+Disallow: /handbuch-inhaberin.html
+Disallow: /Handbuch-Inhaberin.pdf
 Disallow: /onboarding-checkliste.html
 Disallow: /wegweiser.html
 Disallow: /audio/wege/aufnahme.html

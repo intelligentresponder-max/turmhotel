@@ -1,0 +1,716 @@
+/* handbuch-inhaberin.css: Handbuch für die Inhaberin, Bildschirm und PDF (A4). Farben aus docs/LAYOUT.md */
+:root {
+  --gruen: #124a31;
+  --gruen-zart: #e4ede7;
+  --gold: #c3941d;
+  --gold-hell: #d4b468;
+  --gold-tief: #7d5c0e;
+  --text: #2a2622;
+  --leise: #6f665b;
+  --linie: #d6d0c2;
+  --papier: #fffdf8;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--text);
+  font:
+    1.05rem/1.6 "Manrope",
+    sans-serif;
+}
+.vorrat {
+  position: absolute;
+}
+.sprung {
+  position: absolute;
+  left: -999px;
+}
+.sprung:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+  padding: 10px 14px;
+  background: #fff;
+}
+h1,
+h2,
+h3 {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+a {
+  color: var(--gruen);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--gold-tief);
+  outline-offset: 2px;
+}
+.ic {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--gruen);
+}
+.ic.s-g {
+  color: var(--gold-tief);
+}
+
+/* Titel */
+.titel {
+  display: grid;
+  grid-template-columns: 1fr minmax(180px, 34%);
+  background: #000;
+  color: #fff;
+}
+.titel > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(24px, 6vw, 80px);
+}
+.titel .logo {
+  width: min(300px, 100%);
+  height: auto;
+  margin-bottom: auto;
+}
+.titel h1 {
+  margin: 80px 0 16px;
+  color: var(--gold-hell);
+  font-size: clamp(3.2rem, 10vw, 7rem);
+  line-height: 0.95;
+}
+.titel p {
+  max-width: 30em;
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+}
+.titel .stand-datum {
+  color: var(--gold-hell);
+  font-size: 1rem;
+}
+.haus {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  border-left: 3px solid var(--gold);
+}
+.knopf {
+  display: inline-block;
+  padding: 14px 20px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(#000, #3e0000);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav,
+main,
+footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+nav h2,
+section > h2 {
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--gold);
+  color: var(--gruen);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+nav {
+  padding-top: 56px;
+}
+nav ol {
+  columns: 2 280px;
+  padding-left: 1.6em;
+}
+nav li {
+  padding: 0;
+  break-inside: avoid;
+}
+nav a,
+.quellen a,
+footer a {
+  display: inline-block;
+  padding: 10px 0;
+}
+section {
+  padding-top: 72px;
+}
+section h3 {
+  margin: 32px 0 10px;
+  color: var(--gruen);
+  font-size: 1.6rem;
+}
+p,
+li,
+dd {
+  max-width: 68ch;
+}
+.vorspann {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.klein,
+figcaption,
+small {
+  color: var(--leise);
+  font-size: 0.9rem;
+}
+.zahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0 24px;
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+}
+.zahlen li {
+  padding: 12px 0;
+  border-top: 1px solid var(--linie);
+}
+.zahlen b {
+  display: block;
+  color: var(--gold-tief);
+  font:
+    400 3.4rem/1 "Bebas Neue",
+    sans-serif;
+}
+.zeichen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px 32px;
+  margin: 0 0 28px;
+}
+.zeichen div {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 14px;
+}
+.zeichen .ic {
+  grid-row: span 2;
+  width: 44px;
+  height: 44px;
+}
+.zeichen dt {
+  font-weight: 700;
+}
+.zeichen dd {
+  margin: 0;
+}
+.stand {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--gruen);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.stand.on {
+  background: var(--gruen);
+  color: #fff;
+}
+.stand.ent {
+  color: var(--gold-tief);
+}
+.stand.pro {
+  border-style: dashed;
+  color: var(--leise);
+}
+
+/* Ablauf */
+.ablauf {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ablauf li {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 24px;
+  max-width: none;
+  padding-bottom: 20px;
+}
+.ablauf time {
+  padding-top: 2px;
+  color: var(--gold-tief);
+  font:
+    400 2rem/1 "Bebas Neue",
+    sans-serif;
+  text-align: right;
+}
+.ablauf div {
+  padding-left: 24px;
+  border-left: 2px solid var(--gold);
+}
+.ablauf h3 {
+  margin: 2px 0 4px;
+}
+.ablauf p {
+  margin: 0;
+}
+
+/* Werkzeuge */
+.karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+.karte {
+  padding: 20px;
+  border: 1px solid var(--linie);
+  border-radius: 5px;
+  background: #fff;
+  break-inside: avoid;
+}
+.karte header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.karte h3 {
+  flex: 1 1 150px;
+  margin: 0;
+}
+.ic.gross {
+  width: 38px;
+  height: 38px;
+}
+.karte p {
+  margin: 12px 0;
+}
+.karte .link {
+  margin-bottom: 0;
+  font-weight: 700;
+}
+.link a {
+  display: inline-block;
+  padding: 10px 0;
+}
+.spar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spar li {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  line-height: 1.45;
+}
+
+.karten.eine {
+  grid-template-columns: 1fr;
+}
+
+/* Bilder */
+figure {
+  margin: 24px 0;
+  break-inside: avoid;
+}
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--linie);
+  border-radius: 5px;
+}
+figcaption {
+  margin-top: 8px;
+}
+.handys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.handys img {
+  aspect-ratio: 1170 / 2320; /* unten bündig abschneiden */
+  object-fit: cover;
+  object-position: top;
+}
+.zwei {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) 1fr;
+  gap: 36px;
+  align-items: start;
+}
+.schritte,
+.entscheiden {
+  padding-left: 1.4em;
+}
+.schritte li,
+.entscheiden li {
+  padding: 5px 0 5px 4px;
+}
+.schritte li::marker,
+.entscheiden li::marker {
+  color: var(--gold-tief);
+  font-weight: 700;
+}
+.hinweis {
+  padding: 14px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+}
+
+/* Tabellen */
+table {
+  width: 100%;
+  margin: 20px 0;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--linie);
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  border-bottom: 2px solid var(--gruen);
+  color: var(--gruen);
+}
+tr {
+  break-inside: avoid;
+}
+th small {
+  display: block;
+  font-weight: 400;
+}
+.vgl th[scope="row"] {
+  width: 24%;
+}
+.wir > * {
+  background: var(--gruen-zart);
+}
+.wir th {
+  padding-left: 10px;
+}
+.rechner td,
+.rechner th:last-child {
+  width: 190px;
+}
+.rechner input {
+  width: 110px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--leise);
+  border-radius: 3px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+.ergebnis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px 24px;
+  margin: 24px 0;
+  padding: 20px 24px;
+  border-radius: 5px;
+  background: var(--gruen);
+  color: #fff;
+  break-inside: avoid;
+}
+.ergebnis p {
+  margin: 0;
+}
+.ergebnis .ic {
+  display: block;
+  color: var(--gold-hell);
+}
+.ergebnis b {
+  display: block;
+  color: var(--gold-hell);
+  font:
+    400 2.4rem/1.1 "Bebas Neue",
+    sans-serif;
+}
+.unterschrift th {
+  width: 30%;
+}
+.unterschrift td {
+  height: 52px;
+}
+.qrs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 24px 20px;
+  padding: 0;
+  list-style: none;
+}
+.qrs a {
+  font-weight: 700;
+}
+.qr {
+  display: block;
+  margin-bottom: 6px;
+  border: 1px solid var(--linie);
+  background: #fff;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+footer {
+  margin-top: 72px;
+  padding-bottom: 32px;
+  border-top: 1px solid var(--linie);
+  color: var(--leise);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 620px) {
+  .titel,
+  .zwei {
+    grid-template-columns: 1fr;
+  }
+  .haus {
+    max-height: 460px;
+    border-left: 0;
+    border-top: 3px solid var(--gold);
+  }
+  .handys {
+    grid-template-columns: repeat(3, 62vw);
+    overflow-x: auto;
+  }
+  .handy {
+    max-width: 270px;
+  }
+  .ablauf li {
+    grid-template-columns: 62px 1fr;
+    gap: 14px;
+  }
+  .ablauf div {
+    padding-left: 16px;
+  }
+  .vgl,
+  .vgl tbody,
+  .vgl tr,
+  .vgl td,
+  .vgl th[scope="row"] {
+    display: block;
+    width: auto;
+  }
+  .vgl thead {
+    display: none;
+  }
+  .vgl tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--linie);
+  }
+  .vgl th,
+  .vgl td {
+    padding: 2px 0;
+    border: 0;
+  }
+  .wir > * {
+    padding-inline: 10px;
+  }
+  .rechner td,
+  .rechner th:last-child {
+    width: 120px;
+  }
+  .rechner input {
+    width: 90px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* PDF */
+@page {
+  size: A4;
+  margin: 16mm 16mm 18mm;
+  @bottom-left {
+    content: "Turmhotel digital · Handbuch für die Inhaberin";
+    color: #6f665b;
+    font:
+      8pt "Manrope",
+      sans-serif;
+  }
+  @bottom-right {
+    content: counter(page);
+    color: #6f665b;
+    font:
+      8pt "Manrope",
+      sans-serif;
+  }
+}
+@page titel {
+  margin: 0;
+  @bottom-left {
+    content: none;
+  }
+  @bottom-right {
+    content: none;
+  }
+}
+@media print {
+  html {
+    font-size: 9.6pt;
+  }
+  body {
+    background: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .sprung,
+  .nur-web,
+  footer {
+    display: none;
+  }
+  .titel {
+    page: titel;
+    height: 297mm;
+    grid-template-columns: 1fr 86mm;
+  }
+  .titel > div {
+    padding: 22mm 14mm 24mm 18mm;
+  }
+  .titel h1 {
+    font-size: 58pt;
+  }
+  nav,
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  nav {
+    margin-bottom: 12mm;
+  }
+  .seite {
+    break-before: page;
+  }
+  .zahlen {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .ergebnis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #tag {
+    font-size: 12pt;
+  }
+  #tag li {
+    padding-bottom: 9mm;
+  }
+  section {
+    padding-top: 0;
+    break-before: page;
+  }
+  nav + main > section:first-child {
+    break-before: auto;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  section > h2,
+  nav h2 {
+    padding-top: 2mm; /* sonst rutschen die Umlautpunkte auf die Seite davor */
+    font-size: 27pt;
+  }
+  .haus {
+    height: 156mm; /* das Foto hat 600 Pixel Breite, größer würde es unscharf */
+    align-self: end;
+  }
+  .karten {
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+    margin: 4mm 0;
+  }
+  .karte {
+    padding: 4mm;
+  }
+  .karte p {
+    margin: 2mm 0;
+  }
+  .spar li {
+    padding: 1mm 0;
+  }
+  .link a,
+  nav a,
+  .quellen a {
+    padding: 0;
+  }
+  nav li {
+    padding: 1mm 0;
+  }
+  .link a::after {
+    content: " " attr(data-adresse);
+    font-size: 7.5pt;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .zwei figure {
+    margin-top: 0;
+  }
+  .ic {
+    width: 5mm;
+    height: 5mm;
+  }
+  .ic.gross {
+    width: 9mm;
+    height: 9mm;
+  }
+  .zeichen .ic {
+    width: 11mm;
+    height: 11mm;
+  }
+  figure {
+    margin: 4mm 0;
+  }
+  .karten.eine {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+  #gaeste .karten {
+    break-before: page;
+  }
+  #verwaltung figure {
+    width: 74%;
+  }
+  #housekeeping .zwei {
+    grid-template-columns: 76mm 1fr;
+  }
+  .zwei {
+    grid-template-columns: 52mm 1fr;
+    gap: 8mm;
+  }
+  .rechner input {
+    min-height: 0;
+    border: 1px solid var(--linie);
+  }
+  .vgl td,
+  .vgl th {
+    padding-block: 1.8mm;
+  }
+}

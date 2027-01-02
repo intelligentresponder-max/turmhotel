@@ -35,6 +35,11 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Handbuch für die Inhaberin und Feedback im Zimmer — 2.1.2027
+- `handbuch-inhaberin.html` und `Handbuch-Inhaberin.pdf`: alle Werkzeuge mit Zeichen für Zeit, Geld, Nerven und Arbeitsstunden, Beispielrechnung zum Ändern, Vergleich mit Quellen, offene Entscheidungen. Bilder nur mit erfundenen Daten.
+- „Wie gefällt es Ihnen bei uns?“ auf `zimmer.html`: drei Gesichter und eine freiwillige Nachricht, 37 Sprachen. Nur das Gerät der Rezeption zeigt die Rückmeldung (mit Ton, Übersetzen und „Gesehen“). Gelöscht wird am übernächsten Tag.
+- `scripts/sprachen-pruefung.js` findet jetzt auch stehen gebliebenes Deutsch und falsche Schriften.
+
 ### Housekeeping: Lebender Zettel, QR-Ausweis, Gästewünsche — 1.1.2027
 - Reiter „Zettel“: die Papierliste als Live-Plan (Rot Abreise, Grün Bleiber, VIP). Die Rezeption trägt Check-outs ein, das Housekeeping bekommt Hinweis und Ton, fragt per Knopf statt am Tresen und sieht freie Zimmer zuerst.
 - `zimmer.html?z=204`: ein QR-Code je Zimmer für den ganzen Aufenthalt (37 Sprachen: die 36 des Wegweisers und Türkisch, das Handy bestimmt die erste). Der Gast wählt für heute oder morgen die Reinigungszeit (9–11, 11–13, 13–15 Uhr, jederzeit, keine), kleine Wünsche zum Ankreuzen, eine Abreisezeit oder „Ich bin jetzt abgereist“.

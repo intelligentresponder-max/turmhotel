@@ -10,6 +10,7 @@ const WURZEL = path.resolve(__dirname, '..');
 const PDFS = [
   ['docs/pdf-quellen/merkzettel.html', 'e-rechnung/merkzettel.pdf'],
   ['docs/pdf-quellen/gebrauchsanweisung-housekeeping.html', 'Gebrauchsanweisung-Housekeeping-App.pdf'],
+  ['handbuch-inhaberin.html', 'Handbuch-Inhaberin.pdf'],
   ['docs/uebergabe-it-2026-10-30.html', 'Uebergabe_IT_2026-10-30.pdf'],
   ['hausmeister/flyer/flyer-preungesheim.html', 'hausmeister/flyer/flyer-preungesheim.pdf'],
   ['hausmeister/flyer/flyer-preungesheim.html?beschnitt=1', 'hausmeister/flyer/flyer-preungesheim-beschnitt.pdf'],

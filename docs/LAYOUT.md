@@ -64,6 +64,9 @@ Helle Seiten zum Lesen und Drucken. Jede Seite hat (Stand heute) eigene Tokens:
 | `--kino-rot` | `#c0392b` | nur die roten Kinosessel in den Zeichnungen, nie für Text |
 | `#0b2a1c` | dunkler Innenring des Tastaturfokus auf Personalseiten, außen `#d4b468` | sichtbar auf hellem und dunklem Grund |
 
+**`handbuch-inhaberin.html`** (Bildschirm und PDF A4): Markenfarben aus Abschnitt 0, dazu `--text #2a2622`,
+`--leise #6f665b`, `--linie #d6d0c2`, `--papier #fffdf8`, `--gruen-zart #e4ede7` vom Wegweiser. Strichzeichen im SVG-Vorrat der Seite.
+
 **`onboarding-checkliste.html`**
 
 | Token | Wert | Verwendung |

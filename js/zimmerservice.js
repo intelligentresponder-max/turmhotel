@@ -42,6 +42,12 @@ const ZIMMERSERVICE = {
       team: "Anderes Problem oder Frage, bitte beim Gast nachfragen",
     },
   ],
+  // Rückmeldung zum Aufenthalt. Für Gäste: fb_<id> in zimmer-texte.js. Sieht nur die Rezeption.
+  noten: [
+    { id: "gut", bild: "😀", team: "Sehr gut" },
+    { id: "mittel", bild: "😐", team: "Ganz in Ordnung" },
+    { id: "schlecht", bild: "🙁", team: "Nicht gut, bitte beim Gast melden" },
+  ],
   abreisen: ["06:00", "07:00", "08:00", "09:00", "09:30", "10:00", "10:30", "11:00"],
 };
 
@@ -93,6 +99,21 @@ function gastWunschLesen(roh, dauerhaft) {
     nachricht: gastNachricht(r.text),
     ok: typeof r.ok === "string" ? r.ok : "",
   };
+}
+
+// Rückmeldungen eines Zimmers, neueste zuerst: /gastFeedback/<Tag>/<Zimmer>/<Kennung>
+function gastFeedbackLesen(roh) {
+  return Object.entries(roh && typeof roh === "object" ? roh : {})
+    .filter(([id, f]) => /^f\d+$/.test(id) && f && !isNaN(new Date(f.at)) && typeof f.at === "string")
+    .map(([id, f]) => ({
+      id: id,
+      at: f.at,
+      note: ZIMMERSERVICE.noten.find((n) => n.id === f.note) || null,
+      text: gastNachricht(f.text),
+      gesehen: f.gesehen === true,
+    }))
+    .filter((f) => f.note || f.text)
+    .sort((a, b) => (a.at < b.at ? 1 : -1));
 }
 
 // Defekte, die Gäste gemeldet haben, als Tickets ans Facility-Board geben.

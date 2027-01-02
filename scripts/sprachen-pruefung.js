@@ -23,6 +23,20 @@ Object.keys(GAST_SPRACHEN).forEach((code) => {
 ZIMMERSERVICE.wuensche.forEach((w) => GAST_TEXTE.de["w_" + w.id] || fehler.push("w_" + w.id));
 ZIMMERSERVICE.defekte.forEach((d) => GAST_TEXTE.de["d_" + d.id] || fehler.push("d_" + d.id));
 
+ZIMMERSERVICE.noten.forEach((n) => GAST_TEXTE.de["fb_" + n.id] || fehler.push("fb_" + n.id));
+// Übersetzt und nicht stehen geblieben: Kein Satz darf wie der deutsche lauten, und jede Schrift muss passen.
+const SCHRIFT = { Cyrillic: "mk bg ru uk", Arabic: "ar fa", Hebrew: "he", Devanagari: "hi", Thai: "th", Han: "zh ja", Hangul: "ko" };
+Object.keys(GAST_SPRACHEN).filter((c) => c !== "de").forEach((code) => {
+  const schrift = Object.keys(SCHRIFT).find((s) => SCHRIFT[s].split(" ").includes(code));
+  schluessel.forEach((k) => {
+    const text = GAST_TEXTE[code][k] || "";
+    if (text.includes(" ") && text === GAST_TEXTE.de[k]) fehler.push(code + "." + k + ": noch deutsch");
+    if (schrift && k !== "d_wlan" && !new RegExp("\\p{Script=" + schrift + "}|\\p{Script=Hiragana}|\\p{Script=Katakana}", "u").test(text))
+      fehler.push(code + "." + k + ": falsche Schrift");
+    if (!schrift && /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(text)) fehler.push(code + "." + k + ": fremde Schriftzeichen");
+  });
+});
+
 const { HK_SPRACHEN, HK_TEXTE, hkUebersetzen } = new Function(
   lies("housekeeping/sprachen.js") + "; return { HK_SPRACHEN, HK_TEXTE, hkUebersetzen };",
 )();
