@@ -31,6 +31,9 @@ export function start(turm) {
     k.hidden = true;
     await frage?.prompt();
   };
-  if ("serviceWorker" in navigator && location.protocol !== "file:")
-    return navigator.serviceWorker.register("sw.js");
+  // In der Vorschau-Datei und in abgeschotteten Fenstern ist das Speichern verboten. Die Seite läuft dort normal weiter.
+  if (globalThis.VORSCHAU || !("serviceWorker" in navigator) || !isSecureContext) return;
+  return navigator.serviceWorker.register("sw.js").catch((e) => {
+    if (e.name !== "SecurityError") throw e;
+  });
 }
