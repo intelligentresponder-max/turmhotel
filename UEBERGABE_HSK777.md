@@ -1,6 +1,6 @@
 # TURMHOTEL HOUSEKEEPING — ÜBERGABE (Trigger: HSK777)
 
-Stand: **02.01.2027** · Auf Andrés Anweisung „inkl mergen“ live gestellt: #72, #74, #76, #75. Offen: Team und ggf. Betriebsrat persönlich informieren, Datenschutztext freigeben, Team-Konto. Häkchen speichern nur noch den Tag. · Branch `handbuch-inhaberin` (auf `lebender-zettel-2`): Feedback der Gäste, Handbuch für die Inhaberin. Davor · Basis: `42b4934` (Merge PR #71) · Branch `foto-nachweis-housekeeping`: Checkliste mit Pflichtfotos, 10 Minuten Lüften, Rote Karte bis 14:00, Wasser bei Anreise, Heizkörper im Winter. darauf aufbauend Branch `lebender-zettel`: Zettel mit Check-out, QR-Ausweis, Gästeseite mit Reinigungszeit, Wünschen und Abreise. Fotos bleiben bis zur Einrichtung des Google-Skripts auf dem Gerät (Platzhalter in `dienst.js`)
+Stand: **02.01.2027** · PR #77 gemergt: leerer `FIREBASE_API_KEY` in `nachtdienst.html` nachgetragen, „Anonymisiert übergeben“ lief sonst unauthentifiziert ins Leere. · Auf Andrés Anweisung „inkl mergen“ live gestellt: #72, #74, #76, #75. Offen: Team und ggf. Betriebsrat persönlich informieren, Datenschutztext freigeben, Team-Konto. Häkchen speichern nur noch den Tag. · Branch `handbuch-inhaberin` (auf `lebender-zettel-2`): Feedback der Gäste, Handbuch für die Inhaberin. Davor · Basis: `42b4934` (Merge PR #71) · Branch `foto-nachweis-housekeeping`: Checkliste mit Pflichtfotos, 10 Minuten Lüften, Rote Karte bis 14:00, Wasser bei Anreise, Heizkörper im Winter. darauf aufbauend Branch `lebender-zettel`: Zettel mit Check-out, QR-Ausweis, Gästeseite mit Reinigungszeit, Wünschen und Abreise. Fotos bleiben bis zur Einrichtung des Google-Skripts auf dem Gerät (Platzhalter in `dienst.js`)
 (Davor Saison-Gestaltung in Gästemappe und Schwarzem Brett. Davor Barrierefreiheit, Cloud-Daten maskiert. Davor neues Design nach turmhotel-frankfurt.de: nur Farben, Schriften, Logo; Logik und Statusfarben unverändert. Davor Phase 1, Paket 2b: Hinweis-Kasten „Neu: Dein Freigabe-Recht“ im Housekeeping Manager — oben für Personen
 mit Rolle Freigabe, sonst im Tab Personal; „Verstanden“ blendet ihn per localStorage auf dem Gerät aus;
 optionaler Gruß aus `#fuer=` nur im Browser. Davor Paket 2: Mitarbeiter- und Leitungsnamen durch Rollen ersetzt; HSK startet ohne
@@ -257,6 +257,7 @@ dieser Runde — folgendes bleibt aus der alten Roadmap liegen:
 | 30.10. | `f3f4394` | A3 Kopfzeile |
 | 30.10. | `52a9b77` | B1 Freigabe durch die Hausdame, Verlauf |
 | 30.10. | `73b3081` | B2 Facility in der Cloud, Ablehnen statt Löschen |
+| 02.01.2027 | `1c7bf48` (PR #77) | Fix: leerer `FIREBASE_API_KEY` in `nachtdienst.html` nachgetragen (derselbe öffentliche Key wie in `housekeeping-v3.html`) — ohne Key lief „Anonymisiert übergeben" unauthentifiziert gegen die Firebase-Regeln (`auth != null`) ins Leere |
 
 ---
 
