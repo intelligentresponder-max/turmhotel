@@ -282,11 +282,11 @@
         "zh": "我可以租用自行车吗？"
       },
       "a": {
-        "de": "Ja, ein Fahrradverleih ist auf Wunsch verfügbar — fragen Sie einfach an der Rezeption nach.",
-        "en": "Yes, bicycle rental is available on request — just ask at reception.",
-        "fr": "Oui, une location de vélos est disponible sur demande — renseignez-vous simplement à la réception.",
-        "es": "Sí, hay alquiler de bicicletas disponible bajo petición — solo tiene que preguntar en recepción.",
-        "zh": "可以，酒店提供自行车租赁服务，请直接向前台咨询。"
+        "de": "Zurzeit bieten wir leider keinen Fahrradverleih an.",
+        "en": "Unfortunately, we do not offer bicycle rental at the moment.",
+        "fr": "Nous ne proposons malheureusement pas de location de vélos pour le moment.",
+        "es": "Lamentablemente, por el momento no ofrecemos alquiler de bicicletas.",
+        "zh": "很抱歉，酒店目前不提供自行车租赁服务。"
       }
     },
     {
