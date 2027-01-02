@@ -1,0 +1,1230 @@
+/* Gestaltung nach turmhotel-frankfurt.de: schwarze Balken mit Krone und gerissener Kante, große Fotos, schwebende Karten.
+   Farben nach docs/LAYOUT.md. */
+:root {
+  --gruen: #124a31;
+  --gold: #c3941d;
+  --hellgold: #d4b468;
+  --text: #1b1b1b;
+  --papier: #f3f6f4;
+  --akzent: #124a31;
+  --marke: #7d5c0e;
+  --linie: #b9c9bf;
+  --feld: #fff;
+  --fehler: #8a1c1c;
+  color-scheme: light;
+}
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    color-scheme: light dark;
+    --text: light-dark(#1b1b1b, #eef3ef);
+    --papier: light-dark(#f3f6f4, #0d2117);
+    --akzent: light-dark(#124a31, #d4b468);
+    --marke: light-dark(#7d5c0e, #d4b468);
+    --linie: light-dark(#b9c9bf, #2f6a4c);
+    --feld: light-dark(#fff, #07150e);
+    --fehler: light-dark(#8a1c1c, #ffb4a8);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  .kontrast {
+    --text: light-dark(#000, #fff);
+    --papier: light-dark(#fff, #000);
+    --akzent: light-dark(#06301d, #ffe08a);
+    --marke: light-dark(#3d2c00, #ffe08a);
+    --linie: light-dark(#000, #fff);
+  }
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+}
+body {
+  margin: 0;
+  background: #000;
+  color: var(--text);
+  font:
+    400 1rem/1.55 Manrope,
+    sans-serif;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em;
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+}
+h3 {
+  font-size: 1.9rem;
+  color: var(--akzent);
+}
+h4 {
+  margin-top: 1em;
+  font-size: 1.3rem;
+  color: var(--marke);
+}
+p {
+  margin: 0 0 1em;
+}
+a {
+  color: var(--akzent);
+}
+hr {
+  width: 76px;
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--gold);
+}
+:focus-visible {
+  outline: 3px solid var(--hellgold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #0b2a1c;
+}
+.sprung {
+  position: absolute;
+  inset-inline-start: -999px;
+  z-index: 30;
+  padding: 12px;
+  background: #fff;
+  color: #000;
+}
+.sprung:focus {
+  inset-inline-start: 0;
+}
+.klein {
+  font-size: 0.94rem;
+}
+.klein p {
+  margin: 0;
+}
+.hell {
+  color: #fff;
+  text-align: center;
+  margin-top: 18px;
+}
+.entwurf {
+  padding: 6px 16px;
+  background: var(--hellgold);
+  color: #000;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.entwurf a {
+  color: #000;
+}
+
+/* Kopfzeile */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  padding: 8px max(18px, calc((100vw - 1180px) / 2));
+  background: rgba(0, 0, 0, 0.92);
+}
+header > a img {
+  width: 190px;
+  height: auto;
+}
+#nav {
+  display: flex;
+  gap: 4px 15px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+#nav a,
+.fussnav a {
+  padding: 10px 0;
+  color: #fff;
+  font:
+    400 1.06rem "Bebas Neue",
+    sans-serif;
+  letter-spacing: 0.6px;
+  text-decoration: none;
+}
+#nav a:hover,
+.fussnav a:hover {
+  color: var(--hellgold);
+}
+#menue {
+  display: none;
+  width: 48px;
+  height: 48px;
+  padding: 13px 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+#menue i {
+  display: block;
+  height: 3px;
+  margin: 4px 0;
+  background: var(--gold);
+}
+.sprachen {
+  display: flex;
+  gap: 6px;
+}
+.sprachen button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  background: none;
+  cursor: pointer;
+}
+.sprachen [aria-pressed="true"] {
+  border-color: var(--hellgold);
+}
+
+/* Balken zwischen den Bereichen */
+.band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 26px);
+  min-height: 104px;
+  padding: 18px 12px;
+  background: #000;
+  text-align: center;
+}
+.band::before,
+.band::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10px;
+  background: url(img/kante.svg) repeat-x;
+}
+.band::after {
+  top: auto;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+.band h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 6vw, 2.7rem);
+}
+.band small {
+  display: block;
+  margin-top: 2px;
+  color: var(--hellgold);
+  font:
+    400 0.82rem Manrope,
+    sans-serif;
+  text-transform: uppercase;
+}
+.band img {
+  width: clamp(42px, 9vw, 60px);
+  height: auto;
+}
+
+/* Flächen mit Foto */
+.buehne {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(24px, 5vw, 56px) max(16px, calc((100vw - 1180px) / 2));
+  background: #16241d;
+}
+.foto img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nacht {
+  background: linear-gradient(#07150e, #124a31);
+}
+.verlauf {
+  background: linear-gradient(#124a31, #000);
+}
+.raster {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+.zwei-eins {
+  grid-template-columns: 2fr 1fr;
+}
+.eins-eins {
+  grid-template-columns: 1fr 1fr;
+}
+.drei {
+  grid-template-columns: repeat(3, 1fr);
+}
+.karte {
+  padding: clamp(24px, 4vw, 56px);
+  background: rgba(18, 74, 49, 0.93);
+  color: #fff;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+}
+.karte a:not(.knopf) {
+  color: var(--hellgold);
+}
+.schmal {
+  max-width: 520px;
+}
+.ober {
+  margin: 0 0 0.6em;
+  color: var(--hellgold);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+.gross {
+  color: #fff;
+  font-size: clamp(3rem, 7vw, 4.4rem);
+  line-height: 1;
+}
+.papier {
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--papier);
+  border-radius: 4px;
+  outline: 9px solid rgba(255, 255, 255, 0.42);
+  font-style: normal;
+  margin: 9px;
+}
+.rahmen {
+  padding: 8px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+}
+.gruen {
+  background: rgba(18, 74, 49, 0.93);
+}
+.punkte {
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+.punkte li {
+  position: relative;
+  padding-block: 2px;
+  padding-inline: 14px 0;
+}
+.punkte li::before {
+  content: "•";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--gold);
+}
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 9px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  background: linear-gradient(90deg, #000, #3e0000);
+  color: #fff;
+  font:
+    400 1.05rem/1.2 "Bebas Neue",
+    sans-serif;
+  letter-spacing: 1.6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.knopf:hover {
+  background: #3e0000;
+}
+.gold {
+  background: var(--hellgold);
+  color: #000;
+}
+.gold:hover {
+  background: #fff;
+}
+.stapel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#start {
+  min-height: min(88vh, 900px);
+}
+#start::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.35);
+}
+#start .foto img {
+  object-position: center 62%;
+  z-index: -2;
+}
+.kopfkarte {
+  display: grid;
+  grid-template-columns: auto 1.1fr 1fr;
+  gap: 34px;
+  max-width: 940px;
+}
+.kopfkarte .turm {
+  width: 84px;
+  height: auto;
+  margin-top: 30px;
+}
+.kopfkarte .ober {
+  color: #fff;
+}
+.kopfkarte .ober a {
+  white-space: nowrap;
+}
+h1 {
+  font-size: clamp(3.3rem, 7vw, 4.9rem);
+  line-height: 0.98;
+  margin: 0;
+}
+.claim {
+  margin: 0.2em 0;
+  color: var(--hellgold);
+  font:
+    400 1.6rem "Nothing You Could Do",
+    cursive;
+}
+#jetzt {
+  padding: 14px 16px;
+  background: #000;
+  color: #fff;
+}
+#status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 34px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#status li::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #777;
+}
+#status .an::before {
+  background: #4ecb82;
+}
+
+picture {
+  display: contents;
+}
+#galerie {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+#galerie button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+#galerie img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+#finder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 24px;
+  margin-bottom: 34px;
+}
+#finder h3,
+#finder p {
+  width: 100%;
+  margin: 0;
+}
+#finder p {
+  font-weight: 700;
+}
+.haken {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+}
+.haken input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--gruen);
+}
+#karten {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+#karten article {
+  padding: 10px;
+  border: 1px solid var(--gruen);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.55);
+}
+#karten .text {
+  position: relative;
+  margin: -22px 14px 8px;
+  padding: 20px 16px;
+  background: var(--papier);
+  text-align: center;
+}
+#karten h3 {
+  margin: 0;
+  font-size: 2rem;
+}
+#karten h3::after {
+  content: "";
+  display: block;
+  width: 74px;
+  margin: 3px auto 6px;
+  border-top: 1px solid #8a1c1c;
+}
+#karten h4 {
+  margin: 0 0 0.3em;
+}
+#karten ul {
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+#karten li {
+  display: inline;
+}
+#karten li:not(:last-child)::after {
+  content: " ▪ ";
+  color: var(--marke);
+}
+#karten .nein {
+  opacity: 1;
+  background: rgba(40, 40, 40, 0.7);
+}
+#karten .nein .film {
+  filter: grayscale(1);
+}
+.hinweis {
+  color: var(--fehler);
+  font-weight: 700;
+}
+.film {
+  position: relative;
+}
+.film > div {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.film img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000/590;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+.film button {
+  position: absolute;
+  top: calc(50% - 28px);
+  width: 44px;
+  height: 44px;
+  border: 1px solid #000;
+  background: var(--gold);
+  color: #000;
+  font-size: 24px;
+  cursor: pointer;
+}
+.film button:first-of-type {
+  left: 4px;
+}
+.film button:last-of-type {
+  right: 4px;
+}
+
+form label:not(.haken) {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+#finder label:not(.haken) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid #66756c;
+  border-radius: 3px;
+  background: var(--feld);
+  color: var(--text);
+  font:
+    400 1rem Manrope,
+    sans-serif;
+}
+#finder select {
+  width: 80px;
+}
+#r-summe,
+#b-ergebnis {
+  font-weight: 700;
+}
+#felder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 0 14px;
+}
+#k-meldung {
+  color: var(--fehler);
+  font-weight: 700;
+}
+address a {
+  display: inline-block;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.linie {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 0;
+}
+.linie b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: #0a4fa3;
+  color: #fff;
+  font-size: 0.85rem;
+}
+.linie .s {
+  border-radius: 50%;
+  background: #00703c;
+}
+.linie .f {
+  background: #333;
+}
+#ziele ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#ziele li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--linie);
+}
+#ziele small {
+  grid-column: 1/-1;
+  font-size: 0.9rem;
+  color: var(--marke);
+}
+
+/* Willkommensbuch */
+#buch {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.kacheln {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+}
+.zeit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 14px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--linie);
+}
+.schritte {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 18px;
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+  counter-reset: n;
+}
+.schritte li {
+  counter-increment: n;
+}
+.schritte li::before {
+  content: counter(n);
+  font:
+    400 2.6rem/1 "Bebas Neue",
+    sans-serif;
+  color: var(--marke);
+}
+.schritte p {
+  margin: 0;
+}
+.schritte h4 {
+  margin: 0 0 0.2em;
+}
+.mitfoto {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 22px;
+}
+.mitfoto img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+#antworten {
+  margin-top: 16px;
+}
+#antworten details {
+  border-bottom: 1px solid var(--linie);
+}
+summary {
+  padding: 13px 0;
+  color: var(--akzent);
+  font-weight: 700;
+  cursor: pointer;
+}
+#antworten details div {
+  padding-bottom: 14px;
+}
+.angebot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+footer {
+  position: relative;
+  isolation: isolate;
+  padding: 52px 18px 90px;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+footer .foto img {
+  opacity: 0.28;
+}
+footer .logo {
+  width: 230px;
+  height: auto;
+  margin: 0 auto 10px;
+}
+footer .claim {
+  font-size: 1.9rem;
+}
+.fussnav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 16px;
+  margin-bottom: 16px;
+}
+.fb {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--gruen);
+  color: var(--hellgold);
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+footer .sprachen {
+  justify-content: center;
+}
+footer p button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font:
+    400 1rem Manrope,
+    sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.hoerer {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--gruen);
+  border: 1px solid var(--gold);
+}
+.hoerer path {
+  fill: var(--hellgold);
+}
+
+dialog {
+  width: min(760px, calc(100vw - 24px));
+  max-height: 90vh;
+  padding: 24px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  background: var(--papier);
+  color: var(--text);
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+dialog h2 {
+  font-size: 2.3rem;
+  color: var(--akzent);
+}
+#raum h3 {
+  font-size: 1.5rem;
+  color: var(--marke);
+}
+.zu {
+  float: inline-end;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--gruen);
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+}
+#bild {
+  width: min(1040px, calc(100vw - 16px));
+  padding: 8px;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+#bild > img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+}
+#bild div button {
+  width: 64px;
+  height: 48px;
+  border: 1px solid var(--hellgold);
+  background: none;
+  color: var(--hellgold);
+  font-size: 28px;
+  cursor: pointer;
+}
+/* Werkzeug-Fenster: füllt den ganzen Bildschirm, bleibt in derselben App */
+#app {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+#app[open] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.appkopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: #000;
+  color: #fff;
+  border-bottom: 2px solid var(--gold);
+}
+.appkopf h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.5rem;
+}
+#app iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+.appinhalt {
+  overflow: auto;
+  padding: clamp(18px, 4vw, 44px);
+}
+.kachel {
+  display: block;
+  width: 100%;
+  padding: 20px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  background: var(--gruen);
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+}
+.kachel h3 {
+  color: var(--hellgold);
+  margin: 0 0 0.2em;
+}
+.kachel p {
+  margin: 0;
+}
+
+#anzeige-knopf {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--hellgold);
+  background: none;
+  color: var(--hellgold);
+  font:
+    700 0.94rem Manrope,
+    sans-serif;
+  cursor: pointer;
+}
+#anzeige {
+  inset: auto 12px 84px auto;
+  width: 270px;
+  max-width: calc(100vw - 24px);
+  max-height: 76vh;
+  overflow: auto;
+  padding: 16px;
+  background: var(--papier);
+  color: var(--text);
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+}
+#anzeige fieldset {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+#anzeige legend {
+  font-weight: 700;
+}
+#anzeige label {
+  display: flex;
+}
+.vorlesen {
+  min-height: 44px;
+  margin: 0 0 14px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font:
+    700 0.94rem Manrope,
+    sans-serif;
+  cursor: pointer;
+}
+#aktuelles p {
+  margin: 0;
+  padding: 12px 18px;
+  background: var(--hellgold);
+  color: #000;
+  text-align: center;
+  font-weight: 700;
+}
+#aktuelles a {
+  color: #000;
+}
+#netz {
+  margin: 0;
+  background: #3e0000;
+  color: #fff;
+  text-align: center;
+}
+#netz:not(:empty) {
+  padding: 10px 18px;
+}
+
+@media (max-width: 1080px) {
+  #menue {
+    display: block;
+  }
+  #nav {
+    display: none;
+  }
+  #nav.offen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 10px 20px 18px;
+    background: #000;
+    border-bottom: 2px solid var(--gold);
+  }
+  #karten,
+  .drei {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+}
+@media (max-width: 820px) {
+  .zwei-eins,
+  .eins-eins,
+  .mitfoto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kopfkarte {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .kopfkarte .turm {
+    display: none;
+  }
+  #galerie {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  header,
+  .hoerer,
+  form,
+  footer button,
+  .film button,
+  .foto,
+  .knopf,
+  .vorlesen,
+  .sprachen {
+    display: none !important;
+  }
+  .buehne,
+  .karte,
+  .band,
+  footer {
+    background: none !important;
+    color: #000 !important;
+  }
+  .band h2,
+  .gross {
+    color: #000;
+  }
+}
+/* Vier Karten bei „Lage“: erst vier, dann zwei, dann eine nebeneinander */
+#wege {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 1080px) {
+  #wege {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 620px) {
+  #wege {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Am Handy erst der Text, dann der Rechner */
+@media (max-width: 820px) {
+  #rechner {
+    order: 2;
+  }
+}
+
+.sprachen {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sprachen select {
+  width: auto;
+  min-height: 44px;
+  max-width: 150px;
+}
+footer .sprachen select {
+  background: #0b2a1c;
+  color: #fff;
+}
+/* Hebräisch läuft von rechts nach links, Bilder und Pfeile bleiben */
+.film {
+  direction: ltr;
+}
+a[href^="tel:"],
+.claim {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Digitaler Service und Team-Zugang */
+.mittel {
+  color: #fff;
+  font-size: clamp(2.1rem, 4.6vw, 3rem);
+}
+.karte h4 {
+  color: var(--hellgold);
+}
+#sv-zeiten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 0 0 1em;
+  padding: 0;
+  border: 0;
+}
+#sv-zeiten legend {
+  padding: 0 0 10px;
+  font-weight: 700;
+}
+.wahl {
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 2px solid var(--gruen);
+  border-radius: 5px;
+  background: var(--feld);
+  color: var(--text);
+  font:
+    700 1rem Manrope,
+    sans-serif;
+  cursor: pointer;
+}
+.wahl[aria-pressed="true"] {
+  background: var(--gruen);
+  color: #fff;
+  border-color: var(--gold);
+}
+#sv-antwort {
+  min-height: 3em;
+  font-weight: 700;
+}
+#separee {
+  max-width: 520px;
+  margin: 33px auto 9px;
+}
+#sv-meldung {
+  color: var(--fehler);
+  font-weight: 700;
+}
+
+/* Gästebereich */
+#gast > .hell {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+.sender {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 1em;
+}
+.sender small {
+  display: block;
+  font-weight: 400;
+}
+.wahl:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.wahl.richtig {
+  background: var(--gruen);
+  color: #fff;
+}
+.memory {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 1em;
+  direction: ltr;
+}
+.memory button {
+  aspect-ratio: 4/3;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  border-radius: 5px;
+  background: #124a31;
+  cursor: pointer;
+}
+.memory img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.memory .zu-karte {
+  object-fit: contain;
+  padding: 18%;
+}
+.memory .fest {
+  border-color: #4ecb82;
+}
+
+@media (min-width: 1081px) {
+  #nav {
+    gap: 0 15px;
+  }
+  #nav a {
+    padding: 5px 0;
+  }
+}

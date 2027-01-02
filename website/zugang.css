@@ -1,0 +1,55 @@
+body {
+  margin: 0 auto;
+  max-width: 620px;
+  padding: 20px;
+  background: #fff;
+  color: #1b1b1b;
+  font:
+    1rem/1.5 Manrope,
+    sans-serif;
+}
+h1,
+h2 {
+  margin: 16px 0 6px;
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  color: #124a31;
+}
+button {
+  min-height: 46px;
+  padding: 8px 20px;
+  border: 1px solid #c3941d;
+  background: #124a31;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: 0.9rem monospace;
+}
+#ausweis {
+  padding: 16px;
+  border: 2px solid #124a31;
+  border-radius: 5px;
+  text-align: center;
+  break-inside: avoid;
+}
+#qr svg {
+  width: 220px;
+  height: 220px;
+}
+#code {
+  font: 700 1.4rem monospace;
+  letter-spacing: 1px;
+}
+[hidden] {
+  display: none;
+}
+@media print {
+  .nurschirm,
+  h1 {
+    display: none;
+  }
+}
