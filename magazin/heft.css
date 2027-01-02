@@ -266,15 +266,14 @@ footer a {
   }
   .kopf,
   .titel,
-  .kurz,
-  footer {
+  .kurz {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
   .hoeren,
   .teilen,
   .kopf button,
-  footer a {
+  footer {
     display: none;
   }
   .titel {
