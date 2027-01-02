@@ -24,6 +24,7 @@ Direkt hinter `<meta charset="utf-8">` einfügen:
 |---|---|---|
 | `housekeeping/housekeeping-v3.html`, `nachtdienst.html`, `facility.html` | `connect-src` Firebase-Datenbank, `securetoken.googleapis.com`, `identitytoolkit.googleapis.com` | Cloud-Sync (Adressen aus dem Code abgelesen) |
 | `housekeeping/housekeeping-v3.html`, `nachtdienst.html` | `script-src`/`worker-src` `cdnjs.cloudflare.com`, `cdn.jsdelivr.net`, `'wasm-unsafe-eval'`; `connect-src` zusätzlich `tessdata.projectnaptha.com` | Texterkennung (Tesseract), PDF- und Bildumwandlung. Getestet: Texterkennung erkennt „Zimmer 205“, pdf.js, heic2any und jsPDF laden ohne CSP-Fehler |
+| `housekeeping/housekeeping-v3.html` | `connect-src` `firebasestorage.googleapis.com` | Fotonachweis (`foto.js`). Erst aktiv, wenn `FOTO_BUCKET` gesetzt ist; bis dahin geht keine Anfrage dorthin |
 | `content/*-editor.html` | `connect-src` `api.github.com` | Editoren speichern über die GitHub-API |
 | `e-rechnung/leitung/index.html` | `script-src` `'unsafe-eval'` | Der entschlüsselte Inhalt wird mit `new Function` gestartet. Nur diese Seite |
 

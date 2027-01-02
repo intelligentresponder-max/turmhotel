@@ -35,6 +35,15 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Housekeeping: Fotonachweis, Lüften, Rote Karte — 1.1.2027
+- Checkliste ab Betreten des Zimmers: 10 Minuten lüften, Pflichtfotos von Bett, Handtüchern und Fußmatte, Waschbecken (Seife, Kosmetiktücher) und Dusche (Seife);
+  bei Anreise 2 Flaschen Wasser, November bis März Heizkörper auf 3. „Nicht möglich“ nur mit Grund. Häkchen und Fotos bleiben beim Schließen erhalten.
+- „Gereinigt“ im Zimmerfenster führt bei Gästezimmern für alle zur Checkliste.
+- Rote Karte: Türfoto, Erinnerung bis 14:00 Uhr, zweites Türfoto oder „Karte ist weg“. Im Übergabebericht stehen Rote Karten und Punkte ohne Foto.
+- Anreisezimmer: alle Abreisen und der beim Scan markierte Leerstand; im Zimmerfenster umstellbar.
+- `foto.js`: Fotos verkleinert (unter 200 KB, ohne Ortsdaten), auf dem Gerät gepuffert und beim nächsten Öffnen der App nach 7 Tagen gelöscht; ein ersetztes Foto sofort. **Cloud-Speicher noch aus** (`FOTO_BUCKET` leer): Bilder sind nur auf dem aufnehmenden Handy zu sehen.
+- Einzelne Zimmer werden feldweise gespeichert und nach einem Funkloch oder Neuladen nachgesendet; fremde Änderungen an anderen Feldern bleiben.
+
 ### Saison-Gestaltung in Gästemappe und Schwarzem Brett — 26.12.2026
 - Saison-Logik der Vorschau liegt jetzt gemeinsam in `js/saison.js` und `css/saison.css`: bis 26.12. Weihnachten, 27.–31.12. Jahreswechsel, 1.–6.1. Neujahr,
   sonst ist nichts sichtbar. Zum Prüfen `?datum=JJJJ-MM-TT` an die Adresse hängen. `vorschau/` sieht aus wie vorher.
