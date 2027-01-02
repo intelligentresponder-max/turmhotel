@@ -353,6 +353,16 @@ export default {
     svZu: "Questa area non è ancora stata sbloccata.",
     svAb: "Esci da questo dispositivo",
     nGast: "Area ospiti",
+    nfT: "In caso di emergenza",
+    nfRett: "Servizio di soccorso e vigili del fuoco",
+    nfPol: "Polizia",
+    nfArzt: "Servizio medico di guardia",
+    nfArztInfo:
+      "Per disturbi che non mettono a rischio la vita, ma che non possono attendere fino a domani.",
+    nfApo: "Trova una farmacia con servizio di emergenza",
+    gwT: "Buono a sapersi",
+    gwTour:
+      "La città di Francoforte riscuote una tassa di soggiorno di 2 € a persona a notte. Si applica a tutti coloro che non sono residenti a Francoforte.",
   },
   bilder: [
     ["fassade", "La nostra struttura vista dall'esterno"],

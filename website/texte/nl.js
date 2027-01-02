@@ -354,6 +354,16 @@ export default {
     svZu: "Deze ruimte is nog niet vrijgegeven.",
     svAb: "Afmelden op dit apparaat",
     nGast: "Gastenruimte",
+    nfT: "In geval van nood",
+    nfRett: "Ambulancedienst en brandweer",
+    nfPol: "Politie",
+    nfArzt: "Medische spoeddienst",
+    nfArztInfo:
+      "Voor klachten die niet levensbedreigend zijn, maar niet tot morgen kunnen wachten.",
+    nfApo: "Een apotheek met spoeddienst vinden",
+    gwT: "Goed om te weten",
+    gwTour:
+      "De stad Frankfurt heft een toeristenbelasting van 2 € per persoon per nacht. Deze geldt voor iedereen die niet in Frankfurt is ingeschreven.",
   },
   bilder: [
     ["fassade", "Ons hotel van buitenaf"],

@@ -19,6 +19,7 @@ export async function start(turm) {
         { className: "schritte" },
         ...p.map((k) => el("li", {}, el("h4", {}, L(k + ".h3")), el("p", {}, L(k + ".p")))),
       );
+    const nummer = (was, nr) => zeit(was, el("a", { href: "tel:" + nr.replace(" ", "") }, nr));
     const feld = (k, e) => el("label", {}, el("span", {}, L(k)), e);
     const tel = () => el("a", { href: "tel:+4969154050" }, turm.HOTEL.telefon);
 
@@ -148,6 +149,20 @@ export async function start(turm) {
           el("a", { className: "knopf", href: "#wegweiser" }, U.wegOeffnen),
           el("a", { className: "knopf", href: "#magazin" }, U.magazin),
         ),
+      ),
+      el(
+        "div",
+        { className: "kacheln" },
+        papier(
+          "notfall",
+          el("h3", {}, U.nfT),
+          nummer(U.nfRett, "112"),
+          nummer(U.nfPol, "110"),
+          nummer(U.nfArzt, "116 117"),
+          el("p", { className: "klein" }, U.nfArztInfo),
+          el("p", {}, el("a", { href: "https://www.aponet.de/apotheke/notdienstsuche" }, U.nfApo)),
+        ),
+        papier("", el("h3", {}, U.gwT), el("p", {}, U.gwTour)),
       ),
       el(
         "div",

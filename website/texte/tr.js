@@ -352,6 +352,15 @@ export default {
     svZu: "Bu alan henüz etkinleştirilmemiştir.",
     svAb: "Bu cihazdan çıkış yap",
     nGast: "Konuk Alanı",
+    nfT: "Acil durumlarda",
+    nfRett: "Acil sağlık hizmetleri ve itfaiye",
+    nfPol: "Polis",
+    nfArzt: "Acil tıbbi yardım hizmeti",
+    nfArztInfo: "Hayati tehlike arz etmeyen, ancak yarına kadar bekleyemeyecek durumlar için.",
+    nfApo: "Acil hizmet veren eczane bulma",
+    gwT: "Bilmeniz gerekenler",
+    gwTour:
+      "Frankfurt Belediyesi, kişi başına gecelik 2 € tutarında turizm vergisi almaktadır. Bu vergi, Frankfurt’ta ikamet kaydı bulunmayan herkes için geçerlidir.",
   },
   bilder: [
     ["fassade", "Otelimizin dış görünüşü"],

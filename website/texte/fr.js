@@ -355,6 +355,16 @@ export default {
     svZu: "Cette zone n’est pas encore activée.",
     svAb: "Se déconnecter de cet appareil",
     nGast: "Espace clients",
+    nfT: "En cas d’urgence",
+    nfRett: "Services de secours et pompiers",
+    nfPol: "Police",
+    nfArzt: "Service médical de garde",
+    nfArztInfo:
+      "Pour les problèmes de santé qui ne mettent pas la vie en danger, mais qui ne peuvent pas attendre le lendemain.",
+    nfApo: "Trouver une pharmacie assurant un service de garde",
+    gwT: "Bon à savoir",
+    gwTour:
+      "La ville de Francfort perçoit une taxe de séjour de 2 € par personne et par nuit. Elle s’applique à toutes les personnes qui ne sont pas déclarées à Francfort.",
   },
   bilder: [
     ["fassade", "Notre hôtel vu de l’extérieur"],

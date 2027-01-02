@@ -352,6 +352,16 @@ export default {
     svZu: "Esta zona aún no está habilitada.",
     svAb: "Cerrar sesión en este dispositivo",
     nGast: "Área de huéspedes",
+    nfT: "En caso de emergencia",
+    nfRett: "Servicio de ambulancias y bomberos",
+    nfPol: "Policía",
+    nfArzt: "Servicio médico de guardia",
+    nfArztInfo:
+      "Para dolencias que no ponen en peligro la vida, pero que no pueden esperar hasta mañana.",
+    nfApo: "Buscar una farmacia con servicio de guardia",
+    gwT: "Es bueno saberlo",
+    gwTour:
+      "La ciudad de Fráncfort cobra una tasa turística de 2 € por persona y noche. Se aplica a todas las personas que no estén empadronadas en Fráncfort.",
   },
   bilder: [
     ["fassade", "Nuestro hotel por fuera"],

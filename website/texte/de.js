@@ -348,6 +348,16 @@ export default {
     svZu: "Dieser Bereich ist noch nicht freigeschaltet.",
     svAb: "Auf diesem Gerät abmelden",
     nGast: "Gästebereich",
+    nfT: "Im Notfall",
+    nfRett: "Rettungsdienst und Feuerwehr",
+    nfPol: "Polizei",
+    nfArzt: "Ärztlicher Bereitschaftsdienst",
+    nfArztInfo:
+      "Für Beschwerden, die nicht lebensbedrohlich sind, aber nicht bis morgen warten können.",
+    nfApo: "Apotheke mit Notdienst finden",
+    gwT: "Gut zu wissen",
+    gwTour:
+      "Die Stadt Frankfurt erhebt einen Tourismusbeitrag von 2 € pro Person und Nacht. Er gilt für alle, die nicht in Frankfurt gemeldet sind.",
   },
   bilder: [
     ["fassade", "Unser Haus von außen"],

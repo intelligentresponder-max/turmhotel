@@ -351,6 +351,15 @@ export default {
     svZu: "This area has not yet been activated.",
     svAb: "Log out on this device",
     nGast: "Guest Area",
+    nfT: "In an emergency",
+    nfRett: "Ambulance service and fire brigade",
+    nfPol: "Police",
+    nfArzt: "Out-of-hours medical service",
+    nfArztInfo: "For non-life-threatening ailments that cannot wait until tomorrow.",
+    nfApo: "Find a pharmacy with an out-of-hours service",
+    gwT: "Good to know",
+    gwTour:
+      "The City of Frankfurt charges a tourist tax of €2 per person per night. This applies to anyone who is not registered as a resident in Frankfurt.",
   },
   bilder: [
     ["fassade", "Our hotel from outside"],

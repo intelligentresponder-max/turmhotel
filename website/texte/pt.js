@@ -357,6 +357,16 @@ export default {
     svZu: "Esta área ainda não está ativada.",
     svAb: "Sair deste dispositivo",
     nGast: "Área de hóspedes",
+    nfT: "Em caso de emergência",
+    nfRett: "Serviço de emergência médica e bombeiros",
+    nfPol: "Polícia",
+    nfArzt: "Serviço médico de plantão",
+    nfArztInfo:
+      "Para queixas que não representam risco de vida, mas que não podem esperar até amanhã.",
+    nfApo: "Encontrar uma farmácia com serviço de emergência",
+    gwT: "É bom saber",
+    gwTour:
+      "A cidade de Frankfurt cobra uma taxa turística de 2 € por pessoa, por noite. Esta taxa aplica-se a todas as pessoas que não estejam registadas em Frankfurt.",
   },
   bilder: [
     ["fassade", "O nosso hotel visto do exterior"],

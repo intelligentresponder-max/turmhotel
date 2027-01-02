@@ -354,6 +354,16 @@ export default {
     svZu: "Ten obszar nie został jeszcze odblokowany.",
     svAb: "Wyloguj się z tego urządzenia",
     nGast: "Strefa dla gości",
+    nfT: "W nagłych wypadkach",
+    nfRett: "Pogotowie ratunkowe i straż pożarna",
+    nfPol: "Policja",
+    nfArzt: "Pogotowie lekarskie",
+    nfArztInfo:
+      "W przypadku dolegliwości, które nie zagrażają życiu, ale nie mogą poczekać do jutra.",
+    nfApo: "Znajdź aptekę z dyżurem",
+    gwT: "Warto wiedzieć",
+    gwTour:
+      "Miasto Frankfurt pobiera opłatę turystyczną w wysokości 2 € za osobę za noc. Dotyczy to wszystkich osób, które nie są zameldowane we Frankfurcie.",
   },
   bilder: [
     ["fassade", "Nasz budynek z zewnątrz"],

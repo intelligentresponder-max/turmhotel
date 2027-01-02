@@ -57,7 +57,7 @@ const SPR = ["de", "en", "fr", "es", "it", "nl", "pl", "pt", "tr", "zh", "ja", "
       await p.fill("#k-ab", "2030-05-07"); const m = await p.evaluate(() => turm.auskunft.nachricht()); t("Nachricht", m && m.text.includes("07.05.2030") && m.betreff.startsWith("Verfügbarkeit"), m);
       await p.fill("#suche", "xyzq"); t("Suche leer", (await p.textContent("#nichts")).length > 5); await p.fill("#suche", "");
       t("Lage und Entfernungen", (await p.$$("#wege .papier")).length === 4 && (await p.$$("#ziele .papier")).length === 3);
-      t("Willkommensbuch", (await p.$$("#buch .papier")).length === 7 && (await p.$$("#antworten details")).length === 21, [(await p.$$("#buch .papier")).length, (await p.$$("#antworten details")).length]);
+      t("Willkommensbuch", (await p.$$("#buch .papier")).length === 9 && (await p.$$eval("#notfall a[href^=tel]", (a) => a.map((x) => x.getAttribute("href")).join())) === "tel:112,tel:110,tel:116117" && (await p.$$("#antworten details")).length === 21, [(await p.$$("#buch .papier")).length, (await p.$$("#antworten details")).length]);
       t("Infos bleiben in der App", await p.evaluate(() => [...document.querySelectorAll("#antworten a, #buch a")].every((a) => !a.target && !/\/info\/|wegweiser\.html|google/.test(a.href))));
       t("Gästeseite nennt keine Team-Werkzeuge", !(await p.evaluate(() => /#(team|housekeeping|facility|callcenter|handbuch)/.test(document.body.innerHTML))));
       await p.click("#galerie button"); await p.click("#bi-v"); t("Großbild", await p.evaluate(() => document.querySelector("#bild").open && document.querySelector("#bild img").src.includes("eingang"))); await p.keyboard.press("Escape");
