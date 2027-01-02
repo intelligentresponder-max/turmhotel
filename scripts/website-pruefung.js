@@ -100,7 +100,7 @@ const SPR = ["de", "en", "fr", "es", "it", "nl", "pl", "pt", "tr", "zh", "ja", "
     const CODE = "TEST-TEST-TEST-TEST", WERT = await pruefwert(CODE);
     const mitZugang = (an, extra) => async (p) => {
       await p.context().route(/^(?!http:\/\/localhost|data:|blob:)/, (r) => r.abort());
-      await p.route("**/einstellungen.js", (r) => r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.join(W, "website/einstellungen.js"), "utf8").replace(/zugang: "[^"]*"/, `zugang: "${an ? WERT : ""}"`).replace(/zaehler: "[^"]*"/, 'zaehler: ""') }));
+      await p.route("**/einstellungen.js", (r) => r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.join(W, "website/einstellungen.js"), "utf8").replace(/zugang:\s*"[^"]*"/, `zugang: "${an ? WERT : ""}"`).replace(/zaehler: "[^"]*"/, 'zaehler: ""') }));
       if (extra) await p.addInitScript((w) => localStorage.setItem("website-zugang", JSON.stringify(w)), WERT);
     };
     const nichtsOffen = async (p) => !(await p.$("#app[open]")) && !(await p.$("iframe"));
