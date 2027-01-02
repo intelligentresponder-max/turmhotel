@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/datenschutz-pruefung.py
+      - run: node scripts/info-seiten.js --pruefen
   geheimnisse:
     runs-on: ubuntu-latest
     steps:

@@ -27,6 +27,8 @@ die genauen Tokens stehen im `:root` der jeweiligen Seite.
 - **Statusfarben** im Housekeeping und Facility-Board bleiben (Abschnitt 2); als kleiner Text auf Grün die helleren
   Varianten `#5bb3e8` (Info) und `#4ecb82` (erledigt).
 - Die Tabellen in den Abschnitten 1 bis 3 zeigen teils noch die Werte **vor** dem 23.12.2026.
+- Fertige Fragen-Seiten (`info/`, `css/info-seiten.css`): hell, Text `#1b1b1b`, Faktenkasten `#e6eee9`, Fokusrahmen Hotelgrün.
+  Das Callcenter-Blatt ist bewusst zweisprachig Deutsch/Englisch.
 - Nicht betroffen: Hausmeister-Seite (ASGlobal, Abschnitt 5) und Druckseiten (Abschnitt 5c).
 
 ## 🏨 1. Gästeportal (`index.html`, `spontanangebote.html`)

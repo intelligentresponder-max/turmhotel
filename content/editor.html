@@ -139,6 +139,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 </main>
 
+<script src="../js/info-seiten.js"></script>
 <script>
 var LANGS = [
   { code: 'de', label: 'Deutsch' },
@@ -226,7 +227,7 @@ document.getElementById('loadBtn').addEventListener('click', function(){
   sessionStorage.setItem('gh_token', token);
   msgBox(loginMsg, 'Lade …', 'info');
 
-  fetch(ghApiUrl('content/gaeste-info.json') + '?ref=' + encodeURIComponent(branch), { headers: ghHeaders() })
+  fetch(ghApiUrl('content/gaeste-info.json') + '?ref=' + encodeURIComponent(branch), { cache: 'no-store', headers: ghHeaders() })
     .then(function(r){
       if (!r.ok) return r.json().then(function(b){ throw new Error('HTTP ' + r.status + ': ' + (b.message || '')); });
       return r.json();
@@ -438,36 +439,68 @@ function renderChatUi(){
 }
 
 // ---- Speichern ----
+// Inhalt und fertige HTML-Seiten (js/info-seiten.js) landen in EINEM Commit: entweder alles oder nichts.
+function ghGit(pfad, method, body){
+  var basis = ghApiUrl('').replace(/contents\/$/, '');
+  return fetch(basis + pfad, {
+    method: method || 'GET',
+    cache: 'no-store',
+    headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders()),
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function(r){
+    if (!r.ok) return r.json().then(function(b){ throw new Error('HTTP ' + r.status + ': ' + (b.message || '')); });
+    return r.json();
+  });
+}
+// Git-Prüfsumme der Datei selbst berechnen: So hängt der Erfolg nicht an einer weiteren Abfrage.
+async function blobSha(text){
+  var inhalt = new TextEncoder().encode(text);
+  var kopf = new TextEncoder().encode('blob ' + inhalt.length + '\0');
+  var alles = new Uint8Array(kopf.length + inhalt.length);
+  alles.set(kopf); alles.set(inhalt, kopf.length);
+  var summe = new Uint8Array(await crypto.subtle.digest('SHA-1', alles));
+  return Array.from(summe, function(b){ return b.toString(16).padStart(2, '0'); }).join('');
+}
+async function speichern(payload, msg, branch){
+  var json = JSON.stringify(payload, null, 2) + '\n';
+  var seiten = infoSeiten(payload);
+  var kopf = (await ghGit('git/ref/heads/' + branch)).object.sha;
+  var live = await ghGit('contents/content/gaeste-info.json?ref=' + kopf);
+  if (live.sha !== state.sha) throw new Error('sha does not match');
+  var basis = (await ghGit('git/commits/' + kopf)).tree.sha;
+  var dateien = [{ path: 'content/gaeste-info.json', mode: '100644', type: 'blob', content: json }].concat(
+    Object.keys(seiten).map(function(p){ return { path: p, mode: '100644', type: 'blob', content: seiten[p] }; }));
+  var baum = await ghGit('git/trees', 'POST', { base_tree: basis, tree: dateien });
+  var commit = await ghGit('git/commits', 'POST', { message: msg, tree: baum.sha, parents: [kopf] });
+  // force: false → hat in dieser Sekunde jemand anderes gespeichert, lehnt GitHub ab und nichts geht verloren.
+  await ghGit('git/refs/heads/' + branch, 'PATCH', { sha: commit.sha, force: false });
+  return blobSha(json);
+}
 document.getElementById('saveBtn').addEventListener('click', function(){
   var saveMsg = document.getElementById('saveMsg');
   var msg = document.getElementById('commitMsg').value.trim() || 'Gäste-Info über Editor aktualisiert';
   var payload = { faq: state.faq, chatUi: state.chatUi, labels: state.labels };
   var branch = sessionStorage.getItem('gh_branch') || 'main';
 
+  var maengel = infoMaengel(payload);
+  if (maengel.length && !confirm('Bitte prüfen:\n\n• ' + maengel.slice(0, 8).join('\n• ') + (maengel.length > 8 ? '\n… und ' + (maengel.length - 8) + ' weitere' : '') + '\n\nFehlt eine Übersetzung, erscheint dort der deutsche Text. Trotzdem speichern?')) return;
+
   msgBox(saveMsg, 'Speichere …', 'info');
   document.getElementById('saveBtn').disabled = true;
 
-  fetch(ghApiUrl('content/gaeste-info.json'), {
-    method: 'PUT',
-    headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders()),
-    body: JSON.stringify({
-      message: msg,
-      content: utf8ToBase64(JSON.stringify(payload, null, 2) + '\n'),
-      sha: state.sha,
-      branch: branch
+  speichern(payload, msg, branch)
+    .catch(function(e){
+      // In derselben Sekunde wurde etwas anderes gespeichert (z. B. Spontanangebote): einmal neu versuchen.
+      if (/fast.forward/i.test(e.message)) return speichern(payload, msg, branch);
+      throw e;
     })
-  })
-    .then(function(r){
-      if (!r.ok) return r.json().then(function(b){ throw new Error('HTTP ' + r.status + ': ' + (b.message || '')); });
-      return r.json();
-    })
-    .then(function(result){
-      state.sha = result.content.sha;
-      msgBox(saveMsg, '✓ Gespeichert — die Seite zeigt die Änderung in 1–2 Minuten.', 'ok');
+    .then(function(sha){
+      state.sha = sha;
+      msgBox(saveMsg, '✓ Gespeichert, samt fertigen Seiten in allen fünf Sprachen und Callcenter-Blatt. Online in 1–2 Minuten.', 'ok');
       document.getElementById('saveBtn').disabled = false;
     })
     .catch(function(e){
-      var extra = e.message.indexOf('does not match') !== -1
+      var extra = /does not match/i.test(e.message)
         ? ' Jemand anderes hat zwischenzeitlich gespeichert — bitte Seite neu laden und Änderung erneut eintragen.'
         : '';
       msgBox(saveMsg, 'Speichern fehlgeschlagen: ' + e.message + extra, 'err');

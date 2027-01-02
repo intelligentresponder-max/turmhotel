@@ -36,6 +36,7 @@ Ausführlich: `README.md` (Werkzeuge + Versionsverlauf), `UEBERGABE_HSK777.md` (
 | `kuehlschrank/` | Kühlschrank-Brücke: Probelauf, alles simuliert (eigene `README.md`) | nein |
 | `e-rechnung/` | Schulung E-Rechnung in 7 Sprachen (eine Datei), Merkzettel-PDF, QR-Code; `app/` = installierbare App (DE/HR, Bilder, Quiz, 89 Fragen mit Quellen, offline); `leitung/` = reine Information zum technischen Ablauf für die Leitung, Inhalt mit AES verschlüsselt (Passwort nie ins Repo). Quelle der Schulung ist dieser Ordner; im Repo `E-Rechnung` liegt unter `schulung/` nur eine Linkseite | nein |
 | `content/*.json` + `content/*-editor.html` | Inhalte, die das Team ohne Git pflegt | — |
+| `info/` | **Erzeugt** aus `content/gaeste-info.json` (`js/info-seiten.js`), nie von Hand ändern. Nach JSON-Änderung ohne Editor: `node scripts/info-seiten.js` | — |
 | `kategorien.js` | **Gemeinsamer Technik-Katalog** für Housekeeping, Facility-Board und Hausmeister-Seite | — |
 | `foto.js` | **Gemeinsame Foto-Funktion** (verkleinern, puffern, hochladen), bisher im Housekeeping | — |
 | `dienst.js` + `google-skript/` | Google-Skript des Hotels: Fotos in Drive, QR-Ausweise, Push. Aus, solange in `dienst.js` die Platzhalter-Adresse steht | — |

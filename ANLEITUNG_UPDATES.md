@@ -20,6 +20,13 @@ Formularfeldern statt Rohtext — direkt vom Handy nutzbar:
 4. Unten kurz beschreiben, was geändert wurde, **Speichern & veröffentlichen**
    tippen. Die Seite zeigt die Änderung nach 1–2 Minuten.
 
+Beim Speichern entstehen automatisch mit: die Fragen-Seiten in allen fünf Sprachen
+(`info/de/` bis `info/zh/`) und das Auskunftsblatt fürs Callcenter (`info/callcenter/`).
+Dort ist nichts extra zu pflegen. **Ändert sich eine deutsche Antwort, bitte auch die
+vier anderen Sprachen anpassen**, sonst erfahren Gäste dort noch den alten Stand.
+Fehlt eine Übersetzung ganz, warnt der Editor vor dem Speichern. Nicht automatisch dabei:
+die Kurzfassung für KI-Dienste (`llms.txt`). Bei neuen Preisen oder Zeiten dort von Hand ändern.
+
 **Warum eigens dafür eine Seite?** Diese Inhalte liegen technisch als JSON-Datei
 vor (fürs Programm nötig, damit 5 Sprachen sauber zusammenspielen) — direkt in
 GitHub bearbeitet müsste man auf Anführungszeichen und Kommas achten, ein
@@ -30,8 +37,8 @@ Hintergrund; man tippt nur noch in normale Textfelder.
 (sessionStorage) — verschwindet beim Schließen, geht an niemanden außer GitHub
 selbst. Bei der Token-Erstellung unbedingt **„Nur dieses Repository"** und
 **„Contents: Read and write"** wählen, sonst nichts — dann kann der Token,
-selbst wenn er irgendwie in falsche Hände geriete, nichts anderes als genau
-diese eine Datei in diesem einen Repo ändern.
+selbst wenn er irgendwie in falsche Hände geriete, nur Dateien in diesem einen
+Repo ändern.
 
 ## Weg A2 — Spontanangebote (Rezeption, für die Schicht)
 
