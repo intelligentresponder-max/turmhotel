@@ -17,6 +17,7 @@ Disallow: /wegweiser.html
 Disallow: /audio/wege/aufnahme.html
 Disallow: /links.html
 Disallow: /vorfuehrung.html
+Disallow: /kuehlschrank/
 Disallow: /e-rechnung/
 Disallow: /archiv/
 Disallow: /hausmeister/flyer/
