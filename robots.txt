@@ -6,6 +6,7 @@ Disallow: /content/brett-editor.html
 Disallow: /schwarzes-brett.html
 Disallow: /housekeeping/
 Disallow: /zimmer.html
+Disallow: /info/callcenter/
 Disallow: /nachtdienst.html
 Disallow: /manager.html
 Disallow: /facility.html

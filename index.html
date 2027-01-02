@@ -22,16 +22,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://intelligentresponder-max.github.io/turmhotel/img/hotel/og-image.jpg">
 
-<!-- hreflang: die Seite bedient 5 Sprachen ueber einen JS-Umschalter auf derselben URL.
-     Fuer echte Mehrsprachigkeits-Signale an Google braeuchte es eigene URLs je Sprache
-     (siehe vorfuehrung.html, "Blick nach vorn") -- diese selbstreferenzierenden Tags
-     sind der bestmoegliche Zwischenschritt ohne URL-Struktur zu aendern. -->
-<link rel="alternate" hreflang="de" href="https://intelligentresponder-max.github.io/turmhotel/">
-<link rel="alternate" hreflang="en" href="https://intelligentresponder-max.github.io/turmhotel/">
-<link rel="alternate" hreflang="fr" href="https://intelligentresponder-max.github.io/turmhotel/">
-<link rel="alternate" hreflang="es" href="https://intelligentresponder-max.github.io/turmhotel/">
-<link rel="alternate" hreflang="zh" href="https://intelligentresponder-max.github.io/turmhotel/">
-<link rel="alternate" hreflang="x-default" href="https://intelligentresponder-max.github.io/turmhotel/">
+<!-- Eigene Adressen je Sprache: info/de/ bis info/zh/, fertiges HTML mit gegenseitigem hreflang,
+     erzeugt aus content/gaeste-info.json (js/info-seiten.js). Diese Seite schaltet nur per Knopf um
+     und trägt deshalb selbst kein hreflang. Die FAQ-Strukturdaten stehen ebenfalls dort. -->
 
 <!-- Structured data: Hotel -->
 <script type="application/ld+json">
@@ -658,6 +651,11 @@ footer{background:#000}
     </div>
     <div class="foot-links">
       <a href="spontanangebote.html" data-i18n="footer.spontan">Heute noch frei</a>
+      <a href="info/de/" lang="de" hreflang="de">Häufige Fragen</a>
+      <a href="info/en/" lang="en" hreflang="en">FAQ in English</a>
+      <a href="info/fr/" lang="fr" hreflang="fr">Questions fréquentes</a>
+      <a href="info/es/" lang="es" hreflang="es">Preguntas frecuentes</a>
+      <a href="info/zh/" lang="zh" hreflang="zh">常见问题</a>
       <a href="https://www.turmhotel-frankfurt.de/" data-i18n="footer.mainsite">Hauptseite</a>
       <button type="button" onclick="openLegal('impressum')" data-i18n="footer.impressum">Impressum</button>
       <button type="button" onclick="openLegal('datenschutz')" data-i18n="footer.privacy">Datenschutz</button>
@@ -700,6 +698,7 @@ footer{background:#000}
     <input type="search" id="guestSearch" aria-label="Stichwort eingeben" data-i18n-aria="a11y.suche" placeholder="Stichwort eingeben, z. B. 'Parken' oder 'Frühstück'…" style="width:100%;padding:.6rem .8rem;margin-bottom:.8rem;border:1px solid var(--line, #ccc);border-radius:8px;font-size:.95rem;box-sizing:border-box;">
     <p class="nur-vorlesen" role="status" id="guestStatus"></p>
     <div id="guestQuestions"></div>
+    <p class="intro"><a id="guestAlle" href="info/de/" data-i18n="info.alle">Alle Fragen auf einer Seite</a></p>
   </div>
 </div>
 
@@ -713,29 +712,6 @@ footer{background:#000}
   var GUEST_FAQ = [];
   var UI_TEXT = {};
   var SITE_I18N = {};
-  // FAQPage-Strukturdaten aus GUEST_FAQ (Deutsch) erzeugen, sobald die Inhalte da sind --
-  // hilft Suchmaschinen/KI-Systemen, die JS ausführen, die FAQ ohne eigene Pflege zu erfassen.
-  function injectFaqStructuredData(){
-    if (!GUEST_FAQ.length) return;
-    var strip = function(html){ var d = document.createElement('div'); d.innerHTML = html; return d.textContent.trim(); };
-    var data = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": GUEST_FAQ.map(function(item){
-        return {
-          "@type": "Question",
-          "name": item.q.de,
-          "acceptedAnswer": { "@type": "Answer", "text": strip(item.a.de) }
-        };
-      })
-    };
-    var s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.id = 'faq-structured-data';
-    s.textContent = JSON.stringify(data);
-    document.head.appendChild(s);
-  }
-
   var CONTENT_READY = fetch('content/gaeste-info.json')
     .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(data){
@@ -744,7 +720,6 @@ footer{background:#000}
       SITE_I18N = data.labels || {};
       applyStaticI18n();
       syncAllLangButtons();
-      injectFaqStructuredData();
     })
     .catch(function(e){ console.error('Gäste-Infotexte konnten nicht geladen werden, Seite zeigt die eingebauten Standardtexte', e); });
 
@@ -762,6 +737,7 @@ footer{background:#000}
     guestIntroEl.textContent = t.intro;
     guestSearchInput.placeholder = t.placeholder;
     guestFab.setAttribute('aria-label', t.title);
+    document.getElementById('guestAlle').href = 'info/' + SITE_LANG + '/';
   }
 
   function renderQuestions(){
@@ -1015,9 +991,10 @@ function closeLegal(){
   if (legalZurueck) legalZurueck.focus();
   legalZurueck = null;
 }
-// Link aus zimmer.html: index.html#datenschutz öffnet die Erklärung direkt.
+// Links von anderen Seiten: index.html#datenschutz und #impressum öffnen den Text direkt.
 window.addEventListener('load', function(){
   if (location.hash === '#datenschutz') openLegal('datenschutz');
+  if (location.hash === '#impressum') openLegal('impressum');
 });
 // Tabulator bleibt im offenen Rechtstext-Fenster
 document.getElementById('legalOverlay').addEventListener('keydown', function(e){

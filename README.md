@@ -10,6 +10,7 @@ GitHub Pages. Entwicklung und Betrieb: André Schwarz, Rezeption.
 | Nachtdienst-Liste | Fotos der Gästeliste + Schlüsselsafe-Tabelle einlesen, wer kommt noch/welches Safe/welcher PIN | im Repo (`nachtdienst.html`) |
 | Gästeportal / Handbücher | Gästeinformation, Personalanweisungen | im Repo |
 | Gäste-Info-Editor | FAQ, Öffnungszeiten, Kontakttexte (5 Sprachen) vom Handy bearbeiten, ohne GitHub-Kenntnisse | im Repo (`content/editor.html`) |
+| Fragen-Seiten und Callcenter-Blatt | Alle FAQ, Zeiten und Kontakt als fertiges HTML in 5 Sprachen, dazu ein Auskunftsblatt Deutsch/Englisch; entstehen bei jedem Speichern im Editor | im Repo (`info/de/` … `info/zh/`, `info/callcenter/`) |
 | Spontanangebote | Kurzfristig freie Zimmer eintragen (Rezeption) bzw. anzeigen (Gäste) | im Repo (`content/spontan-editor.html` / `spontanangebote.html`) |
 | Schwarzes Brett | Geburtstage, Ankündigungen, Aktuelles fürs Team pflegen bzw. anzeigen | im Repo (`content/brett-editor.html` / `schwarzes-brett.html`) |
 | Kühlschrank-Brücke (Probelauf) | Zeigt, wie eine Entnahme aus dem Lobby-Kühlschrank auf die Zimmerrechnung käme; alles simuliert | im Repo (`kuehlschrank/`, siehe `kuehlschrank/README.md`) |
@@ -283,6 +284,14 @@ mit Außenansicht, Lounge, Zimmern, Frühstück, Tagungsraum; neue Sektion
 "Lounge & Zimmer" auf `index.html`; Zimmerkategorien/Distanzen-FAQ mit den
 offiziellen, präzisen Zahlen aktualisiert; `robots.txt`, `og:image`,
 `hreflang`, `sitemap.xml` (SEO-Lücken aus der vorherigen Analyse) geschlossen.
+
+### FAQ ohne JavaScript, eigene Sprach-Adressen, Callcenter-Blatt — 02.01.2027
+- `js/info-seiten.js` macht aus `content/gaeste-info.json` sechs fertige Seiten unter `info/`. Der Editor schreibt sie bei
+  jedem Speichern im **selben Commit** mit: alles oder nichts.
+- Je Sprache eine Adresse mit gegenseitigem `hreflang`, in der Sitemap. FAQ-Strukturdaten stehen jetzt dort statt in `index.html`.
+- `info/callcenter/`: Auskunftsblatt Deutsch/Englisch, `noindex`, Druck im Querformat.
+- Wer die JSON ohne Editor ändert: danach `node scripts/info-seiten.js`. GitHub prüft mit `--pruefen`, ob die Seiten passen.
+- Offen: Die frühere Callcenter-FAQ wurde im Repo nicht gefunden. Taucht sie auf, fehlende Fragen im Editor ergänzen.
 
 ### Gäste-Info als eigene Datei + mobiler Editor — 29.09.2026
 `index.html` enthielt bislang alle FAQ-Antworten, Öffnungszeiten und
