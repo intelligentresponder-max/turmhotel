@@ -40,7 +40,7 @@ Ausführlich: `README.md` (Werkzeuge + Versionsverlauf), `UEBERGABE_HSK777.md` (
 | `dienst.js` + `google-skript/` | Google-Skript des Hotels: Fotos in Drive, QR-Ausweise, Push. Aus, solange in `dienst.js` die Platzhalter-Adresse steht | — |
 | `js/zimmerservice.js` | **Gemeinsame Reinigungszeiten, Wünsche und Defekte** für `zimmer.html`, Housekeeping und Facility-Board; macht aus Gastmeldungen Tickets | — |
 | `housekeeping/zettel.js`, `zettel.css`, `sw.js`, `qr-codes.html` | Lebender Zettel, Push-Empfang, Druckseite für QR-Codes | nein |
-| `js/zimmer-texte.js`, `housekeeping/sprachen.js` | **Übersetzungen:** Gästeseite 36 Sprachen, Housekeeping-App 13. Wer einen deutschen Text ändert, ändert ihn hier mit und startet `node scripts/sprachen-pruefung.js` | — |
+| `js/zimmer-texte.js`, `housekeeping/sprachen.js` | **Übersetzungen:** Gästeseite 37 Sprachen, Housekeeping-App 14. Wer einen deutschen Text ändert, ändert ihn hier mit und startet `node scripts/sprachen-pruefung.js` | — |
 | `zimmer.html` + `js/zimmer.js`, `css/zimmer.css` | Gästeseite zum QR-Code im Zimmer: Reinigungszeit, Wünsche, Defekte, Abreise. Schreibt nur nach `/gastWunsch`, `/gastDauer`, `/gastDefekt` und `/gastCheckout` | ja, `noindex` |
 | `js/saison.js` + `css/saison.css` | **Gemeinsame Saison-Logik** (Schnee, Baum, Gruß, 1.12. bis 6.1.) für Gästemappe, Schwarzes Brett und `vorschau/`; Prüfen mit `?datum=JJJJ-MM-TT` | — |
 | `audio/wege/` | Sprachdateien für den Wegweiser, Aufnahmeseite `aufnahme.html` | Dateien ja, Aufnahmeseite nein |

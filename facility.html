@@ -511,7 +511,7 @@ function buildCard(t) {
     <div class="task-title">${escHtml(t.title)}</div>
     <div class="task-location">📍 ${escHtml(t.location || '—')}</div>
     ${t.desc ? `<div class="task-desc" style="white-space:pre-line">${escHtml(t.desc)}</div>` : ''}
-    ${typeof t.freitext === 'string' && t.freitext ? `<a href="${escHtml(uebersetzerLink(t.freitext, 'de'))}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:inherit;font-weight:700">🌐 Auf Deutsch übersetzen</a>` : ''}
+    ${typeof t.freitext === 'string' && t.freitext ? `<a href="${escHtml(uebersetzerLink(t.freitext, 'de'))}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 0;color:inherit;font-weight:700">🌐 Auf Deutsch übersetzen</a>` : ''}
     ${t.status === 'abgelehnt' ? `<div class="task-rejected">✕ abgelehnt${t.grund ? ': ' + escHtml(t.grund) : ''}</div>` : ''}
     <div class="task-meta">
       <span class="task-date">${escHtml(t.created)}</span>
@@ -522,9 +522,15 @@ function buildCard(t) {
 }
 
 // ══ ACTIONS ══
+// Datenschutz: Die Nachricht des Gastes wird nur bis zur Erledigung gebraucht.
+function ohneGastText(t) {
+  if (!/^gast_/.test(t.id)) return;
+  delete t.freitext;
+  t.desc = String(t.desc || '').split('\nGast schreibt: ')[0];
+}
 function moveTask(id, status) {
   const t = tasks.find(x => x.id === id);
-  if (t) { t.status = status; t.verlauf = mitVerlauf(t, status); saveTask(t); renderBoard(); }
+  if (t) { if (status === 'done') ohneGastText(t); t.status = status; t.verlauf = mitVerlauf(t, status); saveTask(t); renderBoard(); }
 }
 // B2: statt Löschen „abgelehnt“ mit Pflicht-Grund — bleibt nachvollziehbar.
 function rejectTask(id) {
@@ -532,6 +538,7 @@ function rejectTask(id) {
   if (!t) return;
   const grund = (prompt('Aufgabe ablehnen — Grund (Pflicht):') || '').trim();
   if (!grund) { alert('Ohne Grund wird nichts abgelehnt.'); return; }
+  ohneGastText(t);
   t.status = 'abgelehnt'; t.grund = grund; t.verlauf = mitVerlauf(t, 'abgelehnt', grund);
   saveTask(t); renderBoard();
 }

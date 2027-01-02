@@ -70,6 +70,7 @@ button {
 }
 .sprache {
   display: flex;
+  align-items: center;
   gap: 6px;
 }
 button[aria-pressed="true"] {

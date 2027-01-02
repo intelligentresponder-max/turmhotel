@@ -314,6 +314,7 @@ nav{
 .note-input{font-family:'Manrope',sans-serif;font-size:.88rem;resize:none;height:66px;}
 .note-input:focus,.staff-select:focus{outline:none;border-color:var(--gold);}
 .modal-actions{display:flex;gap:9px;justify-content:flex-end;}
+.modal-actions .btn,.tab{min-height:44px;}
 .btn{
   padding:9px 20px;border-radius:2px;border:none;cursor:pointer;
   font-family:'Spline Sans Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;transition:.15s;
@@ -956,7 +957,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <select class="staff-select" id="modal-staff"></select>
 
     <label class="field-label" for="modal-note" style="display:block">Notiz</label>
-    <textarea class="note-input" id="modal-note" placeholder="z.B. Handtücher fehlen..."></textarea>
+    <textarea class="note-input" id="modal-note" placeholder="z.B. Handtücher fehlen... Bitte keine Gastnamen."></textarea>
 
     <div class="modal-fotos" id="modal-fotos"></div>
     <div class="modal-verlauf" id="modal-verlauf"></div>

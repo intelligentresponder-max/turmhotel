@@ -19,7 +19,7 @@ const ZIMMERSERVICE = {
       team: "Verbrauchsmaterial nachfüllen (Toilettenpapier, Seife, Kosmetiktücher)",
       punkt: true,
     },
-    { id: "duftfrei", team: "⚠ Ohne Duftstoffe reinigen", punkt: true, dauer: true },
+    { id: "duftfrei", team: "⚠ Kein Raumspray verwenden", punkt: true, dauer: true },
     { id: "sonder", team: "Sonderwunsch, siehe Notiz der Rezeption", rezeption: true },
   ],
   // cat: Kategorie aus kategorien.js. Wird als Ticket ans Facility-Board gegeben.
@@ -53,12 +53,20 @@ function istGastzimmer(z) {
 // Nachricht des Gastes: höchstens 300 Zeichen, ohne Steuerzeichen. Beim Anzeigen immer escapen,
 // denn die Gästeseite ist öffentlich.
 const NACHRICHT_MAX = 300;
+// Entfernt halbe Emojis, die beim Kürzen entstehen. encodeURIComponent bricht sonst ab.
+function ohneHalbeZeichen(text) {
+  return Array.from(text)
+    .filter((z) => !/^[\ud800-\udfff]$/.test(z))
+    .join("");
+}
 function gastNachricht(roh) {
   return typeof roh === "string"
-    ? roh
-        .replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g, " ")
-        .trim()
-        .slice(0, NACHRICHT_MAX)
+    ? ohneHalbeZeichen(
+        roh
+          .replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g, " ")
+          .trim()
+          .slice(0, NACHRICHT_MAX),
+      )
     : "";
 }
 // Öffnet Google Übersetzer. Gesendet wird erst, wenn jemand den Link antippt.
@@ -67,7 +75,7 @@ function uebersetzerLink(text, ziel) {
     "https://translate.google.com/?sl=auto&op=translate&tl=" +
     ziel +
     "&text=" +
-    encodeURIComponent(text)
+    encodeURIComponent(ohneHalbeZeichen(text))
   );
 }
 
@@ -89,9 +97,10 @@ function gastWunschLesen(roh, dauerhaft) {
 
 // Defekte, die Gäste gemeldet haben, als Tickets ans Facility-Board geben.
 // Läuft im Housekeeping und im Facility-Board. Die Ticket-Nummer ergibt sich aus Tag, Zimmer
-// und Defekt, deshalb entsteht auch bei mehreren Geräten nur ein Ticket.
+// und Defekt, deshalb entsteht auch bei mehreren Geräten nur ein Ticket. Ist für Zimmer und
+// Defekt schon eines offen, auch von einem früheren Tag, wird es ergänzt.
 //   /gastDefekt/<Tag>/<Zimmer>/<Defekt> = { at, text, ticket }
-// Liefert { zimmer: [{ id, name, at, ticket, neu }] } für alle genannten Tage.
+// Liefert { zimmer: [{ id, name, at, text, neu }] } für alle genannten Tage, ohne Erledigtes.
 async function gastDefekteWeiterleiten(tage, dbUrl, pruefen) {
   const holen = async (pfad) => pruefen(await fetch(await dbUrl(pfad + ".json"))).json();
   const schreiben = async (pfad, daten) =>
@@ -103,22 +112,35 @@ async function gastDefekteWeiterleiten(tage, dbUrl, pruefen) {
       }),
     );
   const ergebnis = {};
+  const istOffen = (t) => !!t && (t.status === "offen" || t.status === "progress");
+  let tickets = null; // erst laden, wenn eine neue Meldung da ist
   for (const tag of tage) {
     const daten = (await holen("/gastDefekt/" + tag)) || {};
     for (const zimmer of Object.keys(daten).filter(istGastzimmer)) {
       for (const d of ZIMMERSERVICE.defekte) {
         const e = (daten[zimmer] || {})[d.id];
         if (!e || typeof e.at !== "string" || isNaN(new Date(e.at))) continue;
-        const fertig = typeof e.ticket === "string";
+        const fertig = typeof e.ticket === "string" && /^gast_\w+$/.test(e.ticket);
         const text = gastNachricht(e.text);
         const schreibt = text ? "\nGast schreibt: " + text : "";
-        let id = "gast_" + tag.replace(/-/g, "") + "_" + zimmer + "_" + d.id;
-        if (!fertig) {
-          const alt = await holen("/facility/tasks/" + id);
-          const offen = alt && (alt.status === "offen" || alt.status === "progress");
-          if (alt && !offen) id += "_" + Date.parse(e.at); // war erledigt, ist wieder defekt
-          if (!offen) {
-            await schreiben("/facility/tasks/" + id, {
+        if (fertig) {
+          const status = await holen("/facility/tasks/" + e.ticket + "/status");
+          if (status === "done" || status === "abgelehnt") continue; // erledigt: 🔧 verschwindet
+        } else {
+          tickets = tickets || (await holen("/facility/tasks")) || {};
+          const gleich = new RegExp("^gast_\\d+_" + zimmer + "_" + d.id + "(_\\d+)?$");
+          const passend = Object.keys(tickets).filter((k) => gleich.test(k));
+          let id =
+            passend.find((k) => tickets[k].gemeldet === e.at) || // Ticket da, nur der Vermerk fehlte
+            passend.find((k) => istOffen(tickets[k])) ||
+            "gast_" + tag.replace(/-/g, "") + "_" + zimmer + "_" + d.id;
+          let alt = tickets[id];
+          if (alt && !istOffen(alt) && alt.gemeldet !== e.at) {
+            id += "_" + Date.parse(e.at); // war erledigt, ist wieder defekt
+            alt = tickets[id];
+          }
+          if (!alt) {
+            tickets[id] = {
               id: id,
               title: "Zimmer " + zimmer + " — " + d.team,
               cat: d.cat,
@@ -129,8 +151,10 @@ async function gastDefekteWeiterleiten(tage, dbUrl, pruefen) {
               status: "offen",
               created: new Date(e.at).toLocaleString("de-DE"),
               von: "Gast (QR)",
-            });
-          } else if (text && !String(alt.desc || "").includes(text)) {
+              gemeldet: e.at,
+            };
+            await schreiben("/facility/tasks/" + id, tickets[id]);
+          } else if (istOffen(alt) && text && !String(alt.desc || "").includes(text)) {
             // Ticket ist noch offen: neue Nachricht ergänzen
             await schreiben("/facility/tasks/" + id + "/desc", (alt.desc || "") + schreibt);
             await schreiben("/facility/tasks/" + id + "/freitext", text);

@@ -6,7 +6,7 @@
 const KONTAKT = 'hotel-konto@example.com'; // PLATZHALTER: Adresse des Hotel-Kontos
 const LOESCHEN_NACH_TAGEN = 30;
 const MAX_ZEICHEN = 300; // Nachricht eines Gastes
-const SPRACHEN = ['de', 'en', 'hu', 'pl', 'ro', 'bg', 'hr', 'uk', 'ru', 'tr', 'es', 'pt', 'ar']; // wie housekeeping/sprachen.js
+const SPRACHEN = ['de', 'en', 'hu', 'pl', 'ro', 'bg', 'hr', 'uk', 'ru', 'tr', 'es', 'pt', 'ar', 'bn']; // wie housekeeping/sprachen.js
 const MAX_BYTES = 1024 * 1024;
 const FOTO_ID = /^(\d{4}-\d{2}-\d{2})\/(\d{2,3}-[a-z0-9]{2,20}-\d{13})$/;
 const ZIMMER = /^\d{2,3}$/;

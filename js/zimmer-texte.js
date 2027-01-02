@@ -1,4 +1,4 @@
-// zimmer-texte.js: alle Texte der Gästeseite zimmer.html in den 36 Sprachen des Wegweisers.
+// zimmer-texte.js: alle Texte der Gästeseite zimmer.html in den 36 Sprachen des Wegweisers und Türkisch.
 // Jede Sprache hat dieselben Schlüssel, geprüft mit: node scripts/sprachen-pruefung.js
 //   w_… Wünsche, d_… Defekte, h_… Hinweis zu einem Defekt (Kennungen aus zimmerservice.js)
 const GAST_SPRACHEN = {
@@ -38,6 +38,7 @@ const GAST_SPRACHEN = {
   ja: "日本語",
   ko: "한국어",
   sw: "Kiswahili",
+  tr: "Türkçe",
 };
 const GAST_RTL = ["ar", "he", "fa"]; // von rechts nach links
 const GAST_TEXTE = {
@@ -78,13 +79,14 @@ const GAST_TEXTE = {
     fehler: "Das hat nicht geklappt. Bitte geben Sie kurz der Rezeption Bescheid.",
     daten:
       "Gespeichert werden Zimmernummer, Auswahl, Uhrzeit, Sprache und Ihre Nachricht, kein Name. Die Datenbank liegt bei Google in Belgien. Google verarbeitet Ihre IP-Adresse und übersetzt Ihre Nachricht.",
+    recht: "Impressum und Datenschutz",
     nachricht: "Nachricht in Ihrer Sprache (freiwillig)",
     nachrichtInfo: "Wir lassen sie übersetzen. Bitte keine Namen und keine Angaben zur Gesundheit.",
     w_handtuecher: "Handtücher müssen nicht getauscht werden",
     w_verbrauch:
       "Verbrauchsmaterial nachfüllen, zum Beispiel Toilettenpapier, Seife, Kosmetiktücher",
     w_duftfrei:
-      "Bitte ohne Duftstoffe reinigen, zum Beispiel bei einer Allergie (gilt für den ganzen Aufenthalt)",
+      "Bitte kein Raumspray verwenden, zum Beispiel bei einer Allergie (gilt für den ganzen Aufenthalt)",
     w_sonder: "Sonderwunsch, zum Beispiel zu Heizung oder Fenster. Die Rezeption spricht Sie an.",
     d_tv: "TV oder Fernbedienung",
     d_spiegel: "Kosmetikspiegel: Licht geht nicht an",
@@ -135,12 +137,13 @@ const GAST_TEXTE = {
     fehler: "That did not work. Please let reception know.",
     daten:
       "We store the room number, your choices, the time, your language and your message, no name. The database is run by Google in Belgium. Google processes your IP address and translates your message.",
+    recht: "Legal notice and privacy",
     nachricht: "Message in your own language (optional)",
     nachrichtInfo: "We will have it translated. Please do not include names or health details.",
     w_handtuecher: "No need to change the towels",
     w_verbrauch: "Please refill supplies such as toilet paper, soap, tissues",
     w_duftfrei:
-      "Please clean without fragrances, for example because of an allergy (applies to your whole stay)",
+      "Please do not use room spray, for example because of an allergy (applies to your whole stay)",
     w_sonder: "Special request, for example about heating or windows. Reception will contact you.",
     d_tv: "TV or remote control",
     d_spiegel: "Cosmetic mirror: light does not switch on",
@@ -190,12 +193,13 @@ const GAST_TEXTE = {
     fehler: "No ha funcionado. Por favor, avise a la recepción.",
     daten:
       "Guardamos el número de habitación, su selección, la hora, el idioma y su mensaje, sin nombre. La base de datos está en Google, en Bélgica. Google procesa su dirección IP y traduce su mensaje.",
+    recht: "Aviso legal y privacidad",
     nachricht: "Mensaje en su idioma (opcional)",
     nachrichtInfo: "Lo haremos traducir. Por favor, no escriba nombres ni datos de salud.",
     w_handtuecher: "No hace falta cambiar las toallas",
     w_verbrauch: "Reponer artículos, por ejemplo papel higiénico, jabón, pañuelos de papel",
     w_duftfrei:
-      "Limpiar sin fragancias, por ejemplo por una alergia (válido para toda la estancia)",
+      "Por favor, no usar ambientador en spray, por ejemplo por una alergia (válido para toda la estancia)",
     w_sonder:
       "Petición especial, por ejemplo sobre la calefacción o la ventana. La recepción hablará con usted.",
     d_tv: "Televisor o mando a distancia",
@@ -246,12 +250,13 @@ const GAST_TEXTE = {
     fehler: "Non ha funzionato. Per favore avvisi la reception.",
     daten:
       "Salviamo numero di camera, scelta, ora, lingua e il Suo messaggio, nessun nome. La banca dati è di Google, in Belgio. Google tratta il Suo indirizzo IP e traduce il Suo messaggio.",
+    recht: "Note legali e privacy",
     nachricht: "Messaggio nella Sua lingua (facoltativo)",
     nachrichtInfo: "Lo faremo tradurre. Per favore non scriva nomi né dati sulla salute.",
     w_handtuecher: "Non serve cambiare gli asciugamani",
     w_verbrauch: "Rifornire i prodotti, per esempio carta igienica, sapone, fazzolettini",
     w_duftfrei:
-      "Pulire senza profumi, per esempio in caso di allergia (vale per tutto il soggiorno)",
+      "Si prega di non usare spray per ambienti, per esempio in caso di allergia (vale per tutto il soggiorno)",
     w_sonder:
       "Richiesta speciale, per esempio su riscaldamento o finestra. La reception La contatterà.",
     d_tv: "TV o telecomando",
@@ -302,12 +307,14 @@ const GAST_TEXTE = {
     fehler: "Cela n'a pas fonctionné. Veuillez prévenir la réception.",
     daten:
       "Nous enregistrons le numéro de chambre, vos choix, l'heure, la langue et votre message, sans nom. La base de données se trouve chez Google en Belgique. Google traite votre adresse IP et traduit votre message.",
+    recht: "Mentions légales et confidentialité",
     nachricht: "Message dans votre langue (facultatif)",
     nachrichtInfo:
       "Nous le ferons traduire. Merci de ne pas indiquer de noms ni de données de santé.",
     w_handtuecher: "Inutile de changer les serviettes",
     w_verbrauch: "Réapprovisionner, par exemple papier toilette, savon, mouchoirs",
-    w_duftfrei: "Nettoyer sans parfum, par exemple en cas d'allergie (valable pour tout le séjour)",
+    w_duftfrei:
+      "Merci de ne pas utiliser de spray parfumé, par exemple en cas d'allergie (valable pour tout le séjour)",
     w_sonder:
       "Demande particulière, par exemple chauffage ou fenêtre. La réception vous contactera.",
     d_tv: "Télévision ou télécommande",
@@ -358,12 +365,13 @@ const GAST_TEXTE = {
     fehler: "Não funcionou. Por favor, avise a receção.",
     daten:
       "Guardamos o número do quarto, a sua escolha, a hora, o idioma e a sua mensagem, sem nome. A base de dados está na Google, na Bélgica. A Google processa o seu endereço IP e traduz a sua mensagem.",
+    recht: "Aviso legal e privacidade",
     nachricht: "Mensagem no seu idioma (opcional)",
     nachrichtInfo: "Mandamos traduzi-la. Por favor, não escreva nomes nem dados de saúde.",
     w_handtuecher: "Não é preciso trocar as toalhas",
     w_verbrauch: "Repor artigos, por exemplo papel higiénico, sabonete, lenços de papel",
     w_duftfrei:
-      "Limpar sem fragrâncias, por exemplo devido a uma alergia (válido para toda a estadia)",
+      "Por favor, não usar spray ambientador, por exemplo devido a uma alergia (válido para toda a estadia)",
     w_sonder: "Pedido especial, por exemplo sobre aquecimento ou janela. A receção falará consigo.",
     d_tv: "TV ou comando",
     d_spiegel: "Espelho cosmético: a luz não acende",
@@ -413,12 +421,13 @@ const GAST_TEXTE = {
     fehler: "Dat is niet gelukt. Laat het de receptie even weten.",
     daten:
       "We bewaren kamernummer, keuze, tijd, taal en uw bericht, geen naam. De database staat bij Google in België. Google verwerkt uw IP-adres en vertaalt uw bericht.",
+    recht: "Colofon en privacy",
     nachricht: "Bericht in uw eigen taal (optioneel)",
     nachrichtInfo: "We laten het vertalen. Vermeld geen namen of gezondheidsgegevens.",
     w_handtuecher: "Handdoeken hoeven niet te worden vervangen",
     w_verbrauch: "Benodigdheden bijvullen, bijvoorbeeld toiletpapier, zeep, tissues",
     w_duftfrei:
-      "Schoonmaken zonder geurstoffen, bijvoorbeeld vanwege een allergie (geldt voor het hele verblijf)",
+      "Gebruik alstublieft geen ruimtespray, bijvoorbeeld vanwege een allergie (geldt voor het hele verblijf)",
     w_sonder:
       "Speciale wens, bijvoorbeeld over verwarming of raam. De receptie neemt contact met u op.",
     d_tv: "Tv of afstandsbediening",
@@ -469,13 +478,14 @@ const GAST_TEXTE = {
     fehler: "Nie udało się. Proszę powiadomić recepcję.",
     daten:
       "Zapisujemy numer pokoju, wybór, godzinę, język i wiadomość, bez nazwiska. Baza danych znajduje się w Google w Belgii. Google przetwarza adres IP i tłumaczy wiadomość.",
+    recht: "Nota prawna i prywatność",
     nachricht: "Wiadomość w Państwa języku (opcjonalnie)",
     nachrichtInfo:
       "Zlecimy jej przetłumaczenie. Prosimy nie podawać nazwisk ani informacji o zdrowiu.",
     w_handtuecher: "Nie trzeba wymieniać ręczników",
     w_verbrauch: "Uzupełnić artykuły, na przykład papier toaletowy, mydło, chusteczki",
     w_duftfrei:
-      "Proszę sprzątać bez środków zapachowych, na przykład z powodu alergii (dotyczy całego pobytu)",
+      "Proszę nie używać odświeżacza powietrza, na przykład z powodu alergii (dotyczy całego pobytu)",
     w_sonder:
       "Specjalne życzenie, na przykład dotyczące ogrzewania lub okna. Recepcja skontaktuje się z Państwem.",
     d_tv: "Telewizor lub pilot",
@@ -525,11 +535,13 @@ const GAST_TEXTE = {
     fehler: "Nepodařilo se to. Dejte prosím vědět recepci.",
     daten:
       "Ukládáme číslo pokoje, výběr, čas, jazyk a vaši zprávu, žádné jméno. Databáze je u společnosti Google v Belgii. Google zpracovává vaši IP adresu a překládá vaši zprávu.",
+    recht: "Právní informace a ochrana údajů",
     nachricht: "Zpráva ve vašem jazyce (nepovinné)",
     nachrichtInfo: "Necháme ji přeložit. Neuvádějte prosím jména ani zdravotní údaje.",
     w_handtuecher: "Ručníky není třeba měnit",
     w_verbrauch: "Doplnit potřeby, například toaletní papír, mýdlo, kapesníčky",
-    w_duftfrei: "Uklízet prosím bez vonných látek, například kvůli alergii (platí pro celý pobyt)",
+    w_duftfrei:
+      "Nepoužívejte prosím osvěžovač vzduchu, například kvůli alergii (platí pro celý pobyt)",
     w_sonder: "Zvláštní přání, například ohledně topení nebo okna. Recepce se vám ozve.",
     d_tv: "Televize nebo ovladač",
     d_spiegel: "Kosmetické zrcátko: světlo se nerozsvítí",
@@ -579,11 +591,13 @@ const GAST_TEXTE = {
     fehler: "Ni uspelo. Prosimo, obvestite recepcijo.",
     daten:
       "Shranimo številko sobe, izbiro, uro, jezik in vaše sporočilo, brez imena. Podatkovna baza je pri Googlu v Belgiji. Google obdeluje vaš naslov IP in prevede vaše sporočilo.",
+    recht: "Pravno obvestilo in zasebnost",
     nachricht: "Sporočilo v vašem jeziku (neobvezno)",
     nachrichtInfo: "Dali ga bomo prevesti. Prosimo, brez imen in zdravstvenih podatkov.",
     w_handtuecher: "Brisač ni treba menjati",
     w_verbrauch: "Dopolnite potrebščine, na primer toaletni papir, milo, robčke",
-    w_duftfrei: "Prosimo, čistite brez dišav, na primer zaradi alergije (velja za celotno bivanje)",
+    w_duftfrei:
+      "Prosimo, ne uporabljajte osvežilca zraka, na primer zaradi alergije (velja za celotno bivanje)",
     w_sonder: "Posebna želja, na primer glede ogrevanja ali okna. Recepcija vas bo kontaktirala.",
     d_tv: "TV ali daljinski upravljalnik",
     d_spiegel: "Kozmetično ogledalo: luč se ne prižge",
@@ -633,11 +647,13 @@ const GAST_TEXTE = {
     fehler: "Nije uspjelo. Molimo obavijestite recepciju.",
     daten:
       "Spremamo broj sobe, odabir, vrijeme, jezik i vašu poruku, bez imena. Baza podataka je kod Googlea u Belgiji. Google obrađuje vašu IP adresu i prevodi vašu poruku.",
+    recht: "Impresum i zaštita podataka",
     nachricht: "Poruka na vašem jeziku (neobavezno)",
     nachrichtInfo: "Dat ćemo je prevesti. Molimo bez imena i zdravstvenih podataka.",
     w_handtuecher: "Ručnike nije potrebno mijenjati",
     w_verbrauch: "Nadopuniti potrepštine, na primjer toaletni papir, sapun, maramice",
-    w_duftfrei: "Molimo čistiti bez mirisa, na primjer zbog alergije (vrijedi za cijeli boravak)",
+    w_duftfrei:
+      "Molimo ne koristiti osvježivač zraka, na primjer zbog alergije (vrijedi za cijeli boravak)",
     w_sonder: "Posebna želja, na primjer za grijanje ili prozor. Recepcija će vam se javiti.",
     d_tv: "TV ili daljinski upravljač",
     d_spiegel: "Kozmetičko ogledalo: svjetlo se ne pali",
@@ -687,11 +703,13 @@ const GAST_TEXTE = {
     fehler: "Nije uspelo. Molimo obavestite recepciju.",
     daten:
       "Čuvamo broj sobe, izbor, vreme, jezik i vašu poruku, bez imena. Baza podataka je kod Google-a u Belgiji. Google obrađuje vašu IP adresu i prevodi vašu poruku.",
+    recht: "Impresum i zaštita podataka",
     nachricht: "Poruka na vašem jeziku (neobavezno)",
     nachrichtInfo: "Daćemo je na prevod. Molimo bez imena i zdravstvenih podataka.",
     w_handtuecher: "Peškire nije potrebno menjati",
     w_verbrauch: "Dopuniti potrepštine, na primer toalet papir, sapun, maramice",
-    w_duftfrei: "Molimo čistiti bez mirisa, na primer zbog alergije (važi za ceo boravak)",
+    w_duftfrei:
+      "Molimo ne koristiti osveživač vazduha, na primer zbog alergije (važi za ceo boravak)",
     w_sonder: "Posebna želja, na primer za grejanje ili prozor. Recepcija će vam se javiti.",
     d_tv: "TV ili daljinski upravljač",
     d_spiegel: "Kozmetičko ogledalo: svetlo se ne pali",
@@ -741,11 +759,13 @@ const GAST_TEXTE = {
     fehler: "Не успеа. Ве молиме известете ја рецепцијата.",
     daten:
       "Ги чуваме бројот на собата, изборот, времето, јазикот и вашата порака, без име. Базата на податоци е кај Google во Белгија. Google ја обработува вашата IP-адреса и ја преведува пораката.",
+    recht: "Правна напомена и приватност",
     nachricht: "Порака на вашиот јазик (незадолжително)",
     nachrichtInfo: "Ќе ја дадеме на превод. Ве молиме без имиња и здравствени податоци.",
     w_handtuecher: "Крпите не треба да се менуваат",
     w_verbrauch: "Дополнете потрошни материјали, на пример тоалетна хартија, сапун, марамчиња",
-    w_duftfrei: "Ве молиме чистете без мириси, на пример поради алергија (важи за целиот престој)",
+    w_duftfrei:
+      "Ве молиме не користете освежувач на воздух, на пример поради алергија (важи за целиот престој)",
     w_sonder: "Посебна желба, на пример за греење или прозорец. Рецепцијата ќе ви се јави.",
     d_tv: "ТВ или далечински управувач",
     d_spiegel: "Козметичко огледало: светлото не се пали",
@@ -795,11 +815,13 @@ const GAST_TEXTE = {
     fehler: "Не се получи. Моля, уведомете рецепцията.",
     daten:
       "Запазваме номера на стаята, избора, часа, езика и съобщението ви, без име. Базата данни е при Google в Белгия. Google обработва вашия IP адрес и превежда съобщението ви.",
+    recht: "Правна информация и поверителност",
     nachricht: "Съобщение на вашия език (по избор)",
     nachrichtInfo: "Ще го дадем за превод. Моля, без имена и здравни данни.",
     w_handtuecher: "Не е нужно да се сменят кърпите",
     w_verbrauch: "Да се допълнят консумативи, например тоалетна хартия, сапун, салфетки",
-    w_duftfrei: "Моля, почиствайте без аромати, например заради алергия (важи за целия престой)",
+    w_duftfrei:
+      "Моля, не използвайте ароматизатор за въздух, например заради алергия (важи за целия престой)",
     w_sonder:
       "Специално желание, например за отоплението или прозореца. Рецепцията ще се свърже с вас.",
     d_tv: "Телевизор или дистанционно",
@@ -850,12 +872,13 @@ const GAST_TEXTE = {
     fehler: "Nu a funcționat. Vă rugăm să anunțați recepția.",
     daten:
       "Salvăm numărul camerei, selecția, ora, limba și mesajul dumneavoastră, fără nume. Baza de date se află la Google în Belgia. Google prelucrează adresa IP și traduce mesajul.",
+    recht: "Mențiuni legale și confidențialitate",
     nachricht: "Mesaj în limba dumneavoastră (opțional)",
     nachrichtInfo: "Îl vom traduce. Vă rugăm, fără nume și fără date despre sănătate.",
     w_handtuecher: "Nu este nevoie să schimbați prosoapele",
     w_verbrauch: "Completați consumabilele, de exemplu hârtie igienică, săpun, șervețele",
     w_duftfrei:
-      "Vă rugăm să curățați fără parfumuri, de exemplu din cauza unei alergii (valabil pentru tot sejurul)",
+      "Vă rugăm să nu folosiți odorizant de cameră, de exemplu din cauza unei alergii (valabil pentru tot sejurul)",
     w_sonder:
       "Dorință specială, de exemplu despre încălzire sau fereastră. Recepția vă va contacta.",
     d_tv: "Televizor sau telecomandă",
@@ -906,12 +929,13 @@ const GAST_TEXTE = {
     fehler: "Ez nem sikerült. Kérjük, szóljon a recepciónak.",
     daten:
       "A szobaszámot, a választást, az időpontot, a nyelvet és az üzenetét tároljuk, nevet nem. Az adatbázis a Google-nál van Belgiumban. A Google feldolgozza az IP-címét és lefordítja az üzenetét.",
+    recht: "Impresszum és adatvédelem",
     nachricht: "Üzenet a saját nyelvén (nem kötelező)",
     nachrichtInfo: "Lefordíttatjuk. Kérjük, ne írjon neveket vagy egészségügyi adatokat.",
     w_handtuecher: "A törölközőket nem kell cserélni",
     w_verbrauch: "Kérem feltölteni, például vécépapír, szappan, papírzsebkendő",
     w_duftfrei:
-      "Kérem, illatanyagok nélkül takarítsanak, például allergia miatt (a teljes tartózkodásra érvényes)",
+      "Kérem, ne használjanak légfrissítőt, például allergia miatt (a teljes tartózkodásra érvényes)",
     w_sonder: "Külön kívánság, például fűtés vagy ablak. A recepció felkeresi Önt.",
     d_tv: "TV vagy távirányító",
     d_spiegel: "Kozmetikai tükör: nem kapcsol be a fény",
@@ -961,12 +985,13 @@ const GAST_TEXTE = {
     fehler: "Не получилось. Пожалуйста, сообщите на ресепшн.",
     daten:
       "Мы сохраняем номер комнаты, ваш выбор, время, язык и сообщение, без имени. База данных находится у Google в Бельгии. Google обрабатывает ваш IP-адрес и переводит ваше сообщение.",
+    recht: "Правовая информация и конфиденциальность",
     nachricht: "Сообщение на вашем языке (необязательно)",
     nachrichtInfo: "Мы переведём его. Пожалуйста, не указывайте имена и сведения о здоровье.",
     w_handtuecher: "Полотенца менять не нужно",
     w_verbrauch: "Пополнить запасы, например туалетную бумагу, мыло, салфетки",
     w_duftfrei:
-      "Пожалуйста, убирайте без ароматизированных средств, например из-за аллергии (на всё время проживания)",
+      "Пожалуйста, не используйте освежитель воздуха, например из-за аллергии (на всё время проживания)",
     w_sonder: "Особое пожелание, например об отоплении или окне. Ресепшн свяжется с вами.",
     d_tv: "Телевизор или пульт",
     d_spiegel: "Косметическое зеркало: не включается свет",
@@ -1016,12 +1041,13 @@ const GAST_TEXTE = {
     fehler: "Не вдалося. Будь ласка, повідомте рецепцію.",
     daten:
       "Ми зберігаємо номер кімнати, ваш вибір, час, мову та повідомлення, без імені. База даних розміщена в Google у Бельгії. Google обробляє вашу IP-адресу та перекладає ваше повідомлення.",
+    recht: "Правова інформація та конфіденційність",
     nachricht: "Повідомлення вашою мовою (необов'язково)",
     nachrichtInfo: "Ми перекладемо його. Будь ласка, не вказуйте імена та відомості про здоров'я.",
     w_handtuecher: "Рушники міняти не потрібно",
     w_verbrauch: "Поповнити запаси, наприклад туалетний папір, мило, серветки",
     w_duftfrei:
-      "Будь ласка, прибирайте без ароматизованих засобів, наприклад через алергію (на весь час проживання)",
+      "Будь ласка, не використовуйте освіжувач повітря, наприклад через алергію (на весь час проживання)",
     w_sonder: "Особливе побажання, наприклад щодо опалення чи вікна. Рецепція зв'яжеться з вами.",
     d_tv: "Телевізор або пульт",
     d_spiegel: "Косметичне дзеркало: не вмикається світло",
@@ -1071,12 +1097,13 @@ const GAST_TEXTE = {
     fehler: "Nepavyko. Prašome pranešti registratūrai.",
     daten:
       "Saugome kambario numerį, pasirinkimą, laiką, kalbą ir jūsų žinutę, be vardo. Duomenų bazė yra „Google“ Belgijoje. „Google“ apdoroja jūsų IP adresą ir verčia jūsų žinutę.",
+    recht: "Teisinė informacija ir privatumas",
     nachricht: "Žinutė jūsų kalba (neprivaloma)",
     nachrichtInfo: "Ją išversime. Prašome nerašyti vardų ir sveikatos duomenų.",
     w_handtuecher: "Rankšluosčių keisti nereikia",
     w_verbrauch: "Papildyti priemones, pavyzdžiui, tualetinį popierių, muilą, servetėles",
     w_duftfrei:
-      "Prašome valyti be kvapiųjų medžiagų, pavyzdžiui, dėl alergijos (galioja visą viešnagę)",
+      "Prašome nenaudoti oro gaiviklio, pavyzdžiui, dėl alergijos (galioja visą viešnagę)",
     w_sonder:
       "Ypatingas pageidavimas, pavyzdžiui, dėl šildymo ar lango. Registratūra su jumis susisieks.",
     d_tv: "Televizorius arba pultelis",
@@ -1128,12 +1155,13 @@ const GAST_TEXTE = {
     fehler: "Tas neizdevās. Lūdzu, informējiet reģistratūru.",
     daten:
       "Mēs saglabājam numura numuru, izvēli, laiku, valodu un jūsu ziņu, bez vārda. Datubāze atrodas pie Google Beļģijā. Google apstrādā jūsu IP adresi un tulko jūsu ziņu.",
+    recht: "Juridiskā informācija un privātums",
     nachricht: "Ziņa jūsu valodā (nav obligāti)",
     nachrichtInfo: "Mēs to iztulkosim. Lūdzu, neminiet vārdus un veselības datus.",
     w_handtuecher: "Dvieļi nav jāmaina",
     w_verbrauch: "Papildināt piederumus, piemēram, tualetes papīru, ziepes, salvetes",
     w_duftfrei:
-      "Lūdzu, uzkopiet bez smaržvielām, piemēram, alerģijas dēļ (attiecas uz visu uzturēšanos)",
+      "Lūdzu, nelietojiet gaisa atsvaidzinātāju, piemēram, alerģijas dēļ (attiecas uz visu uzturēšanos)",
     w_sonder: "Īpaša vēlme, piemēram, par apkuri vai logu. Reģistratūra ar jums sazināsies.",
     d_tv: "Televizors vai pults",
     d_spiegel: "Kosmētikas spogulis: neieslēdzas gaisma",
@@ -1183,12 +1211,13 @@ const GAST_TEXTE = {
     fehler: "See ei õnnestunud. Palun andke vastuvõtule teada.",
     daten:
       "Salvestame toanumbri, valiku, kellaaja, keele ja teie sõnumi, mitte nime. Andmebaas asub Google'i juures Belgias. Google töötleb teie IP-aadressi ja tõlgib teie sõnumi.",
+    recht: "Õigusteave ja andmekaitse",
     nachricht: "Sõnum teie keeles (vabatahtlik)",
     nachrichtInfo: "Laseme selle tõlkida. Palun ärge kirjutage nimesid ega terviseandmeid.",
     w_handtuecher: "Rätikuid ei ole vaja vahetada",
     w_verbrauch: "Palun täiendada tarvikuid, näiteks tualettpaber, seep, salvrätid",
     w_duftfrei:
-      "Palun koristada ilma lõhnaaineteta, näiteks allergia tõttu (kehtib kogu viibimise ajal)",
+      "Palun ärge kasutage õhuvärskendajat, näiteks allergia tõttu (kehtib kogu viibimise ajal)",
     w_sonder: "Erisoov, näiteks kütte või akna kohta. Vastuvõtt võtab teiega ühendust.",
     d_tv: "Teler või kaugjuhtimispult",
     d_spiegel: "Kosmeetikapeegel: valgus ei sütti",
@@ -1238,11 +1267,13 @@ const GAST_TEXTE = {
     fehler: "Se ei onnistunut. Ilmoita asiasta vastaanottoon.",
     daten:
       "Tallennamme huonenumeron, valintasi, kellonajan, kielen ja viestisi, emme nimeä. Tietokanta on Googlella Belgiassa. Google käsittelee IP-osoitteesi ja kääntää viestisi.",
+    recht: "Oikeudelliset tiedot ja tietosuoja",
     nachricht: "Viesti omalla kielelläsi (vapaaehtoinen)",
     nachrichtInfo: "Käännätämme sen. Älä kirjoita nimiä tai terveystietoja.",
     w_handtuecher: "Pyyhkeitä ei tarvitse vaihtaa",
     w_verbrauch: "Täydennä tarvikkeita, esimerkiksi wc-paperi, saippua, nenäliinat",
-    w_duftfrei: "Siivous ilman hajusteita, esimerkiksi allergian vuoksi (koskee koko oleskelua)",
+    w_duftfrei:
+      "Älkää käyttäkö huonesuihketta, esimerkiksi allergian vuoksi (koskee koko oleskelua)",
     w_sonder: "Erityistoive, esimerkiksi lämmitys tai ikkuna. Vastaanotto ottaa sinuun yhteyttä.",
     d_tv: "TV tai kaukosäädin",
     d_spiegel: "Meikkipeili: valo ei syty",
@@ -1292,11 +1323,13 @@ const GAST_TEXTE = {
     fehler: "Det fungerade inte. Säg till i receptionen.",
     daten:
       "Vi sparar rumsnummer, val, tid, språk och ditt meddelande, inget namn. Databasen finns hos Google i Belgien. Google behandlar din IP-adress och översätter ditt meddelande.",
+    recht: "Juridisk information och integritet",
     nachricht: "Meddelande på ditt språk (frivilligt)",
     nachrichtInfo: "Vi låter översätta det. Skriv inga namn eller hälsouppgifter.",
     w_handtuecher: "Handdukarna behöver inte bytas",
     w_verbrauch: "Fyll på förbrukningsvaror, till exempel toalettpapper, tvål, pappersnäsdukar",
-    w_duftfrei: "Städa utan parfym, till exempel på grund av allergi (gäller hela vistelsen)",
+    w_duftfrei:
+      "Använd inte rumsspray, till exempel på grund av allergi (gäller hela vistelsen)",
     w_sonder: "Särskilt önskemål, till exempel om värme eller fönster. Receptionen kontaktar dig.",
     d_tv: "Tv eller fjärrkontroll",
     d_spiegel: "Sminkspegel: lampan tänds inte",
@@ -1346,11 +1379,13 @@ const GAST_TEXTE = {
     fehler: "Det fungerte ikke. Si fra til resepsjonen.",
     daten:
       "Vi lagrer romnummer, valg, tidspunkt, språk og meldingen din, ikke navn. Databasen ligger hos Google i Belgia. Google behandler IP-adressen din og oversetter meldingen din.",
+    recht: "Juridisk informasjon og personvern",
     nachricht: "Melding på ditt språk (valgfritt)",
     nachrichtInfo: "Vi får den oversatt. Ikke skriv navn eller helseopplysninger.",
     w_handtuecher: "Håndklærne trenger ikke å byttes",
     w_verbrauch: "Fyll på forbruksvarer, for eksempel toalettpapir, såpe, papirlommetørklær",
-    w_duftfrei: "Rengjør uten parfyme, for eksempel på grunn av allergi (gjelder hele oppholdet)",
+    w_duftfrei:
+      "Ikke bruk romspray, for eksempel på grunn av allergi (gjelder hele oppholdet)",
     w_sonder: "Spesielt ønske, for eksempel om varme eller vindu. Resepsjonen kontakter deg.",
     d_tv: "TV eller fjernkontroll",
     d_spiegel: "Sminkespeil: lyset tennes ikke",
@@ -1400,11 +1435,13 @@ const GAST_TEXTE = {
     fehler: "Det lykkedes ikke. Giv venligst receptionen besked.",
     daten:
       "Vi gemmer værelsesnummer, valg, tidspunkt, sprog og din besked, intet navn. Databasen ligger hos Google i Belgien. Google behandler din IP-adresse og oversætter din besked.",
+    recht: "Juridiske oplysninger og privatliv",
     nachricht: "Besked på dit sprog (valgfrit)",
     nachrichtInfo: "Vi får den oversat. Skriv venligst ingen navne eller helbredsoplysninger.",
     w_handtuecher: "Håndklæderne behøver ikke at blive skiftet",
     w_verbrauch: "Fyld forbrugsvarer op, for eksempel toiletpapir, sæbe, papirlommetørklæder",
-    w_duftfrei: "Gør rent uden parfume, for eksempel på grund af allergi (gælder hele opholdet)",
+    w_duftfrei:
+      "Brug venligst ikke rumspray, for eksempel på grund af allergi (gælder hele opholdet)",
     w_sonder: "Særligt ønske, for eksempel om varme eller vindue. Receptionen kontakter dig.",
     d_tv: "TV eller fjernbetjening",
     d_spiegel: "Kosmetikspejl: lyset tænder ikke",
@@ -1454,11 +1491,13 @@ const GAST_TEXTE = {
     fehler: "Þetta tókst ekki. Láttu móttökuna vita.",
     daten:
       "Við geymum herbergisnúmer, val, tíma, tungumál og skilaboðin þín, ekkert nafn. Gagnagrunnurinn er hjá Google í Belgíu. Google vinnur með IP-tölu þína og þýðir skilaboðin þín.",
+    recht: "Lagalegar upplýsingar og persónuvernd",
     nachricht: "Skilaboð á þínu tungumáli (valfrjálst)",
     nachrichtInfo: "Við látum þýða þau. Ekki skrifa nöfn eða heilsufarsupplýsingar.",
     w_handtuecher: "Ekki þarf að skipta um handklæði",
     w_verbrauch: "Fylla á vörur, til dæmis salernispappír, sápu, bréfþurrkur",
-    w_duftfrei: "Vinsamlega þrífið án ilmefna, til dæmis vegna ofnæmis (gildir alla dvölina)",
+    w_duftfrei:
+      "Vinsamlega notið ekki ilmúða, til dæmis vegna ofnæmis (gildir alla dvölina)",
     w_sonder: "Sérstök ósk, til dæmis um hita eða glugga. Móttakan hefur samband við þig.",
     d_tv: "Sjónvarp eða fjarstýring",
     d_spiegel: "Snyrtispegill: ljósið kviknar ekki",
@@ -1507,11 +1546,13 @@ const GAST_TEXTE = {
     fehler: "لم ينجح ذلك. يرجى إبلاغ الاستقبال.",
     daten:
       "نحفظ رقم الغرفة واختياراتك والوقت واللغة ورسالتك، دون اسم. قاعدة البيانات لدى Google في بلجيكا. تعالج Google عنوان IP الخاص بك وتترجم رسالتك.",
+    recht: "البيانات القانونية والخصوصية",
     nachricht: "رسالة بلغتك (اختياري)",
     nachrichtInfo: "سنقوم بترجمتها. يرجى عدم كتابة أسماء أو معلومات صحية.",
     w_handtuecher: "لا حاجة لتبديل المناشف",
     w_verbrauch: "إعادة تعبئة المستلزمات، مثل ورق التواليت والصابون والمناديل",
-    w_duftfrei: "يرجى التنظيف دون عطور، بسبب حساسية مثلًا (يسري طوال الإقامة)",
+    w_duftfrei:
+      "يرجى عدم استخدام بخاخ معطر الجو، بسبب حساسية مثلًا (يسري طوال الإقامة)",
     w_sonder: "طلب خاص، بشأن التدفئة أو النافذة مثلًا. سيتواصل معك الاستقبال.",
     d_tv: "التلفزيون أو جهاز التحكم",
     d_spiegel: "مرآة التجميل: الضوء لا يعمل",
@@ -1560,11 +1601,13 @@ const GAST_TEXTE = {
     fehler: "זה לא הצליח. נא לעדכן את הקבלה.",
     daten:
       "אנו שומרים מספר חדר, בחירה, שעה, שפה ואת ההודעה שלכם, ללא שם. מסד הנתונים נמצא אצל Google בבלגיה. Google מעבדת את כתובת ה-IP שלכם ומתרגמת את ההודעה.",
+    recht: "מידע משפטי ופרטיות",
     nachricht: "הודעה בשפה שלכם (לא חובה)",
     nachrichtInfo: "נדאג לתרגם אותה. נא לא לכתוב שמות או מידע רפואי.",
     w_handtuecher: "אין צורך להחליף מגבות",
     w_verbrauch: "נא למלא מוצרים, למשל נייר טואלט, סבון, ממחטות",
-    w_duftfrei: "נא לנקות ללא חומרי ריח, למשל בגלל אלרגיה (לכל תקופת השהות)",
+    w_duftfrei:
+      "נא לא להשתמש בתרסיס לריח החדר, למשל בגלל אלרגיה (לכל תקופת השהות)",
     w_sonder: "בקשה מיוחדת, למשל לגבי חימום או חלון. הקבלה תיצור איתכם קשר.",
     d_tv: "טלוויזיה או שלט",
     d_spiegel: "מראת איפור: האור לא נדלק",
@@ -1614,11 +1657,13 @@ const GAST_TEXTE = {
     fehler: "انجام نشد. لطفاً به پذیرش اطلاع دهید.",
     daten:
       "ما شماره اتاق، انتخاب، زمان، زبان و پیام شما را ذخیره می‌کنیم، بدون نام. پایگاه داده نزد Google در بلژیک است. Google نشانی IP شما را پردازش و پیام شما را ترجمه می‌کند.",
+    recht: "اطلاعات حقوقی و حریم خصوصی",
     nachricht: "پیام به زبان خودتان (اختیاری)",
     nachrichtInfo: "آن را ترجمه می‌کنیم. لطفاً نام یا اطلاعات سلامتی ننویسید.",
     w_handtuecher: "نیازی به تعویض حوله‌ها نیست",
     w_verbrauch: "لوازم را پر کنید، مثلاً دستمال توالت، صابون، دستمال کاغذی",
-    w_duftfrei: "لطفاً بدون مواد معطر نظافت کنید، مثلاً به دلیل حساسیت (برای کل اقامت)",
+    w_duftfrei:
+      "لطفاً از اسپری خوشبوکنندهٔ هوا استفاده نکنید، مثلاً به دلیل حساسیت (برای کل اقامت)",
     w_sonder: "درخواست ویژه، مثلاً درباره گرمایش یا پنجره. پذیرش با شما تماس می‌گیرد.",
     d_tv: "تلویزیون یا کنترل",
     d_spiegel: "آینه آرایشی: چراغ روشن نمی‌شود",
@@ -1667,11 +1712,13 @@ const GAST_TEXTE = {
     fehler: "यह नहीं हो सका। कृपया रिसेप्शन को बताएँ।",
     daten:
       "हम कमरा नंबर, आपका चयन, समय, भाषा और आपका संदेश सहेजते हैं, नाम नहीं। डेटाबेस बेल्जियम में Google के पास है। Google आपका IP पता संसाधित करता है और आपके संदेश का अनुवाद करता है।",
+    recht: "कानूनी सूचना और गोपनीयता",
     nachricht: "अपनी भाषा में संदेश (वैकल्पिक)",
     nachrichtInfo: "हम इसका अनुवाद कराएँगे। कृपया नाम या स्वास्थ्य संबंधी जानकारी न लिखें।",
     w_handtuecher: "तौलिए बदलने की ज़रूरत नहीं है",
     w_verbrauch: "सामान भरें, जैसे टॉयलेट पेपर, साबुन, टिशू",
-    w_duftfrei: "कृपया बिना ख़ुशबू वाले उत्पादों से सफ़ाई करें, जैसे एलर्जी के कारण (पूरे प्रवास के लिए)",
+    w_duftfrei:
+      "कृपया रूम स्प्रे का उपयोग न करें, जैसे एलर्जी के कारण (पूरे प्रवास के लिए)",
     w_sonder: "विशेष अनुरोध, जैसे हीटिंग या खिड़की के बारे में। रिसेप्शन आपसे संपर्क करेगा।",
     d_tv: "टीवी या रिमोट",
     d_spiegel: "मेकअप शीशा: लाइट नहीं जलती",
@@ -1720,11 +1767,13 @@ const GAST_TEXTE = {
     fehler: "ไม่สำเร็จ กรุณาแจ้งแผนกต้อนรับ",
     daten:
       "เราบันทึกหมายเลขห้อง ตัวเลือก เวลา ภาษา และข้อความของท่าน โดยไม่มีชื่อ ฐานข้อมูลอยู่กับ Google ในเบลเยียม Google ประมวลผลที่อยู่ IP และแปลข้อความของท่าน",
+    recht: "ข้อมูลทางกฎหมายและความเป็นส่วนตัว",
     nachricht: "ข้อความในภาษาของท่าน (ไม่บังคับ)",
     nachrichtInfo: "เราจะให้แปลข้อความ กรุณาอย่าระบุชื่อหรือข้อมูลสุขภาพ",
     w_handtuecher: "ไม่ต้องเปลี่ยนผ้าเช็ดตัว",
     w_verbrauch: "เติมของใช้ เช่น กระดาษชำระ สบู่ กระดาษทิชชู่",
-    w_duftfrei: "กรุณาทำความสะอาดโดยไม่ใช้น้ำหอม เช่น เพราะแพ้ (ตลอดการเข้าพัก)",
+    w_duftfrei:
+      "กรุณาอย่าใช้สเปรย์ปรับอากาศ เช่น เพราะแพ้ (ตลอดการเข้าพัก)",
     w_sonder: "คำขอพิเศษ เช่น เรื่องเครื่องทำความร้อนหรือหน้าต่าง แผนกต้อนรับจะติดต่อท่าน",
     d_tv: "ทีวีหรือรีโมท",
     d_spiegel: "กระจกแต่งหน้า: ไฟไม่ติด",
@@ -1772,11 +1821,13 @@ const GAST_TEXTE = {
     fehler: "未能成功。请告知前台。",
     daten:
       "我们保存房间号、您的选择、时间、语言和留言，不保存姓名。数据库位于比利时的 Google。Google 会处理您的 IP 地址并翻译您的留言。",
+    recht: "法律声明与隐私",
     nachricht: "用您的语言留言（可选）",
     nachrichtInfo: "我们会请人翻译。请勿填写姓名或健康信息。",
     w_handtuecher: "毛巾无需更换",
     w_verbrauch: "请补充用品，例如卫生纸、肥皂、纸巾",
-    w_duftfrei: "请使用无香料产品清洁，例如因过敏（适用于整个住宿期间）",
+    w_duftfrei:
+      "请不要使用空气清新喷雾，例如因过敏（适用于整个住宿期间）",
     w_sonder: "特殊要求，例如暖气或窗户。前台会与您联系。",
     d_tv: "电视或遥控器",
     d_spiegel: "化妆镜：灯不亮",
@@ -1826,11 +1877,13 @@ const GAST_TEXTE = {
     fehler: "送信できませんでした。フロントにお知らせください。",
     daten:
       "部屋番号、選択内容、時刻、言語、メッセージを保存します。お名前は保存しません。データベースはベルギーのGoogleにあります。GoogleはIPアドレスを処理し、メッセージを翻訳します。",
+    recht: "運営者情報とプライバシー",
     nachricht: "ご自分の言語でメッセージ（任意）",
     nachrichtInfo: "翻訳して確認します。お名前や健康に関する情報は書かないでください。",
     w_handtuecher: "タオルの交換は不要です",
     w_verbrauch: "備品の補充（トイレットペーパー、石けん、ティッシュなど）",
-    w_duftfrei: "アレルギーなどのため、香料なしで清掃してください（滞在中ずっと適用）",
+    w_duftfrei:
+      "アレルギーなどのため、ルームスプレーを使用しないでください（滞在中ずっと適用）",
     w_sonder: "暖房や窓などの特別なご希望。フロントからご連絡します。",
     d_tv: "テレビまたはリモコン",
     d_spiegel: "化粧鏡：ライトがつかない",
@@ -1880,11 +1933,13 @@ const GAST_TEXTE = {
     fehler: "전송되지 않았습니다. 프런트에 알려 주세요.",
     daten:
       "객실 번호, 선택 내용, 시간, 언어, 메시지를 저장하며 이름은 저장하지 않습니다. 데이터베이스는 벨기에의 Google에 있습니다. Google은 IP 주소를 처리하고 메시지를 번역합니다.",
+    recht: "법적 고지 및 개인정보 보호",
     nachricht: "사용하시는 언어로 메시지 작성 (선택)",
     nachrichtInfo: "번역하여 확인합니다. 이름이나 건강 정보는 적지 말아 주세요.",
     w_handtuecher: "수건을 교체하지 않아도 됩니다",
     w_verbrauch: "비품 보충, 예: 화장지, 비누, 티슈",
-    w_duftfrei: "향이 없는 제품으로 청소해 주세요, 예: 알레르기 (숙박 기간 내내 적용)",
+    w_duftfrei:
+      "방향 스프레이를 사용하지 말아 주세요, 예: 알레르기 (숙박 기간 내내 적용)",
     w_sonder: "특별 요청, 예: 난방이나 창문. 프런트에서 연락드립니다.",
     d_tv: "TV 또는 리모컨",
     d_spiegel: "화장 거울: 불이 켜지지 않음",
@@ -1934,12 +1989,13 @@ const GAST_TEXTE = {
     fehler: "Haikufaulu. Tafadhali wajulishe mapokezi.",
     daten:
       "Tunahifadhi namba ya chumba, chaguo lako, saa, lugha na ujumbe wako, bila jina. Hifadhidata iko kwa Google nchini Ubelgiji. Google huchakata anwani yako ya IP na kutafsiri ujumbe wako.",
+    recht: "Taarifa za kisheria na faragha",
     nachricht: "Ujumbe kwa lugha yako (si lazima)",
     nachrichtInfo: "Tutautafsiri. Tafadhali usiandike majina wala taarifa za afya.",
     w_handtuecher: "Taulo hazihitaji kubadilishwa",
     w_verbrauch: "Ongezeni vifaa, kwa mfano karatasi ya choo, sabuni, tishu",
     w_duftfrei:
-      "Tafadhali safisheni bila manukato, kwa mfano kwa sababu ya mzio (kwa muda wote wa kukaa)",
+      "Tafadhali msitumie dawa ya kupuliza ya harufu chumbani, kwa mfano kwa sababu ya mzio (kwa muda wote wa kukaa)",
     w_sonder: "Ombi maalum, kwa mfano kuhusu joto au dirisha. Mapokezi watawasiliana nawe.",
     d_tv: "TV au rimoti",
     d_spiegel: "Kioo cha vipodozi: taa haiwaki",
@@ -1951,6 +2007,57 @@ const GAST_TEXTE = {
     d_heizung: "Kipasha joto",
     d_wlan: "Wi-Fi",
     d_anderes: "Kitu kingine au swali",
+  },
+  tr: {
+    titel: "Oda",
+    scan: "Lütfen odanızdaki QR kodunu tarayın.",
+    heute: "Bugün",
+    morgen: "Yarın",
+    tag: "Hangi gün için?",
+    wann: "Odanızı ne zaman temizleyelim?",
+    egal: "Fark etmez, her saat olur",
+    nein: "Lütfen temizlemeyin",
+    wunsch: "Bir isteğiniz var mı? (isteğe bağlı)",
+    defekt: "Bozuk bir şey mi var ya da bir sorunuz mu var?",
+    defektWer: "Arızaları teknik görevlimiz (Facility Management) giderir. Temizlik ekibi bunu her zaman yapamaz. Bildiriminiz hemen kendisine iletilir.",
+    dringend: "Su baskını, elektrik kesintisi veya tehlike mi var? Lütfen hemen resepsiyonu arayın.",
+    defektSenden: "Teknik görevliye bildir",
+    defektWaehlen: "Lütfen bir madde seçin veya bir mesaj yazın.",
+    defektDanke: "Bildiriminiz teknik görevlimize iletiliyor:",
+    defektWeiter: "İşin kapsamına ve günün saatine göre biraz sürebilir. Sorularınızı resepsiyon yanıtlar.",
+    zurueck: "Seçime geri dön",
+    senden: "Gönder",
+    abreise: "Çıkış bildir",
+    frueher: "Seçtiğim gün ayrılış saatim",
+    waehlen: "Saat seçin",
+    zeitSenden: "Çıkış saatini gönder",
+    weg: "Şimdi ayrıldım",
+    wegFrage: "Odadan tamamen ayrıldınız mı?",
+    rechnung: "Fatura ve rezervasyon değişikliği için lütfen resepsiyona başvurun.",
+    danke: "Teşekkür ederiz!",
+    notiert: "Not ettik:",
+    rezeption: "Çıkışınızı resepsiyon onaylar. Sorularınız için lütfen resepsiyona başvurun.",
+    tschuess: "Resepsiyonun haberi var. İyi yolculuklar!",
+    aendern: "Değiştir",
+    bemuehen: "Seçtiğiniz saate elimizden geldiğince uyarız.",
+    fehler: "İşlem başarısız oldu. Lütfen resepsiyona haber verin.",
+    daten: "Oda numarası, seçiminiz, saat, dil ve mesajınız kaydedilir, adınız kaydedilmez. Veritabanı Belçika'da, Google'dadır. Google IP adresinizi işler ve mesajınızı çevirir.",
+    recht: "Yasal bilgiler ve gizlilik",
+    nachricht: "Kendi dilinizde mesaj (isteğe bağlı)",
+    nachrichtInfo: "Mesajınızı çevirtiriz. Lütfen isim veya sağlık bilgisi yazmayın.",
+    w_handtuecher: "Havluların değiştirilmesi gerekmiyor",
+    w_verbrauch: "Sarf malzemelerini tamamlayın, örneğin tuvalet kâğıdı, sabun, kâğıt mendil",
+    w_duftfrei: "Lütfen oda spreyi kullanmayın, örneğin alerji nedeniyle (tüm konaklama için geçerlidir)",
+    w_sonder: "Özel istek, örneğin ısıtma veya pencere hakkında. Resepsiyon sizinle görüşecektir.",
+    d_tv: "TV veya kumanda",
+    d_spiegel: "Makyaj aynası: ışığı yanmıyor",
+    d_minibar: "Minibar soğutmuyor",
+    h_minibar: "Minibar her zaman açıktır, dışı sıcak olsa veya kapalı görünse bile. Soğutma zaman alır, bazen birkaç saat sürer. Lütfen kapağını kapalı tutun. Yaklaşık 2 saat sonra hâlâ soğumadıysa lütfen bildirimi gönderin.",
+    d_abfluss: "Su yavaş akıyor, gider tıkalı",
+    d_strom: "Işık veya priz",
+    d_heizung: "Isıtma",
+    d_wlan: "Wi-Fi",
+    d_anderes: "Başka bir şey veya bir soru",
   },
 };
 GAST_TEXTE["nl-BE"] = GAST_TEXTE.nl; // Flämisch: derselbe Text

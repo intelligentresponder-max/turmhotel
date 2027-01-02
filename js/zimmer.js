@@ -1,9 +1,9 @@
 // zimmer.js: Gästeseite „Mein Zimmer“. Der QR-Code im Zimmer öffnet zimmer.html?z=204.
 // Der Gast wählt Reinigungszeit und kleine Wünsche oder meldet seine Abreise.
-// Alle Texte stehen in zimmer-texte.js (36 Sprachen).
+// Alle Texte stehen in zimmer-texte.js (37 Sprachen).
 // Gespeichert werden Zimmer, Auswahl, Uhrzeit, Sprache und die freiwillige Nachricht, nie ein Name:
 //   /gastWunsch/<Tag>/<Zimmer> = { at, zeit, wunsch: { verbrauch: true }, abreise, text, sprache }
-//   /gastDauer/<Zimmer>        = { duftfrei: true }   gilt bis zur Abreise
+//   /gastDauer/<Zimmer>        = { duftfrei: true, at }   gilt bis zur Abreise
 //   /gastDefekt/<Tag>/<Zimmer> = { tv: { at, text, sprache } } geht als Ticket ans Facility-Board
 //   /gastCheckout/<Zimmer>     = { at }
 (function () {
@@ -62,14 +62,16 @@
     if (sprache === "de") return z.von + " bis " + z.bis + " Uhr";
     return "\u2066" + z.von + ":00 – " + z.bis + ":00\u2069"; // bleibt auch bei Arabisch in dieser Reihenfolge
   }
+  // null = nicht angetippt. Nur Angetipptes wird gesendet, damit ein zweiter Scan nichts löscht.
+  // Den alten Stand zeigt die Seite nicht, denn den Link kann jeder öffnen.
   const wahl = {
     morgen: false,
-    zeit: "",
+    zeit: null,
     wunsch: {},
     dauer: {},
     abreise: "",
     defekt: {},
-    text: "",
+    text: null,
     defektText: "",
   };
   wahl.morgen = !offeneZeiten(false).length;
@@ -102,7 +104,7 @@
   // Nachricht in der Sprache des Gastes. feld: "text" (Housekeeping) oder "defektText" (Hausmeister)
   function nachrichtFeld(t, feld) {
     const ein = el("textarea", { id: feld, rows: 2, maxLength: NACHRICHT_MAX, dir: "auto" });
-    ein.value = wahl[feld];
+    ein.value = wahl[feld] || "";
     ein.oninput = () => (wahl[feld] = ein.value);
     ein.setAttribute("aria-describedby", feld + "-info");
     return el(
@@ -134,8 +136,8 @@
     const tagWaehlen = (morgen) => () => {
       wahl.morgen = morgen;
       wahl.abreise = "";
-      if (!offeneZeiten(morgen).some((z) => z.id === wahl.zeit) && wahl.zeit !== "nein")
-        wahl.zeit = "";
+      if (wahl.zeit && wahl.zeit !== "nein" && !offeneZeiten(morgen).some((z) => z.id === wahl.zeit))
+        wahl.zeit = null;
       zeichnen();
       inhalt.querySelector('.tage [aria-pressed="true"]').focus();
     };
@@ -172,23 +174,16 @@
     );
     const senden = el("button", { type: "button", className: "senden" }, t.senden);
     senden.onclick = () => {
-      const heute = {};
+      const daten = { at: jetztIso(), sprache: sprache };
+      if (wahl.zeit !== null) daten.zeit = wahl.zeit;
+      if (wahl.text !== null) daten.text = gastNachricht(wahl.text) || null; // null entfernt sie
       ZIMMERSERVICE.wuensche.forEach((w) => {
-        if (wahl.wunsch[w.id] && !w.dauer) heute[w.id] = true;
+        if (w.id in wahl.wunsch && !w.dauer) daten["wunsch/" + w.id] = wahl.wunsch[w.id] || null;
       });
-      const auftraege = [
-        [
-          tagesPfad("/gastWunsch/", wahl.morgen),
-          {
-            zeit: wahl.zeit,
-            wunsch: heute,
-            at: jetztIso(),
-            text: gastNachricht(wahl.text) || null, // null entfernt eine frühere Nachricht
-            sprache: sprache,
-          },
-        ],
-      ];
-      if (Object.keys(wahl.dauer).length) auftraege.unshift(["/gastDauer/" + zimmer, wahl.dauer]);
+      const dauer = Object.keys(wahl.dauer).length > 0;
+      if (Object.keys(daten).length === 2 && !dauer) return fehlerZeigen(senden, t.defektWaehlen);
+      const auftraege = [[tagesPfad("/gastWunsch/", wahl.morgen), daten]];
+      if (dauer) auftraege.unshift(["/gastDauer/" + zimmer, { ...wahl.dauer, at: jetztIso() }]);
       absenden(senden, auftraege, dankeWunsch);
     };
 
@@ -234,7 +229,12 @@
       senden,
       defektTeil(t),
       abreise,
-      el("p", { className: "klein" }, t.daten),
+      el(
+        "p",
+        { className: "klein" },
+        t.daten + " ",
+        el("a", { href: "index.html#datenschutz" }, t.recht),
+      ),
     ];
   }
   function gemeldet() {
@@ -308,11 +308,11 @@
   }
   function dankeWunsch(t) {
     const z = ZIMMERSERVICE.zeiten.find((x) => x.id === wahl.zeit);
-    const punkte = [
-      (wahl.morgen ? t.morgen : t.heute) +
-        ": " +
-        (wahl.zeit === "nein" ? t.nein : z ? uhr(z) : t.egal),
-    ];
+    const tag = wahl.morgen ? t.morgen : t.heute;
+    const punkte =
+      wahl.zeit === null
+        ? [tag]
+        : [tag + ": " + (wahl.zeit === "nein" ? t.nein : z ? uhr(z) : t.egal)];
     ZIMMERSERVICE.wuensche
       .filter((w) => wahl.wunsch[w.id])
       .forEach((w) => punkte.push(t["w_" + w.id]));

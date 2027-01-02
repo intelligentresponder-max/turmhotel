@@ -283,6 +283,10 @@
     flex: 0 0 28px;
     font-size: 1rem;
   }
+  .z-nr b {
+    font-size: 0.6rem;
+    letter-spacing: 0;
+  }
   .zettel-feld.tagung .z-nr {
     font-size: 0.68rem;
   }
@@ -302,6 +306,12 @@
   max-width: 1100px;
   margin: 12px auto;
   padding: 0 16px;
+}
+@media (min-width: 761px) {
+  .sprachwahl {
+    max-width: 1280px;
+    padding: 0 24px;
+  }
 }
 .sprachwahl summary,
 .sprachwahl button {
