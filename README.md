@@ -285,6 +285,12 @@ mit Außenansicht, Lounge, Zimmern, Frühstück, Tagungsraum; neue Sektion
 offiziellen, präzisen Zahlen aktualisiert; `robots.txt`, `og:image`,
 `hreflang`, `sitemap.xml` (SEO-Lücken aus der vorherigen Analyse) geschlossen.
 
+### Turm Magazin zum Hören und Sonderausgabe — 02.01.2027
+- `magazin/hoeren/`: Probeausgabe (DE/EN) mit „Anhören“ und Mitlesen. `magazin/kuehlschraenke/`: Sonderausgabe zu den Getränkeschränken
+  (Deutsch, Plan). Beide `noindex`, gemeinsam `magazin/heft.css` und `magazin/heft.js`. Erscheinungsweise: viermal im Jahr, Sonderausgaben bei Bedarf.
+- Einsprechen: `audio/wege/aufnahme.html?heft=hoeren` oder `?heft=kuehlschraenke`, danach `scripts/sprachdateien-bauen.py ORDNER` (legt in `magazin/ton/` ab).
+- Ohne Aufnahme liest die auf dem Gerät installierte Stimme. Nach der Freigabe der Texte: weitere Gästesprachen ergänzen.
+
 ### FAQ ohne JavaScript, eigene Sprach-Adressen, Callcenter-Blatt — 02.01.2027
 - `js/info-seiten.js` macht aus `content/gaeste-info.json` sechs fertige Seiten unter `info/`. Der Editor schreibt sie bei
   jedem Speichern im **selben Commit** mit: alles oder nichts.

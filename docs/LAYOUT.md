@@ -176,6 +176,9 @@ Linien `#b9c9bf` / `#dde6e0` / `#2c6a4c`, Fläche `#e6eee9`, eigene Farben in Ze
 Ausnahme zu Abschnitt 6: Deutsch und Englisch stehen gleichzeitig auf der Seite (Druckheft ohne Sprachwahl),
 Englisch darf farblich abgesetzt sein.
 
+Online-Hefte (`magazin/hoeren/`, `magazin/kuehlschraenke/`, `magazin/heft.css`): hell, dieselben Farben, eine Sprache zur Zeit.
+Gerade vorgelesener Satz: `#f1e3bd`.
+
 ## ♿ 6. Regeln für alle Seiten
 
 - Text-Kontrast mindestens 4,5 : 1 (WCAG AA), Touch-Ziele mindestens 44 px.
