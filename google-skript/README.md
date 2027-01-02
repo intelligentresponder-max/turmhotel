@@ -17,7 +17,7 @@ Solange das so ist, sendet die App nichts an Google Drive und verschickt keine P
 Codes und Geheimnis **nie** ins Repo, in Mails oder in den Chat.
 
 ## Übersetzen
-Nachrichten von Gästen übersetzt das Skript mit `LanguageApp` in die Sprache, die in der Housekeeping-App gewählt ist. Nur mit gültigem QR-Ausweis, höchstens 300 Zeichen, nichts wird gespeichert. Ohne Skript zeigt die App einen Link zu Google Übersetzer.
+Nachrichten von Gästen übersetzt das Skript über DeepL in die Sprache, die in der Housekeeping-App gewählt ist. Nur mit gültigem QR-Ausweis, höchstens 300 Zeichen, nichts wird gespeichert. Dafür den DeepL-API-Schlüssel in den Skript-Eigenschaften als `DEEPL_SCHLUESSEL` eintragen, nie ins Repo. Ohne Skript oder Schlüssel zeigt die App einen Link zu DeepL.
 
 ## Regeln
 - Dateiname in Drive: `Zimmer-Motiv-Zeit-KÜRZEL.jpg`. Das Kürzel steht nur dort, nicht in der Datenbank. Nachsehen nur die Leitung und nur bei Beschwerden, keine Rangliste.

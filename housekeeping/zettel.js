@@ -95,7 +95,7 @@ function wunschOffen(r, morgen) {
   return wunschFragen(r, morgen).length > 0;
 }
 // ── Nachrichten übersetzen ──
-// Mit Google-Dienst und QR-Ausweis von selbst, sonst über den Link zu Google Übersetzer.
+// Mit eingerichtetem Skript und QR-Ausweis von selbst über DeepL, sonst über den Link zu DeepL.
 const uebersetzungen = {}; // 'de|Text' → Übersetzung, '' = läuft oder nicht gelungen
 function uebersetzungVon(text) {
   const ziel = hkSprache(),
@@ -112,15 +112,16 @@ function uebersetzungVon(text) {
     .catch((e) => console.warn('Nicht übersetzt', e));
   return '';
 }
-// nurLink: interne Notizen gehen nur nach einem Antippen an Google, nie von selbst.
-function freitextHtml(titel, text, nurLink) {
+// nurLink: interne Notizen gehen nur nach einem Antippen an DeepL, nie von selbst.
+function freitextHtml(titel, text, von, nurLink) {
   if (!text) return '';
-  const fertig = nurLink ? '' : uebersetzungVon(text);
+  const fertig = nurLink ? '' : uebersetzungVon(text),
+    link = uebersetzerLink(text, hkSprache(), von);
   return (
     '<p class="zettel-wunsch"><strong>' + titel + '</strong> <span dir="auto" translate="no">' + escHtml(text) + '</span><br>' +
     (fertig && fertig !== text
       ? '<strong>Übersetzung:</strong> <span dir="auto" translate="no">' + escHtml(fertig) + '</span>'
-      : '<a class="zettel-link" target="_blank" rel="noopener noreferrer" href="' + escHtml(uebersetzerLink(text, hkSprache())) + '">🌐 Übersetzen</a>') +
+      : link && '<a class="zettel-link" target="_blank" rel="noopener noreferrer" href="' + escHtml(link) + '">🌐 Übersetzen</a>') +
     '</p>'
   );
 }
@@ -135,10 +136,10 @@ function wunschZeile(r) {
     weg = abgereist(getRoomState(r));
   return (
     (teile.length && offen ? '<p class="zettel-wunsch"><strong>Gast:</strong> ' + teile.join(' · ') + '</p>' : '') +
-    (offen ? freitextHtml('Notiz der Rezeption:', notiz, true) : '') +
-    (offen || istRezeption() ? freitextHtml('Gast schreibt:', w.nachricht) : '') +
+    (offen ? freitextHtml('Notiz der Rezeption:', notiz, 'de', true) : '') +
+    (offen || istRezeption() ? freitextHtml('Gast schreibt:', w.nachricht, w.sprache) : '') +
     (defekte.length ? '<p class="zettel-wunsch"><strong>🔧 Defekt gemeldet:</strong> ' + defekte.map((d) => d.name).join(' · ') + '<br><span>Liegt beim Hausmeister.</span></p>' : '') +
-    defekte.filter((d) => !weg || d.at > weg.at).map((d) => freitextHtml('Gast schreibt:', d.text)).join('')
+    defekte.filter((d) => !weg || d.at > weg.at).map((d) => freitextHtml('Gast schreibt:', d.text, d.sprache)).join('')
   );
 }
 // ── Rückmeldungen der Gäste: sieht nur das Gerät der Rezeption, nicht das Reinigungsteam ──
@@ -150,7 +151,7 @@ function feedbackText(f) {
     '<strong>Rückmeldung vom Gast:</strong> ' +
     (f.note ? '<span aria-hidden="true">' + f.note.bild + '</span> <span>' + f.note.team + '</span>' : '') +
     ' (' + (f.tag === tagIso() ? '' : 'gestern, ') + uhr(f.at) + ')' +
-    freitextHtml('Gast schreibt:', f.text)
+    freitextHtml('Gast schreibt:', f.text, f.sprache)
   );
 }
 async function feedbackLaden() {
@@ -427,7 +428,7 @@ function zettelAufgaben() {
       teile = wunschFragen(r, morgen),
       id = (morgen ? 'm-' : '') + r,
       ruf = (ja) => 'onclick="wunschBestaetigen(\'' + r + '\',' + ja + ',' + !!morgen + ')"';
-    return zeile(r, (morgen ? 'Für morgen: ' : '') + 'Gast ' + wunschText(w, teile) + (getRoomState(r).guestType === 'overnight' && teile.some((t) => t.startsWith('ab')) ? ' (war Bleiber)' : '') + (teile.some((t) => t.startsWith('text')) ? freitextHtml('Gast schreibt:', w.nachricht) : ''),
+    return zeile(r, (morgen ? 'Für morgen: ' : '') + 'Gast ' + wunschText(w, teile) + (getRoomState(r).guestType === 'overnight' && teile.some((t) => t.startsWith('ab')) ? ' (war Bleiber)' : '') + (teile.some((t) => t.startsWith('text')) ? freitextHtml('Gast schreibt:', w.nachricht, w.sprache) : ''),
       '<button type="button" id="za-ok-' + id + '" ' + ruf(true) + '>✓ Übernehmen</button><button type="button" id="za-nok-' + id + '" ' + ruf(false) + '>Stimmt nicht</button>');
   };
   const wuensche = ALL_ROOMS.filter((r) => wunschOffen(r) && !gastGemeldet(r)).map(wunsch(false));
