@@ -215,6 +215,10 @@ section.block{max-width:1080px;margin:0 auto;padding:3.4rem 1.5rem}
 .gallery figure{margin:0;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--white)}
 .gallery img{display:block;width:100%;height:170px;object-fit:cover}
 .gallery figcaption{padding:.65rem .9rem;font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.gallery .stelle{display:flex;flex-direction:column;justify-content:center;padding:1.2rem;border-radius:5px;background:#d4b468;color:#16130c}
+.gallery .stelle h3{margin:0 0 .5rem;color:#16130c;font-size:1.5rem;line-height:1.15}
+.gallery .stelle p{margin:.3rem 0;font-size:.95rem}
+.gallery .stelle a{display:inline-block;padding:.35rem 0;color:#16130c;overflow-wrap:anywhere}
 .gallery .kauf{display:block;margin-top:.35rem;font-size:.9rem;color:var(--brass);text-transform:none;letter-spacing:0}
 
 /* ---- Night entrance steps ---- */
@@ -496,8 +500,13 @@ footer{background:#000}
     </figure>
     <figure>
       <img src="img/hotel/hotelbar.jpg" width="1000" height="750" data-i18n-alt="alt.bar" alt="Hotelbar im Turm Hotel: dunkle Theke mit orange leuchtender Kante, Barhocker, Gläser und kleine Lampen" loading="lazy">
-      <figcaption data-i18n="gallery.bar">Hotelbar</figcaption>
+      <figcaption><span data-i18n="gallery.bar">Hotelbar</span><span class="kauf" data-i18n="gallery.bar.pause">Unsere Bar macht noch Pause. Nach Corona und den langen Einschränkungen in der Gastronomie haben wir bisher niemanden für die Theke gefunden. Wir vermissen sie auch! Heißgetränke gibt es gleich nebenan im Frühstücksraum. Fragen Sie gern an der Rezeption.</span></figcaption>
     </figure>
+    <div class="stelle">
+      <h3 data-i18n="gallery.stelle.titel">Diese Theke sucht dich!</h3>
+      <p data-i18n="gallery.stelle.text">Barkeeper (m/w/d) für unsere Hotelbar gesucht, mitten in Frankfurt am Eschenheimer Turm. Du bist gern Gastgeber und bringst die Bar wieder zum Leuchten? Dann melde dich bei uns.</p>
+      <p><a href="tel:+4969154050">+49 (0)69 15 40 50</a><br><a href="mailto:rooms@turmhotel-frankfurt.de?subject=Hotelbar">rooms@turmhotel-frankfurt.de</a></p>
+    </div>
     <figure>
       <img src="img/hotel/lounge-tische.jpg" width="1000" height="750" data-i18n-alt="alt.tische" alt="Tische im Barbereich des Turm Hotels neben dem Frühstücksraum mit kleinen Grünpflanzen, Kerzenleuchter und gelben Wandlampen" loading="lazy">
       <figcaption data-i18n="gallery.tische">Tische an der Bar</figcaption>
