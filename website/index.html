@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Turm Hotel Frankfurt, Boutique Hotel im Zentrum</title>
+    <meta
+      name="description"
+      content="Entwurf: privat geführtes Boutique Hotel im Zentrum von Frankfurt am Main."
+    />
+    <link rel="icon" href="../img/logo/krone.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../schriften/schriften.css" />
+    <link rel="stylesheet" href="website.css" />
+  </head>
+  <body>
+    <a class="sprung" href="#inhalt" data-t="inhalt">Zum Inhalt</a>
+    <p class="entwurf">
+      <span data-t="entwurf">Entwurf zum Ansehen. Die offizielle Website ist</span>
+      <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de</a>
+    </p>
+    <header>
+      <a href="#start"
+        ><img
+          src="../img/logo/turmhotel-schriftzug.svg"
+          alt="Turm Hotel Frankfurt am Main"
+          width="190"
+          height="46"
+      /></a>
+      <button id="menue" type="button" aria-expanded="false" aria-controls="nav" data-t="menue">
+        Menü
+      </button>
+      <nav id="nav">
+        <a href="#hotel" data-t="nHotel">Hotel</a>
+        <a href="#zimmer" data-t="nZimmer">Zimmer</a>
+        <a href="#fruehstueck" data-t="nFrueh">Frühstück</a>
+        <a href="#business" data-t="nBusiness">Business</a>
+        <a href="#lounge" data-t="nLounge">Lounge</a>
+        <a href="#anreise" data-t="nLage">Anreise</a>
+        <a href="#umgebung" data-t="nUm">Umgebung</a>
+        <a href="#fragen" data-t="nFragen">Fragen</a>
+        <a href="#kontakt" data-t="nKontakt">Kontakt</a>
+      </nav>
+      <div id="sprachen" role="group" data-aria="sprache" aria-label="Sprache">
+        <button type="button" data-l="de" aria-label="Deutsch">DE</button>
+        <button type="button" data-l="en" aria-label="English">EN</button>
+        <button type="button" data-l="fr" aria-label="Français">FR</button>
+        <button type="button" data-l="es" aria-label="Español">ES</button>
+      </div>
+    </header>
+
+    <main id="inhalt">
+      <section id="start">
+        <div class="karte">
+          <p data-t="willkommen">Willkommen im</p>
+          <h1>Turm Hotel Frankfurt</h1>
+          <p class="claim" lang="en">… Creative Moments</p>
+          <p id="willkommen">
+            Das Team in unserem privat geführten Boutique Hotel begrüßt Sie herzlich im Zentrum
+            Frankfurts.
+          </p>
+          <p class="knoepfe">
+            <a
+              class="knopf buchen"
+              href="https://www.secure-hotel-booking.com/smart/Turm-Hotel/21PC/de/"
+              data-t="buchen"
+              >Zimmer reservieren</a
+            >
+            <a class="knopf hell" href="tel:+4969154050"
+              ><span data-t="hotline">Reservierung</span> +49 (0)69 15 40 50</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section id="jetzt" aria-labelledby="jetzt-t">
+        <h2 id="jetzt-t" data-t="jetzt">Jetzt im Hotel</h2>
+        <ul id="status"></ul>
+      </section>
+
+      <section id="hotel">
+        <h2 data-t="nHotel">Hotel</h2>
+        <div class="zwei">
+          <div>
+            <h3 data-t="aufEinen">Auf einen Blick</h3>
+            <ul id="fakten" class="punkte"></ul>
+            <div id="fussnoten" class="klein"></div>
+          </div>
+          <div class="gruen">
+            <h3 id="wunschTitel">Auf Wunsch gerne erhältlich</h3>
+            <ul id="wunsch" class="punkte"></ul>
+          </div>
+        </div>
+        <details>
+          <summary data-t="mehr">Mehr über unser Haus</summary>
+          <div id="raum"></div>
+        </details>
+        <h3 data-t="bilder">Einblicke</h3>
+        <div id="galerie"></div>
+      </section>
+
+      <section id="zimmer">
+        <h2 data-t="nZimmer">Zimmer</h2>
+        <form id="finder">
+          <h3 data-t="finder">Welches Zimmer passt?</h3>
+          <label
+            ><span data-t="gaeste">Gäste</span>
+            <select id="f-gaeste">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+            </select></label
+          >
+          <label class="haken"
+            ><input type="checkbox" id="f-klima" /> <span data-t="klima">Klimaanlage</span></label
+          >
+          <label class="haken"
+            ><input type="checkbox" id="f-sport" />
+            <span data-t="sport">Sportgeräte im Zimmer</span></label
+          >
+          <label class="haken"
+            ><input type="checkbox" id="f-king" /> <span data-t="king">Kingsize-Bett</span></label
+          >
+          <p id="f-ergebnis" aria-live="polite"></p>
+        </form>
+        <div id="karten"></div>
+      </section>
+
+      <section id="fruehstueck">
+        <h2 data-t="nFrueh">Frühstück</h2>
+        <div class="zwei">
+          <div>
+            <p id="fruehText"></p>
+            <p><strong data-t="zeiten">Mo–Fr 6:30–10:00 Uhr</strong></p>
+            <ul id="buffet" class="punkte"></ul>
+            <div id="fruehHinweis" class="klein"></div>
+          </div>
+          <div>
+            <img src="img/buffet.jpg" alt="" width="1000" height="750" loading="lazy" />
+            <form id="rechner" class="gruen">
+              <h3 data-t="rechner">Was kostet das Frühstück?</h3>
+              <label
+                ><span data-t="erw">Erwachsene</span
+                ><input id="r-e" type="number" min="0" max="50" value="2" inputmode="numeric"
+              /></label>
+              <label
+                ><span data-t="kind">Kinder bis 8 Jahre</span
+                ><input id="r-k" type="number" min="0" max="50" value="0" inputmode="numeric"
+              /></label>
+              <label
+                ><span data-t="tage">Tage</span
+                ><input id="r-t" type="number" min="1" max="60" value="1" inputmode="numeric"
+              /></label>
+              <p id="r-summe" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="business">
+        <h2 data-t="nBusiness">Business</h2>
+        <div class="zwei">
+          <p id="businessText"></p>
+          <form id="raumfinder" class="gruen">
+            <label
+              ><span data-t="raumfinder">Wie viele Personen kommen?</span
+              ><input id="b-p" type="number" min="1" max="200" value="8" inputmode="numeric"
+            /></label>
+            <p id="b-ergebnis" aria-live="polite"></p>
+            <a class="knopf hell" id="b-anfrage" href="#kontakt" data-t="tagung"
+              >Tagungsraum anfragen</a
+            >
+          </form>
+        </div>
+      </section>
+
+      <section id="lounge">
+        <div class="karte">
+          <h2 data-t="nLounge">Lounge</h2>
+          <p id="loungeText"></p>
+          <p data-t="bar">Unsere Bar macht zurzeit Pause.</p>
+        </div>
+      </section>
+
+      <section id="anreise">
+        <h2 data-t="nLage">Anreise</h2>
+        <h3 data-t="woher">Woher kommen Sie?</h3>
+        <div id="woher" class="wahl"></div>
+        <div id="weg" aria-live="polite"></div>
+        <p>
+          <span data-t="spaet">Sie kommen nach 22:00 Uhr an?</span>
+          <a id="nachtlink" href="../index.html#nacht" data-t="nacht"
+            >So kommen Sie nachts ins Haus</a
+          >
+        </p>
+        <p class="knoepfe">
+          <a
+            class="knopf"
+            href="https://www.openstreetmap.org/?mlat=50.119942&amp;mlon=8.677814#map=17/50.119942/8.677814"
+            data-t="karte"
+            >Karte öffnen</a
+          >
+          <a class="knopf" href="https://www.rmv.de/" data-t="rmv">Fahrplan beim RMV</a>
+          <button class="knopf" id="adresse" type="button" data-t="adrKopie">
+            Adresse kopieren
+          </button>
+        </p>
+        <p id="a-meldung" aria-live="polite"></p>
+      </section>
+
+      <section id="umgebung">
+        <h2 data-t="nUm">Umgebung</h2>
+        <div id="gruppen" class="wahl"></div>
+        <ul id="ziele"></ul>
+        <p class="klein" data-t="gerechnet">Gehzeit gerechnet mit 5 km pro Stunde.</p>
+      </section>
+
+      <section id="fragen">
+        <h2 data-t="fragenT">Häufige Fragen</h2>
+        <input id="suche" type="search" data-aria="suche" data-ph="suche" aria-label="Stichwort" />
+        <div id="antworten"></div>
+        <p id="nichts" role="status"></p>
+        <p>
+          <a id="alleFragen" href="../info/de/" data-t="alleFragen">Alle Fragen auf einer Seite</a>
+        </p>
+      </section>
+
+      <section id="stay">
+        <h2 data-t="fuerGaeste">Für Ihren Aufenthalt</h2>
+        <div id="werkzeuge"></div>
+      </section>
+
+      <section id="kontakt">
+        <h2 data-t="nKontakt">Kontakt</h2>
+        <div class="zwei">
+          <form id="formular" novalidate>
+            <label
+              ><span data-t="anliegen">Was ist Ihr Anliegen?</span
+              ><select id="k-thema"></select
+            ></label>
+            <div id="felder"></div>
+            <label
+              ><span data-t="text">Ihre Nachricht</span><textarea id="k-text" rows="6"></textarea>
+            </label>
+            <p class="klein" data-t="formInfo">
+              Ihr E-Mail-Programm öffnet sich mit dem fertigen Text.
+            </p>
+            <p class="knoepfe">
+              <button class="knopf buchen" type="submit" data-t="senden">E-Mail vorbereiten</button>
+              <button class="knopf" type="button" id="k-kopie" data-t="kopie">Text kopieren</button>
+            </p>
+            <p id="k-meldung" role="alert"></p>
+          </form>
+          <address class="gruen">
+            <strong>Turm Hotel Frankfurt</strong><br />Eschersheimer Landstraße 20<br />60322
+            Frankfurt am Main<br /><br />
+            <a href="tel:+4969154050">+49 (0)69 15 40 50</a><br />
+            <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a><br />
+            <a href="https://www.facebook.com/turmhotelfrankfurt/">Facebook</a>
+          </address>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <img src="../img/logo/turm.svg" alt="" width="60" height="90" />
+      <p>
+        <button type="button" id="o-imp" data-t="imp">Impressum</button>
+        <button type="button" id="o-ds" data-t="ds">Datenschutz</button>
+      </p>
+      <p>Turm Hotel GmbH, Frankfurt am Main</p>
+    </footer>
+    <div id="leiste">
+      <a href="tel:+4969154050" data-t="anruf">Anrufen</a>
+      <a
+        class="buchen"
+        href="https://www.secure-hotel-booking.com/smart/Turm-Hotel/21PC/de/"
+        data-t="resKurz"
+        >Reservieren</a
+      >
+    </div>
+
+    <dialog id="bild" aria-label="Bild">
+      <button type="button" class="zu" data-aria="zu" aria-label="Schließen">×</button>
+      <img alt="" src="img/fassade.jpg" />
+      <p></p>
+      <div>
+        <button type="button" id="bi-z" data-aria="zurueck" aria-label="Vorheriges Bild">‹</button>
+        <button type="button" id="bi-v" data-aria="vor" aria-label="Nächstes Bild">›</button>
+      </div>
+    </dialog>
+    <dialog id="d-imp" aria-labelledby="imp-t">
+      <button type="button" class="zu" data-aria="zu" aria-label="Schließen">×</button>
+      <h2 id="imp-t" data-t="imp">Impressum</h2>
+      <p>
+        Turm Hotel GmbH<br />Eschersheimer Landstraße 20<br />60322 Frankfurt am Main<br />Deutschland
+      </p>
+      <p>
+        Geschäftsführung: Tanja Will<br />Handelsregister: HRB 42905, Amtsgericht Frankfurt am
+        Main<br />USt-IdNr.: DE 812 482 422
+      </p>
+      <p>
+        Telefon: <a href="tel:+4969154050">+49 (0)69 15 40 50</a><br />Fax: +49 (0)69 55 35 78<br />E-Mail:
+        <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a>
+      </p>
+      <p>
+        Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Turm Hotel GmbH, Anschrift wie oben.
+      </p>
+      <p>
+        Wir sind weder verpflichtet noch bereit, an einem Streitbeilegungsverfahren vor einer
+        Verbraucherschlichtungsstelle teilzunehmen.
+      </p>
+      <p>Bilder: turmhotel-frankfurt.de (Charles Schrader, Axel Beringer und andere).</p>
+    </dialog>
+    <dialog id="d-ds" aria-labelledby="ds-t">
+      <button type="button" class="zu" data-aria="zu" aria-label="Schließen">×</button>
+      <h2 id="ds-t" data-t="ds">Datenschutz</h2>
+      <p>
+        <strong
+          >Dieser Entwurf, Stand Januar 2027. Vor einer Veröffentlichung muss das Hotel den Text
+          prüfen.</strong
+        >
+      </p>
+      <p>
+        Verantwortlich: Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main,
+        rooms@turmhotel-frankfurt.de.
+      </p>
+      <p>
+        Die Seite setzt keine Cookies, misst keine Besuche und lädt nichts von anderen Anbietern.
+        Ihre gewählte Sprache bleibt nur in Ihrem Browser gespeichert.
+      </p>
+      <p>
+        Die Seite liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub
+        technisch nötige Daten wie Ihre IP-Adresse.
+      </p>
+      <p>
+        Das Kontaktformular sendet nichts an uns. Es öffnet nur Ihr E-Mail-Programm. Karte,
+        Fahrplan, Facebook und Buchung sind normale Links: Erst wenn Sie darauf tippen, gelten die
+        Regeln des jeweiligen Anbieters.
+      </p>
+      <p>
+        Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung,
+        Datenübertragbarkeit und Widerspruch sowie auf Beschwerde bei einer
+        Datenschutz-Aufsichtsbehörde.
+      </p>
+    </dialog>
+    <script src="texte.js"></script>
+    <script src="website.js"></script>
+  </body>
+</html>

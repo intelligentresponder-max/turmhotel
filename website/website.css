@@ -1,0 +1,719 @@
+/* Farben und Schriften nach docs/LAYOUT.md, Abschnitt 0 */
+:root {
+  --gruen: #124a31;
+  --gold: #c3941d;
+  --hellgold: #d4b468;
+  --dunkelgold: #7d5c0e;
+  --zart: #e6eee9;
+  --text: #1b1b1b;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 90px;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font:
+    400 17px/1.6 Manrope,
+    sans-serif;
+  padding-bottom: 60px;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+h1,
+h2,
+h3 {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  margin: 0 0 0.6em;
+}
+h1 {
+  font-size: clamp(3rem, 9vw, 5.5rem);
+}
+h2 {
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+}
+h3 {
+  font-size: 1.7rem;
+  color: var(--gruen);
+}
+a {
+  color: var(--gruen);
+}
+:focus-visible {
+  outline: 3px solid var(--hellgold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #0b2a1c;
+}
+.sprung {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #fff;
+  padding: 12px;
+  z-index: 20;
+}
+.sprung:focus {
+  left: 0;
+}
+.entwurf {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--hellgold);
+  color: #000;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+.entwurf a {
+  color: #000;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  background: #000;
+  border-bottom: 2px solid var(--gold);
+}
+header img {
+  width: 170px;
+  height: auto;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0 auto;
+}
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font:
+    400 1.15rem "Bebas Neue",
+    sans-serif;
+  letter-spacing: 1px;
+  padding: 10px 2px;
+}
+nav a:hover {
+  color: var(--hellgold);
+}
+#sprachen {
+  display: flex;
+  gap: 4px;
+}
+#sprachen button,
+#menue {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--hellgold);
+  border-radius: 3px;
+  background: none;
+  color: var(--hellgold);
+  font:
+    700 14px Manrope,
+    sans-serif;
+  cursor: pointer;
+}
+#sprachen [aria-pressed="true"] {
+  background: var(--hellgold);
+  color: #000;
+}
+#menue {
+  display: none;
+  padding: 0 10px;
+}
+section {
+  padding: clamp(40px, 7vw, 84px) max(18px, calc((100vw - 1180px) / 2));
+}
+#start {
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  background: #000 url(img/front.jpg) center 62% / cover;
+}
+.karte {
+  max-width: 620px;
+  padding: clamp(22px, 4vw, 42px);
+  background: rgba(18, 74, 49, 0.94);
+  color: #fff;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+}
+.karte > p {
+  margin: 0 0 1em;
+}
+.karte h1 {
+  margin-bottom: 0.1em;
+}
+.claim {
+  font:
+    400 1.5rem "Nothing You Could Do",
+    cursive;
+  color: var(--hellgold);
+}
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.knopf {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 2px solid var(--gruen);
+  background: #fff;
+  color: var(--gruen);
+  font:
+    700 16px/1.3 Manrope,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.knopf.buchen {
+  background: linear-gradient(#000, #3e0000);
+  color: #fff;
+  border-color: var(--gold);
+}
+.knopf.hell {
+  background: none;
+  color: #fff;
+  border-color: var(--hellgold);
+}
+#jetzt {
+  background: #000;
+  color: #fff;
+  padding-block: 24px;
+}
+#jetzt h2 {
+  font-size: 1.5rem;
+  color: var(--hellgold);
+  margin-bottom: 8px;
+}
+#status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#status li::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #777;
+}
+#status .an::before {
+  background: #4ecb82;
+}
+.zwei {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+.zwei > p {
+  margin: 0;
+}
+.punkte {
+  margin: 0 0 1em;
+  padding-left: 1.2em;
+  columns: 2 200px;
+}
+.punkte li {
+  break-inside: avoid;
+  padding: 3px 0;
+}
+.punkte li::marker {
+  color: var(--gold);
+}
+.klein {
+  font-size: 15px;
+}
+.klein p {
+  margin: 0;
+}
+.gruen {
+  background: var(--gruen);
+  color: #fff;
+  padding: 24px;
+  border-radius: 5px;
+  border: 1px solid var(--gold);
+  font-style: normal;
+}
+.gruen h3,
+.gruen a:not(.knopf) {
+  color: var(--hellgold);
+}
+address a {
+  display: inline-block;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+details {
+  border-block: 1px solid var(--gold);
+  margin: 0 0 32px;
+}
+summary {
+  padding: 14px 0;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--gruen);
+}
+#raum {
+  columns: 2 340px;
+  column-gap: 36px;
+}
+#raum div {
+  break-inside: avoid;
+}
+#raum h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.2em;
+}
+#raum p {
+  margin-top: 0;
+}
+#galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 210px), 1fr));
+  gap: 10px;
+}
+#galerie button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+#galerie img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 5px;
+}
+#zimmer,
+#umgebung,
+#stay {
+  background: var(--zart);
+}
+#finder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+#finder h3,
+#finder p {
+  width: 100%;
+  margin: 0;
+}
+#finder p {
+  font-weight: 700;
+}
+.haken {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.haken input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--gruen);
+}
+#karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 22px;
+}
+#karten article {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  overflow: hidden;
+}
+#karten article > * {
+  margin-inline: 20px;
+}
+#karten h3 {
+  font-size: 2.1rem;
+  margin-block: 18px 2px;
+}
+#karten ul {
+  margin-block: 0 16px;
+  font-size: 15px;
+  columns: 2 120px;
+  column-gap: 30px;
+  padding-left: 1.1em;
+}
+#karten .knopf {
+  margin-block: auto 20px;
+  align-self: start;
+}
+#karten .nein {
+  border-color: #bbb;
+  background: #f4f4f4;
+}
+#karten .nein .film {
+  filter: grayscale(1);
+}
+.hinweis {
+  color: #8a1c1c;
+  font-weight: 700;
+  margin-block: 0;
+}
+#karten .film {
+  position: relative;
+  margin: 0;
+}
+.film > div {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.film img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000/590;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+.film button {
+  position: absolute;
+  top: calc(50% - 22px);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+}
+.film button:first-of-type {
+  left: 0;
+}
+.film button:last-of-type {
+  right: 0;
+}
+#fruehstueck img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin-bottom: 18px;
+}
+form label:not(.haken) {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+#finder label:not(.haken) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+input:not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid #66756c;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--text);
+  font:
+    400 17px Manrope,
+    sans-serif;
+}
+#finder select {
+  width: 80px;
+}
+#r-summe,
+#b-ergebnis {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--hellgold);
+}
+#lounge {
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-end;
+  background: #000 url(img/lounge.jpg) center / cover;
+}
+.wahl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.wahl button {
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 2px solid var(--gruen);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--gruen);
+  font:
+    700 16px Manrope,
+    sans-serif;
+  cursor: pointer;
+}
+.wahl [aria-pressed="true"] {
+  background: var(--gruen);
+  color: #fff;
+}
+#weg ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  counter-reset: s;
+}
+#weg li {
+  counter-increment: s;
+  background: var(--gruen);
+  color: #fff;
+  border-radius: 5px;
+  padding: 16px;
+}
+#weg li::before {
+  content: counter(s);
+  display: block;
+  font:
+    400 2.2rem/1 "Bebas Neue",
+    sans-serif;
+  color: var(--hellgold);
+}
+#ziele {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 4px 40px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+#ziele li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #b9c9bf;
+}
+#ziele small {
+  font-size: 15px;
+}
+#ziele i {
+  grid-column: 1/-1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--gold);
+}
+#antworten {
+  border-top: 1px solid var(--gold);
+  margin-top: 16px;
+}
+#antworten details {
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #b9c9bf;
+}
+#antworten details div {
+  padding-bottom: 16px;
+}
+#werkzeuge {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+}
+#werkzeuge a {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--text);
+}
+#werkzeuge b {
+  display: block;
+  font:
+    400 1.6rem "Bebas Neue",
+    sans-serif;
+  color: var(--gruen);
+}
+#felder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 0 14px;
+}
+#k-meldung {
+  color: #8a1c1c;
+  font-weight: 700;
+}
+footer {
+  background: #000;
+  color: #fff;
+  text-align: center;
+  padding: 40px 18px;
+}
+footer img {
+  margin: 0 auto 10px;
+}
+footer button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--hellgold);
+  font:
+    700 16px Manrope,
+    sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+dialog {
+  width: min(720px, calc(100vw - 24px));
+  max-height: 90vh;
+  padding: 24px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+.zu {
+  float: right;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--gruen);
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+}
+dialog h2 {
+  font-size: 2.2rem;
+}
+#bild {
+  width: min(1040px, calc(100vw - 16px));
+  padding: 8px;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+#bild > img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+}
+#bild div button {
+  width: 64px;
+  height: 48px;
+  border: 1px solid var(--hellgold);
+  background: none;
+  color: var(--hellgold);
+  font-size: 28px;
+  cursor: pointer;
+}
+#leiste {
+  display: none;
+}
+@media (max-width: 1180px) {
+  #menue {
+    display: block;
+    margin-left: auto;
+  }
+  nav {
+    display: none;
+  }
+  nav.offen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 10px 20px 18px;
+    background: #000;
+    border-bottom: 2px solid var(--gold);
+  }
+}
+@media (max-width: 720px) {
+  header {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 14px;
+  }
+  header img {
+    width: 140px;
+  }
+  #start {
+    align-items: flex-end;
+    min-height: 88vh;
+    background-position: center;
+  }
+  #leiste {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 9;
+  }
+  #leiste a {
+    display: grid;
+    place-items: center;
+    min-height: 54px;
+    background: var(--gruen);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  #leiste .buchen {
+    background: var(--hellgold);
+    color: #000;
+  }
+}
+@media (min-width: 721px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+#karten li {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
