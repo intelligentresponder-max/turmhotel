@@ -56,7 +56,9 @@ Gilt fuer Repo, Commits, Tests, Beispiele, Screenshots und den KI-Kontext.
   keine Namen und keine Gesundheitsangaben zu schreiben. Sie wird immer escapt angezeigt und
   steht im Facility-Ticket nur, bis es erledigt oder abgelehnt ist. Eine Allergie wird nie als Gesundheitsangabe gespeichert, nur die
   Anweisung „kein Raumspray verwenden“. Wünsche werden nach der Abreise
-  oder am Folgetag gelöscht, Defektmeldungen am übernächsten Tag. Das erledigt das Gerät der Rezeption.
+  oder am Folgetag gelöscht, Defektmeldungen und Rückmeldungen zum Aufenthalt
+  am übernächsten Tag. Das erledigt das Gerät der Rezeption, sobald die App dort geöffnet wird. Rückmeldungen
+  zeigt die App nur an der Rezeption, und niemand wertet sie nach Personen aus.
 - Die oeffentliche Hausmeister-Seite (`hausmeister/`) schreibt nie in die
   Hotel-Firebase und verlinkt nicht auf interne Tools.
 - Passwoerter (z. B. fuer `e-rechnung/leitung/`, spaeter das Team-Konto)

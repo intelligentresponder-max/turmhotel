@@ -5,6 +5,7 @@
 //   /gastWunsch/<Tag>/<Zimmer> = { at, zeit, wunsch: { verbrauch: true }, abreise, text, sprache }
 //   /gastDauer/<Zimmer>        = { duftfrei: true, at }   gilt bis zur Abreise
 //   /gastDefekt/<Tag>/<Zimmer> = { tv: { at, text, sprache } } geht als Ticket ans Facility-Board
+//   /gastFeedback/<Tag>/<Zimmer>/<Kennung> = { at, note, text, sprache } Rückmeldung an die Rezeption
 //   /gastCheckout/<Zimmer>     = { at }
 (function () {
   const DB = "https://turmhotel-hsk-default-rtdb.europe-west1.firebasedatabase.app";
@@ -73,6 +74,8 @@
     defekt: {},
     text: null,
     defektText: "",
+    note: "",
+    fbText: "",
   };
   wahl.morgen = !offeneZeiten(false).length;
   let ansicht = formular;
@@ -101,7 +104,7 @@
       text,
     );
   }
-  // Nachricht in der Sprache des Gastes. feld: "text" (Housekeeping) oder "defektText" (Hausmeister)
+  // Nachricht in der Sprache des Gastes. feld: "text" (Housekeeping), "defektText" (Hausmeister) oder "fbText" (Rezeption)
   function nachrichtFeld(t, feld) {
     const ein = el("textarea", { id: feld, rows: 2, maxLength: NACHRICHT_MAX, dir: "auto" });
     ein.value = wahl[feld] || "";
@@ -228,6 +231,7 @@
       wunsch,
       senden,
       defektTeil(t),
+      feedbackTeil(t),
       abreise,
       el(
         "p",
@@ -296,6 +300,62 @@
       ...eigeneNachricht(wahl.defektText),
       el("p", {}, t.defektWeiter),
       el("p", { className: "dringend" }, t.dringend),
+      el("button", { type: "button", className: "senden", onclick: zurueck }, t.zurueck),
+    );
+  }
+  // Rückmeldung während des Aufenthalts. Jede bekommt eine eigene Kennung, damit eine zweite
+  // die erste nicht ersetzt, bevor die Rezeption sie gesehen hat.
+  function feedbackTeil(t) {
+    const knopf = el("button", { type: "button", id: "feedback" }, t.fbSenden);
+    knopf.onclick = () => {
+      const daten = { at: jetztIso(), sprache: sprache };
+      const text = gastNachricht(wahl.fbText);
+      if (wahl.note) daten.note = wahl.note;
+      if (text) daten.text = text;
+      if (!wahl.note && !text) return fehlerZeigen(knopf, t.defektWaehlen);
+      absenden(
+        knopf,
+        [[tagesPfad("/gastFeedback/", false) + "/f" + Date.now(), daten]],
+        dankeFeedback,
+      );
+    };
+    return el(
+      "details",
+      {},
+      el("summary", {}, t.fb),
+      el("p", {}, t.fbInfo),
+      el(
+        "fieldset",
+        { className: "noten" },
+        el("legend", { className: "nur-vorlesen" }, t.fb),
+        ...ZIMMERSERVICE.noten.map((n) => {
+          const bild = el("span", { className: "gesicht" }, n.bild);
+          bild.setAttribute("aria-hidden", "true");
+          const feld = auswahl("radio", "note", t["fb_" + n.id], wahl.note === n.id, () => {
+            wahl.note = n.id;
+            inhalt.querySelectorAll(".fehler").forEach((f) => f.remove());
+          });
+          feld.firstChild.after(bild);
+          return feld;
+        }),
+      ),
+      nachrichtFeld(t, "fbText"),
+      knopf,
+    );
+  }
+  function dankeFeedback(t) {
+    const note = ZIMMERSERVICE.noten.find((n) => n.id === wahl.note);
+    const text = wahl.fbText;
+    const zurueck = () => {
+      wahl.note = "";
+      wahl.fbText = "";
+      wechseln(formular);
+    };
+    return danke(
+      t,
+      ...(note ? [el("p", {}, note.bild + " " + t["fb_" + note.id])] : []),
+      ...eigeneNachricht(text),
+      el("p", {}, t.fbDanke),
       el("button", { type: "button", className: "senden", onclick: zurueck }, t.zurueck),
     );
   }

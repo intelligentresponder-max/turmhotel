@@ -23,6 +23,11 @@ header {
   justify-content: space-between;
   gap: 12px;
 }
+a {
+  display: inline-block;
+  padding: 13px 0;
+  color: #d4b468;
+}
 header img {
   width: 170px;
   height: auto;
@@ -138,6 +143,20 @@ select {
 details button {
   width: 100%;
   margin: 8px 0 18px;
+}
+.noten {
+  margin: 14px 0;
+}
+.gesicht {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .dringend {
   margin: 10px 0 14px;

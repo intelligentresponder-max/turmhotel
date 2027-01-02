@@ -40,8 +40,9 @@ Ausführlich: `README.md` (Werkzeuge + Versionsverlauf), `UEBERGABE_HSK777.md` (
 | `dienst.js` + `google-skript/` | Google-Skript des Hotels: Fotos in Drive, QR-Ausweise, Push. Aus, solange in `dienst.js` die Platzhalter-Adresse steht | — |
 | `js/zimmerservice.js` | **Gemeinsame Reinigungszeiten, Wünsche und Defekte** für `zimmer.html`, Housekeeping und Facility-Board; macht aus Gastmeldungen Tickets | — |
 | `housekeeping/zettel.js`, `zettel.css`, `sw.js`, `qr-codes.html` | Lebender Zettel, Push-Empfang, Druckseite für QR-Codes | nein |
-| `js/zimmer-texte.js`, `housekeeping/sprachen.js` | **Übersetzungen:** Gästeseite 37 Sprachen, Housekeeping-App 14. Wer einen deutschen Text ändert, ändert ihn hier mit und startet `node scripts/sprachen-pruefung.js` | — |
-| `zimmer.html` + `js/zimmer.js`, `css/zimmer.css` | Gästeseite zum QR-Code im Zimmer: Reinigungszeit, Wünsche, Defekte, Abreise. Schreibt nur nach `/gastWunsch`, `/gastDauer`, `/gastDefekt` und `/gastCheckout` | ja, `noindex` |
+| `js/zimmer-texte.js`, `housekeeping/sprachen.js` | **Übersetzungen:** Gästeseite 37 Sprachen, Housekeeping-App 13 (Bengalisch wartet auf Freigabe durch Muttersprachler). Wer einen deutschen Text ändert, ändert ihn hier mit und startet `node scripts/sprachen-pruefung.js` | — |
+| `zimmer.html` + `js/zimmer.js`, `css/zimmer.css` | Gästeseite zum QR-Code im Zimmer: Reinigungszeit, Wünsche, Defekte, Rückmeldung zum Aufenthalt, Abreise. Schreibt nur nach `/gastWunsch`, `/gastDauer`, `/gastDefekt`, `/gastFeedback` und `/gastCheckout` | ja, `noindex` |
+| `handbuch-inhaberin.html` + `css/`, `js/handbuch-inhaberin.*`, `img/handbuch/` | Handbuch für die Inhaberin: alle Werkzeuge, Ersparnis als Beispielrechnung, Vergleich mit Quellen, offene Entscheidungen. PDF `Handbuch-Inhaberin.pdf` über `node scripts/pdfs-bauen.js`. Nach dem Livegang die Status-Schilder anpassen | nein |
 | `js/saison.js` + `css/saison.css` | **Gemeinsame Saison-Logik** (Schnee, Baum, Gruß, 1.12. bis 6.1.) für Gästemappe, Schwarzes Brett und `vorschau/`; Prüfen mit `?datum=JJJJ-MM-TT` | — |
 | `audio/wege/` | Sprachdateien für den Wegweiser, Aufnahmeseite `aufnahme.html` | Dateien ja, Aufnahmeseite nein |
 | `docs/pdf-quellen/` | HTML-Quellen für Merkzettel und Gebrauchsanweisung (`node scripts/pdfs-bauen.js`) | nein |

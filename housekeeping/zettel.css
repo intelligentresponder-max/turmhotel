@@ -57,6 +57,9 @@
   justify-content: space-between;
   padding: 8px 0;
 }
+.zettel-aufgabe .zettel-wunsch {
+  margin: 8px 0 0;
+}
 .zettel-aufgabe + .zettel-aufgabe {
   border-top: 1px solid var(--line);
 }
@@ -161,6 +164,8 @@
 .z-stand {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere; /* „bezugsfertig“ läuft sonst in das Kürzel */
+  hyphens: auto;
   padding: 2px 8px;
   font-size: 0.84rem;
   line-height: 1.25;

@@ -1640,6 +1640,25 @@ function updateFreigabeInfo() {
   ziel.appendChild(box);
 }
 
+// Livegang Januar 2027: sagt dem Team einmal je Gerät, was neu ist und was gespeichert wird.
+document.addEventListener('DOMContentLoaded', function () {
+  try { if (localStorage.getItem('hk_team_info_ok') === '1') return; } catch (e) { /* ohne localStorage: jedes Mal zeigen */ }
+  var oben = document.getElementById('freigabe-info-oben');
+  var box = document.createElement('section');
+  box.className = 'freigabe-info';
+  box.id = 'team-info';
+  box.setAttribute('aria-labelledby', 'team-info-titel');
+  box.innerHTML = '<h2 id="team-info-titel">Neu in der App</h2>' +
+    '<p>Öffne das Zimmer gleich zu Beginn und tippe auf Lüften. Nach 10 Minuten kannst du es fertig melden.</p>' +
+    '<p>Gespeichert werden dein Name oder Kürzel, der Beginn des Lüftens, Fotos mit Uhrzeit, Gründe und die Fertigmeldung. Fragen dazu beantwortet die Leitung.</p>' +
+    '<div class="fi-aktionen"><button type="button">Verstanden</button></div>';
+  box.querySelector('button').addEventListener('click', function () {
+    try { localStorage.setItem('hk_team_info_ok', '1'); } catch (e) { /* privater Modus */ }
+    box.remove();
+  });
+  oben.parentNode.insertBefore(box, oben);
+});
+
 // Rolle der Person, die sich in „Meine Zimmer“ angemeldet hat ('' wenn unbekannt).
 function meineRolle() {
   const ich = staff.find(s => s.name === meinName());
@@ -3136,7 +3155,7 @@ function setLang(lang) {
 
 // ══ CHECKLISTE MIT FOTONACHWEIS, LÜFTEN UND ROTER KARTE (1.1.2027) ══
 // Gespeichert wird je Zimmer, damit Häkchen und Fotos beim Schließen erhalten bleiben:
-//   lueften: Zeit   haken: { punkt: Zeit }   anreise: true|false
+//   lueften: Zeit   haken: { punkt: Tag }   anreise: true|false
 //   fotos: { motiv: { at, id[, cloud] } oder { at, ohne: 'Grund' } }
 //   roteKarte: { um, foto, nochmal?, foto2?, weg? }
 // Es zählen nur Einträge von heute; gestrige verfallen von selbst.
@@ -3294,7 +3313,7 @@ function lueftenStarten() {
 }
 function toggleCheckItem(punkt) {
   const rs = getRoomState(checklistRoom), haken = { ...(rs.haken || {}) };
-  if (heutigeZeit(haken[punkt])) delete haken[punkt]; else haken[punkt] = new Date().toISOString();
+  if (heutigeZeit(haken[punkt])) delete haken[punkt]; else haken[punkt] = tagIso(); // nur der Tag: das Arbeitstempo geht niemanden etwas an
   raumAendern(checklistRoom, { haken: haken });
 }
 
