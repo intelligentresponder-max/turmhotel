@@ -1,0 +1,32 @@
+// Alles, was sich am Hotel oder an der Technik ändert, steht hier. Sonst muss nichts angefasst werden.
+export const HOTEL = {
+  entwurf: true, // false = Entwurf-Streifen weg, Adressen für Suchmaschinen an (siehe README, Livegang)
+  adresse: "https://www.turmhotel-frankfurt.de/",
+  buchung: "https://www.secure-hotel-booking.com/smart/Turm-Hotel/21PC/{sprache}/",
+  telefon: "+49 (0)69 15 40 50",
+  mail: "rooms@turmhotel-frankfurt.de",
+  fruehstueckPreis: 18,
+  fruehstueckWoche: ["6:30", "10:00"],
+  fruehstueckFrei: ["7:00", "11:00"], // Samstag, Sonntag, hessische Feiertage
+  rezeption: ["6:45", "22:00"],
+  kiSchluessel: "", // Testschlüssel von Google für das Modul kiWerkzeuge, leer = aus
+};
+
+// Neue Sprache: Datei in texte/ anlegen, hier eine Zeile, in index.html ein Knopf.
+export const SPRACHEN = {
+  de: () => import("./texte/de.js"),
+  en: () => import("./texte/en.js"),
+  fr: () => import("./texte/fr.js"),
+  es: () => import("./texte/es.js"),
+};
+
+// Neue Funktion: module/VORLAGE.js kopieren, hier eine Zeile. Ausschalten: Zeile mit // davor.
+export const MODULE = {
+  aktuelles: () => import("./module/aktuelles.js"),
+  darstellung: () => import("./module/darstellung.js"),
+  vorlesen: () => import("./module/vorlesen.js"),
+  teilen: () => import("./module/teilen.js"),
+  uebergaenge: () => import("./module/uebergaenge.js"),
+  app: () => import("./module/app.js"),
+  kiWerkzeuge: () => import("./module/ki-werkzeuge.js"),
+};

@@ -1,7 +1,7 @@
-// Website-Entwurf: Texte aus texte.js, Fragen aus ../content/gaeste-info.json. Sendet nichts.
-"use strict";
+// Kern der Website: zeigt Texte, rechnet, lädt die Module aus einstellungen.js. Sendet nichts.
+import { HOTEL, SPRACHEN, MODULE } from "./einstellungen.js";
+
 const $ = (i) => document.getElementById(i);
-const SPRACHEN = ["de", "en", "fr", "es"];
 const ZIMMER = [
   { name: "Little Gym", bild: "littlegym", max: 2, klima: false, sport: true, king: false },
   { name: "Vintage", bild: "vintage", max: 2, klima: false, sport: false, king: true },
@@ -18,7 +18,8 @@ const FELDER = [
   [],
   [],
 ];
-let l = "de",
+let gefragt = "",
+  l = "de",
   T,
   U,
   weg = "aFlug",
@@ -31,6 +32,38 @@ function el(tag, eigen = {}, ...kinder) {
   for (const k in eigen) k in e ? (e[k] = eigen[k]) : e.setAttribute(k, eigen[k]);
   e.append(...kinder);
   return e;
+}
+// Bild in AVIF, WebP oder JPG, der Browser nimmt das kleinste passende.
+function bild(name, alt, groessen, eigen = {}) {
+  const v = globalThis.VORSCHAU?.[name];
+  if (v) return el("img", { src: v, alt, ...eigen });
+  const q = (art) =>
+    el("source", {
+      type: "image/" + art,
+      srcset: `img/${name}-480.${art} 480w, img/${name}.${art} 1000w`,
+      sizes: groessen,
+    });
+  return el(
+    "picture",
+    {},
+    q("avif"),
+    q("webp"),
+    el("img", { src: `img/${name}.jpg`, alt, loading: "lazy", decoding: "async", ...eigen }),
+  );
+}
+const daten = (pfad) => {
+  const v = globalThis.VORSCHAU?.[pfad];
+  return v
+    ? Promise.resolve(v)
+    : fetch(pfad).then((r) => (r.ok ? r.json() : Promise.reject(new Error(pfad))));
+};
+function merke(k, wert) {
+  try {
+    if (wert !== undefined) localStorage.setItem("website-" + k, JSON.stringify(wert));
+    return JSON.parse(localStorage.getItem("website-" + k));
+  } catch {
+    return null; // ohne Speicher geht es auch
+  }
 }
 const liste = (id, werte) => $(id).replaceChildren(...werte.map((t) => el("li", {}, t)));
 const fuelle = (t, x) => t.replace(/\{\w\}/, x);
@@ -70,14 +103,16 @@ function feiertag(d) {
     ["1-1", "5-1", "10-3", "12-25", "12-26"].includes(`${d.getUTCMonth() + 1}-${d.getUTCDate()}`)
   );
 }
+const minuten = (t) => +t.split(":")[0] * 60 + +t.split(":")[1];
 function fruehzeit(d) {
-  return [0, 6].includes(d.getUTCDay()) || feiertag(d) ? [420, 660] : [390, 600];
+  const frei = [0, 6].includes(d.getUTCDay()) || feiertag(d);
+  return (frei ? HOTEL.fruehstueckFrei : HOTEL.fruehstueckWoche).map(minuten);
 }
 const uhr = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
 function status() {
   const { tag, min } = frankfurt(),
     [von, bis] = fruehzeit(tag),
-    rez = min >= 405 && min < 1320;
+    rez = min >= minuten(HOTEL.rezeption[0]) && min < minuten(HOTEL.rezeption[1]);
   const offen = min >= von && min < bis;
   const text = offen
     ? fuelle(U.frAuf, uhr(bis))
@@ -105,12 +140,9 @@ function zimmer() {
         "div",
         { tabIndex: 0, role: "group", "aria-label": z.name },
         ...[1, 2, 3].map((b) =>
-          el("img", {
-            src: `img/${z.bild}-${b}.jpg`,
-            alt: `${z.name} ${b}`,
+          bild(`${z.bild}-${b}`, `${z.name} ${b}`, "(max-width: 720px) 92vw, 380px", {
             width: 1000,
             height: 590,
-            loading: "lazy",
           }),
         ),
       );
@@ -143,12 +175,15 @@ function zimmer() {
   );
   $("f-ergebnis").textContent = n ? fuelle(U.passt, n) : U.keins;
 }
-const buchung = () => `https://www.secure-hotel-booking.com/smart/Turm-Hotel/21PC/${l}/`;
+const buchung = () => HOTEL.buchung.replace("{sprache}", l);
 
 // ---- Rechner ----
+const fruehpreis = (e, k, t) => (e * HOTEL.fruehstueckPreis + (k * HOTEL.fruehstueckPreis) / 2) * t;
 function rechne() {
-  const s = (zahl("r-e", 0, 50) * 18 + zahl("r-k", 0, 50) * 9) * zahl("r-t", 1, 60);
-  $("r-summe").textContent = fuelle(U.summe, s);
+  $("r-summe").textContent = fuelle(
+    U.summe,
+    fruehpreis(zahl("r-e", 0, 50), zahl("r-k", 0, 50), zahl("r-t", 1, 60)),
+  );
 }
 function raum() {
   const p = zahl("b-p", 1, 999);
@@ -239,7 +274,9 @@ function zeigeFragen() {
   $("antworten").replaceChildren(
     ...t.map((f) => {
       const d = el("div");
-      d.innerHTML = f.a[l]; // eigene Datei aus content/, wie auf der Gästemappe
+      // Eigene Datei aus content/. Neue Browser säubern den Text zusätzlich (setHTML).
+      if (d.setHTML) d.setHTML(f.a[l]);
+      else d.innerHTML = f.a[l];
       d.querySelectorAll("a").forEach((a) => {
         const h = a.getAttribute("href");
         if (h.startsWith("#")) a.href = "../index.html" + h;
@@ -311,22 +348,27 @@ function zeigeBild(n) {
   bildNr = (n + T.bilder.length) % T.bilder.length;
   const [f, t] = T.bilder[bildNr],
     i = $("bild").querySelector("img");
-  i.src = `img/${f}.jpg`;
+  i.src = globalThis.VORSCHAU?.[f] || `img/${f}.webp`;
   i.alt = t;
   $("bild").querySelector("p").textContent = t;
   if (!$("bild").open) $("bild").showModal();
 }
 
 // ---- Sprache ----
-function sprache(neu) {
-  l = SPRACHEN.includes(neu) ? neu : "de";
+const TEXTE = {};
+async function sprache(neu) {
+  const ziel = (gefragt = neu in SPRACHEN ? neu : "de");
+  await Promise.all(
+    [...new Set(["de", ziel])].map(async (k) => (TEXTE[k] ||= (await SPRACHEN[k]()).default)),
+  );
+  if (ziel !== gefragt) return; // inzwischen wurde eine andere Sprache gewählt
+  await turm.wechsel(() => zeige(ziel));
+}
+function zeige(neu) {
+  l = neu;
   T = TEXTE[l];
   U = T.ui;
-  try {
-    localStorage.setItem("website-sprache", l);
-  } catch {
-    /* ohne Speicher geht es auch */
-  }
+  merke("sprache", l);
   document.documentElement.lang = l;
   document.title = U.titel;
   document.querySelectorAll("[data-t]").forEach((e) => (e.textContent = U[e.dataset.t]));
@@ -356,7 +398,7 @@ function sprache(neu) {
       el(
         "button",
         { type: "button", onclick: () => zeigeBild(i) },
-        el("img", { src: `img/${f}.jpg`, alt: t, loading: "lazy" }),
+        bild(f, t, "(max-width: 720px) 46vw, 230px", { width: 1000, height: 750 }),
       ),
     ),
   );
@@ -383,7 +425,61 @@ function sprache(neu) {
   umgebung();
   zeigeFragen();
   felder();
+  $("impText").replaceChildren(...U.impT.map((t) => el("p", {}, t)));
+  $("dsText").replaceChildren(...U.dsT.map((t) => el("p", {}, t)));
+  $("bfText").replaceChildren(...U.bfT.map((t) => el("p", {}, t)));
+  melde("sprache", l);
 }
+
+// ---- Anschluss für Module, siehe module/VORLAGE.js ----
+const hoerer = {};
+const melde = (was, wert) => (hoerer[was] || []).forEach((tun) => sicher(tun, wert));
+function sicher(tun, wert) {
+  try {
+    tun(wert);
+  } catch (e) {
+    console.warn("Modul-Fehler", e);
+  }
+}
+const turm = {
+  HOTEL,
+  $,
+  el,
+  daten,
+  merke,
+  frankfurt,
+  wechsel: (tun) => tun(),
+  bei(was, tun) {
+    (hoerer[was] ||= []).push(tun);
+    if (was === "sprache" && U) sicher(tun, l);
+  },
+  auskunft: {
+    hotel: () => {
+      const { tag } = frankfurt();
+      return {
+        name: "Turm Hotel Frankfurt",
+        address: "Eschersheimer Landstraße 20, 60322 Frankfurt am Main",
+        phone: HOTEL.telefon,
+        email: HOTEL.mail,
+        checkIn: "15:00",
+        checkOut: "11:00",
+        receptionStaffed: HOTEL.rezeption,
+        breakfastToday: fruehzeit(tag).map(uhr),
+        booking: buchung(),
+      };
+    },
+    zimmer: (gaeste, wuensche = []) =>
+      ZIMMER.filter((z) => z.max >= gaeste && wuensche.every((k) => z[k])).map((z) => ({
+        name: z.name,
+        maxGuests: z.max,
+        airConditioning: z.klima,
+        size: TEXTE.de.zimmer[ZIMMER.indexOf(z)].flaeche,
+      })),
+    fruehstueck: fruehpreis,
+    fruehzeit: (datum) => fruehzeit(new Date(datum + "T00:00:00Z")).map(uhr),
+    nachricht,
+  },
+};
 
 document
   .querySelectorAll("#sprachen button")
@@ -415,35 +511,57 @@ $("formular").onsubmit = (e) => {
   e.preventDefault();
   const n = nachricht();
   if (n)
-    location.href = `mailto:rooms@turmhotel-frankfurt.de?subject=${encodeURIComponent(n.betreff)}&body=${encodeURIComponent(n.text)}`;
+    location.href = `mailto:${HOTEL.mail}?subject=${encodeURIComponent(n.betreff)}&body=${encodeURIComponent(n.text)}`;
 };
 $("k-kopie").onclick = () => {
   const n = nachricht();
   if (n) kopiere(n.betreff + "\n\n" + n.text, "k-meldung");
 };
-$("o-imp").onclick = () => $("d-imp").showModal();
-$("o-ds").onclick = () => $("d-ds").showModal();
+for (const k of ["imp", "ds", "bf"]) $("o-" + k).onclick = () => $("d-" + k).showModal();
 document
   .querySelectorAll("dialog .zu")
   .forEach((b) => (b.onclick = () => b.closest("dialog").close()));
 $("bi-v").onclick = () => zeigeBild(bildNr + 1);
 $("bi-z").onclick = () => zeigeBild(bildNr - 1);
 
-let start = new URLSearchParams(location.search).get("lang");
-try {
-  start = start || localStorage.getItem("website-sprache");
-} catch {
-  /* ohne Speicher geht es auch */
+// ---- Start ----
+if (!HOTEL.entwurf) {
+  document.querySelector(".entwurf").remove();
+  const verweis = (rel, lang) =>
+    document.head.append(
+      el("link", {
+        rel,
+        href: HOTEL.adresse + (lang ? "?lang=" + lang : ""),
+        ...(lang && { hreflang: lang }),
+      }),
+    );
+  verweis("canonical");
+  Object.keys(SPRACHEN).forEach((k) => verweis("alternate", k));
 }
-sprache(start || (navigator.language || "de").slice(0, 2));
+await sprache(
+  new URLSearchParams(location.search).get("lang") ||
+    merke("sprache") ||
+    (navigator.language || "de").slice(0, 2),
+);
 setInterval(status, 60000);
-fetch("../content/gaeste-info.json")
-  .then((r) => r.json())
+daten("../content/gaeste-info.json")
   .then((d) => {
     fragen = d.faq.filter((f) => f.id !== "fahrrad"); // Räder zurzeit nicht verfügbar
-
     zeigeFragen();
   })
-  .catch(() => {
-    $("nichts").textContent = U.nichts;
-  });
+  .catch(() => ($("nichts").textContent = U.nichts));
+
+// Jedes Modul startet für sich. Fällt eins aus, läuft der Rest weiter.
+const fertig = await Promise.all(
+  Object.entries(MODULE).map(async ([name, laden]) => {
+    try {
+      await (await laden()).start(turm);
+      return [name, true];
+    } catch (e) {
+      console.warn("Modul " + name + " ausgefallen", e);
+      return [name, false];
+    }
+  }),
+);
+turm.module = Object.fromEntries(fertig);
+globalThis.turm = turm; // zum Prüfen: scripts/website-pruefung.js

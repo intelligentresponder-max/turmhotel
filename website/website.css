@@ -3,9 +3,41 @@
   --gruen: #124a31;
   --gold: #c3941d;
   --hellgold: #d4b468;
-  --dunkelgold: #7d5c0e;
   --zart: #e6eee9;
   --text: #1b1b1b;
+  --grund: #fff;
+  --flaeche: #fff;
+  --akzent: #124a31;
+  --linie: #b9c9bf;
+  --fehler: #8a1c1c;
+  --leise: #f4f4f4;
+  color-scheme: light;
+}
+/* Dunkel: gleiche Marke bei Nacht. Alte Browser bleiben bei Hell. */
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    color-scheme: light dark;
+    --zart: light-dark(#e6eee9, #0b2a1c);
+    --text: light-dark(#1b1b1b, #eef3ef);
+    --grund: light-dark(#fff, #07150e);
+    --flaeche: light-dark(#fff, #0f3122);
+    --akzent: light-dark(#124a31, #d4b468);
+    --linie: light-dark(#b9c9bf, #2f6a4c);
+    --fehler: light-dark(#8a1c1c, #ffb4a8);
+    --leise: light-dark(#f4f4f4, #12241b);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  .kontrast {
+    --text: light-dark(#000, #fff);
+    --akzent: light-dark(#06301d, #ffe08a);
+    --linie: light-dark(#000, #fff);
+    --hellgold: #ffe08a;
+  }
 }
 * {
   box-sizing: border-box;
@@ -17,10 +49,10 @@ html {
 }
 body {
   margin: 0;
-  background: #fff;
+  background: var(--grund);
   color: var(--text);
   font:
-    400 17px/1.6 Manrope,
+    400 1.0625rem/1.6 Manrope,
     sans-serif;
   padding-bottom: 60px;
 }
@@ -45,10 +77,10 @@ h2 {
 }
 h3 {
   font-size: 1.7rem;
-  color: var(--gruen);
+  color: var(--akzent);
 }
 a {
-  color: var(--gruen);
+  color: var(--akzent);
 }
 :focus-visible {
   outline: 3px solid var(--hellgold);
@@ -93,13 +125,13 @@ header img {
   width: 170px;
   height: auto;
 }
-nav {
+#nav {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 14px;
   margin: 0 auto;
 }
-nav a {
+#nav a {
   color: #fff;
   text-decoration: none;
   font:
@@ -108,7 +140,7 @@ nav a {
   letter-spacing: 1px;
   padding: 10px 2px;
 }
-nav a:hover {
+#nav a:hover {
   color: var(--hellgold);
 }
 #sprachen {
@@ -143,7 +175,8 @@ section {
   min-height: 78vh;
   display: flex;
   align-items: center;
-  background: #000 url(img/front.jpg) center 62% / cover;
+  background: #000;
+  position: relative;
 }
 .karte {
   max-width: 620px;
@@ -176,9 +209,9 @@ section {
   align-items: center;
   min-height: 48px;
   padding: 8px 18px;
-  border: 2px solid var(--gruen);
-  background: #fff;
-  color: var(--gruen);
+  border: 2px solid var(--akzent);
+  background: var(--flaeche);
+  color: var(--akzent);
   font:
     700 16px/1.3 Manrope,
     sans-serif;
@@ -278,7 +311,7 @@ summary {
   padding: 14px 0;
   font-weight: 700;
   cursor: pointer;
-  color: var(--gruen);
+  color: var(--akzent);
 }
 #raum {
   columns: 2 340px;
@@ -350,7 +383,7 @@ summary {
 #karten article {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--flaeche);
   border: 1px solid var(--gold);
   border-radius: 5px;
   overflow: hidden;
@@ -375,13 +408,13 @@ summary {
 }
 #karten .nein {
   border-color: #bbb;
-  background: #f4f4f4;
+  background: var(--leise);
 }
 #karten .nein .film {
   filter: grayscale(1);
 }
 .hinweis {
-  color: #8a1c1c;
+  color: var(--fehler);
   font-weight: 700;
   margin-block: 0;
 }
@@ -438,7 +471,7 @@ form label:not(.haken) {
   gap: 10px;
   margin: 0;
 }
-input:not([type="checkbox"]),
+input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
   width: 100%;
@@ -446,7 +479,7 @@ textarea {
   padding: 8px 12px;
   border: 1px solid #66756c;
   border-radius: 3px;
-  background: #fff;
+  background: var(--flaeche);
   color: var(--text);
   font:
     400 17px Manrope,
@@ -465,7 +498,8 @@ textarea {
   min-height: 70vh;
   display: flex;
   align-items: flex-end;
-  background: #000 url(img/lounge.jpg) center / cover;
+  background: #000;
+  position: relative;
 }
 .wahl {
   display: flex;
@@ -478,8 +512,8 @@ textarea {
   padding: 8px 16px;
   border: 2px solid var(--gruen);
   border-radius: 3px;
-  background: #fff;
-  color: var(--gruen);
+  background: var(--flaeche);
+  color: var(--akzent);
   font:
     700 16px Manrope,
     sans-serif;
@@ -526,7 +560,7 @@ textarea {
   grid-template-columns: 1fr auto;
   gap: 0 12px;
   padding: 8px 0;
-  border-bottom: 1px solid #b9c9bf;
+  border-bottom: 1px solid var(--linie);
 }
 #ziele small {
   font-size: 15px;
@@ -544,7 +578,7 @@ textarea {
 #antworten details {
   margin: 0;
   border: 0;
-  border-bottom: 1px solid #b9c9bf;
+  border-bottom: 1px solid var(--linie);
 }
 #antworten details div {
   padding-bottom: 16px;
@@ -556,7 +590,7 @@ textarea {
 }
 #werkzeuge a {
   padding: 18px;
-  background: #fff;
+  background: var(--flaeche);
   border: 1px solid var(--gold);
   border-radius: 5px;
   text-decoration: none;
@@ -567,7 +601,7 @@ textarea {
   font:
     400 1.6rem "Bebas Neue",
     sans-serif;
-  color: var(--gruen);
+  color: var(--akzent);
 }
 #felder {
   display: grid;
@@ -575,7 +609,7 @@ textarea {
   gap: 0 14px;
 }
 #k-meldung {
-  color: #8a1c1c;
+  color: var(--fehler);
   font-weight: 700;
 }
 footer {
@@ -651,10 +685,10 @@ dialog h2 {
     display: block;
     margin-left: auto;
   }
-  nav {
+  #nav {
     display: none;
   }
-  nav.offen {
+  #nav.offen {
     display: grid;
     grid-template-columns: 1fr 1fr;
     position: absolute;
@@ -679,7 +713,6 @@ dialog h2 {
   #start {
     align-items: flex-end;
     min-height: 88vh;
-    background-position: center;
   }
   #leiste {
     display: grid;
@@ -716,4 +749,145 @@ dialog h2 {
 #karten li {
   overflow-wrap: anywhere;
   hyphens: auto;
+}
+
+picture {
+  display: contents;
+}
+#start > picture img,
+#lounge > picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#start > picture img {
+  object-position: center 62%;
+}
+#start .karte,
+#lounge .karte {
+  position: relative;
+}
+dialog {
+  background: var(--grund);
+  color: var(--text);
+}
+#anzeige-knopf {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--hellgold);
+  border-radius: 3px;
+  background: none;
+  color: var(--hellgold);
+  font:
+    700 14px Manrope,
+    sans-serif;
+  cursor: pointer;
+}
+#anzeige {
+  inset: 70px 12px auto auto;
+  width: 270px;
+  max-width: calc(100vw - 24px);
+  max-height: 80vh;
+  overflow: auto;
+  padding: 16px;
+  background: var(--flaeche);
+  color: var(--text);
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+}
+#anzeige fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 12px;
+}
+#anzeige legend {
+  font-weight: 700;
+}
+#anzeige label {
+  display: flex;
+}
+.vorlesen {
+  min-height: 44px;
+  margin: -12px 0 16px;
+  padding: 0 14px;
+  border: 1px solid var(--akzent);
+  border-radius: 3px;
+  background: none;
+  color: var(--akzent);
+  font:
+    700 15px Manrope,
+    sans-serif;
+  cursor: pointer;
+}
+#lounge .vorlesen {
+  color: #fff;
+  border-color: var(--hellgold);
+}
+#aktuelles p {
+  margin: 0;
+  padding: 12px 18px;
+  background: var(--hellgold);
+  color: #000;
+  text-align: center;
+  font-weight: 700;
+}
+#aktuelles a {
+  color: #000;
+}
+#netz {
+  margin: 0;
+  background: #3e0000;
+  color: #fff;
+  text-align: center;
+}
+#netz:not(:empty) {
+  padding: 10px 18px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (forced-colors: active) {
+  #ziele i {
+    background: CanvasText;
+  }
+  .wahl [aria-pressed="true"],
+  #sprachen [aria-pressed="true"] {
+    forced-color-adjust: none;
+  }
+}
+@media print {
+  header,
+  #leiste,
+  #finder,
+  #rechner,
+  #raumfinder,
+  #formular,
+  #fragen,
+  #stay,
+  #start picture,
+  #lounge picture,
+  .film button,
+  .knoepfe,
+  .wahl,
+  .vorlesen,
+  footer button {
+    display: none !important;
+  }
+  section {
+    padding: 12px 0;
+  }
+  #start,
+  #lounge {
+    min-height: 0;
+  }
+  .karte,
+  .gruen,
+  #weg li,
+  footer,
+  #jetzt {
+    background: none !important;
+    color: #000 !important;
+  }
 }

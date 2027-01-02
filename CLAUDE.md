@@ -33,7 +33,7 @@ Ausführlich: `README.md` (Werkzeuge + Versionsverlauf), `UEBERGABE_HSK777.md` (
 | `housekeeping/housekeeping-v3.html` | Housekeeping Manager (Hauptwerkzeug, `bit.ly/turm7`) | nein |
 | `facility.html` | Facility-Board (Technik-Tickets, Beschwerden) | nein |
 | `nachtdienst.html`, `manager.html`, `handbuch.html`, `schwarzes-brett.html` u. a. | Personal-Tools | nein |
-| `website/` | Entwurf: Nachbau der Hauptseite turmhotel-frankfurt.de mit unseren Funktionen, 4 Sprachen (eigene `README.md`) | nein |
+| `website/` | Entwurf: Nachbau der Hauptseite turmhotel-frankfurt.de mit unseren Funktionen, 4 Sprachen (eigene `README.md`). Stecksystem: Funktionen in `website/module/`, Schalter in `website/einstellungen.js`. Prüfen: `node scripts/website-pruefung.js` | nein |
 | `kuehlschrank/` | Kühlschrank-Brücke: Probelauf, alles simuliert (eigene `README.md`) | nein |
 | `e-rechnung/` | Schulung E-Rechnung in 7 Sprachen (eine Datei), Merkzettel-PDF, QR-Code; `app/` = installierbare App (DE/HR, Bilder, Quiz, 89 Fragen mit Quellen, offline); `leitung/` = reine Information zum technischen Ablauf für die Leitung, Inhalt mit AES verschlüsselt (Passwort nie ins Repo). Quelle der Schulung ist dieser Ordner; im Repo `E-Rechnung` liegt unter `schulung/` nur eine Linkseite | nein |
 | `content/*.json` + `content/*-editor.html` | Inhalte, die das Team ohne Git pflegt | — |

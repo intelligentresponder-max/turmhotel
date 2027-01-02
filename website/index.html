@@ -4,10 +4,12 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'"
+      content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Turm Hotel Frankfurt, Boutique Hotel im Zentrum</title>
     <meta
@@ -17,13 +19,147 @@
     <link rel="icon" href="../img/logo/krone.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../schriften/schriften.css" />
     <link rel="stylesheet" href="website.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/192.png" />
+    <link rel="modulepreload" href="einstellungen.js" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        "@id": "https://www.turmhotel-frankfurt.de/#hotel",
+        "name": "Turm Hotel Frankfurt",
+        "url": "https://www.turmhotel-frankfurt.de/",
+        "telephone": "+49 69 154050",
+        "email": "rooms@turmhotel-frankfurt.de",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Eschersheimer Landstraße 20",
+          "postalCode": "60322",
+          "addressLocality": "Frankfurt am Main",
+          "addressCountry": "DE"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 50.119942,
+          "longitude": 8.677814
+        },
+        "checkinTime": "15:00",
+        "checkoutTime": "11:00",
+        "numberOfRooms": 73,
+        "petsAllowed": false,
+        "smokingAllowed": false,
+        "image": [
+          "https://www.turmhotel-frankfurt.de/turm/wp-content/uploads/2025/07/DSC_8604-Pano.jpg",
+          "https://www.turmhotel-frankfurt.de/turm/wp-content/uploads/2025/05/softstone2_1000.jpg",
+          "https://www.turmhotel-frankfurt.de/turm/wp-content/uploads/2025/07/lounge_gallery.jpg"
+        ],
+        "sameAs": ["https://www.facebook.com/turmhotelfrankfurt/"],
+        "availableLanguage": ["de", "en", "fr", "es"],
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "WLAN",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Frühstücksbuffet",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Lounge",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Konferenzräume",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Parkplätze, nicht reservierbar",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Gepäckaufbewahrung",
+            "value": true
+          }
+        ],
+        "containsPlace": [
+          {
+            "@type": "HotelRoom",
+            "name": "Little Gym",
+            "occupancy": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 2
+            },
+            "floorSize": {
+              "@type": "QuantitativeValue",
+              "unitCode": "MTK",
+              "value": 20
+            },
+            "bed": {
+              "@type": "BedDetails",
+              "numberOfBeds": 1,
+              "typeOfBed": "Queensize 140 x 200 cm"
+            }
+          },
+          {
+            "@type": "HotelRoom",
+            "name": "Vintage",
+            "occupancy": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 2
+            },
+            "floorSize": {
+              "@type": "QuantitativeValue",
+              "unitCode": "MTK",
+              "value": 20
+            },
+            "bed": {
+              "@type": "BedDetails",
+              "numberOfBeds": 1,
+              "typeOfBed": "Kingsize 160 x 200 cm"
+            }
+          },
+          {
+            "@type": "HotelRoom",
+            "name": "Softstone Superior",
+            "occupancy": {
+              "@type": "QuantitativeValue",
+              "minValue": 1,
+              "maxValue": 3
+            },
+            "floorSize": {
+              "@type": "QuantitativeValue",
+              "unitCode": "MTK",
+              "minValue": 23,
+              "maxValue": 37
+            },
+            "bed": {
+              "@type": "BedDetails",
+              "numberOfBeds": 1,
+              "typeOfBed": "Kingsize 160 x 200 cm"
+            }
+          }
+        ],
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": "https://www.secure-hotel-booking.com/smart/Turm-Hotel/21PC/de/"
+        }
+      }
+    </script>
   </head>
   <body>
     <a class="sprung" href="#inhalt" data-t="inhalt">Zum Inhalt</a>
-    <p class="entwurf">
+    <aside class="entwurf" aria-label="Info">
       <span data-t="entwurf">Entwurf zum Ansehen. Die offizielle Website ist</span>
       <a href="https://www.turmhotel-frankfurt.de/">turmhotel-frankfurt.de</a>
-    </p>
+    </aside>
     <header>
       <a href="#start"
         ><img
@@ -35,7 +171,7 @@
       <button id="menue" type="button" aria-expanded="false" aria-controls="nav" data-t="menue">
         Menü
       </button>
-      <nav id="nav">
+      <nav id="nav" data-aria="menue" aria-label="Menü">
         <a href="#hotel" data-t="nHotel">Hotel</a>
         <a href="#zimmer" data-t="nZimmer">Zimmer</a>
         <a href="#fruehstueck" data-t="nFrueh">Frühstück</a>
@@ -47,15 +183,28 @@
         <a href="#kontakt" data-t="nKontakt">Kontakt</a>
       </nav>
       <div id="sprachen" role="group" data-aria="sprache" aria-label="Sprache">
-        <button type="button" data-l="de" aria-label="Deutsch">DE</button>
-        <button type="button" data-l="en" aria-label="English">EN</button>
-        <button type="button" data-l="fr" aria-label="Français">FR</button>
-        <button type="button" data-l="es" aria-label="Español">ES</button>
+        <button type="button" data-l="de" aria-label="DE, Deutsch" lang="de">DE</button>
+        <button type="button" data-l="en" aria-label="EN, English" lang="en">EN</button>
+        <button type="button" data-l="fr" aria-label="FR, Français" lang="fr">FR</button>
+        <button type="button" data-l="es" aria-label="ES, Español" lang="es">ES</button>
       </div>
     </header>
 
     <main id="inhalt">
       <section id="start">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="img/front-700.avif 700w, img/front.avif 1400w"
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcset="img/front-700.webp 700w, img/front.webp 1400w"
+            sizes="100vw"
+          />
+          <img src="img/front.jpg" alt="" width="1400" height="1668" fetchpriority="high" />
+        </picture>
         <div class="karte">
           <p data-t="willkommen">Willkommen im</p>
           <h1>Turm Hotel Frankfurt</h1>
@@ -141,7 +290,19 @@
             <div id="fruehHinweis" class="klein"></div>
           </div>
           <div>
-            <img src="img/buffet.jpg" alt="" width="1000" height="750" loading="lazy" />
+            <picture>
+              <source
+                type="image/avif"
+                srcset="img/buffet-480.avif 480w, img/buffet.avif 1000w"
+                sizes="(max-width: 820px) 92vw, 560px"
+              />
+              <source
+                type="image/webp"
+                srcset="img/buffet-480.webp 480w, img/buffet.webp 1000w"
+                sizes="(max-width: 820px) 92vw, 560px"
+              />
+              <img src="img/buffet.jpg" alt="" width="1000" height="750" loading="lazy" />
+            </picture>
             <form id="rechner" class="gruen">
               <h3 data-t="rechner">Was kostet das Frühstück?</h3>
               <label
@@ -180,6 +341,19 @@
       </section>
 
       <section id="lounge">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="img/lounge-480.avif 480w, img/lounge.avif 1400w"
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcset="img/lounge-480.webp 480w, img/lounge.webp 1400w"
+            sizes="100vw"
+          />
+          <img src="img/lounge.jpg" alt="" width="1400" height="984" loading="lazy" />
+        </picture>
         <div class="karte">
           <h2 data-t="nLounge">Lounge</h2>
           <p id="loungeText"></p>
@@ -272,10 +446,11 @@
       <p>
         <button type="button" id="o-imp" data-t="imp">Impressum</button>
         <button type="button" id="o-ds" data-t="ds">Datenschutz</button>
+        <button type="button" id="o-bf" data-t="bf">Barrierefreiheit</button>
       </p>
       <p>Turm Hotel GmbH, Frankfurt am Main</p>
     </footer>
-    <div id="leiste">
+    <nav id="leiste" data-aria="nKontakt" aria-label="Kontakt">
       <a href="tel:+4969154050" data-t="anruf">Anrufen</a>
       <a
         class="buchen"
@@ -283,11 +458,11 @@
         data-t="resKurz"
         >Reservieren</a
       >
-    </div>
+    </nav>
 
     <dialog id="bild" aria-label="Bild">
       <button type="button" class="zu" data-aria="zu" aria-label="Schließen">×</button>
-      <img alt="" src="img/fassade.jpg" />
+      <img alt="" src="img/fassade.webp" />
       <p></p>
       <div>
         <button type="button" id="bi-z" data-aria="zurueck" aria-label="Vorheriges Bild">‹</button>
@@ -301,55 +476,29 @@
         Turm Hotel GmbH<br />Eschersheimer Landstraße 20<br />60322 Frankfurt am Main<br />Deutschland
       </p>
       <p>
-        Geschäftsführung: Tanja Will<br />Handelsregister: HRB 42905, Amtsgericht Frankfurt am
-        Main<br />USt-IdNr.: DE 812 482 422
-      </p>
-      <p>
-        Telefon: <a href="tel:+4969154050">+49 (0)69 15 40 50</a><br />Fax: +49 (0)69 55 35 78<br />E-Mail:
+        <span data-t="tel">Telefon</span>: <a href="tel:+4969154050">+49 (0)69 15 40 50</a
+        ><br />Fax: +49 (0)69 55 35 78<br />E-Mail:
         <a href="mailto:rooms@turmhotel-frankfurt.de">rooms@turmhotel-frankfurt.de</a>
       </p>
-      <p>
-        Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Turm Hotel GmbH, Anschrift wie oben.
-      </p>
-      <p>
-        Wir sind weder verpflichtet noch bereit, an einem Streitbeilegungsverfahren vor einer
-        Verbraucherschlichtungsstelle teilzunehmen.
-      </p>
-      <p>Bilder: turmhotel-frankfurt.de (Charles Schrader, Axel Beringer und andere).</p>
+      <div id="impText"></div>
     </dialog>
     <dialog id="d-ds" aria-labelledby="ds-t">
       <button type="button" class="zu" data-aria="zu" aria-label="Schließen">×</button>
       <h2 id="ds-t" data-t="ds">Datenschutz</h2>
-      <p>
-        <strong
-          >Dieser Entwurf, Stand Januar 2027. Vor einer Veröffentlichung muss das Hotel den Text
-          prüfen.</strong
-        >
-      </p>
-      <p>
-        Verantwortlich: Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main,
-        rooms@turmhotel-frankfurt.de.
-      </p>
-      <p>
-        Die Seite setzt keine Cookies, misst keine Besuche und lädt nichts von anderen Anbietern.
-        Ihre gewählte Sprache bleibt nur in Ihrem Browser gespeichert.
-      </p>
-      <p>
-        Die Seite liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub
-        technisch nötige Daten wie Ihre IP-Adresse.
-      </p>
-      <p>
-        Das Kontaktformular sendet nichts an uns. Es öffnet nur Ihr E-Mail-Programm. Karte,
-        Fahrplan, Facebook und Buchung sind normale Links: Erst wenn Sie darauf tippen, gelten die
-        Regeln des jeweiligen Anbieters.
-      </p>
-      <p>
-        Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung,
-        Datenübertragbarkeit und Widerspruch sowie auf Beschwerde bei einer
-        Datenschutz-Aufsichtsbehörde.
-      </p>
+      <div id="dsText"></div>
     </dialog>
-    <script src="texte.js"></script>
-    <script src="website.js"></script>
+    <dialog id="d-bf" aria-labelledby="bf-t">
+      <button type="button" class="zu" data-aria="zu" aria-label="Schließen">×</button>
+      <h2 id="bf-t" data-t="bf">Barrierefreiheit</h2>
+      <div id="bfText"></div>
+    </dialog>
+    <noscript>
+      <p class="entwurf">
+        Turm Hotel GmbH, Geschäftsführung Tanja Will, HRB 42905 Frankfurt am Main, USt-IdNr. DE 812
+        482 422. Diese Seite braucht JavaScript für Zimmer, Zeiten und Fragen. Wir helfen gern: +49
+        (0)69 15 40 50, rooms@turmhotel-frankfurt.de
+      </p>
+    </noscript>
+    <script type="module" src="website.js"></script>
   </body>
 </html>
