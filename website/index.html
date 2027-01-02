@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'"
+      content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; media-src https://*.srg-ssr.ch"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -187,6 +187,8 @@
         <a href="#anreise" data-t="nLageK">Lage</a>
         <a href="#umgebung" data-t="nEnt">Entfernungen</a>
         <a href="#willkommen" data-t="nWill">Willkommensbuch</a>
+        <a href="#gaestebereich" data-t="nGast">Gästebereich</a>
+        <a href="#service" data-t="nService">Digitaler Service</a>
         <a href="#kontakt" data-t="nKontakt">Kontakt</a>
       </nav>
     </header>
@@ -493,6 +495,56 @@
         </div>
       </section>
 
+      <div class="band" id="gaestebereich">
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+        <h2>
+          <span data-t="nGast">Gästebereich</span
+          ><small lang="de">Turm Hotel ▪ Frankfurt am Main</small>
+        </h2>
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+      </div>
+      <section class="buehne nacht" aria-labelledby="gaestebereich">
+        <div id="gast"></div>
+      </section>
+
+      <div class="band" id="service">
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+        <h2>
+          <span data-t="nService">Digitaler Service</span
+          ><small lang="de">Turm Hotel ▪ Frankfurt am Main</small>
+        </h2>
+        <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
+      </div>
+      <section class="buehne verlauf" aria-labelledby="service">
+        <div class="raster eins-eins">
+          <div class="karte lesen">
+            <h3 class="mittel" data-t="svWer">Sie entscheiden, wann wir Ihr Zimmer reinigen.</h3>
+            <hr />
+            <p data-t="svSo"></p>
+            <h4 data-t="svMehr"></h4>
+            <ul id="sv-mehr" class="punkte"></ul>
+            <p class="klein" data-t="svWohin"></p>
+          </div>
+          <div class="papier">
+            <h3 data-t="svTest">Probieren Sie es hier aus</h3>
+            <fieldset id="sv-zeiten"><legend id="sv-wann"></legend></fieldset>
+            <p id="sv-antwort" aria-live="polite"></p>
+            <p class="klein" data-t="svBeispiel"></p>
+          </div>
+        </div>
+        <form id="separee" class="papier">
+          <h3 data-t="svTeam">Nur für das Team</h3>
+          <label
+            ><span data-t="svCode">Zugangscode</span
+            ><input id="sv-code" type="password" autocomplete="current-password" required
+          /></label>
+          <p class="knoepfe">
+            <button class="knopf" type="submit" data-t="svAuf">Bereich öffnen</button>
+          </p>
+          <p id="sv-meldung" role="alert"></p>
+        </form>
+      </section>
+
       <div class="band" id="kontakt">
         <img src="../img/logo/krone.svg" alt="" width="60" height="50" />
         <h2>
@@ -571,6 +623,8 @@
         <a href="#anreise" data-t="nLageK">Lage</a>
         <a href="#umgebung" data-t="nEnt">Entfernungen</a>
         <a href="#willkommen" data-t="nWill">Willkommensbuch</a>
+        <a href="#gaestebereich" data-t="nGast">Gästebereich</a>
+        <a href="#service" data-t="nService">Digitaler Service</a>
         <a href="#kontakt" data-t="nKontakt">Kontakt</a>
       </nav>
       <p>

@@ -28,7 +28,8 @@ const SPR = ["de", "en", "fr", "es", "it", "nl", "pl", "pt", "tr", "zh", "ja", "
     const p = await c.newPage(); p.err = []; p.fremd = [];
     p.on("pageerror", (x) => p.err.push(x.message));
     p.on("console", (m) => m.type() === "error" && p.err.push(m.text()));
-    p.on("request", (r) => !/^(http:\/\/localhost|data:|blob:)/.test(r.url()) && p.fremd.push(r.url()));
+    p.on("request", (r) => !/^(http:\/\/localhost|data:|blob:|https:\/\/turmhotel\.goatcounter\.com\/count)/.test(r.url()) && p.fremd.push(r.url()));
+    await p.route(/goatcounter/, (r) => r.fulfill({ contentType: "image/gif", body: "" }));
     if (vorher) await vorher(p);
     await p.goto(U + query); await p.waitForFunction(() => globalThis.turm?.module);
     await p.waitForFunction(() => document.querySelectorAll("#antworten details").length > 5);
@@ -40,7 +41,7 @@ const SPR = ["de", "en", "fr", "es", "it", "nl", "pl", "pt", "tr", "zh", "ja", "
     const p = await oeffne(w, "?lang=" + l), n = w + l;
     t("Module " + n, await p.evaluate(() => Object.values(turm.module).every(Boolean) && Object.keys(turm.module).length >= 10));
     t("quer " + n, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    t("Lücken im Text " + n, !(await p.evaluate(() => /undefined|null|\{\w\}|NaN|\[object/.test(document.body.innerText))));
+    t("Lücken im Text " + n, !(await p.evaluate(() => /undefined|\bnull\b|\{\w\}|NaN|\[object/.test(document.body.innerText))));
     t("Sprache " + n, (await p.evaluate(() => document.documentElement.lang)) === l);
     if (w === 375) {
       await p.selectOption("#f-gaeste", "3"); t("Finder 3 Gäste", (await p.$$("#karten .nein")).length === 2);
@@ -79,13 +80,45 @@ const SPR = ["de", "en", "fr", "es", "it", "nl", "pl", "pt", "tr", "zh", "ja", "
     t("Bilder", await p.evaluate(async () => { for (const i of document.images) i.loading = "eager"; await new Promise((r) => setTimeout(r, 1500)); return [...document.images].every((i) => i.naturalWidth && /avif|svg|fassade|haupteingang/.test(i.currentSrc)); }));
     const m = await (await p.request.get(U + "manifest.webmanifest")).json(); for (const i of m.icons) t("Symbol " + i.src, (await p.request.get(U + i.src)).ok());
     await p.context().close();
-    for (const d of fs.readdirSync(path.join(W, "website/module")).filter((x) => x !== "VORLAGE.js")) {
+    for (const d of fs.readdirSync(path.join(W, "website/module")).filter((x) => x !== "VORLAGE.js" && x !== "zugang.js")) {
       kaputt = "module/" + d; const q = await oeffne(375, "?lang=de"); t("ohne " + d, (await q.$$("#karten article")).length === 3 && (await q.evaluate(() => Object.values(turm.module).filter((x) => !x).length)) === 1); await q.context().close(); kaputt = "";
     }
+    // Gästebereich: Radio verbindet erst nach dem Antippen, Memory und Quiz lassen sich durchspielen
+    {
+      const g = await oeffne(375, "?lang=de", {}, (p) => p.route(/srg-ssr/, (r) => r.abort()));
+      t("Radio still bis zum Antippen", !g.fremd.length, g.fremd);
+      await g.click("#gast .sender button"); await g.waitForFunction(() => /nicht erreichbar/.test(document.querySelector("#radio-stand").textContent)); t("Radio nur beim Sender", g.fremd.length > 0 && g.fremd.every((u) => u.startsWith("https://stream.srg-ssr.ch/")), g.fremd);
+      const k = ".memory button", paar = {};
+      for (let i = 1; i <= 12; i++) { await g.click(`${k}:nth-child(${i})`); const n = await g.getAttribute(`${k}:nth-child(${i})`, "aria-label"); (paar[n] ||= []).push(i); if (i % 2 === 0) await g.waitForTimeout(1200); }
+      for (const [a, b] of Object.values(paar)) for (const i of [a, b]) await g.click(`${k}:nth-child(${i})`);
+      t("Memory", /Geschafft/.test(await g.textContent("#gast")) && Object.keys(paar).length === 6, paar);
+      for (const x of [2, 1, 2, 3, 2]) { await g.click(`#gast .papier:nth-child(3) .sender button:nth-child(${x})`); await g.click("#gast .papier:nth-child(3) .knopf"); }
+      t("Quiz", /5 von 5/.test(await g.textContent("#gast"))); await g.context().close();
+    }
+    // Team-Bereich: ohne Code zu, mit falschem Code zu, mit richtigem offen
+    const { pruefwert } = await import(require("url").pathToFileURL(path.join(W, "website/module/zugang.js")));
+    const CODE = "TEST-TEST-TEST-TEST", WERT = await pruefwert(CODE);
+    const mitZugang = (an, extra) => async (p) => {
+      await p.context().route(/^(?!http:\/\/localhost|data:|blob:)/, (r) => r.abort());
+      await p.route("**/einstellungen.js", (r) => r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.join(W, "website/einstellungen.js"), "utf8").replace(/zugang: "[^"]*"/, `zugang: "${an ? WERT : ""}"`).replace(/zaehler: "[^"]*"/, 'zaehler: ""') }));
+      if (extra) await p.addInitScript((w) => localStorage.setItem("website-zugang", JSON.stringify(w)), WERT);
+    };
+    const nichtsOffen = async (p) => !(await p.$("#app[open]")) && !(await p.$("iframe"));
+    for (const ziel of ["housekeeping", "team", "facility", "callcenter"]) { const z = await oeffne(375, "?lang=de#" + ziel, {}, mitZugang(true)); await z.waitForTimeout(300); t("ohne Code zu: " + ziel, await nichtsOffen(z)); await z.context().close(); }
+    {
+      const z = await oeffne(375, "?lang=de#facility", {}, mitZugang(true));
+      await z.fill("#sv-code", "FALSCH-FALSCH"); await z.click("#separee button"); await z.waitForFunction(() => document.querySelector("#sv-meldung").textContent.length > 5); t("falscher Code", await nichtsOffen(z));
+      await z.fill("#sv-code", "test test testtest"); await z.click("#separee button"); await z.waitForSelector("#app[open] iframe"); t("richtiger Code führt zum Ziel", z.url().endsWith("#facility"));
+      await z.click(".appkopf a"); await z.click("#abmelden"); await z.waitForTimeout(200); await z.evaluate(() => (location.hash = "housekeeping")); await z.waitForTimeout(300); t("abgemeldet", await nichtsOffen(z)); await z.context().close();
+      const y = await oeffne(375, "?lang=de#zugang=TESTTESTTESTTEST", {}, mitZugang(true)); await y.waitForSelector("#app[open] iframe"); t("QR-Ausweis", y.url().endsWith("#housekeeping") && !(await y.evaluate(() => JSON.stringify(localStorage) + location.href)).includes("TESTTEST")); await y.context().close();
+      const x = await oeffne(375, "?lang=de#housekeeping", {}, mitZugang(false)); await x.waitForTimeout(300); t("noch nicht freigeschaltet", (await nichtsOffen(x)) && (await x.textContent("#sv-meldung")).length > 10); await x.context().close();
+      const v = await oeffne(375, "?lang=de"); await v.click("#sv-zeiten button:nth-of-type(2)"); t("Beispiel Reinigungszeit", /11:00 – 13:00/.test(await v.textContent("#sv-antwort")) && (await v.$$("#sv-mehr li")).length === 7 && !v.fremd.filter((u) => !/goatcounter/.test(u)).length); await v.context().close();
+      const zc = await oeffne(375, "?lang=de"); await zc.goto(U + "zugang.html"); await zc.click("#neu"); await zc.waitForSelector("#qr svg"); await zc.waitForFunction(() => document.querySelector("#wert").value.length > 90);
+      t("Code-Seite", await zc.evaluate(async () => { const m = await import("./module/zugang.js"); return m.stimmt(document.querySelector("#code").textContent, document.querySelector("#wert").value); })); t("Code-Seite ohne Fehler", !zc.err.length, zc.err); await zc.context().close();
+    }
     // Werkzeuge in der App. Alles außerhalb dieses Rechners ist gesperrt, die Hotel-Datenbank wird nie berührt.
-    const sperre = (p) => p.context().route(/^(?!http:\/\/localhost|data:|blob:)/, (r) => r.abort());
     for (const [name, text] of [["wegweiser", "Wegweiser"], ["magazin", "Turm"], ["callcenter", "Call"], ["handbuch-housekeeping", "Handbuch"], ["facility", "Facility"], ["housekeeping", "Housekeeping"]]) {
-      const w = await oeffne(375, "?lang=de#" + name, {}, sperre);
+      const w = await oeffne(375, "?lang=de#" + name, {}, mitZugang(true, true));
       await w.waitForSelector("#app iframe"); await w.waitForTimeout(900);
       const f = await (await w.$("#app iframe")).contentFrame(), titel = await f.title();
       t("Werkzeug " + name, titel.toLowerCase().includes(text.toLowerCase()) && (await f.evaluate(() => document.body.innerText.length)) > 50, titel);
@@ -94,7 +127,7 @@ const SPR = ["de", "en", "fr", "es", "it", "nl", "pl", "pt", "tr", "zh", "ja", "
       t("zurück von " + name, !(await w.$("#app[open]")) && !(await w.$("#app iframe"))); await w.context().close();
     }
     for (const q of fs.readdirSync(path.join(W, "q/team"))) {
-      const w = await oeffne(375, "?lang=de", {}, sperre); await w.goto(U.replace("website/", `q/team/${q}/`));
+      const w = await oeffne(375, "?lang=de", {}, mitZugang(true, true)); await w.goto(U.replace("website/", `q/team/${q}/`));
       t("QR " + q, await w.waitForSelector("#app[open]", { timeout: 15000 }).then(() => true, () => false), w.url()); await w.context().close();
     }
     const o = await oeffne(375, "?lang=en", { sw: true }); await o.evaluate(() => navigator.serviceWorker.ready); await o.waitForTimeout(600); await o.reload(); await o.waitForFunction(() => globalThis.turm?.module); await o.waitForTimeout(800);
@@ -105,7 +138,7 @@ const SPR = ["de", "en", "fr", "es", "it", "nl", "pl", "pt", "tr", "zh", "ja", "
     for (const aus of [false, true]) {
       const z = await oeffne(375, "?lang=it" + (aus ? "&zaehlen=aus" : ""), {}, async (p) => {
         await p.route(/goatcounter/, (r) => r.fulfill({ contentType: "image/gif", body: "" }));
-        await p.route("**/einstellungen.js", (r) => r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.join(W, "website/einstellungen.js"), "utf8").replace('zaehler: ""', 'zaehler: "test"') }));
+        await p.route("**/einstellungen.js", (r) => r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.join(W, "website/einstellungen.js"), "utf8").replace(/zaehler: "[^"]*"/, 'zaehler: "test"') }));
       });
       await z.evaluate(() => { document.addEventListener("click", (e) => e.preventDefault()); document.querySelector(".hoerer").click(); document.querySelector("a.buchen").click(); });
       await z.waitForTimeout(200);

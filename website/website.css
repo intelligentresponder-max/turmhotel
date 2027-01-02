@@ -150,6 +150,8 @@ header > a img {
 #nav {
   display: flex;
   gap: 4px 15px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 #nav a,
 .fussnav a {
@@ -1114,4 +1116,115 @@ a[href^="tel:"],
 .claim {
   direction: ltr;
   unicode-bidi: isolate;
+}
+
+/* Digitaler Service und Team-Zugang */
+.mittel {
+  color: #fff;
+  font-size: clamp(2.1rem, 4.6vw, 3rem);
+}
+.karte h4 {
+  color: var(--hellgold);
+}
+#sv-zeiten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 0 0 1em;
+  padding: 0;
+  border: 0;
+}
+#sv-zeiten legend {
+  padding: 0 0 10px;
+  font-weight: 700;
+}
+.wahl {
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 2px solid var(--gruen);
+  border-radius: 5px;
+  background: var(--feld);
+  color: var(--text);
+  font:
+    700 1rem Manrope,
+    sans-serif;
+  cursor: pointer;
+}
+.wahl[aria-pressed="true"] {
+  background: var(--gruen);
+  color: #fff;
+  border-color: var(--gold);
+}
+#sv-antwort {
+  min-height: 3em;
+  font-weight: 700;
+}
+#separee {
+  max-width: 520px;
+  margin: 33px auto 9px;
+}
+#sv-meldung {
+  color: var(--fehler);
+  font-weight: 700;
+}
+
+/* Gästebereich */
+#gast > .hell {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+.sender {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 1em;
+}
+.sender small {
+  display: block;
+  font-weight: 400;
+}
+.wahl:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.wahl.richtig {
+  background: var(--gruen);
+  color: #fff;
+}
+.memory {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 1em;
+  direction: ltr;
+}
+.memory button {
+  aspect-ratio: 4/3;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  border-radius: 5px;
+  background: #124a31;
+  cursor: pointer;
+}
+.memory img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.memory .zu-karte {
+  object-fit: contain;
+  padding: 18%;
+}
+.memory .fest {
+  border-color: #4ecb82;
+}
+
+@media (min-width: 1081px) {
+  #nav {
+    gap: 0 15px;
+  }
+  #nav a {
+    padding: 5px 0;
+  }
 }

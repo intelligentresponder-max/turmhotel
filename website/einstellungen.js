@@ -10,7 +10,8 @@ export const HOTEL = {
   fruehstueckWoche: ["6:30", "10:00"],
   fruehstueckFrei: ["7:00", "11:00"], // Samstag, Sonntag, hessische Feiertage
   rezeption: ["6:45", "22:00"],
-  zaehler: "", // Name bei GoatCounter, zum Beispiel "turmhotel". Leer = es wird nichts gezählt
+  zugang: "", // Prüfwert für den Team-Bereich aus zugang.html, nie der Code selbst. Leer = Bereich bleibt zu
+  zaehler: "turmhotel", // Name bei GoatCounter, zum Beispiel "turmhotel". Leer = es wird nichts gezählt
   kiSchluessel: "", // Testschlüssel von Google für das Modul kiWerkzeuge, leer = aus
 };
 
@@ -31,7 +32,7 @@ export const SPRACHEN = {
 };
 
 // Werkzeuge, die innerhalb der Seite öffnen. Aufruf über #name, zum Beispiel aus einem QR-Code.
-// team: true = erscheint nur unter #team und nirgends auf der Gästeseite. Den Zugang schützt das Werkzeug selbst.
+// team: true = öffnet nur nach Eingabe des Zugangscodes (module/zugang.js).
 export const WERKZEUGE = {
   wegweiser: { datei: "../wegweiser.html", text: "wegOeffnen" },
   magazin: { datei: "../magazin/", text: "magazin" },
@@ -69,6 +70,8 @@ export const WERKZEUGE = {
 
 // Neue Funktion: module/VORLAGE.js kopieren, hier eine Zeile. Ausschalten: Zeile mit // davor.
 export const MODULE = {
+  gaeste: () => import("./module/gaeste.js"),
+  service: () => import("./module/service.js"),
   willkommen: () => import("./module/willkommen.js"),
   werkzeuge: () => import("./module/werkzeuge.js"),
   aktuelles: () => import("./module/aktuelles.js"),

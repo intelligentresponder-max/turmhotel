@@ -448,9 +448,12 @@ function zeige(neu) {
   felder();
   $("impText").replaceChildren(...U.impT.map((t) => el("p", {}, t)));
   $("dsText").replaceChildren(
-    ...[...U.dsT.slice(0, 3), ...(HOTEL.zaehler ? [U.dsZ] : []), ...U.dsT.slice(3)].map((t) =>
-      el("p", {}, t),
-    ),
+    ...[
+      ...U.dsT.slice(0, 3),
+      ...(HOTEL.zaehler ? [U.dsZ] : []),
+      T.gast.radioInfo,
+      ...U.dsT.slice(3),
+    ].map((t) => el("p", {}, t)),
   );
   $("bfText").replaceChildren(...U.bfT.map((t) => el("p", {}, t)));
   melde("sprache", l);
@@ -474,6 +477,9 @@ const turm = {
   merke,
   frankfurt,
   texte: () => U,
+  service: () => T.service,
+  gastbereich: () => T.gast,
+  bilder: () => T.bilder,
   gast,
   // Kurze Texte eines Moduls: eigene Liste, sonst die Übersetzung in texte/, sonst Englisch.
   wort: (liste, name) => liste[l] || T.module?.[name] || liste.en,

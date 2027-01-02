@@ -18,7 +18,13 @@ Aufbau und Gestaltung folgen dem Original: schwarze Balken mit Krone, große Fot
 
 **Eine Website, eine App:** Das Willkommensbuch und die häufigen Fragen stehen direkt auf der Seite. Wegweiser, Magazin und Team-Werkzeuge öffnen innerhalb der Seite, nicht in einem neuen Fenster. Welche das sind, steht in `einstellungen.js` unter `WERKZEUGE`.
 
-**QR-Codes fürs Team:** Druckseite `qr-team.html`. Die Codes zeigen auf `q/team/<name>/`, diese Adressen bleiben gleich. Der Code öffnet nur das Werkzeug, er ersetzt keinen Zugangsschutz. Die Gästeseite verlinkt die Team-Übersicht (`#team`) nicht.
+**QR-Codes fürs Team:** Druckseite `qr-team.html`. Die Codes zeigen auf `q/team/<name>/`, diese Adressen bleiben gleich. Beim ersten Mal fragt die Seite nach dem Zugangscode.
+
+**Team-Zugang:** Housekeeping und die übrigen Team-Werkzeuge öffnen erst nach dem Zugangscode unten im Bereich „Digitaler Service“. Neuen Code und Ausweis mit QR-Code erzeugt `zugang.html`, der Prüfwert kommt in `einstellungen.js` bei `zugang`. Der Code selbst gehört nie ins Repo, in Mails oder in den Chat. Neuer Prüfwert = alle Geräte melden sich neu an.
+
+**Grenze:** Der Code schützt den Bereich auf dieser Website. Eine Anmeldung in den Werkzeugen selbst ersetzt er nicht, siehe `docs/SICHERHEIT.md`.
+
+**Gästebereich:** Radio, Memory, Quiz und Weltzeituhr, offen für alle. Radio: Streams der SRG, vor dem Livegang dort klären, ob der Einbau auf der Hotel-Website erlaubt ist.
 
 Die häufigen Fragen kommen aus `content/gaeste-info.json`, also aus derselben Quelle wie die Gästemappe.
 
@@ -33,6 +39,9 @@ Geht ein Modul kaputt oder fehlt es, läuft der Rest der Seite weiter. Entfernen
 | Modul          | Stand                                                                                                                                             |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `willkommen`   | Willkommensbuch: Zeiten, drei Türen, Nachteingang, Frühstück anmelden, heute noch frei                                                            |
+| `gaeste`       | Gästebereich: Radio, Memory, Quiz, Weltzeituhr                                                                                                    |
+| `service`      | Digitaler Service: Beispiel zur Reinigungszeit                                                                                                    |
+| `zugang`       | Prüft den Zugangscode                                                                                                                             |
 | `werkzeuge`    | Öffnet Wegweiser, Magazin und Team-Werkzeuge innerhalb der Seite                                                                                  |
 | `aktuelles`    | Hinweis-Streifen, läuft von selbst ab                                                                                                             |
 | `darstellung`  | Hell, Dunkel, Schriftgröße, starker Kontrast                                                                                                      |
@@ -43,11 +52,11 @@ Geht ein Modul kaputt oder fehlt es, läuft der Rest der Seite weiter. Entfernen
 | `app`          | Startbildschirm und offline                                                                                                                       |
 | `ki-werkzeuge` | **Versuch:** WebMCP für KI-Assistenten im Browser. Nur Chrome und Edge, braucht einen Testschlüssel (`kiSchluessel`). Nur Auskunft, keine Buchung |
 
-**Besucherzähler einschalten:** wie bei Top Wash über GoatCounter, ohne Cookies. Dort einen eigenen Namen anlegen und in `einstellungen.js` bei `zaehler` eintragen. Gezählt werden Aufrufe, Sprache, Buchung, Anruf, E-Mail und Teilen. Der Satz im Datenschutz erscheint dann von selbst, vorher vom Hotel prüfen lassen. Eigenes Gerät nicht mitzählen: `?zaehlen=aus`.
+**Besucherzähler einschalten:** wie bei Top Wash über GoatCounter, ohne Cookies. Der Name `turmhotel` ist in `einstellungen.js` bei `zaehler` eingetragen und muss **vor dem Livegang** auf goatcounter.com angelegt werden. Leer lassen schaltet den Zähler aus. Gezählt werden Aufrufe, Sprache, Buchung, Anruf, E-Mail und Teilen. Der Satz im Datenschutz erscheint dann von selbst, vorher vom Hotel prüfen lassen. Eigenes Gerät nicht mitzählen: `?zaehlen=aus`.
 
 **Sprachen:** Deutsch, Englisch, Französisch und Spanisch haben eine Flagge, acht weitere stehen in der Auswahl daneben. Diese acht sind mit DeepL übersetzt und noch nicht von Muttersprachlern geprüft. Impressum und Datenschutz bleiben dort Englisch. Ändert sich ein deutscher Text in `content/gaeste-info.json`, zeigt die Seite dafür Englisch, bis in `texte/` eine neue Übersetzung steht.
 
-Nach größeren Änderungen die Nummer in `sw.js` (`turm-website-3`) erhöhen, damit alte Kopien verschwinden.
+Nach größeren Änderungen die Nummer in `sw.js` (`turm-website-4`) erhöhen, damit alte Kopien verschwinden.
 
 ## Bewusste Abweichungen vom Original (Stand 02.01.2027)
 

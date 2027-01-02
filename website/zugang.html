@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Zugangscode erzeugen · Turm Hotel Frankfurt</title>
+    <link rel="stylesheet" href="../schriften/schriften.css" />
+    <link rel="stylesheet" href="zugang.css" />
+  </head>
+  <body>
+    <h1>Zugangscode fürs Team</h1>
+    <p class="nurschirm">
+      Der Code entsteht nur auf diesem Gerät. Er wird nicht gespeichert und nicht gesendet.
+    </p>
+    <p class="nurschirm"><button id="neu" type="button">Neuen Code erzeugen</button></p>
+    <main id="ergebnis" hidden>
+      <section id="ausweis">
+        <h2>Team-Zugang</h2>
+        <div id="qr"></div>
+        <p id="code"></p>
+        <p>Nur für Mitarbeitende. Nicht fotografieren, nicht weitergeben.</p>
+      </section>
+      <section class="nurschirm">
+        <h2>1. Ausdrucken oder aufschreiben</h2>
+        <p><button id="druck" type="button">Ausweis drucken</button></p>
+        <h2>2. Nur diesen Prüfwert weitergeben</h2>
+        <p>
+          Er kommt in <code>einstellungen.js</code> bei <code>zugang</code>. Den Code selbst bitte
+          niemandem schreiben, auch nicht in den Chat.
+        </p>
+        <textarea id="wert" rows="4" readonly aria-label="Prüfwert"></textarea>
+        <p>
+          <button id="kopie" type="button">Prüfwert kopieren</button>
+          <span id="meldung" role="status"></span>
+        </p>
+      </section>
+    </main>
+    <script src="../js/qrcode.js"></script>
+    <script type="module" src="zugang.js"></script>
+  </body>
+</html>
