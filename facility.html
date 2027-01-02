@@ -286,6 +286,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 <script src="kategorien.js"></script>
+<script src="js/zimmerservice.js"></script>
 <script>
 // ══ CLOUD-SYNC (B2, 30.10.2026) ══
 // Gleiche Datenbank und anonyme Anmeldung wie housekeeping-v3.html (Code von
@@ -367,7 +368,17 @@ function mitVerlauf(t, status, grund) {
   return v;
 }
 
+// Defekte, die Gäste per QR-Code melden, werden hier zu Aufgaben (js/zimmerservice.js).
+// Gestern zählt mit, damit eine Meldung kurz vor Mitternacht nicht verloren geht.
+async function gastDefekteHolen() {
+  const tag = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const gestern = new Date();
+  gestern.setDate(gestern.getDate() - 1);
+  try { await gastDefekteWeiterleiten([tag(gestern), tag(new Date())], dbUrl, checkFirebaseResponse); }
+  catch (e) { console.warn('Gastmeldungen nicht geladen', e); }
+}
 async function syncFromCloud() {
+  await gastDefekteHolen();
   try {
     const res = checkFirebaseResponse(await fetch(await dbUrl('/facility/tasks.json')));
     const cloud = await res.json();
@@ -499,7 +510,8 @@ function buildCard(t) {
     </div>
     <div class="task-title">${escHtml(t.title)}</div>
     <div class="task-location">📍 ${escHtml(t.location || '—')}</div>
-    ${t.desc ? `<div class="task-desc">${escHtml(t.desc)}</div>` : ''}
+    ${t.desc ? `<div class="task-desc" style="white-space:pre-line">${escHtml(t.desc)}</div>` : ''}
+    ${typeof t.freitext === 'string' && t.freitext ? `<a href="${escHtml(uebersetzerLink(t.freitext, 'de'))}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 0;color:inherit;font-weight:700">🌐 Auf Deutsch übersetzen</a>` : ''}
     ${t.status === 'abgelehnt' ? `<div class="task-rejected">✕ abgelehnt${t.grund ? ': ' + escHtml(t.grund) : ''}</div>` : ''}
     <div class="task-meta">
       <span class="task-date">${escHtml(t.created)}</span>
@@ -510,9 +522,15 @@ function buildCard(t) {
 }
 
 // ══ ACTIONS ══
+// Datenschutz: Die Nachricht des Gastes wird nur bis zur Erledigung gebraucht.
+function ohneGastText(t) {
+  if (!/^gast_/.test(t.id)) return;
+  delete t.freitext;
+  t.desc = String(t.desc || '').split('\nGast schreibt: ')[0];
+}
 function moveTask(id, status) {
   const t = tasks.find(x => x.id === id);
-  if (t) { t.status = status; t.verlauf = mitVerlauf(t, status); saveTask(t); renderBoard(); }
+  if (t) { if (status === 'done') ohneGastText(t); t.status = status; t.verlauf = mitVerlauf(t, status); saveTask(t); renderBoard(); }
 }
 // B2: statt Löschen „abgelehnt“ mit Pflicht-Grund — bleibt nachvollziehbar.
 function rejectTask(id) {
@@ -520,6 +538,7 @@ function rejectTask(id) {
   if (!t) return;
   const grund = (prompt('Aufgabe ablehnen — Grund (Pflicht):') || '').trim();
   if (!grund) { alert('Ohne Grund wird nichts abgelehnt.'); return; }
+  ohneGastText(t);
   t.status = 'abgelehnt'; t.grund = grund; t.verlauf = mitVerlauf(t, 'abgelehnt', grund);
   saveTask(t); renderBoard();
 }

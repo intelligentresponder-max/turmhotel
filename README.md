@@ -35,13 +35,31 @@ Damit der Betrieb nicht an einer Person hängt:
 
 ## Versionsverlauf
 
+### Housekeeping: Lebender Zettel, QR-Ausweis, Gästewünsche — 1.1.2027
+- Reiter „Zettel“: die Papierliste als Live-Plan (Rot Abreise, Grün Bleiber, VIP). Die Rezeption trägt Check-outs ein, das Housekeeping bekommt Hinweis und Ton, fragt per Knopf statt am Tresen und sieht freie Zimmer zuerst.
+- `zimmer.html?z=204`: ein QR-Code je Zimmer für den ganzen Aufenthalt (37 Sprachen: die 36 des Wegweisers und Türkisch, das Handy bestimmt die erste). Der Gast wählt für heute oder morgen die Reinigungszeit (9–11, 11–13, 13–15 Uhr, jederzeit, keine), kleine Wünsche zum Ankreuzen, eine Abreisezeit oder „Ich bin jetzt abgereist“.
+- Bleibezimmer zeigen jetzt die gewünschte Zeit statt nur „bleibt“, Hinweis zum Beginn der Zeit, Wünsche stehen auch in der Checkliste. Abreise und „keine Reinigung“ gelten erst, wenn die Rezeption sie übernimmt.
+- Wünsche: Handtücher nicht tauschen, Verbrauchsmaterial nachfüllen, kein Raumspray verwenden (gilt bis zur Abreise), Sonderwunsch (Heizung, Fenster o. Ä.), den die Rezeption mit dem Gast klärt und als Notiz einträgt.
+- „Etwas ist defekt“: TV, Kosmetikspiegel, Minibar (mit Hinweis, dass die Kühlung verzögert einsetzt, Meldung nach etwa 2 Stunden), Abfluss, Strom, Heizung, WLAN, anderes. Wird automatisch zum Ticket im Facility-Board; dem Gast wird gesagt, dass das der Hausmeister übernimmt, nicht das Reinigungsteam.
+- Der Gast kann in seiner Sprache eine Nachricht schreiben (höchstens 300 Zeichen). Housekeeping und Facility-Board bieten „Übersetzen“ an (Google Übersetzer); mit eingerichtetem Google-Skript übersetzt das Housekeeping von selbst.
+- Housekeeping-App per Landesflagge in 14 Sprachen: Zimmerliste, Checkliste, Zettel und Meldungen (`housekeeping/sprachen.js`). Verwaltung (Personal, Übersicht, Gästeliste, Zimmerfenster) bleibt deutsch.
+- Nach der Prüfung durch das Agenten-Trio (2.1.2027): Nachrichten und Sonderwünsche sieht die Rezeption immer, auch bei fertigem Zimmer und schon am Vortag. „Stimmt nicht“ nimmt Abreise oder „keine Reinigung“ wirklich zurück. Ein zweiter Scan löscht nichts. Je Zimmer und Defekt gibt es nur ein offenes Ticket, 🔧 verschwindet nach der Reparatur. Alte Gastdaten werden auch nach langer Pause gelöscht.
+- **Beim Livegang:** vor der Frühschicht umstellen und auf allen Geräten die App neu laden (Kontrolle: Reiter „Zettel“ ist da). Eine noch offene alte Version löscht sonst beim Speichern die neuen Angaben eines Zimmers.
+- Checkliste bei Abreise und Anreise: Minibar öffnen, ob etwas vom vorigen Gast darin liegt. Die Minibar ist immer eingeschaltet.
+- Vollständigkeit der Sprachen prüfen: `node scripts/sprachen-pruefung.js`. Offen: Muttersprachler gegenlesen lassen.
+- Zeiten, Wünsche und Defekte stehen an einer Stelle: `js/zimmerservice.js`, die Gästetexte dazu in `js/zimmer-texte.js`. Die Liste ist beliebig erweiterbar.
+- QR-Ausweis je Kürzel, Druckseite `housekeeping/qr-codes.html` (Ausweise und 73 Zimmer-Codes).
+- Fotos gehen künftig über `google-skript/` nach Google Drive statt in Firebase Storage. Das Kürzel steht nur im Dateinamen in Drive.
+- Push auch bei geschlossener App (`housekeeping/sw.js`), iPhone nur als App auf dem Home-Bildschirm.
+- **Drive und Push noch aus:** In `dienst.js` steht eine Platzhalter-Adresse. Einrichtung siehe `google-skript/README.md`.
+
 ### Housekeeping: Fotonachweis, Lüften, Rote Karte — 1.1.2027
 - Checkliste ab Betreten des Zimmers: 10 Minuten lüften, Pflichtfotos von Bett, Handtüchern und Fußmatte, Waschbecken (Seife, Kosmetiktücher) und Dusche (Seife);
   bei Anreise 2 Flaschen Wasser, November bis März Heizkörper auf 3. „Nicht möglich“ nur mit Grund. Häkchen und Fotos bleiben beim Schließen erhalten.
 - „Gereinigt“ im Zimmerfenster führt bei Gästezimmern für alle zur Checkliste.
 - Rote Karte: Türfoto, Erinnerung bis 14:00 Uhr, zweites Türfoto oder „Karte ist weg“. Im Übergabebericht stehen Rote Karten und Punkte ohne Foto.
 - Anreisezimmer: alle Abreisen und der beim Scan markierte Leerstand; im Zimmerfenster umstellbar.
-- `foto.js`: Fotos verkleinert (unter 200 KB, ohne Ortsdaten), auf dem Gerät gepuffert und beim nächsten Öffnen der App nach 7 Tagen gelöscht; ein ersetztes Foto sofort. **Cloud-Speicher noch aus** (`FOTO_BUCKET` leer): Bilder sind nur auf dem aufnehmenden Handy zu sehen.
+- `foto.js`: Fotos verkleinert (unter 200 KB, ohne Ortsdaten), auf dem Gerät gepuffert und beim nächsten Öffnen der App nach 7 Tagen gelöscht; ein ersetztes Foto sofort. **Cloud-Speicher noch aus** (Platzhalter in `dienst.js`): Bilder sind nur auf dem aufnehmenden Handy zu sehen.
 - Einzelne Zimmer werden feldweise gespeichert und nach einem Funkloch oder Neuladen nachgesendet; fremde Änderungen an anderen Feldern bleiben.
 
 ### Saison-Gestaltung in Gästemappe und Schwarzem Brett — 26.12.2026

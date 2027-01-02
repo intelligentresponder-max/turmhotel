@@ -1,14 +1,21 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; connect-src 'self' https://firebasestorage.googleapis.com https://turmhotel-hsk-default-rtdb.europe-west1.firebasedatabase.app https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; media-src 'self' blob:; frame-src 'self'; manifest-src 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://turmhotel-hsk-default-rtdb.europe-west1.firebasedatabase.app https://securetoken.googleapis.com https://identitytoolkit.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://tessdata.projectnaptha.com data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; media-src 'self' blob:; frame-src 'self'; manifest-src 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Housekeeping — Turmhotel Frankfurt</title>
 <link href="../schriften/schriften.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.5/tesseract.min.js"></script>
 <script src="../kategorien.js"></script>
+<script src="../dienst.js"></script>
 <script src="../foto.js"></script>
+<script src="../js/zimmerservice.js"></script>
+<script src="sprachen.js"></script>
+<script src="zettel.js"></script>
+<link href="zettel.css" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../e-rechnung/app/icon-192.png">
 <style>
 :root {
   --ink: #0a2116;
@@ -307,6 +314,7 @@ nav{
 .note-input{font-family:'Manrope',sans-serif;font-size:.88rem;resize:none;height:66px;}
 .note-input:focus,.staff-select:focus{outline:none;border-color:var(--gold);}
 .modal-actions{display:flex;gap:9px;justify-content:flex-end;}
+.modal-actions .btn,.tab{min-height:44px;}
 .btn{
   padding:9px 20px;border-radius:2px;border:none;cursor:pointer;
   font-family:'Spline Sans Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;transition:.15s;
@@ -540,7 +548,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </head>
 <body>
 
-<nav>
+<nav lang="de">
   <a class="nav-brand" href="../manager.html">Turmhotel Frankfurt</a>
   <div class="nav-right">
     <a href="../facility.html" style="font-family:'Spline Sans Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:5px 12px;border-radius:3px;transition:.15s;" onmouseover="this.style.color='var(--gold)';this.style.borderColor='var(--gold)'" onmouseout="this.style.color='var(--muted)';this.style.borderColor='var(--line)'">🔧 Facility</a>
@@ -552,7 +560,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div id="freigabe-info-oben"></div>
 <div class="sync-offline-banner" id="sync-offline-banner" role="status">⚠️ Offline – Änderungen werden nur lokal gespeichert, nicht mit anderen Geräten abgeglichen.</div>
 
-<header class="tool-header">
+<header class="tool-header" lang="de">
   <p class="eyebrow" id="lbl-eyebrow">Digitalisierungsprojekt · Turmhotel Frankfurt</p>
   <h1 class="tool-title"><img src="../img/logo/turm.svg" alt="" width="74" height="114" style="width:auto;height:1.5em;vertical-align:middle;margin-right:.35em">Housekeeping <em>Manager</em> <span style="font-family:'Spline Sans Mono',monospace;font-size:.55em;color:var(--muted);font-weight:400;font-style:normal;">v3</span></h1>
   <p class="tool-meta" id="lbl-meta">Entwickelt von <span>André Schwarz — ASGlobal</span> · Daten werden über die Cloud mit allen Geräten abgeglichen</p>
@@ -581,9 +589,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <div class="rk-banner" id="rk-banner" role="status"></div>
 
+<!-- SPRACHE: Flaggen für das Team (sprachen.js) -->
+<details class="sprachwahl" id="sprachwahl" translate="no"><summary>🇩🇪 Deutsch</summary><div role="group" aria-label="Sprache · Language"></div></details>
+
 <!-- TABS -->
 <div class="tabs" role="navigation" aria-label="Ansichten">
   <button class="tab active" type="button" aria-pressed="true" id="tab-btn-zimmer" onclick="showTab('zimmer')">Zimmer</button>
+  <button class="tab" type="button" aria-pressed="false" id="tab-btn-zettel" onclick="showTab('zettel')">Zettel</button>
   <button class="tab" type="button" aria-pressed="false" id="tab-btn-meine" onclick="showTab('meine')">Meine Zimmer</button>
   <button class="tab" type="button" aria-pressed="false" id="tab-btn-uebersicht" onclick="showTab('uebersicht')">Übersicht</button>
   <button class="tab" type="button" aria-pressed="false" id="tab-btn-gaeste" onclick="showTab('gaeste')">Gästeliste</button>
@@ -592,6 +604,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 <main class="main">
+
+<!-- ══ TAB: ZETTEL (lebender Zimmerplan, zettel.js) ══ -->
+<div id="tab-zettel" style="display:none"></div>
 
 <!-- ══ TAB: ZIMMER ══ -->
 <div id="tab-zimmer">
@@ -942,7 +957,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <select class="staff-select" id="modal-staff"></select>
 
     <label class="field-label" for="modal-note" style="display:block">Notiz</label>
-    <textarea class="note-input" id="modal-note" placeholder="z.B. Handtücher fehlen..."></textarea>
+    <textarea class="note-input" id="modal-note" placeholder="z.B. Handtücher fehlen... Bitte keine Gastnamen."></textarea>
 
     <div class="modal-fotos" id="modal-fotos"></div>
     <div class="modal-verlauf" id="modal-verlauf"></div>
@@ -954,6 +969,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </div>
 
+
+<!-- ══ ZETTEL: FENSTER UND MELDUNGEN ══ -->
+<div class="overlay" id="zettel-overlay" onclick="if(event.target===this)zettelZu()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="zettel-titel" tabindex="-1">
+    <h2 class="modal-title" id="zettel-titel" style="font-weight:400"></h2>
+    <div id="zettel-inhalt"></div>
+    <div class="modal-actions"><button class="btn btn-cancel" onclick="zettelZu()">Schließen</button></div>
+  </div>
+</div>
+<div class="zettel-meldungen" id="zettel-meldungen" role="status" aria-live="polite"></div>
 
 <!-- ══ CHECKLIST MODAL ══ -->
 <div class="overlay" id="checklist-overlay" onclick="closeChecklist(event)">
@@ -1259,6 +1284,7 @@ function freigeben(id) {
   if (rs.staff && rs.staff === meinName()) { alert('Zimmer ' + id + ' hast du selbst gereinigt — bitte eine andere Person mit der Rolle „' + rolleLabel('Hausdame') + '“ freigeben lassen.'); return; }
   state[id] = { ...rs, approved: { by: meinName(), at: new Date().toISOString() }, verlauf: mitVerlauf(rs, 'freigegeben') };
   saveState(state, id);
+  pushSenden('REZ', 'fertig', id);
   renderRooms(); renderOverview(); renderMine();
   fokusZimmer(id);
 }
@@ -1438,7 +1464,7 @@ function fokusZimmer(id) {
 document.addEventListener('keydown', e => {
   const o = document.querySelector('.overlay.show');
   if (!o) return;
-  if (e.key === 'Escape') { o.id === 'overlay' ? closeModalDirect() : closeChecklistDirect(); return; }
+  if (e.key === 'Escape') { o.id === 'overlay' ? closeModalDirect() : o.id === 'zettel-overlay' ? zettelZu() : closeChecklistDirect(); return; }
   if (e.key !== 'Tab') return;
   const f = [...o.querySelectorAll('button,select,textarea,input,a[href]')].filter(x => !x.disabled && x.offsetParent);
   const a = document.activeElement;
@@ -1546,7 +1572,7 @@ function closeModal(e) { if (e.target === document.getElementById('overlay')) cl
 // ══ OVERVIEW ══
 // ══ MEINE ZIMMER ══
 function meinName()      { return localStorage.getItem('hk_me') || ''; }
-function setMeinName(n)  { localStorage.setItem('hk_me', n); renderMine(); }
+function setMeinName(n)  { localStorage.setItem('hk_me', n); ausweisAbgleichen(n); renderMine(); }
 
 // Paket 2 (21.12.2026): Einträge ohne Rolle gelten als „Reinigung“ (alte Cloud-Einträge haben keine).
 function rolleVon(s) { return (s && s.rolle) || 'Reinigung'; }
@@ -1645,6 +1671,7 @@ function renderMine() {
     box.innerHTML = '<div class="building-label">Wer bist du?</div>' +
       '<p style="color:var(--muted);font-family:\'Spline Sans Mono\',monospace;font-size:.82rem">' +
       'Einmal antippen — das Handy merkt sich den Namen.</p><div class="mine-pick" id="mine-pick" role="group" aria-label="Name auswählen"></div>';
+    box.insertAdjacentHTML('beforeend', ausweisHtml());
     const p = document.getElementById('mine-pick');
     if (!staff.length) { p.innerHTML = '<span style="color:var(--muted)">Noch kein Personal angelegt.</span>'; return; }
     staff.forEach(function(s){
@@ -1657,9 +1684,9 @@ function renderMine() {
   }
 
   const meine     = ALL_ROOMS.filter(r => getRoomState(r).staff === ich);
-  const abreise   = meine.filter(r => getRoomState(r).guestType === 'checkout');
+  const abreise   = meine.filter(r => getRoomState(r).guestType === 'checkout').sort(zettelReihenfolge);
   const anreise   = meine.filter(r => getRoomState(r).guestType !== 'checkout' && istAnreise(getRoomState(r)));
-  const bleiber   = meine.filter(r => getRoomState(r).guestType !== 'checkout' && !istAnreise(getRoomState(r)));
+  const bleiber   = meine.filter(r => getRoomState(r).guestType !== 'checkout' && !istAnreise(getRoomState(r))).sort(bleiberReihenfolge);
   const fertig    = meine.filter(r => getRoomState(r).clean || keinServiceErledigt(getRoomState(r))).length;
 
   function block(titel, unter, liste) {
@@ -1668,11 +1695,12 @@ function renderMine() {
       liste.map(function(r){
         const rs = getRoomState(r);
         const st = rs.approved ? '✓ freigegeben' : rs.clean ? '✓ fertig' : rs.rueckgabe ? '↩ zurück: ' + escHtml(rs.rueckgabe) :
-          keinServiceErledigt(rs) ? 'kein Service, nochmals geprüft' : roteKarteOffen(rs) ? '🔴 bis 14:00 nochmals schauen' :
+          gastOhneReinigung(rs) ? 'Gast möchte heute keine Reinigung' : keinServiceErledigt(rs) ? 'kein Service, nochmals geprüft' : roteKarteOffen(rs) ? '🔴 bis 14:00 nochmals schauen' :
+          zettelText(r, rs) ? zettelText(r, rs) :
           istGaestezimmer(r) && !heutigeZeit(rs.lueften) ? 'antippen → lüften, beginnen' : 'begonnen → Checkliste';
         return '<button class="mine-room' + (rs.clean || keinServiceErledigt(rs) ? ' done' : '') + '" onclick="toggleFertig(\'' + r + '\')">' +
                '<span class="nr">' + r + '</span>' +
-               '<span class="st">' + st + '</span></button>';
+               '<span class="st">' + (rs.vip ? '★ VIP · ' : '') + st + '</span></button>' + wunschZeile(r) + zettelFrageKnopf(r, rs);
       }).join('') + '</div>';
   }
 
@@ -1683,7 +1711,7 @@ function renderMine() {
     (meine.length ? '' : '<p style="color:var(--muted);font-family:\'Spline Sans Mono\',monospace;font-size:.85rem">Heute sind dir noch keine Zimmer zugeteilt.</p>') +
     block('Abreisen', 'Vollreinigung — hier kommt heute ein neuer Gast', abreise) +
     block('Anreise, Zimmer stand leer', 'Lüften, prüfen und für den neuen Gast herrichten', anreise) +
-    block('Bleiber', 'Gast bleibt — nur auffrischen', bleiber);
+    block('Bleiber', 'Gast bleibt — nur auffrischen. Gewünschte Zeiten zuerst, sonst anklopfen', bleiber) + ausweisHtml();
 }
 
 function renderOverview() {
@@ -1830,11 +1858,12 @@ function deleteStaff(i) {
 
 // ══ TABS ══
 function showTab(tab) {
-  ['zimmer','meine','uebersicht','gaeste','personal','verlauf'].forEach(id => {
+  ['zimmer','zettel','meine','uebersicht','gaeste','personal','verlauf'].forEach(id => {
     document.getElementById('tab-' + id).style.display = id === tab ? '' : 'none';
     document.getElementById('tab-btn-' + id).classList.toggle('active', id === tab);
     document.getElementById('tab-btn-' + id).setAttribute('aria-pressed', id === tab);
   });
+  if (tab === 'zettel') renderZettel();
   if (tab === 'meine') renderMine();
   if (tab === 'uebersicht') renderOverview();
   if (tab === 'gaeste') loadSpaeteAnreisen();
@@ -3036,7 +3065,7 @@ function applyJsonImport() {
 // ══ RESET ══
 function resetDay() {
   if (!confirm('Reinigungsstatus aller Zimmer zurücksetzen?')) return;
-  ALL_ROOMS.forEach(r => { if (state[r]) state[r] = { ...state[r], clean: false, approved: null, fotos: null, haken: null, lueften: null, roteKarte: null }; });
+  ALL_ROOMS.forEach(r => { if (state[r]) state[r] = { ...state[r], clean: false, approved: null, fotos: null, haken: null, lueften: null, roteKarte: null, abgereist: null, frage: null, vip: null, gastNein: null }; });
   saveState(state); renderRooms();
 }
 function resetAll() {
@@ -3132,7 +3161,7 @@ function uhr(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTi
 function istAnreise(rs) { return typeof rs.anreise === 'boolean' ? rs.anreise : rs.guestType === 'checkout'; }
 function heutigeKarte(rs, tag) { return rs.roteKarte && heutigeZeit(rs.roteKarte.um, tag) ? rs.roteKarte : null; }
 function roteKarteOffen(rs) { const k = heutigeKarte(rs); return !rs.clean && !!k && !k.nochmal && !k.weg; }
-function keinServiceErledigt(rs, tag) { const k = heutigeKarte(rs, tag); return !rs.clean && !!k && !!k.nochmal && !k.weg; }
+function keinServiceErledigt(rs, tag) { const k = heutigeKarte(rs, tag); return !rs.clean && ((!!k && !!k.nochmal && !k.weg) || gastOhneReinigung(rs, tag)); }
 function heutigeFotos(rs) {
   const aus = {};
   Object.keys(rs.fotos || {}).forEach(m => { const f = rs.fotos[m]; if (f && MOTIVE[m] && heutigeZeit(f.at)) aus[m] = f; });
@@ -3147,13 +3176,15 @@ function checklistPunkte(id, rs) {
   const neuBezogen = rs.guestType === 'checkout' || istAnreise(rs);
   const liste = [
     { id: 'bett', foto: true, text: (neuBezogen ? 'Bett frisch bezogen' : 'Bett gemacht') + ', glatt und ordentlich gerichtet' },
-    { id: 'tuecher', foto: true, text: 'Handtücher und Fußmatte vollständig (2 groß, 2 klein, 1 Matte)' },
+    { id: 'tuecher', foto: true, text: hatWunsch(id, 'handtuecher') ? 'Gästewunsch: Handtücher nicht tauschen, nur ordentlich aufhängen' : 'Handtücher und Fußmatte vollständig (2 groß, 2 klein, 1 Matte)' },
     { id: 'waschbecken', foto: true, text: 'Waschbecken: Seifenspender gefüllt, genug Kosmetiktücher' },
     { id: 'dusche', foto: true, text: 'Dusche: Seifenspender gefüllt' },
   ];
   if (istAnreise(rs)) liste.push({ id: 'wasser', foto: true, text: 'Anreise: 2 Flaschen Wasser stehen bereit' });
-  if (WINTER_MONATE.includes(new Date().getMonth() + 1)) liste.push({ id: 'heizung', foto: true, text: 'Winter: Heizkörper steht auf 3' });
-  return liste.concat([
+  if (WINTER_MONATE.includes(new Date().getMonth() + 1)) liste.push({ id: 'heizung', foto: true, text: 'Winter: Heizkörper steht auf 3' + (hatWunsch(id, 'sonder') ? '. Achtung, Sonderwunsch des Gastes: erst Notiz lesen oder Rezeption fragen' : '') });
+  // Die Minibar ist immer an. Geprüft wird, ob etwas vom vorigen Gast darin liegt.
+  if (neuBezogen) liste.push({ id: 'minibar', text: 'Minibar geöffnet: nichts vom vorigen Gast darin. Fundsachen zur Rezeption' });
+  return liste.concat(wunschPunkte(id), [
     { id: 'bad', text: 'Bad gereinigt (WC, Dusche, Spiegel)' },
     { id: 'staub', text: 'Staubgesaugt & Oberflächen abgewischt' },
     { id: 'zu', text: 'Fenster und Zimmertür geschlossen' },
@@ -3297,7 +3328,7 @@ function nachweisSetzen(id, motiv, eintrag) {
   const rs = getRoomState(id), jetzt = new Date().toISOString(), karte = heutigeKarte(rs);
   // Ein ersetztes Foto wird wirklich gelöscht, falls versehentlich eine Person darauf war.
   const alt = motiv === 'karte1' ? (karte && !karte.weg ? karte.foto : null) : motiv === 'karte2' ? (karte || {}).foto2 : heutigeFotos(rs)[motiv];
-  if (alt && alt.id) Foto.loeschen(alt.id, fbEnsureAuth).catch(function(e){ console.warn('Altes Foto nicht gelöscht', e); });
+  if (alt && alt.id) Foto.loeschen(alt.id).catch(function(e){ console.warn('Altes Foto nicht gelöscht', e); });
   if (motiv === 'karte1' && karte && !karte.weg) {
     raumAendern(id, { roteKarte: { ...karte, foto: eintrag } });
   } else if (motiv === 'karte2' && karte && karte.nochmal) {
@@ -3327,7 +3358,7 @@ function fotoHochgeladen(e) {
 function bilderLaden(box, fehlt) {
   box.querySelectorAll('img[data-foto]').forEach(async img => {
     let blob = null;
-    try { blob = await Foto.holen(img.dataset.foto, fbEnsureAuth); } catch (e) { console.warn('Foto nicht geladen', e); }
+    try { blob = await Foto.holen(img.dataset.foto); } catch (e) { console.warn('Foto nicht geladen', e); }
     if (!blob) { if (fehlt) fehlt(img); return; }
     const url = URL.createObjectURL(blob);
     img.onload = () => URL.revokeObjectURL(url);
@@ -3345,14 +3376,14 @@ function modalFotosZeigen(id, rs) {
     return f.ohne ? '<div class="modal-foto">' + text + '<br>Ohne Foto: ' + escHtml(f.ohne) + '</div>' :
       '<button type="button" class="modal-foto" onclick="this.classList.toggle(\'gross\')"><img alt="" data-foto="' + escHtml(f.id) + '" hidden>' + text + '</button>';
   }).join('') : '';
-  bilderLaden(box, img => img.closest('.modal-foto').insertAdjacentHTML('beforeend', '<br>Bild liegt auf dem Handy, das es aufgenommen hat.'));
+  bilderLaden(box, img => img.closest('.modal-foto').insertAdjacentHTML('beforeend', DIENST_AN ? '<br>Bild nicht sichtbar. Nur die Leitung sieht alle Fotos (QR-Ausweis nötig).' : '<br>Bild liegt auf dem Handy, das es aufgenommen hat.'));
 }
 
 // ── Anzeige auf Karten und im Banner ──
 function nachweisBadges(id, rs) {
   if (!istGaestezimmer(id)) return '';
   const fotos = Object.values(heutigeFotos(rs)), ohne = fotos.filter(f => f.ohne).length, karte = heutigeKarte(rs);
-  return (karte && !karte.weg && !rs.clean ? '<span class="badge badge-rot">' + (karte.nochmal ? 'Kein Service' : 'Rote Karte · bis 14:00') + '</span>' : '') +
+  return (rs.vip ? '<span class="badge badge-approved">★ VIP</span>' : '') + (karte && !karte.weg && !rs.clean ? '<span class="badge badge-rot">' + (karte.nochmal ? 'Kein Service' : 'Rote Karte · bis 14:00') + '</span>' : '') +
     (istAnreise(rs) && !rs.clean ? '<span class="badge badge-anreise">Anreise · 2 Wasser</span>' : '') +
     (fotos.length ? '<span class="badge badge-foto' + (ohne ? ' ohne' : '') + '">📷 ' + (fotos.length - ohne) + (ohne ? ' · ' + ohne + ' ohne Foto' : '') + '</span>' : '');
 }
@@ -3464,6 +3495,7 @@ function createTechTicket(roomId) {
     status: 'offen',
     created: new Date().toLocaleString('de-DE'),
     von: meinName() || '',
+    ...(desc && hkSprache() !== 'de' ? { freitext: desc } : {}), // Facility-Board bietet dafür „Übersetzen“ an
   };
   fTasks.push(ticket);
   localStorage.setItem('facility_tasks', JSON.stringify(fTasks));
@@ -3712,8 +3744,10 @@ async function syncFromCloud() {
   // loadSpaeteAnreisen): so faerbt die Nachtdienst-Uebergabe die Zimmerkarten
   // auch dann ein, wenn der Gaesteliste-Tab nie geoeffnet wird.
   loadSpaeteAnreisen();
-  Foto.nachsenden(fbEnsureAuth, fotoHochgeladen).catch(function(e){ console.warn('Fotos noch nicht gesendet', e); });
+  zettelSync();
+  Foto.nachsenden(fotoHochgeladen).catch(function(e){ console.warn('Fotos noch nicht gesendet', e); });
 }
+zettelStart();
 syncFromCloud();
 setInterval(syncFromCloud, 8000);
 </script>
