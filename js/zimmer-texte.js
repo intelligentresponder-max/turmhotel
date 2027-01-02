@@ -78,7 +78,7 @@ const GAST_TEXTE = {
     bemuehen: "Wir richten uns nach Ihrer Zeit, so gut es geht.",
     fehler: "Das hat nicht geklappt. Bitte geben Sie kurz der Rezeption Bescheid.",
     daten:
-      "Gespeichert werden Zimmernummer, Auswahl, Uhrzeit, Sprache und Ihre Nachricht, kein Name. Die Datenbank liegt bei Google in Belgien. Google verarbeitet Ihre IP-Adresse und übersetzt Ihre Nachricht.",
+      "Gespeichert werden Zimmernummer, Auswahl, Uhrzeit, Sprache und Ihre Nachricht, kein Name. Die Datenbank liegt bei Google in Belgien. Google verarbeitet Ihre IP-Adresse. Ihre Nachricht übersetzen wir bei Bedarf mit DeepL.",
     recht: "Impressum und Datenschutz",
     nachricht: "Nachricht in Ihrer Sprache (freiwillig)",
     nachrichtInfo: "Wir lassen sie übersetzen. Bitte keine Namen und keine Angaben zur Gesundheit.",
@@ -143,7 +143,7 @@ const GAST_TEXTE = {
     bemuehen: "We will do our best to come at the time you chose.",
     fehler: "That did not work. Please let reception know.",
     daten:
-      "We store the room number, your choices, the time, your language and your message, no name. The database is run by Google in Belgium. Google processes your IP address and translates your message.",
+      "We store the room number, your choices, the time, your language and your message, no name. The database is run by Google in Belgium. Google processes the IP address. We use DeepL to translate messages where necessary.",
     recht: "Legal notice and privacy",
     nachricht: "Message in your own language (optional)",
     nachrichtInfo: "We will have it translated. Please do not include names or health details.",
@@ -206,7 +206,7 @@ const GAST_TEXTE = {
     bemuehen: "Haremos lo posible por venir a la hora elegida.",
     fehler: "No ha funcionado. Por favor, avise a la recepción.",
     daten:
-      "Guardamos el número de habitación, su selección, la hora, el idioma y su mensaje, sin nombre. La base de datos está en Google, en Bélgica. Google procesa su dirección IP y traduce su mensaje.",
+      "Guardamos el número de habitación, su selección, la hora, el idioma y su mensaje, sin nombre. La base de datos está en Google, en Bélgica. Google procesa la dirección IP. Si es necesario, traducimos el mensaje escrito por el huésped con DeepL.",
     recht: "Aviso legal y privacidad",
     nachricht: "Mensaje en su idioma (opcional)",
     nachrichtInfo: "Lo haremos traducir. Por favor, no escriba nombres ni datos de salud.",
@@ -270,7 +270,7 @@ const GAST_TEXTE = {
     bemuehen: "Faremo il possibile per rispettare l'orario scelto.",
     fehler: "Non ha funzionato. Per favore avvisi la reception.",
     daten:
-      "Salviamo numero di camera, scelta, ora, lingua e il Suo messaggio, nessun nome. La banca dati è di Google, in Belgio. Google tratta il Suo indirizzo IP e traduce il Suo messaggio.",
+      "Salviamo numero di camera, scelta, ora, lingua e il Suo messaggio, nessun nome. La banca dati è di Google, in Belgio. Google elabora l'indirizzo IP. Se necessario, traduciamo i messaggi con DeepL.",
     recht: "Note legali e privacy",
     nachricht: "Messaggio nella Sua lingua (facoltativo)",
     nachrichtInfo: "Lo faremo tradurre. Per favore non scriva nomi né dati sulla salute.",
@@ -334,7 +334,7 @@ const GAST_TEXTE = {
     bemuehen: "Nous ferons de notre mieux pour respecter l'heure choisie.",
     fehler: "Cela n'a pas fonctionné. Veuillez prévenir la réception.",
     daten:
-      "Nous enregistrons le numéro de chambre, vos choix, l'heure, la langue et votre message, sans nom. La base de données se trouve chez Google en Belgique. Google traite votre adresse IP et traduit votre message.",
+      "Nous enregistrons le numéro de chambre, vos choix, l'heure, la langue et votre message, sans nom. La base de données se trouve chez Google en Belgique. Google traite l'adresse IP. Si nécessaire, nous traduisons les messages à l'aide de DeepL.",
     recht: "Mentions légales et confidentialité",
     nachricht: "Message dans votre langue (facultatif)",
     nachrichtInfo:
@@ -399,7 +399,7 @@ const GAST_TEXTE = {
     bemuehen: "Faremos o possível para vir à hora escolhida.",
     fehler: "Não funcionou. Por favor, avise a receção.",
     daten:
-      "Guardamos o número do quarto, a sua escolha, a hora, o idioma e a sua mensagem, sem nome. A base de dados está na Google, na Bélgica. A Google processa o seu endereço IP e traduz a sua mensagem.",
+      "Guardamos o número do quarto, a sua escolha, a hora, o idioma e a sua mensagem, sem nome. A base de dados está na Google, na Bélgica. A Google processa o endereço IP. Se necessário, traduzimos a mensagem escrita pelo hóspede com o DeepL.",
     recht: "Aviso legal e privacidade",
     nachricht: "Mensagem no seu idioma (opcional)",
     nachrichtInfo: "Mandamos traduzi-la. Por favor, não escreva nomes nem dados de saúde.",
@@ -462,7 +462,7 @@ const GAST_TEXTE = {
     bemuehen: "We doen ons best om op de gekozen tijd te komen.",
     fehler: "Dat is niet gelukt. Laat het de receptie even weten.",
     daten:
-      "We bewaren kamernummer, keuze, tijd, taal en uw bericht, geen naam. De database staat bij Google in België. Google verwerkt uw IP-adres en vertaalt uw bericht.",
+      "We bewaren kamernummer, keuze, tijd, taal en uw bericht, geen naam. De database staat bij Google in België. Google verwerkt het IP-adres. Indien nodig vertalen we berichten met DeepL.",
     recht: "Colofon en privacy",
     nachricht: "Bericht in uw eigen taal (optioneel)",
     nachrichtInfo: "We laten het vertalen. Vermeld geen namen of gezondheidsgegevens.",
@@ -526,7 +526,7 @@ const GAST_TEXTE = {
     bemuehen: "Postaramy się przyjść o wybranej porze.",
     fehler: "Nie udało się. Proszę powiadomić recepcję.",
     daten:
-      "Zapisujemy numer pokoju, wybór, godzinę, język i wiadomość, bez nazwiska. Baza danych znajduje się w Google w Belgii. Google przetwarza adres IP i tłumaczy wiadomość.",
+      "Zapisujemy numer pokoju, wybór, godzinę, język i wiadomość, bez nazwiska. Baza danych znajduje się w Google w Belgii. Google przetwarza adres IP. W razie potrzeby tłumaczymy wiadomości za pomocą DeepL.",
     recht: "Nota prawna i prywatność",
     nachricht: "Wiadomość w Państwa języku (opcjonalnie)",
     nachrichtInfo:
@@ -590,7 +590,7 @@ const GAST_TEXTE = {
     bemuehen: "Vynasnažíme se přijít ve vámi zvolenou dobu.",
     fehler: "Nepodařilo se to. Dejte prosím vědět recepci.",
     daten:
-      "Ukládáme číslo pokoje, výběr, čas, jazyk a vaši zprávu, žádné jméno. Databáze je u společnosti Google v Belgii. Google zpracovává vaši IP adresu a překládá vaši zprávu.",
+      "Ukládáme číslo pokoje, výběr, čas, jazyk a vaši zprávu, žádné jméno. Databáze je u společnosti Google v Belgii. Google zpracovává IP adresu. V případě potřeby překládáme zprávy pomocí DeepL.",
     recht: "Právní informace a ochrana údajů",
     nachricht: "Zpráva ve vašem jazyce (nepovinné)",
     nachrichtInfo: "Necháme ji přeložit. Neuvádějte prosím jména ani zdravotní údaje.",
@@ -653,7 +653,7 @@ const GAST_TEXTE = {
     bemuehen: "Potrudili se bomo priti ob izbranem času.",
     fehler: "Ni uspelo. Prosimo, obvestite recepcijo.",
     daten:
-      "Shranimo številko sobe, izbiro, uro, jezik in vaše sporočilo, brez imena. Podatkovna baza je pri Googlu v Belgiji. Google obdeluje vaš naslov IP in prevede vaše sporočilo.",
+      "Shranimo številko sobe, izbiro, uro, jezik in vaše sporočilo, brez imena. Podatkovna baza je pri Googlu v Belgiji. Google obdeluje IP-naslov. Sporočila po potrebi prevajamo z DeepL.",
     recht: "Pravno obvestilo in zasebnost",
     nachricht: "Sporočilo v vašem jeziku (neobvezno)",
     nachrichtInfo: "Dali ga bomo prevesti. Prosimo, brez imen in zdravstvenih podatkov.",
@@ -716,7 +716,7 @@ const GAST_TEXTE = {
     bemuehen: "Potrudit ćemo se doći u odabrano vrijeme.",
     fehler: "Nije uspjelo. Molimo obavijestite recepciju.",
     daten:
-      "Spremamo broj sobe, odabir, vrijeme, jezik i vašu poruku, bez imena. Baza podataka je kod Googlea u Belgiji. Google obrađuje vašu IP adresu i prevodi vašu poruku.",
+      "Spremamo broj sobe, odabir, vrijeme, jezik i vašu poruku, bez imena. Baza podataka je kod Googlea u Belgiji. Google obrađuje IP adresu. Koristimo DeepL za prevođenje poruka gdje je to potrebno.",
     recht: "Impresum i zaštita podataka",
     nachricht: "Poruka na vašem jeziku (neobavezno)",
     nachrichtInfo: "Dat ćemo je prevesti. Molimo bez imena i zdravstvenih podataka.",
@@ -779,7 +779,7 @@ const GAST_TEXTE = {
     bemuehen: "Potrudićemo se da dođemo u izabrano vreme.",
     fehler: "Nije uspelo. Molimo obavestite recepciju.",
     daten:
-      "Čuvamo broj sobe, izbor, vreme, jezik i vašu poruku, bez imena. Baza podataka je kod Google-a u Belgiji. Google obrađuje vašu IP adresu i prevodi vašu poruku.",
+      "Čuvamo broj sobe, izbor, vreme, jezik i vašu poruku, bez imena. Baza podataka je kod Google-a u Belgiji. Google obrađuje IP adresu. Koristimo DeepL za prevođenje poruka gde je to potrebno.",
     recht: "Impresum i zaštita podataka",
     nachricht: "Poruka na vašem jeziku (neobavezno)",
     nachrichtInfo: "Daćemo je na prevod. Molimo bez imena i zdravstvenih podataka.",
@@ -842,7 +842,7 @@ const GAST_TEXTE = {
     bemuehen: "Ќе се потрудиме да дојдеме во избраното време.",
     fehler: "Не успеа. Ве молиме известете ја рецепцијата.",
     daten:
-      "Ги чуваме бројот на собата, изборот, времето, јазикот и вашата порака, без име. Базата на податоци е кај Google во Белгија. Google ја обработува вашата IP-адреса и ја преведува пораката.",
+      "Ги чуваме бројот на собата, изборот, времето, јазикот и вашата порака, без име. Базата на податоци е кај Google во Белгија. Google ја обработува IP-адресата. Ние користиме DeepL за превод на пораки кога е потребно.",
     recht: "Правна напомена и приватност",
     nachricht: "Порака на вашиот јазик (незадолжително)",
     nachrichtInfo: "Ќе ја дадеме на превод. Ве молиме без имиња и здравствени податоци.",
@@ -905,7 +905,7 @@ const GAST_TEXTE = {
     bemuehen: "Ще се постараем да дойдем в избраното време.",
     fehler: "Не се получи. Моля, уведомете рецепцията.",
     daten:
-      "Запазваме номера на стаята, избора, часа, езика и съобщението ви, без име. Базата данни е при Google в Белгия. Google обработва вашия IP адрес и превежда съобщението ви.",
+      "Запазваме номера на стаята, избора, часа, езика и съобщението ви, без име. Базата данни е при Google в Белгия. Google обработва IP-адреса. При необходимост превеждаме съобщенията с DeepL.",
     recht: "Правна информация и поверителност",
     nachricht: "Съобщение на вашия език (по избор)",
     nachrichtInfo: "Ще го дадем за превод. Моля, без имена и здравни данни.",
@@ -969,7 +969,7 @@ const GAST_TEXTE = {
     bemuehen: "Vom face tot posibilul să venim la ora aleasă.",
     fehler: "Nu a funcționat. Vă rugăm să anunțați recepția.",
     daten:
-      "Salvăm numărul camerei, selecția, ora, limba și mesajul dumneavoastră, fără nume. Baza de date se află la Google în Belgia. Google prelucrează adresa IP și traduce mesajul.",
+      "Salvăm numărul camerei, selecția, ora, limba și mesajul dumneavoastră, fără nume. Baza de date se află la Google în Belgia. Google prelucrează adresa IP. Dacă este necesar, traducem mesajele cu ajutorul DeepL.",
     recht: "Mențiuni legale și confidențialitate",
     nachricht: "Mesaj în limba dumneavoastră (opțional)",
     nachrichtInfo: "Îl vom traduce. Vă rugăm, fără nume și fără date despre sănătate.",
@@ -1033,7 +1033,7 @@ const GAST_TEXTE = {
     bemuehen: "Igyekszünk a választott időben érkezni.",
     fehler: "Ez nem sikerült. Kérjük, szóljon a recepciónak.",
     daten:
-      "A szobaszámot, a választást, az időpontot, a nyelvet és az üzenetét tároljuk, nevet nem. Az adatbázis a Google-nál van Belgiumban. A Google feldolgozza az IP-címét és lefordítja az üzenetét.",
+      "A szobaszámot, a választást, az időpontot, a nyelvet és az üzenetét tároljuk, nevet nem. Az adatbázis a Google-nál van Belgiumban. A Google feldolgozza az IP-címet. Az üzeneteket szükség esetén a DeepL segítségével fordítjuk le.",
     recht: "Impresszum és adatvédelem",
     nachricht: "Üzenet a saját nyelvén (nem kötelező)",
     nachrichtInfo: "Lefordíttatjuk. Kérjük, ne írjon neveket vagy egészségügyi adatokat.",
@@ -1096,7 +1096,7 @@ const GAST_TEXTE = {
     bemuehen: "Мы постараемся прийти в выбранное время.",
     fehler: "Не получилось. Пожалуйста, сообщите на ресепшн.",
     daten:
-      "Мы сохраняем номер комнаты, ваш выбор, время, язык и сообщение, без имени. База данных находится у Google в Бельгии. Google обрабатывает ваш IP-адрес и переводит ваше сообщение.",
+      "Мы сохраняем номер комнаты, ваш выбор, время, язык и сообщение, без имени. База данных находится у Google в Бельгии. Google обрабатывает IP-адрес. При необходимости мы переводим сообщения с помощью DeepL.",
     recht: "Правовая информация и конфиденциальность",
     nachricht: "Сообщение на вашем языке (необязательно)",
     nachrichtInfo: "Мы переведём его. Пожалуйста, не указывайте имена и сведения о здоровье.",
@@ -1159,7 +1159,7 @@ const GAST_TEXTE = {
     bemuehen: "Ми постараємося прийти у вибраний час.",
     fehler: "Не вдалося. Будь ласка, повідомте рецепцію.",
     daten:
-      "Ми зберігаємо номер кімнати, ваш вибір, час, мову та повідомлення, без імені. База даних розміщена в Google у Бельгії. Google обробляє вашу IP-адресу та перекладає ваше повідомлення.",
+      "Ми зберігаємо номер кімнати, ваш вибір, час, мову та повідомлення, без імені. База даних розміщена в Google у Бельгії. Google обробляє IP-адресу. За потреби ми перекладаємо повідомлення за допомогою DeepL.",
     recht: "Правова інформація та конфіденційність",
     nachricht: "Повідомлення вашою мовою (необов'язково)",
     nachrichtInfo: "Ми перекладемо його. Будь ласка, не вказуйте імена та відомості про здоров'я.",
@@ -1222,7 +1222,7 @@ const GAST_TEXTE = {
     bemuehen: "Stengsimės ateiti jūsų pasirinktu laiku.",
     fehler: "Nepavyko. Prašome pranešti registratūrai.",
     daten:
-      "Saugome kambario numerį, pasirinkimą, laiką, kalbą ir jūsų žinutę, be vardo. Duomenų bazė yra „Google“ Belgijoje. „Google“ apdoroja jūsų IP adresą ir verčia jūsų žinutę.",
+      "Saugome kambario numerį, pasirinkimą, laiką, kalbą ir jūsų žinutę, be vardo. Duomenų bazė yra „Google“ Belgijoje. „Google“ apdoroja IP adresą. Prireikus pranešimus verčiame naudodami „DeepL“.",
     recht: "Teisinė informacija ir privatumas",
     nachricht: "Žinutė jūsų kalba (neprivaloma)",
     nachrichtInfo: "Ją išversime. Prašome nerašyti vardų ir sveikatos duomenų.",
@@ -1287,7 +1287,7 @@ const GAST_TEXTE = {
     bemuehen: "Mēs centīsimies ierasties jūsu izvēlētajā laikā.",
     fehler: "Tas neizdevās. Lūdzu, informējiet reģistratūru.",
     daten:
-      "Mēs saglabājam numura numuru, izvēli, laiku, valodu un jūsu ziņu, bez vārda. Datubāze atrodas pie Google Beļģijā. Google apstrādā jūsu IP adresi un tulko jūsu ziņu.",
+      "Mēs saglabājam numura numuru, izvēli, laiku, valodu un jūsu ziņu, bez vārda. Datubāze atrodas pie Google Beļģijā. Google apstrādā IP adresi. Vajadzības gadījumā ziņas tulkojam ar DeepL.",
     recht: "Juridiskā informācija un privātums",
     nachricht: "Ziņa jūsu valodā (nav obligāti)",
     nachrichtInfo: "Mēs to iztulkosim. Lūdzu, neminiet vārdus un veselības datus.",
@@ -1350,7 +1350,7 @@ const GAST_TEXTE = {
     bemuehen: "Püüame tulla teie valitud ajal.",
     fehler: "See ei õnnestunud. Palun andke vastuvõtule teada.",
     daten:
-      "Salvestame toanumbri, valiku, kellaaja, keele ja teie sõnumi, mitte nime. Andmebaas asub Google'i juures Belgias. Google töötleb teie IP-aadressi ja tõlgib teie sõnumi.",
+      "Salvestame toanumbri, valiku, kellaaja, keele ja teie sõnumi, mitte nime. Andmebaas asub Google'i juures Belgias. Google töötleb IP-aadressi. Vajaduse korral tõlgime sõnumeid DeepL-i abil.",
     recht: "Õigusteave ja andmekaitse",
     nachricht: "Sõnum teie keeles (vabatahtlik)",
     nachrichtInfo: "Laseme selle tõlkida. Palun ärge kirjutage nimesid ega terviseandmeid.",
@@ -1413,7 +1413,7 @@ const GAST_TEXTE = {
     bemuehen: "Pyrimme tulemaan valitsemaasi aikaan.",
     fehler: "Se ei onnistunut. Ilmoita asiasta vastaanottoon.",
     daten:
-      "Tallennamme huonenumeron, valintasi, kellonajan, kielen ja viestisi, emme nimeä. Tietokanta on Googlella Belgiassa. Google käsittelee IP-osoitteesi ja kääntää viestisi.",
+      "Tallennamme huonenumeron, valintasi, kellonajan, kielen ja viestisi, emme nimeä. Tietokanta on Googlella Belgiassa. Google käsittelee IP-osoitetta. Käännämme viestit tarvittaessa DeepL:n avulla.",
     recht: "Oikeudelliset tiedot ja tietosuoja",
     nachricht: "Viesti omalla kielelläsi (vapaaehtoinen)",
     nachrichtInfo: "Käännätämme sen. Älä kirjoita nimiä tai terveystietoja.",
@@ -1476,7 +1476,7 @@ const GAST_TEXTE = {
     bemuehen: "Vi gör vårt bästa för att komma den tid du valt.",
     fehler: "Det fungerade inte. Säg till i receptionen.",
     daten:
-      "Vi sparar rumsnummer, val, tid, språk och ditt meddelande, inget namn. Databasen finns hos Google i Belgien. Google behandlar din IP-adress och översätter ditt meddelande.",
+      "Vi sparar rumsnummer, val, tid, språk och ditt meddelande, inget namn. Databasen finns hos Google i Belgien. Google behandlar IP-adressen. Vid behov översätter vi meddelanden med DeepL.",
     recht: "Juridisk information och integritet",
     nachricht: "Meddelande på ditt språk (frivilligt)",
     nachrichtInfo: "Vi låter översätta det. Skriv inga namn eller hälsouppgifter.",
@@ -1539,7 +1539,7 @@ const GAST_TEXTE = {
     bemuehen: "Vi gjør vårt beste for å komme til det valgte tidspunktet.",
     fehler: "Det fungerte ikke. Si fra til resepsjonen.",
     daten:
-      "Vi lagrer romnummer, valg, tidspunkt, språk og meldingen din, ikke navn. Databasen ligger hos Google i Belgia. Google behandler IP-adressen din og oversetter meldingen din.",
+      "Vi lagrer romnummer, valg, tidspunkt, språk og meldingen din, ikke navn. Databasen ligger hos Google i Belgia. Google behandler IP-adressen. Vi oversetter meldinger ved behov med DeepL.",
     recht: "Juridisk informasjon og personvern",
     nachricht: "Melding på ditt språk (valgfritt)",
     nachrichtInfo: "Vi får den oversatt. Ikke skriv navn eller helseopplysninger.",
@@ -1602,7 +1602,7 @@ const GAST_TEXTE = {
     bemuehen: "Vi gør vores bedste for at komme på det valgte tidspunkt.",
     fehler: "Det lykkedes ikke. Giv venligst receptionen besked.",
     daten:
-      "Vi gemmer værelsesnummer, valg, tidspunkt, sprog og din besked, intet navn. Databasen ligger hos Google i Belgien. Google behandler din IP-adresse og oversætter din besked.",
+      "Vi gemmer værelsesnummer, valg, tidspunkt, sprog og din besked, intet navn. Databasen ligger hos Google i Belgien. Google behandler IP-adressen. Vi oversætter beskeder med DeepL, hvis det er nødvendigt.",
     recht: "Juridiske oplysninger og privatliv",
     nachricht: "Besked på dit sprog (valgfrit)",
     nachrichtInfo: "Vi får den oversat. Skriv venligst ingen navne eller helbredsoplysninger.",
@@ -1665,7 +1665,7 @@ const GAST_TEXTE = {
     bemuehen: "Við gerum okkar besta til að koma á þeim tíma sem þú valdir.",
     fehler: "Þetta tókst ekki. Láttu móttökuna vita.",
     daten:
-      "Við geymum herbergisnúmer, val, tíma, tungumál og skilaboðin þín, ekkert nafn. Gagnagrunnurinn er hjá Google í Belgíu. Google vinnur með IP-tölu þína og þýðir skilaboðin þín.",
+      "Við geymum herbergisnúmer, val, tíma, tungumál og skilaboðin þín, ekkert nafn. Gagnagrunnurinn er hjá Google í Belgíu. Google vinnur úr IP-tölu. Við notum DeepL til að þýða skilaboð þar sem þörf krefur.",
     recht: "Lagalegar upplýsingar og persónuvernd",
     nachricht: "Skilaboð á þínu tungumáli (valfrjálst)",
     nachrichtInfo: "Við látum þýða þau. Ekki skrifa nöfn eða heilsufarsupplýsingar.",
@@ -1727,7 +1727,7 @@ const GAST_TEXTE = {
     bemuehen: "سنبذل جهدنا للحضور في الوقت الذي اخترته.",
     fehler: "لم ينجح ذلك. يرجى إبلاغ الاستقبال.",
     daten:
-      "نحفظ رقم الغرفة واختياراتك والوقت واللغة ورسالتك، دون اسم. قاعدة البيانات لدى Google في بلجيكا. تعالج Google عنوان IP الخاص بك وتترجم رسالتك.",
+      "نحفظ رقم الغرفة واختياراتك والوقت واللغة ورسالتك، دون اسم. قاعدة البيانات لدى Google في بلجيكا. تقوم Google بمعالجة عنوان IP. ونقوم بترجمة الرسائل باستخدام DeepL عند الحاجة.",
     recht: "البيانات القانونية والخصوصية",
     nachricht: "رسالة بلغتك (اختياري)",
     nachrichtInfo: "سنقوم بترجمتها. يرجى عدم كتابة أسماء أو معلومات صحية.",
@@ -1789,7 +1789,7 @@ const GAST_TEXTE = {
     bemuehen: "נשתדל להגיע בשעה שבחרתם.",
     fehler: "זה לא הצליח. נא לעדכן את הקבלה.",
     daten:
-      "אנו שומרים מספר חדר, בחירה, שעה, שפה ואת ההודעה שלכם, ללא שם. מסד הנתונים נמצא אצל Google בבלגיה. Google מעבדת את כתובת ה-IP שלכם ומתרגמת את ההודעה.",
+      "אנו שומרים מספר חדר, בחירה, שעה, שפה ואת ההודעה שלכם, ללא שם. מסד הנתונים נמצא אצל Google בבלגיה. Google מעבדת את כתובת ה-IP. במידת הצורך, אנו מתרגמים הודעות באמצעות DeepL.",
     recht: "מידע משפטי ופרטיות",
     nachricht: "הודעה בשפה שלכם (לא חובה)",
     nachrichtInfo: "נדאג לתרגם אותה. נא לא לכתוב שמות או מידע רפואי.",
@@ -1852,7 +1852,7 @@ const GAST_TEXTE = {
     bemuehen: "تلاش می‌کنیم در زمان انتخابی شما بیاییم.",
     fehler: "انجام نشد. لطفاً به پذیرش اطلاع دهید.",
     daten:
-      "ما شماره اتاق، انتخاب، زمان، زبان و پیام شما را ذخیره می‌کنیم، بدون نام. پایگاه داده نزد Google در بلژیک است. Google نشانی IP شما را پردازش و پیام شما را ترجمه می‌کند.",
+      "ما شماره اتاق، انتخاب، زمان، زبان و پیام شما را ذخیره می‌کنیم، بدون نام. پایگاه داده نزد Google در بلژیک است. Google آدرس IP را پردازش می‌کند. ما در صورت لزوم از DeepL برای ترجمه پیام‌ها استفاده می‌کنیم.",
     recht: "اطلاعات حقوقی و حریم خصوصی",
     nachricht: "پیام به زبان خودتان (اختیاری)",
     nachrichtInfo: "آن را ترجمه می‌کنیم. لطفاً نام یا اطلاعات سلامتی ننویسید.",
@@ -1914,7 +1914,7 @@ const GAST_TEXTE = {
     bemuehen: "हम आपके चुने हुए समय पर आने की पूरी कोशिश करेंगे।",
     fehler: "यह नहीं हो सका। कृपया रिसेप्शन को बताएँ।",
     daten:
-      "हम कमरा नंबर, आपका चयन, समय, भाषा और आपका संदेश सहेजते हैं, नाम नहीं। डेटाबेस बेल्जियम में Google के पास है। Google आपका IP पता संसाधित करता है और आपके संदेश का अनुवाद करता है।",
+      "हम कमरा नंबर, आपका चयन, समय, भाषा और आपका संदेश सहेजते हैं, नाम नहीं। डेटाबेस बेल्जियम में Google के पास है। Google आईपी पते को संसाधित करता है। हम जहाँ आवश्यक हो संदेशों का अनुवाद करने के लिए DeepL का उपयोग करते हैं।",
     recht: "कानूनी सूचना और गोपनीयता",
     nachricht: "अपनी भाषा में संदेश (वैकल्पिक)",
     nachrichtInfo: "हम इसका अनुवाद कराएँगे। कृपया नाम या स्वास्थ्य संबंधी जानकारी न लिखें।",
@@ -1976,7 +1976,7 @@ const GAST_TEXTE = {
     bemuehen: "เราจะพยายามมาตามเวลาที่ท่านเลือก",
     fehler: "ไม่สำเร็จ กรุณาแจ้งแผนกต้อนรับ",
     daten:
-      "เราบันทึกหมายเลขห้อง ตัวเลือก เวลา ภาษา และข้อความของท่าน โดยไม่มีชื่อ ฐานข้อมูลอยู่กับ Google ในเบลเยียม Google ประมวลผลที่อยู่ IP และแปลข้อความของท่าน",
+      "เราบันทึกหมายเลขห้อง ตัวเลือก เวลา ภาษา และข้อความของท่าน โดยไม่มีชื่อ ฐานข้อมูลอยู่กับ Google ในเบลเยียม Google ประมวลผลที่อยู่ IP หากจำเป็น เราจะแปลข้อความของท่านด้วยบริการแปลภาษา DeepL",
     recht: "ข้อมูลทางกฎหมายและความเป็นส่วนตัว",
     nachricht: "ข้อความในภาษาของท่าน (ไม่บังคับ)",
     nachrichtInfo: "เราจะให้แปลข้อความ กรุณาอย่าระบุชื่อหรือข้อมูลสุขภาพ",
@@ -2037,7 +2037,7 @@ const GAST_TEXTE = {
     bemuehen: "我们会尽量在您选择的时间前来。",
     fehler: "未能成功。请告知前台。",
     daten:
-      "我们保存房间号、您的选择、时间、语言和留言，不保存姓名。数据库位于比利时的 Google。Google 会处理您的 IP 地址并翻译您的留言。",
+      "我们保存房间号、您的选择、时间、语言和留言，不保存姓名。数据库位于比利时的 Google。Google 会处理该 IP 地址。如有需要，我们会使用 DeepL 翻译消息。",
     recht: "法律声明与隐私",
     nachricht: "用您的语言留言（可选）",
     nachrichtInfo: "我们会请人翻译。请勿填写姓名或健康信息。",
@@ -2100,7 +2100,7 @@ const GAST_TEXTE = {
     bemuehen: "できるだけご希望の時間に伺います。",
     fehler: "送信できませんでした。フロントにお知らせください。",
     daten:
-      "部屋番号、選択内容、時刻、言語、メッセージを保存します。お名前は保存しません。データベースはベルギーのGoogleにあります。GoogleはIPアドレスを処理し、メッセージを翻訳します。",
+      "部屋番号、選択内容、時刻、言語、メッセージを保存します。お名前は保存しません。データベースはベルギーのGoogleにあります。GoogleはIPアドレスを処理します。必要に応じて、DeepLを使用してメッセージを翻訳します。",
     recht: "運営者情報とプライバシー",
     nachricht: "ご自分の言語でメッセージ（任意）",
     nachrichtInfo: "翻訳して確認します。お名前や健康に関する情報は書かないでください。",
@@ -2163,7 +2163,7 @@ const GAST_TEXTE = {
     bemuehen: "선택하신 시간에 맞추도록 최선을 다하겠습니다.",
     fehler: "전송되지 않았습니다. 프런트에 알려 주세요.",
     daten:
-      "객실 번호, 선택 내용, 시간, 언어, 메시지를 저장하며 이름은 저장하지 않습니다. 데이터베이스는 벨기에의 Google에 있습니다. Google은 IP 주소를 처리하고 메시지를 번역합니다.",
+      "객실 번호, 선택 내용, 시간, 언어, 메시지를 저장하며 이름은 저장하지 않습니다. 데이터베이스는 벨기에의 Google에 있습니다. Google은 IP 주소를 처리합니다. 필요에 따라 DeepL을 사용하여 메시지를 번역합니다.",
     recht: "법적 고지 및 개인정보 보호",
     nachricht: "사용하시는 언어로 메시지 작성 (선택)",
     nachrichtInfo: "번역하여 확인합니다. 이름이나 건강 정보는 적지 말아 주세요.",
@@ -2226,7 +2226,7 @@ const GAST_TEXTE = {
     bemuehen: "Tutajitahidi kuja wakati uliochagua.",
     fehler: "Haikufaulu. Tafadhali wajulishe mapokezi.",
     daten:
-      "Tunahifadhi namba ya chumba, chaguo lako, saa, lugha na ujumbe wako, bila jina. Hifadhidata iko kwa Google nchini Ubelgiji. Google huchakata anwani yako ya IP na kutafsiri ujumbe wako.",
+      "Tunahifadhi namba ya chumba, chaguo lako, saa, lugha na ujumbe wako, bila jina. Hifadhidata iko kwa Google nchini Ubelgiji. Google huchakata anwani ya IP. Tunatumia DeepL kutafsiri ujumbe pale inapohitajika.",
     recht: "Taarifa za kisheria na faragha",
     nachricht: "Ujumbe kwa lugha yako (si lazima)",
     nachrichtInfo: "Tutautafsiri. Tafadhali usiandike majina wala taarifa za afya.",
@@ -2286,7 +2286,7 @@ const GAST_TEXTE = {
     aendern: "Değiştir",
     bemuehen: "Seçtiğiniz saate elimizden geldiğince uyarız.",
     fehler: "İşlem başarısız oldu. Lütfen resepsiyona haber verin.",
-    daten: "Oda numarası, seçiminiz, saat, dil ve mesajınız kaydedilir, adınız kaydedilmez. Veritabanı Belçika'da, Google'dadır. Google IP adresinizi işler ve mesajınızı çevirir.",
+    daten: "Oda numarası, seçiminiz, saat, dil ve mesajınız kaydedilir, adınız kaydedilmez. Veritabanı Belçika'da, Google'dadır. Google, IP adresini işler. Gerektiğinde mesajları DeepL ile çeviriyoruz.",
     recht: "Yasal bilgiler ve gizlilik",
     nachricht: "Kendi dilinizde mesaj (isteğe bağlı)",
     nachrichtInfo: "Mesajınızı çevirtiriz. Lütfen isim veya sağlık bilgisi yazmayın.",
