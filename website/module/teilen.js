@@ -9,7 +9,7 @@ export function start(turm) {
   let t = TEXT.de;
   const k = turm.el("button", { type: "button", id: "teilen" });
   turm.$("fussknoepfe").append(k);
-  turm.bei("sprache", (l) => (k.textContent = (t = TEXT[l] || TEXT.en)[0]));
+  turm.bei("sprache", (l) => (k.textContent = (t = turm.wort(TEXT, "teilen"))[0]));
   k.onclick = async () => {
     const url = location.href.split("#")[0];
     try {

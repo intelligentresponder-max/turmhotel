@@ -307,10 +307,11 @@ export default {
       "No estamos obligados ni dispuestos a participar en procedimientos de resolución de litigios ante una junta arbitral de consumo.",
       "Imágenes: turmhotel-frankfurt.de (Charles Schrader, Axel Beringer y otros)",
     ],
+    dsZ: "El servicio GoatCounter registra para nosotros la frecuencia con la que se abre la página y la frecuencia con la que se utilizan las funciones de reserva, llamada, correo electrónico y compartir, además del idioma seleccionado, el navegador, el sistema operativo y el país aproximado. Para ello no se instalan cookies. Durante el recuento, la dirección IP se transmite técnicamente al servicio.",
     dsT: [
       "Borrador, enero de 2027. El hotel debe revisar este texto antes de publicarlo.",
       "Responsable: Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Fráncfort del Meno, rooms@turmhotel-frankfurt.de.",
-      "Esta página no usa cookies, no mide visitas y no carga nada de otros proveedores.",
+      "Esta página no utiliza cookies. Todos los contenidos proceden directamente de nuestra página.",
       "Solo se guardan en su dispositivo: el idioma, los ajustes de visualización y una copia de la página para abrirla sin internet. Se borran con los datos del navegador.",
       "La página está alojada en GitHub Pages (GitHub Inc., EE. UU.). GitHub trata datos técnicos necesarios como su dirección IP.",
       "El formulario no nos envía nada, solo abre su programa de correo. Para el mapa, los horarios, Facebook y la reserva se aplican las reglas de cada proveedor al pulsar el enlace.",

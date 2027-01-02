@@ -98,13 +98,14 @@ hr {
 }
 .sprung {
   position: absolute;
-  left: -999px;
+  inset-inline-start: -999px;
   z-index: 30;
   padding: 12px;
   background: #fff;
+  color: #000;
 }
 .sprung:focus {
-  left: 0;
+  inset-inline-start: 0;
 }
 .klein {
   font-size: 0.94rem;
@@ -328,12 +329,13 @@ header > a img {
 }
 .punkte li {
   position: relative;
-  padding: 2px 0 2px 14px;
+  padding-block: 2px;
+  padding-inline: 14px 0;
 }
 .punkte li::before {
   content: "•";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   color: var(--gold);
 }
 .knopf {
@@ -843,7 +845,7 @@ dialog h2 {
   color: var(--marke);
 }
 .zu {
-  float: right;
+  float: inline-end;
   width: 44px;
   height: 44px;
   border: 0;
@@ -1089,4 +1091,27 @@ dialog h2 {
   #rechner {
     order: 2;
   }
+}
+
+.sprachen {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sprachen select {
+  width: auto;
+  min-height: 44px;
+  max-width: 150px;
+}
+footer .sprachen select {
+  background: #0b2a1c;
+  color: #fff;
+}
+/* Hebräisch läuft von rechts nach links, Bilder und Pfeile bleiben */
+.film {
+  direction: ltr;
+}
+a[href^="tel:"],
+.claim {
+  direction: ltr;
+  unicode-bidi: isolate;
 }

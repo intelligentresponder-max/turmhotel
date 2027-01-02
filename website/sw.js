@@ -1,5 +1,5 @@
 // Offline-Kopie. Seiten und Texte kommen zuerst aus dem Netz, Bilder und Schriften zuerst aus dem Speicher.
-const LAGER = "turm-website-2";
+const LAGER = "turm-website-3";
 const START = [
   "./",
   "website.css",

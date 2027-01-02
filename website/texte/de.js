@@ -304,10 +304,11 @@ export default {
       "Wir sind weder verpflichtet noch bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
       "Bilder: turmhotel-frankfurt.de (Charles Schrader, Axel Beringer und andere)",
     ],
+    dsZ: "Der Dienst GoatCounter zählt für uns, wie oft die Seite geöffnet wird und wie oft Buchung, Anruf, E-Mail und Teilen genutzt werden, dazu die gewählte Sprache, den Browser, das Betriebssystem und das ungefähre Land. Dafür werden keine Cookies gesetzt. Beim Zählen wird technisch die IP-Adresse an den Dienst übermittelt.",
     dsT: [
       "Entwurf, Stand Januar 2027. Vor einer Veröffentlichung muss das Hotel diesen Text prüfen.",
       "Verantwortlich: Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main, rooms@turmhotel-frankfurt.de.",
-      "Die Seite setzt keine Cookies, misst keine Besuche und lädt nichts von anderen Anbietern.",
+      "Die Seite setzt keine Cookies. Alle Inhalte kommen direkt von unserer Seite.",
       "Nur auf Ihrem Gerät gespeichert werden: Sprache, Anzeige-Einstellungen und eine Kopie der Seite, damit sie auch ohne Internet öffnet. Sie löschen das mit den Browserdaten.",
       "Die Seite liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch nötige Daten wie Ihre IP-Adresse.",
       "Das Kontaktformular sendet nichts an uns, es öffnet nur Ihr E-Mail-Programm. Für Karte, Fahrplan, Facebook und Buchung gelten nach dem Antippen die Regeln des jeweiligen Anbieters.",

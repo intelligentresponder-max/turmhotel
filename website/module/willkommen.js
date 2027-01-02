@@ -8,9 +8,9 @@ export async function start(turm) {
   ]);
   const mail = (betreff, text) =>
     `mailto:${turm.HOTEL.mail}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text)}`;
-  turm.bei("sprache", (l) => {
+  turm.bei("sprache", () => {
     const U = turm.texte(),
-      L = (k) => (info.labels[k]?.[l] || info.labels[k]?.de || "").replace(/^(🚪|→)\s*/u, "");
+      L = (k) => turm.gast(info.labels[k]).replace(/^(🚪|→)\s*/u, "");
     const papier = (id, ...k) => el("div", { className: "papier", ...(id && { id }) }, ...k);
     const zeit = (a, b) => el("div", { className: "zeit" }, el("span", {}, a), el("strong", {}, b));
     const schritte = (...p) =>

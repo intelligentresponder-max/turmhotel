@@ -39,10 +39,15 @@ Geht ein Modul kaputt oder fehlt es, läuft der Rest der Seite weiter. Entfernen
 | `vorlesen`     | Nur Stimmen auf dem Gerät, sonst kein Knopf                                                                                                       |
 | `teilen`       | Teilen-Menü des Handys                                                                                                                            |
 | `uebergaenge`  | Weicher Sprachwechsel                                                                                                                             |
+| `zaehler`      | Besucherzähler ohne Cookies, aus bis ein Name eingetragen ist                                                                                     |
 | `app`          | Startbildschirm und offline                                                                                                                       |
 | `ki-werkzeuge` | **Versuch:** WebMCP für KI-Assistenten im Browser. Nur Chrome und Edge, braucht einen Testschlüssel (`kiSchluessel`). Nur Auskunft, keine Buchung |
 
-Nach größeren Änderungen die Nummer in `sw.js` (`turm-website-2`) erhöhen, damit alte Kopien verschwinden.
+**Besucherzähler einschalten:** wie bei Top Wash über GoatCounter, ohne Cookies. Dort einen eigenen Namen anlegen und in `einstellungen.js` bei `zaehler` eintragen. Gezählt werden Aufrufe, Sprache, Buchung, Anruf, E-Mail und Teilen. Der Satz im Datenschutz erscheint dann von selbst, vorher vom Hotel prüfen lassen. Eigenes Gerät nicht mitzählen: `?zaehlen=aus`.
+
+**Sprachen:** Deutsch, Englisch, Französisch und Spanisch haben eine Flagge, acht weitere stehen in der Auswahl daneben. Diese acht sind mit DeepL übersetzt und noch nicht von Muttersprachlern geprüft. Impressum und Datenschutz bleiben dort Englisch. Ändert sich ein deutscher Text in `content/gaeste-info.json`, zeigt die Seite dafür Englisch, bis in `texte/` eine neue Übersetzung steht.
+
+Nach größeren Änderungen die Nummer in `sw.js` (`turm-website-3`) erhöhen, damit alte Kopien verschwinden.
 
 ## Bewusste Abweichungen vom Original (Stand 02.01.2027)
 

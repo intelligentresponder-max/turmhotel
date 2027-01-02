@@ -16,7 +16,7 @@ export function start(turm) {
     netz.textContent = navigator.onLine ? "" : t[1];
   };
   turm.bei("sprache", (l) => {
-    t = TEXT[l] || TEXT.en;
+    t = turm.wort(TEXT, "app");
     k.textContent = t[0];
     zeige();
   });

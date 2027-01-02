@@ -20,7 +20,7 @@ export function start(turm) {
   const zeige = () =>
     knoepfe.forEach((k, i) => {
       k.hidden = !stimme();
-      k.textContent = (TEXT[l] || TEXT.en)[i === an ? 1 : 0];
+      k.textContent = turm.wort(TEXT, "vorlesen")[i === an ? 1 : 0];
     });
   const stopp = () => {
     an = -1;

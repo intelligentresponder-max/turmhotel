@@ -66,7 +66,7 @@ export function start(turm) {
       }),
     );
   turm.bei("sprache", (l) => {
-    const t = TEXT[l] || TEXT.en;
+    const t = turm.wort(TEXT, "darstellung");
     knopf.textContent = t[0];
     feld.setAttribute("aria-label", t[0]);
     const k = turm.el("input", {

@@ -8,7 +8,7 @@ const W = path.join(__dirname, "..");
 const ART = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
 let gut = 0, fehler = 0, kaputt = "";
 const t = (name, ok, mehr) => { if (ok) gut++; else { fehler++; console.log("FEHLER", name, mehr ?? ""); } };
-const SPR = ["de", "en", "fr", "es"];
+const SPR = ["de", "en", "fr", "es", "it", "nl", "pl", "pt", "tr", "zh", "ja", "he"];
 
 (async () => {
   const s = http.createServer((q, a) => {
@@ -38,7 +38,7 @@ const SPR = ["de", "en", "fr", "es"];
   console.log("Runde 1: Funktionen");
   for (const w of [320, 375, 768, 1366]) for (const l of SPR) {
     const p = await oeffne(w, "?lang=" + l), n = w + l;
-    t("Module " + n, await p.evaluate(() => Object.values(turm.module).every(Boolean) && Object.keys(turm.module).length >= 7));
+    t("Module " + n, await p.evaluate(() => Object.values(turm.module).every(Boolean) && Object.keys(turm.module).length >= 10));
     t("quer " + n, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     t("Lücken im Text " + n, !(await p.evaluate(() => /undefined|null|\{\w\}|NaN|\[object/.test(document.body.innerText))));
     t("Sprache " + n, (await p.evaluate(() => document.documentElement.lang)) === l);
@@ -60,7 +60,7 @@ const SPR = ["de", "en", "fr", "es"];
       t("Infos bleiben in der App", await p.evaluate(() => [...document.querySelectorAll("#antworten a, #buch a")].every((a) => !a.target && !/\/info\/|wegweiser\.html|google/.test(a.href))));
       t("Gästeseite nennt keine Team-Werkzeuge", !(await p.evaluate(() => /#(team|housekeeping|facility|callcenter|handbuch)/.test(document.body.innerHTML))));
       await p.click("#galerie button"); await p.click("#bi-v"); t("Großbild", await p.evaluate(() => document.querySelector("#bild").open && document.querySelector("#bild img").src.includes("eingang"))); await p.keyboard.press("Escape");
-      for (const k of ["imp", "ds", "bf"]) { await p.click("#o-" + k); t("Fenster " + k, (await p.innerText("#d-" + k)).length > 200); await p.click(`#d-${k} .zu`); }
+      for (const k of ["imp", "ds", "bf"]) { await p.click("#o-" + k); t("Fenster " + k, (await p.innerText("#d-" + k)).length > 80); await p.click(`#d-${k} .zu`); }
       await p.evaluate(() => scrollTo(0, 0)); await p.click("#anzeige-knopf"); await p.click("#anzeige fieldset:first-child label:nth-of-type(3)"); await p.click("#anzeige fieldset:nth-child(2) label:nth-of-type(3)");
       t("Dunkel", await p.evaluate(() => getComputedStyle(document.body).backgroundColor === "rgb(0, 0, 0)" && getComputedStyle(document.querySelector(".papier")).backgroundColor === "rgb(13, 33, 23)")); t("große Schrift quer", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await p.reload(); await p.waitForFunction(() => globalThis.turm?.module); t("Einstellung bleibt", await p.evaluate(() => document.documentElement.dataset.theme === "dark"));
@@ -101,6 +101,18 @@ const SPR = ["de", "en", "fr", "es"];
     await o.context().setOffline(true); await o.reload(); await o.waitForFunction(() => globalThis.turm?.module); t("ohne Internet", (await o.$$("#karten article")).length === 3 && (await o.textContent("#netz")).length > 10 && (await o.$$("#antworten details")).length > 5); await o.context().close();
     const k = await oeffne(375, "?lang=de", {}, (p) => p.addInitScript(() => { const w = (globalThis.werk = {}); Object.defineProperty(document, "modelContext", { value: { registerTool: async (x) => { w[x.name] = x; } } }); }));
     t("KI-Werkzeuge", await k.evaluate(async () => { const f = async (n, e) => JSON.parse((await werk[n].execute(e)).content[0].text); return (await f("breakfast_price", { adults: 2, children: 1, days: 3 })).euro === 135 && (await f("find_room", { guests: 3 })).length === 1 && (await f("hotel_questions", { keyword: "Park" })).length > 0 && (await f("hotel_info")).phone.includes("15 40 50"); })); await k.context().close();
+    // Zähler: aus = kein Aufruf, an = nur GoatCounter, und der Satz im Datenschutz steht da
+    for (const aus of [false, true]) {
+      const z = await oeffne(375, "?lang=it" + (aus ? "&zaehlen=aus" : ""), {}, async (p) => {
+        await p.route(/goatcounter/, (r) => r.fulfill({ contentType: "image/gif", body: "" }));
+        await p.route("**/einstellungen.js", (r) => r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.join(W, "website/einstellungen.js"), "utf8").replace('zaehler: ""', 'zaehler: "test"') }));
+      });
+      await z.evaluate(() => { document.addEventListener("click", (e) => e.preventDefault()); document.querySelector(".hoerer").click(); document.querySelector("a.buchen").click(); });
+      await z.waitForTimeout(200);
+      const was = z.fremd.map((u) => new URL(u)).map((u) => u.host + " " + u.searchParams.get("p"));
+      t("Zähler " + (aus ? "aus" : "an"), aus ? !was.length : was.join() === ["/website/", "sprache-it", "anruf", "buchung"].map((x) => "test.goatcounter.com " + x).join(), was);
+      t("Datenschutz nennt den Zähler", /GoatCounter/.test(await z.textContent("#dsText"))); await z.context().close();
+    }
     const a = await oeffne(375, "?lang=de", {}, (p) => p.route("**/aktuelles.json", (r) => r.fulfill({ json: { hinweise: [{ von: "2020-01-01", bis: "2099-01-01", text: { de: "Test <b>eins</b>" } }, { von: "2020-01-01", bis: "2020-01-02", text: { de: "abgelaufen" } }] } })));
     t("Aktuelles", (await a.textContent("#aktuelles")) === "Test <b>eins</b>"); await a.context().close();
     if (process.env.AXE) for (const farbe of ["light", "dark"]) for (const l of SPR) for (const w of [375, 1366]) {

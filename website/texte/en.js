@@ -306,10 +306,11 @@ export default {
       "We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board.",
       "Images: turmhotel-frankfurt.de (Charles Schrader, Axel Beringer and others)",
     ],
+    dsZ: "The GoatCounter service tracks for us how often the page is opened and how often the booking, call, email and share functions are used, as well as the selected language, browser, operating system and approximate country. No cookies are set for this purpose. When tracking takes place, the IP address is technically transmitted to the service.",
     dsT: [
       "Draft, January 2027. The hotel must check this text before publication.",
       "Controller: Turm Hotel GmbH, Eschersheimer Landstraße 20, 60322 Frankfurt am Main, rooms@turmhotel-frankfurt.de.",
-      "This page sets no cookies, does not track visits and loads nothing from other providers.",
+      "This site does not use cookies. All content comes directly from our site.",
       "Stored only on your device: language, display settings and a copy of the page so that it opens without internet. Clearing your browser data deletes it.",
       "The page is hosted by GitHub Pages (GitHub Inc., USA). GitHub processes technically necessary data such as your IP address.",
       "The contact form sends nothing to us, it only opens your e-mail app. For the map, timetable, Facebook and booking, the rules of each provider apply after you tap the link.",

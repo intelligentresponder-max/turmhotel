@@ -3,21 +3,31 @@ export const HOTEL = {
   entwurf: true, // false = Entwurf-Streifen weg, Adressen für Suchmaschinen an (siehe README, Livegang)
   adresse: "https://www.turmhotel-frankfurt.de/",
   buchung: "https://www.secure-hotel-booking.com/smart/Turm-Hotel/21PC/{sprache}/",
+  buchungSprachen: ["de", "en", "fr", "es"], // übrige Sprachen landen auf der englischen Buchungsseite
   telefon: "+49 (0)69 15 40 50",
   mail: "rooms@turmhotel-frankfurt.de",
   fruehstueckPreis: 18,
   fruehstueckWoche: ["6:30", "10:00"],
   fruehstueckFrei: ["7:00", "11:00"], // Samstag, Sonntag, hessische Feiertage
   rezeption: ["6:45", "22:00"],
+  zaehler: "", // Name bei GoatCounter, zum Beispiel "turmhotel". Leer = es wird nichts gezählt
   kiSchluessel: "", // Testschlüssel von Google für das Modul kiWerkzeuge, leer = aus
 };
 
-// Neue Sprache: Datei in texte/ anlegen, hier eine Zeile, in index.html ein Knopf.
+// Neue Sprache: Datei in texte/ anlegen, hier eine Zeile. Sie erscheint dann in der Auswahl neben den Flaggen.
 export const SPRACHEN = {
   de: () => import("./texte/de.js"),
   en: () => import("./texte/en.js"),
   fr: () => import("./texte/fr.js"),
   es: () => import("./texte/es.js"),
+  it: () => import("./texte/it.js"),
+  nl: () => import("./texte/nl.js"),
+  pl: () => import("./texte/pl.js"),
+  pt: () => import("./texte/pt.js"),
+  tr: () => import("./texte/tr.js"),
+  zh: () => import("./texte/zh.js"),
+  ja: () => import("./texte/ja.js"),
+  he: () => import("./texte/he.js"),
 };
 
 // Werkzeuge, die innerhalb der Seite öffnen. Aufruf über #name, zum Beispiel aus einem QR-Code.
@@ -66,6 +76,7 @@ export const MODULE = {
   vorlesen: () => import("./module/vorlesen.js"),
   teilen: () => import("./module/teilen.js"),
   uebergaenge: () => import("./module/uebergaenge.js"),
+  zaehler: () => import("./module/zaehler.js"),
   app: () => import("./module/app.js"),
   kiWerkzeuge: () => import("./module/ki-werkzeuge.js"),
 };

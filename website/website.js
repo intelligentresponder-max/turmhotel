@@ -177,7 +177,10 @@ function zimmer() {
   );
   $("f-ergebnis").textContent = n ? fuelle(U.passt, n) : U.keins;
 }
-const buchung = () => HOTEL.buchung.replace("{sprache}", l);
+const buchung = () =>
+  HOTEL.buchung.replace("{sprache}", HOTEL.buchungSprachen.includes(l) ? l : "en");
+// Texte aus der Gästemappe: erst die Sprache selbst, dann die Übersetzung in texte/, sonst Englisch.
+const gast = (o) => o?.[l] || T.gaeste?.[o?.de] || o?.en || o?.de || "";
 
 // ---- Rechner ----
 const fruehpreis = (e, k, t) => (e * HOTEL.fruehstueckPreis + (k * HOTEL.fruehstueckPreis) / 2) * t;
@@ -299,16 +302,16 @@ function zeigeFragen() {
   const s = $("suche").value.trim().toLowerCase(),
     ohne = (h) => h.replace(/<[^>]+>/g, " ");
   const t = fragen.filter(
-    (f) => f.a[l] && (!s || (f.q[l] + " " + ohne(f.a[l])).toLowerCase().includes(s)),
+    (f) => !s || (gast(f.q) + " " + ohne(gast(f.a))).toLowerCase().includes(s),
   );
   $("antworten").replaceChildren(
     ...t.map((f) => {
       const d = el("div");
       // Eigene Datei aus content/. Neue Browser säubern den Text zusätzlich (setHTML).
-      if (d.setHTML) d.setHTML(f.a[l]);
-      else d.innerHTML = f.a[l];
+      if (d.setHTML) d.setHTML(gast(f.a));
+      else d.innerHTML = gast(f.a);
       d.querySelectorAll("a").forEach((a) => (a.href = innen(a.getAttribute("href"))));
-      return el("details", {}, el("summary", {}, f.q[l]), d);
+      return el("details", {}, el("summary", {}, gast(f.q)), d);
     }),
   );
   $("nichts").textContent = s && !t.length ? U.nichts : "";
@@ -396,6 +399,7 @@ function zeige(neu) {
   U = T.ui;
   merke("sprache", l);
   document.documentElement.lang = l;
+  document.documentElement.dir = ["he", "ar", "fa"].includes(l) ? "rtl" : "ltr";
   document.title = U.titel;
   document.querySelectorAll("[data-t]").forEach((e) => (e.textContent = U[e.dataset.t]));
   document
@@ -406,6 +410,7 @@ function zeige(neu) {
   document
     .querySelectorAll(".sprachen button")
     .forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
+  document.querySelectorAll(".sprachen select").forEach((s) => (s.value = l));
   $("willkommenText").textContent = T.willkommen;
   liste("fakten", T.fakten);
   liste("wunsch", T.wunsch);
@@ -442,7 +447,11 @@ function zeige(neu) {
   zeigeFragen();
   felder();
   $("impText").replaceChildren(...U.impT.map((t) => el("p", {}, t)));
-  $("dsText").replaceChildren(...U.dsT.map((t) => el("p", {}, t)));
+  $("dsText").replaceChildren(
+    ...[...U.dsT.slice(0, 3), ...(HOTEL.zaehler ? [U.dsZ] : []), ...U.dsT.slice(3)].map((t) =>
+      el("p", {}, t),
+    ),
+  );
   $("bfText").replaceChildren(...U.bfT.map((t) => el("p", {}, t)));
   melde("sprache", l);
 }
@@ -465,6 +474,9 @@ const turm = {
   merke,
   frankfurt,
   texte: () => U,
+  gast,
+  // Kurze Texte eines Moduls: eigene Liste, sonst die Übersetzung in texte/, sonst Englisch.
+  wort: (liste, name) => liste[l] || T.module?.[name] || liste.en,
   fuelle,
   wechsel: (tun) => tun(),
   bei(was, tun) {
@@ -489,11 +501,11 @@ const turm = {
     fragen: (wort) => {
       const w = wort.toLowerCase();
       return fragen
-        .filter((f) => (f.q[l] + f.a[l]).toLowerCase().includes(w))
+        .filter((f) => (gast(f.q) + gast(f.a)).toLowerCase().includes(w))
         .slice(0, 5)
         .map((f) => ({
-          question: f.q[l],
-          answer: f.a[l]
+          question: gast(f.q),
+          answer: gast(f.a)
             .replace(/<[^>]+>/g, " ")
             .replace(/\s+/g, " ")
             .trim(),
@@ -569,6 +581,22 @@ if (!HOTEL.entwurf) {
   verweis("canonical");
   Object.keys(SPRACHEN).forEach((k) => verweis("alternate", k));
 }
+// Alle Sprachen ohne eigene Flagge stehen in der Auswahl daneben.
+document.querySelectorAll(".sprachen").forEach((d) => {
+  const da = [...d.querySelectorAll("button")].map((b) => b.dataset.l);
+  const wahl = el(
+    "select",
+    { "aria-label": "Language / Sprache", onchange: (e) => sprache(e.target.value) },
+    ...Object.keys(SPRACHEN).map((k) =>
+      el(
+        "option",
+        { value: k, lang: k, hidden: da.includes(k) },
+        new Intl.DisplayNames([k], { type: "language" }).of(k),
+      ),
+    ),
+  );
+  d.append(wahl);
+});
 await sprache(
   new URLSearchParams(location.search).get("lang") ||
     merke("sprache") ||
