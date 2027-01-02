@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data:; connect-src 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Kühlschrank-Brücke: Probelauf</title>
+    <link rel="stylesheet" href="../schriften/schriften.css" />
+    <link rel="stylesheet" href="probe.css" />
+  </head>
+  <body>
+    <header>
+      <img src="../img/logo/turmhotel-schriftzug.svg" alt="Turmhotel Frankfurt" />
+      <h1>Kühlschrank-Brücke: Probelauf</h1>
+      <p>
+        Alles hier ist gespielt: Schrank, Suite8, Zimmer und Preise. Es wird nichts Echtes gebucht.
+      </p>
+    </header>
+
+    <main>
+      <section class="steuer" aria-label="Einstellungen">
+        <fieldset>
+          <legend>Wann kommt der Gast?</legend>
+          <div class="wahl" id="wahl-zeit"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Womit meldet er sich an?</legend>
+          <div class="wahl" id="wahl-kennung"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Was macht Suite8 gerade?</legend>
+          <div class="wahl" id="wahl-suite8"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Wer bucht?</legend>
+          <div class="wahl" id="wahl-bucher"></div>
+        </fieldset>
+      </section>
+
+      <section class="schrank" id="schrank" aria-label="Kühlschrank">
+        <div class="anzeige" id="anzeige" role="status">Bereit</div>
+        <div class="regal" id="regal"></div>
+        <button type="button" class="haupt" id="tuer">Schrank öffnen</button>
+      </section>
+
+      <section class="weg" aria-label="Weg der Buchung">
+        <h2>Was die Brücke tut</h2>
+        <ol id="schritte"></ol>
+      </section>
+    </main>
+
+    <section class="listen">
+      <div>
+        <h2>Auswertung für die Rezeption</h2>
+        <p class="klein">Sortiert nach Uhrzeit. „Klären“ heißt: bitte nachsehen.</p>
+        <div class="rollen">
+          <table>
+            <thead>
+              <tr>
+                <th>Zeit</th>
+                <th>Zimmer</th>
+                <th>Artikel</th>
+                <th>Betrag</th>
+                <th>Stand</th>
+              </tr>
+            </thead>
+            <tbody id="auswertung"></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2>Zimmerrechnung in Suite8</h2>
+        <p class="klein">Zimmer A, Abreise Mittwoch um 11:00 Uhr.</p>
+        <ul id="rechnung"></ul>
+        <p class="summe">Summe <span id="summe"></span></p>
+        <button type="button" id="neu">Von vorn beginnen</button>
+      </div>
+    </section>
+
+    <script src="bruecke-kern.js"></script>
+    <script src="probe.js"></script>
+  </body>
+</html>
