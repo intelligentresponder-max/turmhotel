@@ -10,8 +10,15 @@ const HK_SPRACHEN = [
   ['ru', '🇷🇺', 'Русский'], ['tr', '🇹🇷', 'Türkçe'], ['es', '🇪🇸', 'Español'], ['pt', '🇵🇹', 'Português'],
   ['ar', '🇸🇦', 'العربية'], ['bn', '🇧🇩', 'বাংলা'],
 ];
+// Erst nach dem Gegenlesen durch einen Muttersprachler anbieten, dann hier herausnehmen.
+const HK_OHNE_FREIGABE = ['bn'];
 // Deutsch: [en, hu, pl, ro, bg, hr, uk, ru, tr, es, pt, ar, bn], Reihenfolge wie oben
 const HK_TEXTE = {
+  // Hinweis zum Livegang. Letzte Spalte (Bengalisch) absichtlich deutsch: das schreibt ein Muttersprachler.
+  "Neu in der App": ["New in the app", "Újdonság az alkalmazásban", "Nowości w aplikacji", "Noutăți în aplicație", "Ново в приложението", "Novo u aplikaciji", "Нове в застосунку", "Новое в приложении", "Uygulamadaki yenilikler", "Novedades en la aplicación", "Novidades na aplicação", "الجديد في التطبيق", "Neu in der App"],
+  "Öffne das Zimmer gleich zu Beginn und tippe auf Lüften. Nach 10 Minuten kannst du es fertig melden.": ["Open the room in the app as soon as you start and tap Airing. After 10 minutes you can report it as finished.", "Nyisd meg a szobát az alkalmazásban rögtön a munka kezdetén, és koppints a Szellőztetésre. 10 perc múlva jelentheted késznek.", "Otwórz pokój w aplikacji od razu na początku i dotknij „Wietrzenie”. Po 10 minutach możesz zgłosić, że jest gotowy.", "Deschide camera în aplicație chiar la început și apasă pe Aerisire. După 10 minute o poți raporta ca gata.", "Отвори стаята в приложението още в началото и докосни „Проветряване“. След 10 минути можеш да я отчетеш като готова.", "Otvori sobu u aplikaciji odmah na početku i dodirni Prozračivanje. Nakon 10 minuta možeš javiti da je gotova.", "Відкрий номер у застосунку одразу на початку й торкнися «Провітрювання». Через 10 хвилин можна повідомити, що він готовий.", "Открой номер в приложении сразу в начале и нажми «Проветривание». Через 10 минут можно сообщить, что он готов.", "Odayı işe başlar başlamaz uygulamada aç ve Havalandırma'ya dokun. 10 dakika sonra hazır olarak bildirebilirsin.", "Abre la habitación en la aplicación nada más empezar y toca Ventilar. Después de 10 minutos puedes marcarla como terminada.", "Abre o quarto na aplicação logo no início e toca em Arejar. Após 10 minutos podes dá-lo como pronto.", "افتح الغرفة في التطبيق فور بدء العمل واضغط على التهوية. بعد 10 دقائق يمكنك الإبلاغ عن انتهائها.", "Öffne das Zimmer gleich zu Beginn und tippe auf Lüften. Nach 10 Minuten kannst du es fertig melden."],
+  "Gespeichert werden dein Name oder Kürzel, der Beginn des Lüftens, Fotos mit Uhrzeit, Gründe und die Fertigmeldung. Fragen dazu beantwortet die Leitung.": ["The app saves your name or initials, when airing started, photos with the time, reasons and when you report the room as finished. Management will answer any questions.", "Az alkalmazás elmenti a nevedet vagy a rövidítésedet, a szellőztetés kezdetét, a fotókat időponttal, az indokokat és a készre jelentést. Kérdéseidre a vezetőség válaszol.", "Zapisywane są: Twoje imię i nazwisko lub skrót, początek wietrzenia, zdjęcia z godziną, powody i zgłoszenie gotowości. Na pytania odpowie kierownictwo.", "Se salvează numele sau inițialele tale, începutul aerisirii, fotografiile cu ora, motivele și raportarea finalizării. La întrebări răspunde conducerea.", "Записват се името или инициалите ти, началото на проветряването, снимките с час, причините и отчитането като готово. На въпроси отговаря ръководството.", "Spremaju se tvoje ime ili kratica, početak prozračivanja, fotografije s vremenom, razlozi i dojava da je soba gotova. Na pitanja odgovara uprava.", "Зберігаються твоє ім’я або скорочення, початок провітрювання, фото з часом, причини та повідомлення про готовність. На запитання відповість керівництво.", "Сохраняются твоё имя или сокращение, начало проветривания, фото со временем, причины и сообщение о готовности. На вопросы ответит руководство.", "Adın veya kısaltman, havalandırmanın başlangıcı, saatli fotoğraflar, nedenler ve hazır bildirimi kaydedilir. Soruları yönetim yanıtlar.", "Se guardan tu nombre o iniciales, el inicio de la ventilación, las fotos con la hora, los motivos y el aviso de terminado. La dirección responde a las preguntas.", "São guardados o teu nome ou iniciais, o início do arejamento, as fotos com a hora, os motivos e o aviso de pronto. A direção responde às perguntas.", "يحفظ التطبيق اسمك أو اختصارك، ووقت بدء التهوية، والصور مع الوقت، والأسباب، والإبلاغ عن الانتهاء. تجيب الإدارة عن الأسئلة.", "Gespeichert werden dein Name oder Kürzel, der Beginn des Lüftens, Fotos mit Uhrzeit, Gründe und die Fertigmeldung. Fragen dazu beantwortet die Leitung."],
+  "Verstanden": ["Got it", "Értem", "Rozumiem", "Am înțeles", "Разбрах", "Razumijem", "Зрозуміло", "Понятно", "Anladım", "Entendido", "Entendi", "فهمت", "Verstanden"],
   "Zimmer": ["Rooms", "Szobák", "Pokoje", "Camere", "Стаи", "Sobe", "Номери", "Номера", "Odalar", "Habitaciones", "Quartos", "الغرف", "রুম"],
   "Zettel": ["Plan", "Terv", "Plan", "Plan", "План", "Plan", "План", "План", "Plan", "Plan", "Plano", "المخطط", "তালিকা"],
   "Meine Zimmer": ["My rooms", "Szobáim", "Moje pokoje", "Camerele mele", "Моите стаи", "Moje sobe", "Мої номери", "Мои номера", "Odalarım", "Mis habitaciones", "Os meus quartos", "غرفي", "আমার রুম"],
@@ -250,7 +257,7 @@ function hkUebersetzen(text, sprache) {
 // ── Seite umstellen ──
 function hkSprache() {
   const s = localStorage.getItem('hk_sprache');
-  return HK_SPRACHEN.some((x) => x[0] === s) ? s : 'de';
+  return HK_SPRACHEN.some((x) => x[0] === s) && !HK_OHNE_FREIGABE.includes(s) ? s : 'de';
 }
 if (typeof document !== 'undefined') {
   const merken = new WeakMap(); // Knoten → { feld: [deutsch, angezeigt] }
@@ -305,6 +312,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
     const liste = document.querySelector('#sprachwahl div');
     HK_SPRACHEN.forEach(([code, flagge, name]) => {
+      if (HK_OHNE_FREIGABE.includes(code)) return;
       const b = document.createElement('button');
       b.type = 'button';
       b.lang = code;

@@ -74,6 +74,7 @@ Weicht ein Wert ab: **stoppen**, Stand lesen, Anker anpassen. Nicht blind patche
 - [ ] Storage freigeschaltet · [ ] Umgesetzt · [ ] Test am Handy mit schlechtem Netz
 - **Stand 1.1.2027:** In der Checkliste und bei der Roten Karte umgesetzt, auf Andrés Wunsch als Pflicht (Ausnahme nur mit Grund). Offen: Google-Skript einrichten, danach Adresse in `dienst.js` eintragen; Fotos bei Freigabe/Rückgabe und Technik-Tickets; Test am echten Handy.
   **Vor dem Merge** klären: Information des Teams, ggf. Betriebsrat, Löschfrist auch für `/history`. Denn auch ohne Fotos in der Cloud stehen Lüftungsbeginn, Zeit je Häkchen und Gründe sofort in der Datenbank, zusammen mit dem Namen im Verlauf.
+  **Stand 2.1.2027:** Live auf Andrés Anweisung. Häkchen speichern nur noch den Tag, die App zeigt dem Team beim ersten Öffnen, was gespeichert wird. Lüftungsbeginn, Fotos mit Uhrzeit und Gründe bleiben. Persönliche Information des Teams, ggf. Betriebsrat und Löschfrist für `/history` sind weiter offen.
   Vor der Storage-Freischaltung klären: wer die Bilder sehen darf (bisher reicht der Link mit anonymer Anmeldung), Löschfrist der Bilder.
 
 **Geändert am 1.1.2027:** Auf Andrés Wunsch Google Drive statt Firebase Storage, siehe `google-skript/README.md`. Punkt 1 und der Upload in Punkt 2 sind damit überholt.
