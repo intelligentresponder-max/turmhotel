@@ -10,7 +10,8 @@ export const HOTEL = {
   fruehstueckWoche: ["6:30", "10:00"],
   fruehstueckFrei: ["7:00", "11:00"], // Samstag, Sonntag, hessische Feiertage
   rezeption: ["6:45", "22:00"],
-  zugang: "", // Prüfwert für den Team-Bereich aus zugang.html, nie der Code selbst. Leer = Bereich bleibt zu
+  zugang:
+    "fc9b9463f7e2a60fdc5c21eb94aac5ac:7ef0ec0e1ca44b62ca822d3d8b10c57dcf96b3f5ceea6264dad71ff0da52cfaf", // Prüfwert für den Team-Bereich aus zugang.html, nie der Code selbst. Leer = Bereich bleibt zu
   zaehler: "turmhotel", // Name bei GoatCounter, zum Beispiel "turmhotel". Leer = es wird nichts gezählt
   kiSchluessel: "", // Testschlüssel von Google für das Modul kiWerkzeuge, leer = aus
 };
